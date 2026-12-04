@@ -1,369 +1,292 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
-const link = (p: string) => `${base}${p}`;
+const withBase = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
 ---
-
-<BaseLayout
-  title="PMR Wira SMK Negeri 1 Sukoharjo"
-  description="Portal resmi PMR Wira SMK Negeri 1 Sukoharjo. Informasi rekrutmen, pengumuman hasil seleksi, dan informasi peserta lolos."
-  current="home"
-  ctaHref={link('cek-hasil/')}
-  ctaLabel="Lihat Hasil"
->
-  <section class="hero" id="mainContent" aria-labelledby="heroTitle">
-    <div class="hero-copy">
-      <p class="eyebrow" data-reveal data-reveal-delay="0"><span class="eyebrow-line" aria-hidden="true"></span><span>PMR Wira SMK Negeri 1 Sukoharjo</span></p>
-      <h1 class="hero-title ux-headline" id="heroTitle" data-reveal data-reveal-delay="60">
-        <span class="ux-line"><span>Tumbuh peduli,</span></span>
-        <span class="ux-line"><span class="hero-title-accent">siap menolong.</span></span>
-      </h1>
-      <p class="hero-desc" data-reveal data-reveal-delay="140">
-        Portal resmi PMR Wira SKANSA. Temukan informasi rekrutmen, cek hasil seleksi, dan panduan untuk peserta yang lolos.
-      </p>
-      <div class="hero-buttons">
-        <a class="primary-btn" href={link('cek-hasil/')} data-reveal data-reveal-delay="220">Cek Hasil Seleksi</a>
-        <a class="secondary-btn" href={link('rekrutmen/')} data-reveal data-reveal-delay="300">Lihat informasi rekrutmen</a>
-      </div>
-      <p class="hero-note" data-reveal data-reveal-delay="360">Gunakan nama lengkap dan kelas sesuai data pendaftaran saat mengecek hasil.</p>
-      <dl class="ux-hero-meta" data-reveal data-reveal-delay="420">
-        <div><dt>Periode</dt><dd>2025/2026</dd></div>
-        <div><dt>Unit</dt><dd>SMK Negeri 1 Sukoharjo</dd></div>
-        <div><dt>Motto</dt><dd>Siamo Tutti Fratelli</dd></div>
-      </dl>
-    </div>
-
-    <div class="hero-art" aria-hidden="true">
-      <div class="art-card ux-art-clip" data-reveal data-reveal-delay="180">
-        <div class="art-top">
-          <span class="art-pill">Palang Merah Remaja</span>
-          <span class="art-year">2025/2026</span>
-        </div>
-        <div class="art-cross-wrap">
-          <div class="art-cross"></div>
-        </div>
-        <div class="art-bottom">
-          <p class="art-label">PMR Wira</p>
-          <p class="art-sub">SMK Negeri 1 Sukoharjo</p>
-          <p class="art-motto">Siamo Tutti Fratelli</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-soft" id="rekrutmen" aria-labelledby="rekrutmenTitle">
-    <div class="section-head" data-reveal>
-      <div>
-        <p class="section-kicker">Akses cepat</p>
-        <h2 class="section-title" id="rekrutmenTitle">Mulai dari rekrutmen.</h2>
-      </div>
-      <p class="section-lead">Halaman ini dibuat agar calon anggota dan anggota baru mudah menemukan informasi yang dibutuhkan.</p>
-    </div>
-
-    <div class="info-grid">
-      <a class="info-card info-card-link" href={link('rekrutmen/')} data-reveal data-reveal-delay="0">
-        <p class="info-num">01</p>
-        <p class="info-label">Rekrutmen</p>
-        <p class="info-value">Persyaratan, tahapan, dan ketentuan</p>
-        <span class="card-link-hint">Buka halaman <span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="info-card info-card-link" href={link('cek-hasil/')} data-reveal data-reveal-delay="60">
-        <p class="info-num">02</p>
-        <p class="info-label">Cek Hasil</p>
-        <p class="info-value">Lihat status hasil seleksi</p>
-        <span class="card-link-hint">Buka halaman <span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="info-card info-card-link" href={link('informasi/')} data-reveal data-reveal-delay="120">
-        <p class="info-num">03</p>
-        <p class="info-label">Pusat Informasi</p>
-        <p class="info-value">FAQ dan kontak koreksi data</p>
-        <span class="card-link-hint">Buka halaman <span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="info-card info-card-link" href={link('diterima/')} data-reveal data-reveal-delay="180">
-        <p class="info-num">04</p>
-        <p class="info-label">Peserta Lolos</p>
-        <p class="info-value">Panduan orientasi dan persiapan</p>
-        <span class="card-link-hint">Buka halaman <span aria-hidden="true">↗</span></span>
-      </a>
-    </div>
-  </section>
-
-  <section class="section" id="cara-kerja" aria-labelledby="caraTitle">
-    <div class="section-head" data-reveal>
-      <div>
-        <p class="section-kicker">Alur peserta</p>
-        <h2 class="section-title" id="caraTitle">Bagaimana prosesnya?</h2>
-      </div>
-      <p class="section-lead">Empat tahapan dari pendaftaran sampai orientasi. Jadwal detail menyesuaikan pengumuman pengurus.</p>
-    </div>
-
-    <div class="steps-grid ux-steps" role="list" aria-label="Tahapan rekrutmen">
-      <div class="step-card" role="listitem" data-reveal data-reveal-delay="0">
-        <p class="step-num">01</p>
-        <h3>Pendaftaran</h3>
-        <p>Calon anggota mengisi formulir pendaftaran sesuai periode yang ditentukan.</p>
-      </div>
-      <div class="step-card" role="listitem" data-reveal data-reveal-delay="80">
-        <p class="step-num">02</p>
-        <h3>Seleksi</h3>
-        <p>Seleksi dilakukan sesuai ketentuan panitia/pengurus PMR Wira.</p>
-      </div>
-      <div class="step-card" role="listitem" data-reveal data-reveal-delay="160">
-        <p class="step-num">03</p>
-        <h3>Pengumuman</h3>
-        <p>Hasil seleksi diumumkan melalui portal ini.</p>
-      </div>
-      <div class="step-card" role="listitem" data-reveal data-reveal-delay="240">
-        <p class="step-num">04</p>
-        <h3>Orientasi</h3>
-        <p>Peserta yang lolos mengikuti orientasi dan pembinaan awal.</p>
-      </div>
-    </div>
-
-    <div class="ux-dates" data-reveal>
-      <div class="ux-dates-head">
-        <p class="section-kicker">Tanggal penting</p>
-        <h3 class="ux-dates-title">Yang perlu dipantau.</h3>
-      </div>
-      <div class="timeline" role="list" aria-label="Tanggal penting rekrutmen">
-        <div class="timeline-item" role="listitem"><p class="timeline-name">Pendaftaran</p><p class="timeline-date">Menyesuaikan pengumuman pengurus</p></div>
-        <div class="timeline-item" role="listitem"><p class="timeline-name">Seleksi</p><p class="timeline-date">Menyesuaikan pengumuman pengurus</p></div>
-        <div class="timeline-item" role="listitem"><p class="timeline-name">Pengumuman hasil</p><p class="timeline-date">Lihat portal cek hasil</p></div>
-        <div class="timeline-item" role="listitem"><p class="timeline-name">Orientasi anggota baru</p><p class="timeline-date">Diumumkan ke peserta lolos</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="about" id="tentang" aria-labelledby="tentangTitle">
-    <div class="about-inner">
-      <div class="about-visual ux-story-visual" data-reveal>
-        <p class="about-visual-mark" aria-hidden="true">+</p>
-        <p class="about-visual-kicker">PMR Wira</p>
-        <h3>Belajar peduli, tumbuh bersama.</h3>
-        <p class="about-visual-desc">PMR Wira adalah wadah siswa untuk belajar kepalangmerahan, kepedulian, dan kerja sama dalam kegiatan sekolah.</p>
-      </div>
-      <div class="about-copy ux-story-copy" data-reveal data-reveal-delay="120">
-        <p class="section-kicker">Tentang PMR</p>
-        <h2 class="section-title" id="tentangTitle">Lebih dari sekadar ekstrakurikuler.</h2>
-        <p class="about-text">
-          Melalui PMR Wira, anggota belajar sikap tanggap, kepedulian sosial, dan tanggung jawab. Proses rekrutmen adalah langkah awal untuk bertumbuh bersama.
-        </p>
-        <p class="quote-box">“Siamo Tutti Fratelli” — kita semua bersaudara.</p>
-        <a class="secondary-btn ux-inline-link" href={link('rekrutmen/')}>Baca informasi rekrutmen</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="pengumuman" aria-labelledby="pengumumanTitle">
-    <div class="section-head" data-reveal>
-      <div>
-        <p class="section-kicker">Pengumuman terbaru</p>
-        <h2 class="section-title" id="pengumumanTitle">Info yang sedang berjalan.</h2>
-      </div>
-      <p class="section-lead">Pengumuman resmi mengikuti kanal PMR Wira. Cek status hasil melalui portal cek hasil.</p>
-    </div>
-
-    <div class="ux-announce-grid">
-      <div class="content-card ux-announce-main" data-reveal>
-        <div class="ux-announce-tag">Pengumuman hasil seleksi</div>
-        <h3>Hasil seleksi bisa dicek di portal.</h3>
-        <p class="note-text">Gunakan nama lengkap dan kelas sesuai data pendaftaran. Jika data tidak ditemukan, lakukan koreksi melalui halaman Informasi.</p>
-        <div class="actions">
-          <a class="primary-btn" href={link('cek-hasil/')}>Buka Cek Hasil</a>
-          <a class="secondary-btn" href={link('informasi/')}>Kontak & koreksi data</a>
-        </div>
-      </div>
-      <aside class="content-card ux-announce-side" aria-label="Ringkasan pengumuman" data-reveal data-reveal-delay="120">
-        <p class="section-kicker">Ringkasan</p>
-        <ul class="check-list">
-          <li>Pendaftaran sesuai periode pengurus.</li>
-          <li>Seleksi berjalan sesuai ketentuan panitia.</li>
-          <li>Hasil diumumkan lewat portal ini.</li>
-          <li>Peserta lolos mendapat panduan orientasi.</li>
-        </ul>
-      </aside>
-    </div>
-  </section>
-
-  <section class="section section-soft" id="faq" aria-labelledby="faqTitle">
-    <div class="section-head" data-reveal>
-      <div>
-        <p class="section-kicker">Pertanyaan umum</p>
-        <h2 class="section-title" id="faqTitle">Sebelum bertanya.</h2>
-      </div>
-      <a class="secondary-btn" href={link('informasi/')}>Lihat semua FAQ</a>
-    </div>
-    <div class="faq-list ux-faq-preview">
-      <details class="faq-item" data-reveal>
-        <summary>Bagaimana cara cek hasil seleksi?</summary>
-        <div class="faq-answer">Buka halaman Cek Hasil, masukkan nama lengkap dan kelas sesuai data pendaftaran.</div>
-      </details>
-      <details class="faq-item" data-reveal data-reveal-delay="80">
-        <summary>Nama saya tidak ditemukan, apa yang harus dilakukan?</summary>
-        <div class="faq-answer">Periksa kembali ejaan nama, spasi, dan penulisan kelas. Jika masih belum ditemukan, hubungi pengurus PMR Wira untuk koreksi data.</div>
-      </details>
-      <details class="faq-item" data-reveal data-reveal-delay="160">
-        <summary>Saya lolos seleksi. Apa langkah selanjutnya?</summary>
-        <div class="faq-answer">Pantau informasi dari pengurus PMR Wira dan buka halaman Informasi Peserta Lolos untuk jadwal orientasi, perlengkapan, dan catatan.</div>
-      </details>
-    </div>
-  </section>
-
-  <section class="cta" aria-labelledby="ctaTitle" data-reveal>
-    <div class="cta-copy">
-      <p class="section-kicker section-kicker--light">Pengumuman</p>
-      <h2 id="ctaTitle">Sudah ikut seleksi? Cek hasilmu.</h2>
-      <p class="cta-desc">Masukkan nama lengkap dan kelas sesuai data pendaftaran untuk melihat status seleksi.</p>
-    </div>
-    <a class="primary-btn primary-btn--light" href={link('cek-hasil/')}>Buka Halaman Cek Hasil</a>
-  </section>
-</BaseLayout>
-
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pengumuman hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo. Cek status kelulusan dengan nama dan kelas.">
+<link rel="canonical" href="https://frzz969.github.io/pmr-wira-skansa/">
+<meta name="theme-color" content="#c62828">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pengumuman Hasil Seleksi PMR Wira | SMK Negeri 1 Sukoharjo">
+<meta property="og:description" content="Portal resmi pengumuman hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo.">
+<meta property="og:url" content="https://frzz969.github.io/pmr-wira-skansa/">
+<meta name="twitter:card" content="summary">
+<title>Pengumuman Hasil Seleksi PMR Wira | SMK Negeri 1 Sukoharjo</title>
+<link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  .ux-headline {
-    margin-bottom: 24px;
-  }
-  .ux-line {
-    display: block;
-    overflow: hidden;
-  }
-  .ux-line > span {
-    display: block;
-  }
-  :global(.reveal-ready) .ux-line > span {
-    transform: translateY(110%);
-    transition: transform 700ms var(--ease-out);
-  }
-  :global(.reveal-ready) [data-reveal].is-visible .ux-line > span {
-    transform: translateY(0);
-  }
-  .ux-line:nth-child(2) > span {
-    transition-delay: 90ms !important;
-  }
-  .ux-hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 28px;
-    margin-top: 24px;
-  }
-  .ux-hero-meta div {
-    display: grid;
-    gap: 2px;
-  }
-  .ux-hero-meta dt {
-    font-size: 0.6875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ink-faint);
-    font-weight: 600;
-  }
-  .ux-hero-meta dd {
-    font-size: 0.8125rem;
-    color: var(--ink-muted);
-  }
-  :global(.reveal-ready) .ux-art-clip {
-    clip-path: inset(0 0 100% 0 round 24px);
-    transition: clip-path 800ms var(--ease-out), opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
-  }
-  :global(.reveal-ready) .ux-art-clip.is-visible {
-    clip-path: inset(0 0 0 0 round 24px);
-  }
-  [data-reveal-delay="60"] { transition-delay: 60ms; }
-  [data-reveal-delay="80"] { transition-delay: 80ms; }
-  [data-reveal-delay="120"] { transition-delay: 120ms; }
-  [data-reveal-delay="140"] { transition-delay: 140ms; }
-  [data-reveal-delay="160"] { transition-delay: 160ms; }
-  [data-reveal-delay="180"] { transition-delay: 180ms; }
-  [data-reveal-delay="220"] { transition-delay: 220ms; }
-  [data-reveal-delay="240"] { transition-delay: 240ms; }
-  [data-reveal-delay="300"] { transition-delay: 300ms; }
-  [data-reveal-delay="360"] { transition-delay: 360ms; }
-  [data-reveal-delay="420"] { transition-delay: 420ms; }
+:root{
+  --red:#c62828;
+  --red-dark:#a51f1f;
+  --red-deep:#8f1717;
+  --red-soft:#fff1f1;
+  --red-line:#ffd6d6;
+  --ink:#252525;
+  --muted:#707070;
+  --bg:#fff8f8;
+  --white:#fff;
+  --shadow:0 18px 50px rgba(130,25,25,.10);
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
 
-  .ux-steps .step-card {
-    position: relative;
-  }
-  .ux-steps .step-card::before {
-    content: "";
-    position: absolute;
-    top: 4px;
-    right: 12px;
-    width: 22px;
-    height: 22px;
-    border: 1.5px solid var(--line);
-    border-radius: 50%;
-    background: var(--surface);
-  }
-  .ux-steps .step-card:last-child::before {
-    border-color: var(--red);
-  }
-  .ux-dates {
-    margin-top: 56px;
-    display: grid;
-    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-    gap: 40px;
-    align-items: start;
-  }
-  .ux-dates-head {
-    position: sticky;
-    top: 120px;
-  }
-  .ux-dates-title {
-    font-family: "Fraunces", Georgia, serif;
-    font-size: clamp(1.4rem, 2.4vw, 2rem);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-  .timeline-item {
-    transition: background-color var(--t-fast) ease;
-  }
-  .timeline-item:hover {
-    background: rgba(184, 58, 45, 0.03);
-  }
+.home{
+  background:
+    radial-gradient(circle at 8% 12%,rgba(198,40,40,.07),transparent 25%),
+    radial-gradient(circle at 92% 35%,rgba(198,40,40,.05),transparent 24%),
+    linear-gradient(180deg,#fff 0%,#fff7f7 100%);
+}
+.nav{
+  height:76px;width:min(1180px,calc(100% - 36px));margin:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:800;box-shadow:0 8px 20px rgba(198,40,40,.20)}
+.brand-text strong{display:block;font-family:Poppins;font-size:15px}
+.brand-text span{display:block;color:#777;font-size:11px;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:28px;color:#555;font-size:13px;font-weight:600}
+.nav-links a:hover{color:var(--red)}
+.nav-actions{display:flex;align-items:center;gap:9px}
+.nav-btn,.primary-btn{border:0;background:var(--red);color:#fff;border-radius:11px;padding:11px 16px;font-weight:700;font-size:13px;box-shadow:0 8px 20px rgba(198,40,40,.18);transition:.2s;display:inline-flex;align-items:center}
+.nav-btn:hover,.primary-btn:hover{background:var(--red-dark);transform:translateY(-1px)}
+.mobile-menu{display:none;border:1px solid #e5dada;background:#fff;border-radius:10px;padding:9px 12px;font-size:16px;color:#555}
 
-  .ux-story-copy {
-    display: grid;
-    justify-items: start;
-  }
-  .ux-inline-link {
-    margin-top: 28px;
-  }
-  .ux-announce-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
-    gap: 20px;
-    align-items: stretch;
-  }
-  .ux-announce-tag {
-    display: inline-block;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 14px;
-  }
-  .ux-announce-main h3 {
-    font-family: "Fraunces", Georgia, serif;
-    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    margin-bottom: 14px;
-  }
-  .ux-announce-main .actions {
-    margin-top: 28px;
-  }
-  .ux-announce-side {
-    background: #f6f2f0;
-  }
-  @media (max-width: 980px) {
-    .ux-dates,
-    .ux-announce-grid {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-    .ux-dates-head {
-      position: static;
-    }
-  }
+.hero{width:min(1180px,calc(100% - 36px));margin:auto;min-height:590px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;padding:62px 0 80px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--red-line);color:var(--red);border-radius:999px;padding:8px 12px;font-size:11px;font-weight:800;letter-spacing:.3px;margin-bottom:20px}
+.eyebrow-dot{width:7px;height:7px;background:var(--red);border-radius:50%}
+.hero h1{font-family:Poppins,sans-serif;font-size:clamp(38px,5.3vw,68px);line-height:1.02;letter-spacing:-2.5px;margin-bottom:20px}
+.hero h1 em{color:var(--red);font-style:normal}
+.hero-desc{max-width:610px;color:#666;line-height:1.75;font-size:15px;margin-bottom:28px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.secondary-btn{border:1px solid #e6dcdc;background:#fff;color:#444;border-radius:11px;padding:11px 16px;font-size:13px;font-weight:700}
+.secondary-btn:hover{border-color:#d8bebe;background:#fffafa}
+.hero-note{margin-top:16px;color:#888;font-size:12px;line-height:1.7}
+
+.hero-art{position:relative;min-height:430px;display:flex;align-items:center;justify-content:center}
+.art-card{width:330px;background:#fff;border:1px solid #f0e4e4;border-radius:28px;padding:34px 28px;box-shadow:var(--shadow);text-align:center;position:relative}
+.art-cross{width:128px;height:128px;margin:0 auto 20px;border-radius:26px;background:linear-gradient(180deg,#d93a3a,#b52222);position:relative;box-shadow:0 16px 30px rgba(198,40,40,.24)}
+.art-cross:before,.art-cross:after{content:"";position:absolute;background:#fff;border-radius:8px}
+.art-cross:before{width:42px;height:96px;left:43px;top:16px}
+.art-cross:after{width:96px;height:42px;left:16px;top:43px}
+.art-label{font-family:Poppins;font-size:20px;font-weight:800;color:#2b2b2b;line-height:1.2}
+.art-label small{display:block;margin-top:6px;font-family:Inter;font-size:12px;font-weight:600;color:#8a8a8a}
+.float-card{position:absolute;background:#fff;border:1px solid #efdede;border-radius:16px;padding:12px 14px;box-shadow:0 10px 24px rgba(80,20,20,.08);min-width:170px}
+.float-card strong{display:block;font-size:13px;color:#333}
+.float-card span{display:block;font-size:11px;color:#888;margin-top:3px}
+.float-icon{width:28px;height:28px;border-radius:9px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-size:14px;margin-bottom:8px;font-weight:800}
+.float-card.top{top:30px;left:10px}
+.float-card.bottom{right:10px;bottom:35px}
+
+.section{width:min(1180px,calc(100% - 36px));margin:auto;padding:78px 0}
+.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:30px}
+.section-kicker{font-size:11px;color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:9px}
+.section h2,.about-copy h2,.cta h2{font-family:Poppins;font-size:31px;line-height:1.15;letter-spacing:-1px}
+.section-head p{max-width:470px;color:#777;font-size:13px;line-height:1.7}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.info-card{background:#fff;border:1px solid #eee4e4;border-radius:20px;padding:24px 20px;box-shadow:0 8px 20px rgba(60,20,20,.04)}
+.info-icon{width:40px;height:40px;border-radius:12px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:16px}
+.info-card span{display:block;color:#888;font-size:12px;margin-bottom:6px}
+.info-card strong{display:block;font-size:15px;line-height:1.45;color:#2f2f2f}
+
+.about{background:#fff;border-top:1px solid #f1e7e7;border-bottom:1px solid #f1e7e7}
+.about-inner{width:min(1180px,calc(100% - 36px));margin:auto;padding:78px 0;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.about-visual{min-height:320px;border-radius:28px;background:linear-gradient(180deg,#d83a3a,#b72323);color:#fff;padding:34px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 20px 40px rgba(198,40,40,.18);position:relative;overflow:hidden}
+.about-visual:before{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)}
+.about-visual h3{font-family:Poppins;font-size:30px;line-height:1.15;margin-bottom:10px;max-width:340px}
+.about-visual p{font-size:13px;line-height:1.75;color:rgba(255,255,255,.88);max-width:360px}
+.about-copy p{color:#666;line-height:1.8;font-size:14px;margin-top:16px;max-width:560px}
+.quote-box{margin-top:22px;padding:16px 18px;border-left:4px solid var(--red);background:#fff7f7;border-radius:0 14px 14px 0;color:#555;font-size:13px;line-height:1.75}
+
+.cta{width:min(1180px,calc(100% - 36px));margin:72px auto;background:linear-gradient(135deg,#c62828,#ad2020);color:#fff;border-radius:28px;padding:38px 34px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 20px 45px rgba(198,40,40,.20)}
+.cta p{margin-top:8px;color:rgba(255,255,255,.86);font-size:14px;line-height:1.7}
+.cta .primary-btn{background:#fff;color:var(--red);box-shadow:none}
+.cta .primary-btn:hover{background:#fff5f5}
+
+footer{padding:28px 18px 34px;border-top:1px solid #eadfdf;background:#fff}
+.footer-inner{width:min(1180px,100%);margin:auto;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:#777}
+.footer-inner strong{color:#333}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:30px;padding-top:45px;min-height:auto}
+  .hero-art{min-height:330px}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .about-inner{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .nav-links.show{display:flex;position:absolute;top:76px;left:18px;right:18px;background:#fff;border:1px solid #eee1e1;border-radius:16px;padding:16px;flex-direction:column;align-items:flex-start;box-shadow:var(--shadow);z-index:20}
+  .mobile-menu{display:inline-flex}
+}
+@media (max-width:640px){
+  .nav{width:calc(100% - 28px)}
+  .hero{width:calc(100% - 28px);padding:40px 0 55px}
+  .hero h1{font-size:39px;letter-spacing:-1.6px}
+  .hero-desc{font-size:14px}
+  .hero-art{min-height:290px}
+  .art-card{width:270px}
+  .art-cross{width:105px;height:105px;border-radius:20px}
+  .art-cross:before{width:34px;height:78px;left:36px;top:14px}
+  .art-cross:after{width:78px;height:34px;left:14px;top:36px}
+  .float-card{min-width:145px}
+  .section{padding:58px 0;width:calc(100% - 28px)}
+  .section-head{display:block}
+  .section-head p{margin-top:12px}
+  .section h2,.about-copy h2,.cta h2{font-size:25px}
+  .info-grid{grid-template-columns:1fr}
+  .about-inner{width:calc(100% - 28px);padding:60px 0}
+  .about-visual{min-height:250px}
+  .cta{width:calc(100% - 28px);margin:55px auto;padding:30px 24px;display:block}
+  .cta .primary-btn{margin-top:20px;width:100%;justify-content:center}
+  .footer-inner{display:block;line-height:1.8}
+  .footer-inner div+div{margin-top:8px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
 </style>
+</head>
+<body class="home">
+  <header class="nav">
+    <a href={withBase('')} class="brand" aria-label="Beranda PMR Wira">
+      <div class="brand-mark" aria-hidden="true">+</div>
+      <div class="brand-text">
+        <strong>PMR WIRA</strong>
+        <span>SMK Negeri 1 Sukoharjo</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="homeNavLinks">
+      <a href="#info">Informasi</a>
+      <a href="#about">Tentang PMR</a>
+      <a href="#cta">Hasil Seleksi</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-btn" href={withBase('cek-hasil/')}>Lihat Hasil</a>
+      <button class="mobile-menu" id="homeMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="homeNavLinks">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>PENGUMUMAN RESMI PMR WIRA</span></div>
+        <h1>Pengumuman Hasil<br><em>Seleksi PMR Wira</em></h1>
+        <p class="hero-desc">
+          Temukan hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo dengan mudah.
+          Masukkan data sesuai pendaftaran dan lihat hasilmu melalui portal pengumuman ini.
+        </p>
+        <div class="hero-buttons">
+          <a class="primary-btn" href={withBase('cek-hasil/')}>Lihat Hasil Seleksi →</a>
+          <a class="secondary-btn" href="#info">Informasi Seleksi</a>
+        </div>
+        <p class="hero-note">Pastikan nama dan kelas yang dimasukkan sesuai dengan data pendaftaran.</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="float-card top">
+          <div class="float-icon">✓</div>
+          <strong>Portal Pengumuman</strong>
+          <span>Hasil seleksi resmi</span>
+        </div>
+        <div class="art-card">
+          <div class="art-cross"></div>
+          <div class="art-label">PMR WIRA<small>SMK Negeri 1 Sukoharjo</small></div>
+        </div>
+        <div class="float-card bottom">
+          <div class="float-icon">♥</div>
+          <strong>Semangat &amp; Kepedulian</strong>
+          <span>Menjadi bagian dari PMR Wira</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="info">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Informasi</div>
+          <h2>Informasi Pengumuman</h2>
+        </div>
+        <p>Hal-hal penting yang perlu diketahui sebelum memeriksa hasil seleksi.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">01</div>
+          <span>Pengumuman</span>
+          <strong>Hasil Seleksi PMR Wira</strong>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">02</div>
+          <span>Status</span>
+          <strong>Hasil dapat diperiksa</strong>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">03</div>
+          <span>Data Peserta</span>
+          <strong>Nama &amp; kelas sesuai pendaftaran</strong>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">04</div>
+          <span>Tahap Selanjutnya</span>
+          <strong>Ikuti informasi dari PMR Wira</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-inner">
+        <div class="about-visual">
+          <h3>Langkah Awal Menjadi Bagian dari PMR Wira.</h3>
+          <p>Seleksi menjadi salah satu proses untuk menemukan anggota yang siap belajar, peduli, dan berkontribusi bersama.</p>
+        </div>
+        <div class="about-copy">
+          <div class="section-kicker">Tentang Seleksi</div>
+          <h2>Bukan hanya tentang hasil.</h2>
+          <p>
+            Proses seleksi PMR Wira merupakan langkah awal untuk mengenal dan membangun semangat kebersamaan,
+            kepedulian, serta kesiapan untuk mengikuti kegiatan PMR di sekolah.
+          </p>
+          <div class="quote-box">
+            "Apapun hasilnya nanti... you're doing great, keep growing🌱
+            Tetap semangat, jangan berkecil hati."
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="cta">
+      <div>
+        <h2>Siap mengetahui hasil seleksimu?</h2>
+        <p>Masukkan nama lengkap dan kelas sesuai data pendaftaran.</p>
+      </div>
+      <a class="primary-btn" href={withBase('cek-hasil/')}>Periksa Hasil Seleksi →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>PMR WIRA</strong> · SMK Negeri 1 Sukoharjo</div>
+      <div>Portal pengumuman hasil seleksi · Dibuat dengan semangat untuk PMR Wira.</div>
+    </div>
+  </footer>
+
+<script is:inline>
+  const btn = document.getElementById('homeMenuBtn');
+  const links = document.getElementById('homeNavLinks');
+  btn?.addEventListener('click', () => {
+    const open = links?.classList.toggle('show');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+</body>
+</html>
