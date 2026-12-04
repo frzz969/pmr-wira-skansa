@@ -1,0 +1,155 @@
+---
+interface Props {
+  current?: 'home' | 'rekrutmen' | 'cek-hasil' | 'informasi' | 'diterima' | 'admin';
+  ctaHref?: string;
+  ctaLabel?: string;
+  brandSub?: string;
+}
+const { current = 'home', ctaHref, ctaLabel = 'Lihat Hasil', brandSub = 'SMK Negeri 1 Sukoharjo' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const link = (p: string) => `${base}${p}`;
+---
+
+<a class="ux-skip" href="#mainContent">Lewati ke konten utama</a>
+
+<div class="ux-site-header" data-ux-header>
+  <div class="ux-announce" role="note" aria-label="Pengumuman portal">
+    <div class="ux-announce-inner">
+      <span class="ux-announce-dot" aria-hidden="true"></span>
+      <span>Pengumuman hasil seleksi dan informasi resmi PMR Wira SKANSA.</span>
+      <a href={link('cek-hasil/')}>Cek hasil seleksi <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a href={link('')} class="brand" aria-label="PMR Wira, kembali ke beranda">
+      <div class="brand-mark" aria-hidden="true">+</div>
+      <div class="brand-text">
+        <strong>PMR WIRA</strong>
+        <span>{brandSub}</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="mainNav" aria-label="Navigasi utama">
+      <a href={link('')} data-nav class:list={{'is-current': current === 'home'}} aria-current={current === 'home' ? 'page' : undefined}>Beranda</a>
+      <a href={link('rekrutmen/')} data-nav class:list={{'is-current': current === 'rekrutmen'}} aria-current={current === 'rekrutmen' ? 'page' : undefined}>Rekrutmen</a>
+      <a href={link('cek-hasil/')} data-nav class:list={{'is-current': current === 'cek-hasil'}} aria-current={current === 'cek-hasil' ? 'page' : undefined}>Cek Hasil</a>
+      <a href={link('informasi/')} data-nav class:list={{'is-current': current === 'informasi'}} aria-current={current === 'informasi' ? 'page' : undefined}>Informasi</a>
+      {current === 'admin' && <a href={link('admin/')} data-nav class:list={{'is-current': current === 'admin'}} aria-current="page">Admin</a>}
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-btn" href={ctaHref || link('cek-hasil/')}>{ctaLabel}</a>
+      <button type="button" class="mobile-menu" id="mobileMenuButton" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+</div>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-ux-header]');
+  if (header) {
+    const update = () => header.classList.toggle('is-shrunk', window.scrollY > 24);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+</script>
+
+<style>
+  .ux-skip {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 100;
+    background: var(--red);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 0 0 10px 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .ux-skip:focus {
+    top: 0;
+  }
+  .brand { min-width: 0; }
+  .brand-text { min-width: 0; }
+  .brand-text strong, .brand-text span { overflow-wrap: anywhere; }
+  .ux-site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding-top: env(safe-area-inset-top, 0px);
+    transition: background-color var(--t-med) var(--ease-out), box-shadow var(--t-med) var(--ease-out);
+  }
+  .ux-site-header.is-shrunk {
+    background: rgba(250, 247, 245, 0.94);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(40, 20, 18, 0.06);
+  }
+  .ux-announce {
+    border-bottom: 1px solid var(--line);
+    background: var(--red-soft);
+  }
+  .ux-announce-inner {
+    width: min(var(--container), calc(100% - 2 * var(--gutter)));
+    margin: 0 auto;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    padding: 4px 0;
+  }
+  .ux-announce-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+    flex: 0 0 auto;
+  }
+  .ux-announce a {
+    color: var(--red);
+    font-weight: 600;
+    margin-left: auto;
+  }
+  .ux-announce a:hover {
+    text-decoration: underline;
+  }
+  .nav {
+    transition: min-height var(--t-med) var(--ease-out), padding var(--t-med) var(--ease-out);
+  }
+  .is-shrunk .nav {
+    min-height: 62px;
+    padding: 4px 0;
+  }
+  .is-shrunk .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 19px;
+  }
+  .is-shrunk .brand-text strong {
+    font-size: 0.98rem;
+  }
+  .is-shrunk .nav-btn {
+    padding-block: 9px;
+  }
+  :global(.nav-links.show) {
+    top: calc(100% + 2px);
+  }
+  @media (max-width: 640px) {
+    .ux-announce-inner {
+      width: min(var(--container), calc(100% - 2 * var(--gutter)));
+      font-size: 0.6875rem;
+      gap: 6px;
+    }
+    .ux-announce a {
+      margin-left: 0;
+    }
+  }
+</style>

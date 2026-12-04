@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+const link = (p: string) => `${base}${p}`;
+---
+
+<BaseLayout
+  title="Cek Hasil Seleksi | PMR Wira SMK Negeri 1 Sukoharjo"
+  description="Cek hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo dengan nama lengkap dan kelas."
+  current="cek-hasil"
+  ctaHref={link('diterima/')}
+  ctaLabel="Info Lolos"
+  footerLinks={[
+    { href: link(''), label: 'Beranda' },
+    { href: link('informasi/'), label: 'Informasi' },
+    { href: link('admin/'), label: 'Admin' },
+  ]}
+>
+  <p class="ux-sr-only" id="resultLive" role="status" aria-live="polite" aria-atomic="true">Formulir cek hasil siap diisi.</p>
+
+  <section id="formView" class="view form-view active" aria-labelledby="formTitle">
+    <div class="form-shell" id="mainContent">
+      <div class="form-intro">
+        <p class="eyebrow" data-reveal><span class="eyebrow-line" aria-hidden="true"></span><span>Pengumuman Resmi PMR Wira</span></p>
+        <h1 class="form-intro-title ux-headline" id="formTitle" data-reveal data-reveal-delay="60">Selangkah lagi,<br /><span class="hero-title-accent">temukan hasilmu.</span></h1>
+        <p class="form-intro-desc" data-reveal data-reveal-delay="140">Masukkan data sesuai pendaftaran. Pastikan nama dan kelas ditulis dengan benar agar hasil seleksi dapat ditemukan.</p>
+        <div class="form-feature-row" role="list" aria-label="Panduan pemeriksaan" data-reveal data-reveal-delay="220">
+          <div class="form-feature" role="listitem"><span class="form-feature-num">01</span><span>Data sesuai pendaftaran</span></div>
+          <div class="form-feature" role="listitem"><span class="form-feature-num">02</span><span>Hasil resmi PMR Wira</span></div>
+          <div class="form-feature" role="listitem"><span class="form-feature-num">03</span><span>Cek dengan mudah</span></div>
+        </div>
+      </div>
+
+      <div class="input-card" data-reveal data-reveal-delay="120">
+        <p class="corner">PMR Wira</p>
+        <p class="form-card-kicker">Portal Hasil Seleksi</p>
+        <h2 class="form-card-title" id="inputCardTitle">Cek hasil seleksimu.</h2>
+        <p class="motivasi" id="inputMotivasi">Apapun hasilnya, kamu sudah berani mencoba. Tetap semangat dan terus bertumbuh.</p>
+
+        <div id="publishState" class="notice" hidden aria-live="polite"></div>
+        <div id="errorBox" class="error" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+        <div role="group" aria-labelledby="inputCardTitle" aria-describedby="inputMotivasi inputHint">
+          <label class="field-label" for="inputNama">Nama Lengkap</label>
+          <div class="input-wrap"><input type="text" id="inputNama" autocomplete="name" placeholder="Nama Lengkap" aria-describedby="inputHint" /></div>
+
+          <label class="field-label" for="inputKelas">Kelas</label>
+          <div class="input-wrap"><input type="text" id="inputKelas" placeholder="Contoh: X PM 1" aria-describedby="inputHint" /></div>
+
+          <p class="note" id="inputHint">Jangan lupa berdoa dan percaya diri ya.</p>
+          <button type="button" class="main-btn" id="checkButton">Lihat Hasil Seleksi</button>
+        </div>
+        <p class="tagline">Portal pengumuman PMR Wira SKANSA.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="countdownView" class="view countdown-view" aria-labelledby="countTitle">
+    <div class="count-card" role="status" aria-live="polite" aria-atomic="true">
+      <div class="count-title" id="countTitle">Hasil seleksi sedang disiapkan</div>
+      <div class="mini">Tenang, hasilmu akan ditampilkan sebentar lagi.</div>
+      <div class="count-orbit"><div id="countdownBox" class="count-number" aria-label="Hitung mundur">3</div></div>
+      <div class="count-line" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <section id="resultView" class="view result-view" aria-labelledby="resultLive" role="region">
+    <div id="resultPage" class="result-page"></div>
+  </section>
+
+  <script>
+    import '../scripts/cek-hasil.ts';
+  </script>
+
+  <script>
+    const live = document.getElementById('resultLive');
+    const form = document.getElementById('formView');
+    const countdown = document.getElementById('countdownView');
+    const result = document.getElementById('resultView');
+    const errorBox = document.getElementById('errorBox');
+    if (live && form && countdown && result) {
+      const announce = () => {
+        if (result.classList.contains('active')) {
+          const word = result.querySelector('.status-word');
+          const heading = result.querySelector('h2');
+          live.textContent = 'Hasil ditampilkan' + (word ? ': ' + word.textContent : '') + (heading ? '. ' + heading.textContent : '') + '.';
+        } else if (countdown.classList.contains('active')) {
+          live.textContent = 'Mencari hasil seleksi. Mohon tunggu.';
+        } else if (errorBox && errorBox.classList.contains('show')) {
+          live.textContent = errorBox.textContent || 'Periksa kembali input Anda.';
+        } else {
+          live.textContent = 'Formulir cek hasil siap diisi.';
+        }
+      };
+      const observer = new MutationObserver(announce);
+      [form, countdown, result].forEach((el) => observer.observe(el, { attributes: true, attributeFilter: ['class'] }));
+      observer.observe(result, { childList: true, subtree: true, characterData: true });
+      if (errorBox) observer.observe(errorBox, { attributes: true, attributeFilter: ['class'] });
+    }
+  </script>
+</BaseLayout>
+
+<style>
+  .ux-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .ux-headline {
+    margin-bottom: 20px;
+  }
+  [data-reveal-delay="60"] { transition-delay: 60ms; }
+  [data-reveal-delay="120"] { transition-delay: 120ms; }
+  [data-reveal-delay="140"] { transition-delay: 140ms; }
+  [data-reveal-delay="220"] { transition-delay: 220ms; }
+  .form-intro-desc {
+    text-wrap: pretty;
+  }
+  .result-view:focus-visible,
+  .result-page:focus-visible {
+    outline: none;
+  }
+</style>

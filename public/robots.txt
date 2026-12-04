@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /pmr-wira-skansa/
+Disallow: /pmr-wira-skansa/admin/
+Disallow: /pmr-wira-skansa/login/
+
+Sitemap: https://frzz969.github.io/pmr-wira-skansa/sitemap.xml

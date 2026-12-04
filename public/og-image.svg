@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="PMR Wira SMK Negeri 1 Sukoharjo">
+  <rect width="1200" height="630" fill="#faf7f5"/>
+  <rect x="72" y="72" width="1056" height="486" rx="2" fill="none" stroke="#e8e1de"/>
+  <rect x="72" y="72" width="8" height="486" fill="#b83a2d"/>
+  <g transform="translate(140 170)">
+    <rect x="36" y="0" width="44" height="152" rx="4" fill="#b83a2d"/>
+    <rect x="0" y="54" width="116" height="44" rx="4" fill="#b83a2d"/>
+  </g>
+  <text x="320" y="235" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#b83a2d" letter-spacing="4">PMR WIRA</text>
+  <text x="320" y="305" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" fill="#1f1d1b">SMK Negeri 1 Sukoharjo</text>
+  <text x="320" y="365" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#5f5a57">Portal resmi rekrutmen dan pengumuman seleksi</text>
+  <text x="320" y="470" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#7a7572" letter-spacing="2">SIAMO TUTTI FRATELLI</text>
+</svg>

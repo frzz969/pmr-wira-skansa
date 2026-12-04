@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+const link = (p: string) => `${base}${p}`;
+const fallbackFaq = [
+  { q: 'Bagaimana cara cek hasil seleksi?', a: 'Buka halaman Cek Hasil, masukkan nama lengkap dan kelas sesuai data pendaftaran.' },
+  { q: 'Nama saya tidak ditemukan, apa yang harus dilakukan?', a: 'Periksa kembali ejaan nama, spasi, dan penulisan kelas. Jika masih belum ditemukan, hubungi pengurus PMR Wira untuk koreksi data.' },
+  { q: 'Apakah penulisan nama dan kelas harus persis?', a: 'Ya. Sistem mencocokkan data berdasarkan nama dan kelas yang didaftarkan.' },
+  { q: 'Saya lolos seleksi. Apa langkah selanjutnya?', a: 'Pantau informasi dari pengurus PMR Wira dan buka halaman Informasi Peserta Lolos untuk jadwal orientasi, perlengkapan, dan catatan.' },
+  { q: 'Apakah portal ini menyimpan data rahasia?', a: 'Portal ini adalah halaman statis untuk pengumuman. Data yang ditampilkan terbatas pada kebutuhan pengumuman seleksi.' },
+  { q: 'Di mana saya bisa melaporkan kesalahan data?', a: 'Hubungi kontak pengurus yang tercantum di halaman Informasi, sertakan nama lengkap, kelas, dan bukti pendaftaran.' },
+];
+---
+
+<BaseLayout
+  title="Pusat Informasi | PMR Wira SMK Negeri 1 Sukoharjo"
+  description="FAQ, kontak, dan koreksi data untuk portal PMR Wira SMK Negeri 1 Sukoharjo."
+  current="informasi"
+  ctaHref={link('cek-hasil/')}
+  ctaLabel="Lihat Hasil"
+  mainClass="page-main"
+  footerLinks={[
+    { href: link(''), label: 'Beranda' },
+    { href: link('rekrutmen/'), label: 'Rekrutmen' },
+    { href: link('cek-hasil/'), label: 'Cek Hasil' },
+  ]}
+>
+  <section class="page-hero" id="mainContent" aria-labelledby="infoTitle">
+    <div class="page-hero-inner">
+      <p class="eyebrow" data-reveal><span class="eyebrow-line" aria-hidden="true"></span><span>Pusat Informasi</span></p>
+      <h1 class="page-title ux-headline" id="infoTitle" data-reveal data-reveal-delay="60">Pertanyaan, kontak, <span class="hero-title-accent">koreksi data.</span></h1>
+      <p class="page-lead" data-reveal data-reveal-delay="140">Temukan jawaban umum seputar rekrutmen dan pengumuman PMR Wira. Jika ada masalah data, gunakan kontak resmi di bawah.</p>
+    </div>
+  </section>
+
+  <section class="section page-section section-soft" aria-labelledby="faqTitle">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="section-kicker">FAQ</p>
+        <h2 class="section-title" id="faqTitle">Pertanyaan umum.</h2>
+      </div>
+      <p class="section-lead" id="faqCount" role="status" aria-live="polite">Menampilkan seluruh pertanyaan.</p>
+    </div>
+
+    <div class="ux-faq-controls" data-reveal>
+      <div class="ux-search-wrap">
+        <label class="field-label" for="faqSearch">Cari jawaban</label>
+        <div class="ux-search-input">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="faqSearch" placeholder="Cari kata kunci, misalnya nama tidak ditemukan" aria-controls="faqList" aria-describedby="faqCount" autocomplete="off" />
+        </div>
+      </div>
+      <div class="ux-chips" role="group" aria-label="Filter kategori FAQ">
+        <button type="button" class="ux-chip is-active" data-ux-category="semua" aria-pressed="true">Semua</button>
+        <button type="button" class="ux-chip" data-ux-category="hasil" aria-pressed="false">Hasil seleksi</button>
+        <button type="button" class="ux-chip" data-ux-category="data" aria-pressed="false">Data & koreksi</button>
+        <button type="button" class="ux-chip" data-ux-category="lolos" aria-pressed="false">Peserta lolos</button>
+        <button type="button" class="ux-chip" data-ux-category="privasi" aria-pressed="false">Privasi</button>
+      </div>
+    </div>
+
+    <div class="faq-list ux-faq-list" id="faqList" aria-label="Daftar pertanyaan umum">
+      {fallbackFaq.map((item) => (
+        <details class="faq-item" data-reveal>
+          <summary>{item.q}</summary>
+          <div class="faq-answer">{item.a}</div>
+        </details>
+      ))}
+    </div>
+
+    <div class="notice notice-info ux-faq-empty" id="faqEmpty" hidden>
+      <strong>Tidak ada pertanyaan yang cocok.</strong>
+      <p>Coba kata kunci lain atau pilih kategori berbeda. Jika pertanyaan Anda belum tercantum, hubungi pengurus melalui kontak di bawah.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-secondary" id="faqReset">Hapus filter</button>
+        <a class="btn home-link" href="#kontak">Lihat kontak</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section page-section" aria-labelledby="kontakTitle">
+    <div class="content-grid">
+      <div class="content-card contact-card" id="kontak" data-reveal>
+        <p class="section-kicker">Kontak</p>
+        <h2 class="content-title" id="kontakTitle">Butuh bantuan?</h2>
+        <p id="correctionNote">Jika data tidak ditemukan atau ada kesalahan penulisan, hubungi pengurus PMR Wira dengan membawa bukti pendaftaran.</p>
+        <p><strong>Sekolah:</strong> <span id="contactSchool">SMK Negeri 1 Sukoharjo</span></p>
+        <p><strong>Instagram:</strong> <a id="contactInstagram" href="https://instagram.com/pmrwira.sknsa" target="_blank" rel="noopener noreferrer">@pmrwira.sknsa</a></p>
+        <p><strong>Email:</strong> <span id="contactEmail">-</span></p>
+        <p><strong>Alamat:</strong> <span id="contactAddress">SMK Negeri 1 Sukoharjo</span></p>
+        <div class="notice notice-info ux-contact-note">
+          <strong>Catatan koreksi data</strong>
+          <p>Sertakan nama lengkap, kelas, dan bukti pendaftaran saat menghubungi pengurus.</p>
+        </div>
+      </div>
+      <aside class="content-card ux-contact-aside" aria-label="Langkah koreksi data" data-reveal data-reveal-delay="100">
+        <p class="section-kicker">Langkah koreksi</p>
+        <ol class="ux-overview-steps">
+          <li><span aria-hidden="true">01</span> Cek ejaan nama dan kelas</li>
+          <li><span aria-hidden="true">02</span> Siapkan bukti pendaftaran</li>
+          <li><span aria-hidden="true">03</span> Hubungi pengurus resmi PMR Wira</li>
+        </ol>
+        <a class="secondary-btn ux-contact-link" href={link('cek-hasil/')}>Kembali ke Cek Hasil</a>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/informasi-page.ts';
+  </script>
+</BaseLayout>
+
+<style>
+  .ux-headline {
+    margin-bottom: 18px;
+  }
+  .ux-faq-controls {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .ux-search-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .ux-search-input svg {
+    position: absolute;
+    left: 14px;
+    color: var(--ink-faint);
+    pointer-events: none;
+  }
+  .ux-search-input input {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 16px 12px 42px;
+    border: 1px solid #d8d1ce;
+    border-radius: 12px;
+    background: var(--surface);
+    font-size: 0.9375rem;
+  }
+  .ux-search-input input::placeholder {
+    color: var(--ink-faint);
+  }
+  .ux-search-input input:focus {
+    outline: none;
+    border-color: #cf8a82;
+    box-shadow: var(--focus);
+  }
+  .ux-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ux-chip {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease;
+  }
+  .ux-chip:hover {
+    border-color: #cfc6c3;
+    color: var(--ink);
+  }
+  .ux-chip.is-active {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+  .ux-faq-list .faq-item[hidden] {
+    display: none;
+  }
+  .ux-faq-empty {
+    margin-top: 16px;
+  }
+  .ux-faq-empty .actions {
+    margin-top: 16px;
+  }
+  .ux-contact-note {
+    margin-top: 20px;
+  }
+  .ux-contact-aside {
+    background: #f6f2f0;
+  }
+  .ux-overview-steps {
+    list-style: none;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .ux-overview-steps li {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--ink);
+  }
+  .ux-overview-steps li span {
+    color: var(--red);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .ux-contact-link {
+    margin-top: 24px;
+  }
+  [data-reveal-delay="60"] { transition-delay: 60ms; }
+  [data-reveal-delay="100"] { transition-delay: 100ms; }
+  [data-reveal-delay="140"] { transition-delay: 140ms; }
+</style>

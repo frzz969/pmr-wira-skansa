@@ -1,0 +1,78 @@
+---
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: 'home' | 'rekrutmen' | 'cek-hasil' | 'informasi' | 'diterima' | 'admin';
+  ctaHref?: string;
+  ctaLabel?: string;
+  brandSub?: string;
+  footerLinks?: Array<{ href: string; label: string }>;
+  noindex?: boolean;
+  mainClass?: string;
+}
+
+const {
+  title,
+  description = 'Portal resmi PMR Wira SMK Negeri 1 Sukoharjo.',
+  current = 'home',
+  ctaHref,
+  ctaLabel,
+  brandSub,
+  footerLinks,
+  noindex = false,
+  mainClass,
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const site = Astro.site ?? new URL(base, 'https://frzz969.github.io');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(`${base}og-image.svg`, site).href;
+const siteName = 'PMR Wira SMK Negeri 1 Sukoharjo';
+---
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex,nofollow" /> : <meta name="robots" content="index,follow" />}
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#b83a2d" />
+
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={siteName} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body data-base={base}>
+  <Nav current={current} ctaHref={ctaHref} ctaLabel={ctaLabel} brandSub={brandSub} />
+  <main class={mainClass}>
+    <slot />
+  </main>
+  <Footer links={footerLinks} />
+  <script>
+    import '../scripts/main.ts';
+  </script>
+  <slot name="scripts" />
+</body>
+</html>

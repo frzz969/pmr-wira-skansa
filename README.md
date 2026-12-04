@@ -1,60 +1,94 @@
-# PMR Wira Skansa — Cek Kelulusan
+# PMR Wira SKANSA
 
-![HTML5](https://img.shields.io/badge/HTML5-single_file-orange)
-![No Build](https://img.shields.io/badge/build-tidak_perlu-blue)
-![Bilingual](https://img.shields.io/badge/bahasa-ID_%2F_EN-green)
+Portal statis PMR Wira SMK Negeri 1 Sukoharjo. Astro, output statis, tanpa backend.
 
-Halaman web satu file untuk cek kelulusan calon anggota PMR Wira Skansa: masukkan nama dan kelas, lalu sistem menampilkan status kelulusan — lengkap dengan hitung mundur, tampilan bilingual Indonesia/Inggris, dan tombol gabung grup bagi yang lolos.
+## Stack
 
-Seluruh aplikasi (markup, styling, logika) hidup dalam satu `index.html` — tanpa build, tanpa dependensi npm, tanpa gambar eksternal (logo dan ikon murni CSS).
+- Astro (static)
+- TypeScript (logic)
+- CSS native
+- Data JSON: `public/data/site-config.json`
 
-## Daftar isi
+Tanpa React/Next.js/Supabase/server.
 
-- [Fitur](#fitur)
-- [Alur tampilan](#alur-tampilan)
-- [Struktur](#struktur)
-- [Cara menjalankan](#cara-menjalankan)
-- [Catatan](#catatan)
+## Halaman
 
-## Fitur
+- `/` Beranda
+- `/rekrutmen/` Rekrutmen
+- `/cek-hasil/` Cek hasil seleksi
+- `/informasi/` FAQ dan kontak
+- `/diterima/` Info peserta lolos
+- `/login/` Halaman masuk admin lokal
+- `/admin/` Admin lokal (client-side)
 
-| Fitur | Keterangan |
-|---|---|
-| **Cek kelulusan** | Input Nama + Kelas → lookup data peserta: Lolos (biru) / Tidak Lolos (merah) / data tidak ditemukan. |
-| **Countdown 3-2-1** | Transisi dramatis sebelum hasil tampil. |
-| **Bilingual** | Indonesia default, Inggris via `changeLanguage()` + objek `translations`. |
-| **Responsif** | Media query hingga layar ≤ 480px. |
-| **Aman dari XSS** | Input di-escape via `escapeHTML()`. |
+## Data peserta
 
-## Alur tampilan
+49 entri ada di `public/data/site-config.json` pada field `participants`.
+Kunci lookup tetap `Nama|Kelas`. Nilai status: `Lolos` atau `Tidak Lolos`.
+Data peserta tidak diubah dari versi sebelumnya.
 
-```text
-homeView (hero + info + CTA) → formView (Nama + Kelas) → countdownView (3-2-1)
-  → resultView (Lolos → tombol WA grup / Tidak Lolos / tidak ditemukan)
-```
+## Cek hasil
 
-SPA via `showView()` (toggle `.view.active`); lookup exact `dataPeserta["Nama|Kelas"]`; render hasil via `renderResult()`.
+Pencocokan nama dan kelas bersifat persis, termasuk huruf besar dan spasi.
+Hasil hanya tampil setelah `status: "open"` dan waktu `publishAt` terlampaui.
+`status: "closed"` menahan hasil walau jadwal publish sudah lewat.
+Status `closed`, `scheduled`, dan hasil tidak ditemukan memakai tampilan netral.
 
-## Struktur
+## Login dan admin (client-side)
 
-```text
-└── index.html   # semuanya (±486 baris CSS inline + ±287 baris JS inline)
-    ├── homeView      # hero, navigasi, info 4 kartu, tentang, CTA, footer
-    ├── formView      # form Nama + Kelas → lookup dataPeserta
-    ├── countdownView # animasi hitung mundur
-    └── resultView    # render hasil Lolos / Tidak Lolos
-```
+Route login: `/login/`.
 
-Font diambil dari Google Fonts (Inter, Poppins, dsb. — butuh internet sekali saat muat).
+Alur lokal:
+1. Buka `/login/` dan masukkan PIN.
+2. Bila PIN cocok, browser menyimpan status masuk di `localStorage`, lalu halaman pindah ke `/admin/`.
+3. Tombol keluar menghapus status masuk dari `localStorage`.
+4. Setelah keluar, `/admin/` kembali mengarahkan ke `/login/`.
 
-## Cara menjalankan
+`/admin/` menyimpan perubahan ke `localStorage` browser, bukan ke server.
+PIN bawaan hanya penghalang UI lokal, **bukan autentikasi server**.
+Siapa pun yang membuka halaman ini dapat melihat dan mengubah kode serta data lokalnya sendiri.
+Status admin dan status masuk hanya berlaku di perangkat dan browser yang dipakai. Keduanya tidak
+memberi hak akses nyata, tidak terverifikasi server, dan tidak berlaku di perangkat lain.
+
+Yang tersedia:
+
+- CRUD peserta lokal
+- Import CSV: validasi baris, pratinjau, laporan baris ditolak
+- Export/import JSON config
+- Pratinjau perubahan pengumuman sebelum simpan
+- Audit log lokal di `localStorage` (kunci `pmr_admin_audit`, maksimal 200 entri)
+- Centang checklist di `/diterima/` hanya tersimpan di browser setempat
+
+Untuk publish ke semua pengunjung:
+
+1. Ubah data di admin.
+2. Export JSON.
+3. Ganti `public/data/site-config.json`.
+4. Commit dan deploy.
+
+## Keterbatasan
+
+- Tidak ada akun, login server, atau pembatasan akses nyata. `/login/` hanya penghalang UI lokal.
+- PIN dan status masuk bisa dibaca, diubah, atau dihapus oleh pemakai perangkat.
+- Status admin tidak dikirim ke server dan tidak melindungi data apa pun.
+- Data lokal tiap browser berbeda dan tidak tersinkron.
+- Audit log lokal bisa dihapus atau dipalsukan oleh pemakai perangkat.
+- Jangan simpan data sensitif di config karena file JSON ikut ter-publicasi.
+
+## Dev, build, test
 
 ```bash
-npx serve .
+npm install
+npm run dev
+npm run test
+npm run build
+npm run preview
 ```
 
-atau buka `index.html` langsung di browser; deploy statis ke GitHub Pages/Netlify/Vercel.
+Build output: `dist/` (statis).
 
-## Catatan
+## Deploy GitHub Pages
 
-Data kelulusan tersimpan di sisi klien (terlihat lewat View Source) — cocok untuk pengumuman internal kasual, bukan untuk data yang wajib rahasia.
+- `astro.config.mjs`: `output: 'static'`, `site`, dan `base` untuk project page.
+- Deploy isi `dist/` ke GitHub Pages (Actions atau branch `gh-pages`).
+- Jika nama repo berubah, update `site` dan `base` di `astro.config.mjs`.

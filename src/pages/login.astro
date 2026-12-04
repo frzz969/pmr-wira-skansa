@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+const link = (p: string) => `${base}${p}`;
+---
+
+<BaseLayout
+  title="Akses Admin | PMR Wira SMK Negeri 1 Sukoharjo"
+  description="Penghalang UI lokal untuk konsol admin PMR Wira."
+  current="admin"
+  ctaHref={link('')}
+  ctaLabel="Kembali ke Beranda"
+  brandSub="Akses Admin"
+  noindex={true}
+  mainClass="page-main"
+  footerLinks={[
+    { href: link(''), label: 'Beranda' },
+    { href: link('cek-hasil/'), label: 'Cek Hasil' },
+  ]}
+>
+  <div class="login-shell" id="loginShell">
+    <div class="login-layout">
+      <section class="login-panel" aria-labelledby="loginTitle">
+        <nav class="login-breadcrumb" aria-label="Breadcrumb">
+          <a href={link('')}>Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Akses Admin</span>
+        </nav>
+
+        <p class="section-kicker">Konsol Lokal</p>
+        <h1 class="login-title" id="loginTitle">Buka panel admin.</h1>
+        <p class="login-lead">
+          Halaman ini membuka konsol pengelolaan konten yang berjalan di browser ini saja.
+          Masukkan PIN UI untuk melanjutkan.
+        </p>
+
+        <form class="login-form" id="loginForm" novalidate>
+          <div class="login-field">
+            <label for="loginPin">PIN UI lokal</label>
+            <input
+              type="password"
+              id="loginPin"
+              name="pin"
+              autocomplete="current-password"
+              inputmode="numeric"
+              placeholder="Masukkan PIN"
+              aria-describedby="loginHint loginError"
+              required
+            />
+          </div>
+          <p class="login-error" id="loginError" role="alert" aria-live="assertive" hidden></p>
+          <div class="login-actions">
+            <button type="submit" class="btn primary-action" id="loginSubmit">Masuk ke Panel</button>
+            <a class="btn btn-secondary" href={link('')}>Batal</a>
+          </div>
+          <p class="login-status" id="loginStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="login-hint" id="loginHint">
+          PIN bawaan: <code>pmrwira2026</code>. Nilai ini bisa diubah dari panel admin.
+        </p>
+      </section>
+
+      <aside class="login-aside" aria-label="Keterbatasan akses">
+        <p class="section-kicker">Batasan</p>
+        <h2 class="login-aside-title">Ini penghalang UI, bukan keamanan server.</h2>
+        <ul class="login-notes">
+          <li>Situs statis di GitHub Pages tidak punya server auth.</li>
+          <li>PIN dan config berada di file publik. Jangan pakai untuk data sensitif.</li>
+          <li>Status masuk tersimpan di browser ini dan mudah dihapus.</li>
+          <li>Perubahan admin hanya berlaku lokal sampai di-export dan dipublikasikan.</li>
+        </ul>
+        <a class="login-aside-link" href={link('informasi/')}>Baca informasi kontak & koreksi data</a>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    import '../scripts/login.ts';
+  </script>
+</BaseLayout>
+
+<style>
+  .login-shell {
+    width: min(var(--container), calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    padding-block: clamp(40px, 7vw, 96px) clamp(64px, 9vw, 120px);
+  }
+  .login-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
+  }
+  .login-panel {
+    min-width: 0;
+  }
+  .login-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: clamp(24px, 4vw, 44px);
+    color: var(--ink-faint-aa);
+    font-family: var(--font-mono);
+    font-size: var(--type-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .login-breadcrumb a:hover {
+    color: var(--red);
+  }
+  .login-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 5vw, 3.6rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    max-width: 18ch;
+    margin-bottom: 18px;
+  }
+  .login-lead {
+    max-width: 52ch;
+    color: var(--ink-muted);
+    font-size: var(--type-body-lg);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .login-form {
+    display: grid;
+    gap: 18px;
+    max-width: 440px;
+  }
+  .login-field {
+    display: grid;
+    gap: 8px;
+  }
+  .login-field label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .login-field input {
+    min-height: 48px;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: 12px 14px;
+    font-size: 1rem;
+  }
+  .login-field input:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+    border-color: var(--red);
+    box-shadow: var(--focus);
+  }
+  .login-field input[aria-invalid='true'] {
+    border-color: var(--fail);
+  }
+  .login-error {
+    color: var(--fail);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .login-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .login-actions .btn {
+    min-height: 48px;
+    flex: 1 1 180px;
+  }
+  .login-status {
+    min-height: 1.4em;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+  .login-status.is-ok {
+    color: var(--pass);
+  }
+  .login-status.is-err {
+    color: var(--fail);
+  }
+  .login-hint {
+    max-width: 52ch;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-soft);
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+    line-height: 1.75;
+  }
+  .login-hint code {
+    font-family: var(--font-mono);
+    color: var(--ink);
+  }
+  .login-aside {
+    min-width: 0;
+    padding: clamp(22px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .login-aside-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+  .login-notes {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+  .login-notes li {
+    padding-left: 18px;
+    position: relative;
+  }
+  .login-notes li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 8px;
+    height: 1px;
+    background: var(--red);
+  }
+  .login-aside-link {
+    display: inline-block;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-soft);
+    color: var(--red);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .login-aside-link:hover {
+    color: var(--red-dark);
+  }
+  @media (max-width: 820px) {
+    .login-layout {
+      grid-template-columns: 1fr;
+    }
+    .login-aside {
+      order: -1;
+    }
+  }
+  @media (max-width: 420px) {
+    .login-actions .btn {
+      flex-basis: 100%;
+    }
+  }
+</style>

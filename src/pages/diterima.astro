@@ -1,0 +1,410 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+const link = (p: string) => `${base}${p}`;
+---
+
+<BaseLayout
+  title="Info Peserta Lolos | PMR Wira SMK Negeri 1 Sukoharjo"
+  description="Informasi untuk peserta lolos seleksi PMR Wira: orientasi, dress code, perlengkapan, dan kontak PIC."
+  current="diterima"
+  ctaHref={link('cek-hasil/')}
+  ctaLabel="Cek Hasil"
+  mainClass="page-main"
+  footerLinks={[
+    { href: link(''), label: 'Beranda' },
+    { href: link('informasi/'), label: 'Informasi' },
+    { href: link('cek-hasil/'), label: 'Cek Hasil' },
+  ]}
+>
+  <section class="page-hero ux-welcome-hero" id="mainContent" aria-labelledby="welcomeTitle">
+    <div class="page-hero-inner">
+      <p class="eyebrow" data-reveal><span class="eyebrow-line" aria-hidden="true"></span><span>Peserta Lolos</span></p>
+      <h1 class="page-title ux-headline" id="welcomeTitle" data-reveal data-reveal-delay="60">Selamat datang di <span class="hero-title-accent">PMR Wira.</span></h1>
+      <p class="page-lead" id="welcomeLead" data-reveal data-reveal-delay="140">Selamat untuk peserta yang lolos seleksi PMR Wira SMK Negeri 1 Sukoharjo. Simpan informasi berikut dan pantau update dari pengurus.</p>
+      <p class="ux-welcome-seal" data-reveal data-reveal-delay="220"><span aria-hidden="true">+</span> Siamo Tutti Fratelli</p>
+    </div>
+  </section>
+
+  <section class="section page-section section-soft" aria-labelledby="acceptTitle">
+    <div class="content-grid ux-accept-grid">
+      <article class="content-card ux-accept-note" data-reveal>
+        <p class="section-kicker">Status penerimaan</p>
+        <h2 class="content-title" id="acceptTitle">Kamu bagian dari PMR Wira.</h2>
+        <p class="note-text">Selamat bergabung. Ikuti seluruh arahan pengurus dan gunakan informasi di halaman ini sebagai panduan awal.</p>
+      </article>
+      <article class="content-card" data-reveal data-reveal-delay="100">
+        <p class="section-kicker">Orientasi</p>
+        <h2 class="content-title" id="orientationTitle">Orientasi / Pertemuan Awal</h2>
+        <div class="timeline ux-meeting-timeline">
+          <div class="timeline-item"><p class="timeline-name">Tanggal</p><p class="timeline-date" id="orientDate">Akan diinformasikan pengurus</p></div>
+          <div class="timeline-item"><p class="timeline-name">Waktu</p><p class="timeline-date" id="orientTime">Akan diinformasikan pengurus</p></div>
+          <div class="timeline-item"><p class="timeline-name">Lokasi</p><p class="timeline-date" id="orientLocation">SMK Negeri 1 Sukoharjo</p></div>
+        </div>
+        <p class="note-text ux-meeting-note" id="orientNote">Datang tepat waktu dan ikuti arahan pengurus.</p>
+        <div class="actions ux-meeting-actions">
+          <a class="btn btn-secondary" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=SMK+Negeri+1+Sukoharjo" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi orientasi di Google Maps">Buka Maps</a>
+          <button type="button" class="btn primary-action" id="calendarBtn" aria-describedby="calendarHint">Tambah ke Kalender</button>
+        </div>
+        <p class="note ux-calendar-hint" id="calendarHint" role="status" aria-live="polite">Kalender aktif setelah tanggal pertemuan diumumkan.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section page-section" aria-labelledby="persiapanTitle">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="section-kicker">Persiapan</p>
+        <h2 class="section-title" id="persiapanTitle">Sebelum pertemuan awal.</h2>
+      </div>
+      <p class="section-lead">Centang perlengkapan yang sudah siap. Progres disimpan hanya di perangkat ini.</p>
+    </div>
+
+    <div class="content-grid ux-prep-grid">
+      <div class="content-card" data-reveal>
+        <p class="section-kicker">Dress code</p>
+        <h2 class="content-title">Yang dipakai</h2>
+        <ul class="check-list ux-source-list" id="dressList">
+          <li>Seragam/atribut sesuai instruksi pengurus.</li>
+          <li>Berpenampilan rapi dan sopan.</li>
+        </ul>
+      </div>
+      <div class="content-card" data-reveal data-reveal-delay="100">
+        <p class="section-kicker">Perlengkapan</p>
+        <h2 class="content-title">Yang dibawa</h2>
+        <ul class="check-list ux-source-list" id="itemsList">
+          <li>Alat tulis.</li>
+          <li>Botol minum.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-card ux-checklist-card" data-reveal>
+      <div class="ux-progress-head">
+        <div>
+          <p class="section-kicker">Checklist pribadi</p>
+          <h3 class="content-title">Progres persiapan</h3>
+        </div>
+        <p class="ux-progress-count" id="progressCount" role="status" aria-live="polite">0 dari 0 siap</p>
+      </div>
+      <div class="ux-progress-track" id="progressTrack" role="progressbar" aria-label="Progres persiapan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
+      <ul class="ux-checklist" id="uxChecklist" aria-label="Daftar persiapan yang bisa dicentang"></ul>
+    </div>
+  </section>
+
+  <section class="section page-section section-soft" aria-labelledby="picTitle">
+    <div class="content-grid">
+      <div class="content-card" data-reveal>
+        <p class="section-kicker">Kontak PIC</p>
+        <h2 class="content-title" id="picTitle">Butuh konfirmasi?</h2>
+        <p class="note-text ux-pic-name" style="margin-bottom:10px;"><strong id="picName">Pengurus PMR Wira SKANSA</strong></p>
+        <p class="note-text" id="picContact">Hubungi melalui Instagram resmi atau kontak yang diumumkan pengurus.</p>
+        <div class="notice notice-info ux-pic-note">
+          <strong>Catatan</strong>
+          <p>Jika berhalangan hadir, konfirmasi ke pengurus lebih awal.</p>
+        </div>
+      </div>
+      <aside class="content-card ux-reminder" aria-label="Pengingat akhir" data-reveal data-reveal-delay="100">
+        <p class="section-kicker">Pengingat akhir</p>
+        <h2 class="content-title">Datang siap dan tepat waktu.</h2>
+        <ul class="check-list" id="notesList">
+          <li>Jadwal dapat berubah sesuai kondisi sekolah.</li>
+          <li>Informasi terbaru akan disampaikan melalui kanal resmi PMR Wira.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/diterima-page.ts';
+  </script>
+
+  <script>
+    const storeKey = 'pmr_welcome_checklist_v1';
+    const checklist = document.getElementById('uxChecklist');
+    const dressList = document.getElementById('dressList');
+    const itemsList = document.getElementById('itemsList');
+    const countEl = document.getElementById('progressCount');
+    const track = document.getElementById('progressTrack');
+    const bar = document.getElementById('progressBar');
+    const mapsLink = document.getElementById('mapsLink') as HTMLAnchorElement | null;
+    const calendarBtn = document.getElementById('calendarBtn') as HTMLButtonElement | null;
+    const calendarHint = document.getElementById('calendarHint');
+    const dateEl = document.getElementById('orientDate');
+    const timeEl = document.getElementById('orientTime');
+    const locationEl = document.getElementById('orientLocation');
+    let saved: Record<string, boolean> = {};
+    try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}') as Record<string, boolean>; } catch { saved = {}; }
+
+    const pad = (n: number) => String(n).padStart(2, '0');
+
+    function meetingDate(): Date | null {
+      const rawDate = (dateEl?.textContent || '').trim();
+      const rawTime = (timeEl?.textContent || '').trim();
+      if (!rawDate || !rawTime) return null;
+      const iso = rawDate.match(/\d{4}-\d{2}-\d{2}/);
+      if (iso) {
+        const clock = rawTime.match(/(\d{1,2})[:.](\d{2})/);
+        const d = new Date(iso[0] + 'T' + (clock ? pad(Number(clock[1])) + ':' + clock[2] : '09:00'));
+        return Number.isNaN(d.getTime()) ? null : d;
+      }
+      const idDate = rawDate.match(/(\d{1,2})\s+([A-Za-zÀ-ÿ]+)\s+(\d{4})/);
+      const months: Record<string, number> = {
+        januari: 0, februari: 1, maret: 2, april: 3, mei: 4, juni: 5,
+        juli: 6, agustus: 7, september: 8, oktober: 9, november: 10, desember: 11,
+      };
+      if (idDate) {
+        const month = months[idDate[2].toLocaleLowerCase('id-ID')];
+        if (month === undefined) return null;
+        const clock = rawTime.match(/(\d{1,2})[:.](\d{2})/);
+        const d = new Date(Number(idDate[3]), month, Number(idDate[1]), clock ? Number(clock[1]) : 9, clock ? Number(clock[2]) : 0);
+        return Number.isNaN(d.getTime()) ? null : d;
+      }
+      return null;
+    }
+
+    function formatICS(value: Date, end: Date): string {
+      const stamp = (d: Date) => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
+      const location = (locationEl?.textContent || '').trim().replace(/,/g, '\\,').replace(/;/g, '\\;');
+      return [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PMR Wira SKANSA//Orientation//ID',
+        'BEGIN:VEVENT',
+        'UID:pmr-orientasi-' + stamp(value) + '@pmrwira.sknsa',
+        'DTSTAMP:' + stamp(new Date()),
+        'DTSTART:' + stamp(value),
+        'DTEND:' + stamp(end),
+        'SUMMARY:Orientasi PMR Wira SKANSA',
+        'LOCATION:' + location,
+        'DESCRIPTION:Ikuti arahan pengurus PMR Wira. Datang tepat waktu.',
+        'END:VEVENT', 'END:VCALENDAR',
+      ].join('\r\n');
+    }
+
+    function syncMeeting(): void {
+      const location = (locationEl?.textContent || '').trim();
+      if (mapsLink && location) {
+        mapsLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(location);
+      }
+      const d = meetingDate();
+      if (!calendarBtn) return;
+      if (!d) {
+        calendarBtn.disabled = true;
+        calendarBtn.setAttribute('aria-disabled', 'true');
+        if (calendarHint) calendarHint.textContent = 'Kalender aktif setelah tanggal pertemuan diumumkan.';
+        calendarBtn.onclick = null;
+        return;
+      }
+      calendarBtn.disabled = false;
+      calendarBtn.removeAttribute('aria-disabled');
+      if (calendarHint) calendarHint.textContent = 'Kalender siap diunduh dengan tanggal dan lokasi terbaru.';
+      const end = new Date(d.getTime() + 90 * 60000);
+      calendarBtn.onclick = () => {
+        const blob = new Blob([formatICS(d, end)], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'orientasi-pmr-wira.ics';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      };
+    }
+
+    function buildChecklist(): void {
+      if (!checklist) return;
+      const labels = Array.from(document.querySelectorAll<HTMLElement>('#dressList li, #itemsList li'))
+        .map((li) => (li.textContent || '').trim())
+        .filter(Boolean);
+      checklist.innerHTML = labels.map((label, i) => {
+        const safe = label.replace(/"/g, '&quot;');
+        return '<li><label class="ux-check-row"><input type="checkbox" data-ux-item="' + safe + '"' + (saved[label] ? ' checked' : '') + ' aria-label="' + safe + '" /><span>' + label + '</span><span class="ux-check-state" aria-hidden="true">' + (i + 1) + '</span></label></li>';
+      }).join('');
+      checklist.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((input) => {
+        input.addEventListener('change', () => {
+          const key = input.dataset.uxItem || '';
+          saved[key] = input.checked;
+          try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch { /* localStorage bisa ditutup browser */ }
+          updateProgress();
+        });
+      });
+      updateProgress();
+    }
+
+    function updateProgress(): void {
+      const inputs = checklist ? Array.from(checklist.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')) : [];
+      const done = inputs.filter((input) => input.checked).length;
+      const percent = inputs.length ? Math.round((done / inputs.length) * 100) : 0;
+      if (countEl) countEl.textContent = done + ' dari ' + inputs.length + ' siap';
+      if (track) {
+        track.setAttribute('aria-valuenow', String(percent));
+        track.setAttribute('aria-valuetext', done + ' dari ' + inputs.length + ' item siap');
+      }
+      if (bar) bar.style.width = percent + '%';
+      checklist?.querySelectorAll<HTMLElement>('.ux-check-state').forEach((el, i) => {
+        const input = inputs[i];
+        el.textContent = input && input.checked ? '✓' : String(i + 1);
+      });
+    }
+
+    [dressList, itemsList].forEach((el) => {
+      if (!el) return;
+      const observer = new MutationObserver(() => { buildChecklist(); });
+      observer.observe(el, { childList: true, subtree: true, characterData: true });
+    });
+    [dateEl, timeEl, locationEl].forEach((el) => {
+      if (!el) return;
+      const observer = new MutationObserver(() => { syncMeeting(); });
+      observer.observe(el, { childList: true, subtree: true, characterData: true });
+    });
+    buildChecklist();
+    syncMeeting();
+  </script>
+</BaseLayout>
+
+<style>
+  .ux-welcome-hero {
+    background: linear-gradient(180deg, var(--red-soft) 0%, transparent 100%);
+  }
+  .ux-headline {
+    margin-bottom: 18px;
+  }
+  .ux-welcome-seal {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    font-family: "Fraunces", Georgia, serif;
+    color: var(--red);
+    font-style: italic;
+  }
+  .ux-welcome-seal span {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--red);
+    color: #fff;
+    font-style: normal;
+    font-weight: 700;
+  }
+  .ux-accept-note {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+  .ux-accept-note .section-kicker {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .ux-accept-note .content-title {
+    color: #fff;
+  }
+  .ux-accept-note .note-text {
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .ux-meeting-timeline {
+    border-top: 0;
+  }
+  .ux-meeting-note {
+    margin-top: 16px;
+  }
+  .ux-meeting-actions {
+    margin-top: 24px;
+  }
+  .ux-meeting-actions .btn {
+    min-height: 46px;
+  }
+  .ux-calendar-hint {
+    margin-top: 10px;
+  }
+  button.primary-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .ux-checklist-card {
+    margin-top: 24px;
+  }
+  .ux-progress-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .ux-progress-count {
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .ux-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line-soft);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .ux-progress-track span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--red);
+    transition: width var(--t-med) var(--ease-out);
+  }
+  .ux-checklist {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .ux-check-row {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) 28px;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    cursor: pointer;
+  }
+  .ux-check-row:focus-within {
+    border-color: #cf8a82;
+    box-shadow: var(--focus);
+  }
+  .ux-check-row input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--red);
+  }
+  .ux-check-row > span:nth-child(2) {
+    color: var(--ink-muted);
+  }
+  .ux-check-row input:checked ~ span:nth-child(2) {
+    color: var(--ink);
+    text-decoration: line-through;
+  }
+  .ux-check-state {
+    justify-self: end;
+    font-size: 0.75rem;
+    color: var(--red);
+    font-variant-numeric: tabular-nums;
+  }
+  .ux-pic-name {
+    color: var(--ink);
+  }
+  .ux-pic-note {
+    margin-top: 20px;
+  }
+  .ux-reminder {
+    background: #f6f2f0;
+  }
+  :global(.reveal-ready) [data-reveal-delay="60"] { transition-delay: 60ms; }
+  :global(.reveal-ready) [data-reveal-delay="100"] { transition-delay: 100ms; }
+  :global(.reveal-ready) [data-reveal-delay="140"] { transition-delay: 140ms; }
+  :global(.reveal-ready) [data-reveal-delay="220"] { transition-delay: 220ms; }
+</style>

@@ -1,0 +1,35 @@
+---
+interface Props {
+  links?: Array<{ href: string; label: string }>;
+}
+const base = import.meta.env.BASE_URL;
+const link = (p: string) => `${base}${p}`;
+const { links = [
+  { href: link('rekrutmen/'), label: 'Rekrutmen' },
+  { href: link('informasi/'), label: 'Informasi' },
+  { href: link('cek-hasil/'), label: 'Cek Hasil' },
+] } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer aria-label="Footer situs PMR Wira">
+  <div class="footer-inner">
+    <div>
+      <strong>PMR WIRA</strong> · SMK Negeri 1 Sukoharjo
+      <span class="ux-footer-meta"> · {year} · Siamo Tutti Fratelli</span>
+    </div>
+    <nav class="footer-links" aria-label="Tautan footer">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .ux-footer-meta {
+    color: var(--ink-faint);
+  }
+  .footer-links a:focus-visible {
+    outline: 2px solid rgba(184, 58, 45, 0.55);
+    outline-offset: 3px;
+  }
+</style>
