@@ -110,7 +110,7 @@ describe('sesi login lokal', () => {
   it('logout menghapus semua detail sesi', () => {
     const now = Date.parse('2026-12-04T10:00:00.000Z');
     writeSession('Pengurus PMR Wira', storage, now);
-    expect(readSessionInfo(storage).active).toBe(true);
+    expect(readSessionInfo(storage, now).active).toBe(true);
     expect(storage.values.has(`${SESSION_KEY}_at`)).toBe(true);
     clearSessionInfo(storage);
     expect(readSessionInfo(storage)).toEqual({ active: false, user: '', at: '' });
@@ -177,9 +177,9 @@ describe('session TTL lokal', () => {
     expect(readSessionInfo(storage, later)).toEqual({ active: false, user: '', at: '' });
   });
 
-  it('legacy session tanpa timestamp tetap dianggap aktif (kompatibilitas)', () => {
+  it('session tanpa timestamp dianggap expired', () => {
     const storage = memoryStorage();
     storage.values.set(SESSION_KEY, '1');
-    expect(readSession(storage, Date.parse('2026-12-04T10:00:00.000Z'))).toBe(true);
+    expect(readSession(storage, Date.parse('2026-12-04T10:00:00.000Z'))).toBe(false);
   });
 });

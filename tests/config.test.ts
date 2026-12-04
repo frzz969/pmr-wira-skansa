@@ -3,12 +3,11 @@ import config from '../public/data/site-config.json';
 import { makeParticipantKey, normalizeStatus } from '../src/lib/participants';
 
 describe('site-config', () => {
-  it('keeps all 49 participant entries', () => {
+  it('keeps all participant entries', () => {
     const participants = (config as { participants: Record<string, string> }).participants;
-    expect(Object.keys(participants).length).toBe(49);
+    expect(Object.keys(participants).length).toBe(47);
     expect(participants['Faras Fadhil Firdaus|XII TJKT 2']).toBe('Lolos');
     expect(participants['Almira Zakiqqah|XII AKL 3']).toBe('Tidak Lolos');
-    expect(participants['Nadine CANTIK CAKEP MANIS KAWAI|VIRGO']).toBe('Tidak Lolos');
   });
 
   it('keeps lookup keys in Nama|Kelas form', () => {

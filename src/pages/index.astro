@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
+---
+
+<BaseLayout
+  title="Pengumuman Hasil Seleksi PMR Wira | SMK Negeri 1 Sukoharjo"
+  description="Pengumuman resmi hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo. Cek status kelulusan dengan nama dan kelas."
+  current="home"
+  ctaHref={link('cek-hasil/')}
+  ctaLabel="Lihat Hasil"
+  mainClass="home-main"
+>
+  <section class="hero hero--single" aria-labelledby="homeTitle">
+    <div class="hero-copy">
+      <p class="eyebrow" data-reveal>
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span>Pengumuman Resmi PMR Wira</span>
+      </p>
+      <h1 class="hero-title" id="homeTitle" data-reveal data-reveal-delay="60">
+        Pengumuman Hasil<br /><span class="hero-title-accent">Seleksi PMR Wira.</span>
+      </h1>
+      <p class="hero-desc" data-reveal data-reveal-delay="120">
+        Temukan hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo dengan mudah.
+        Masukkan data sesuai pendaftaran dan lihat hasilmu melalui portal pengumuman ini.
+      </p>
+      <div class="hero-buttons" data-reveal data-reveal-delay="180">
+        <a class="primary-btn" href={link('cek-hasil/')}>Cek Hasil Seleksi</a>
+        <a class="secondary-btn" href="#info">Informasi seleksi</a>
+      </div>
+      <p class="hero-note" data-reveal data-reveal-delay="220">
+        Pastikan nama dan kelas yang dimasukkan sesuai dengan data pendaftaran.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="info" aria-labelledby="infoTitle">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="section-kicker">Informasi</p>
+        <h2 class="section-title" id="infoTitle">Informasi pengumuman.</h2>
+      </div>
+      <p class="section-lead">Hal-hal penting yang perlu diketahui sebelum memeriksa hasil seleksi.</p>
+    </div>
+
+    <div class="info-grid">
+      <article class="info-card" data-reveal>
+        <p class="info-num">01</p>
+        <p class="info-label">Pengumuman</p>
+        <p class="info-value">Hasil Seleksi PMR Wira</p>
+      </article>
+      <article class="info-card" data-reveal>
+        <p class="info-num">02</p>
+        <p class="info-label">Status</p>
+        <p class="info-value">Hasil dapat diperiksa</p>
+      </article>
+      <article class="info-card" data-reveal>
+        <p class="info-num">03</p>
+        <p class="info-label">Data peserta</p>
+        <p class="info-value">Nama dan kelas sesuai pendaftaran</p>
+      </article>
+      <article class="info-card" data-reveal>
+        <p class="info-num">04</p>
+        <p class="info-label">Tahap selanjutnya</p>
+        <p class="info-value">Ikuti informasi dari PMR Wira</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="aboutTitle">
+    <div class="about-inner">
+      <div class="about-visual" data-reveal>
+        <p class="about-visual-mark" aria-hidden="true">+</p>
+        <p class="about-visual-kicker">PMR Wira SKANSA</p>
+        <h3>Langkah awal menjadi bagian dari PMR Wira.</h3>
+        <p class="about-visual-desc">
+          Seleksi menjadi proses untuk menemukan anggota yang siap belajar, peduli, dan berkontribusi bersama.
+        </p>
+      </div>
+
+      <div class="about-copy" data-reveal data-reveal-delay="100">
+        <p class="section-kicker">Tentang Seleksi</p>
+        <h2 class="section-title" id="aboutTitle">Bukan hanya tentang hasil.</h2>
+        <p class="about-text">
+          Proses seleksi PMR Wira merupakan langkah awal untuk mengenal dan membangun semangat kebersamaan,
+          kepedulian, serta kesiapan untuk mengikuti kegiatan PMR di sekolah.
+        </p>
+        <p class="quote-box">
+          Apa pun hasilnya, tetap semangat dan terus bertumbuh. Jangan berkecil hati.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="cta" aria-labelledby="ctaTitle" data-reveal>
+    <div class="cta-copy">
+      <h2 id="ctaTitle">Siap mengetahui hasil seleksimu?</h2>
+      <p class="cta-desc">Masukkan nama lengkap dan kelas sesuai data pendaftaran.</p>
+    </div>
+    <a class="primary-btn" href={link('cek-hasil/')}>Periksa Hasil Seleksi</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero--single {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    align-items: start;
+    padding-top: clamp(56px, 8vw, 96px);
+    padding-bottom: clamp(40px, 6vw, 72px);
+  }
+  .hero--single .hero-copy {
+    max-width: 760px;
+    padding-bottom: 0;
+  }
+</style>

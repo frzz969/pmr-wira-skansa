@@ -1,158 +1,224 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
-const withBase = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
+const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
 ---
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Cek hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo dengan nama lengkap dan kelas.">
-<link rel="canonical" href="https://frzz969.github.io/pmr-wira-skansa/cek-hasil/">
-<meta name="theme-color" content="#c62828">
-<meta name="robots" content="index,follow">
-<link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml">
-<title>Cek Hasil Seleksi | PMR Wira SMK Negeri 1 Sukoharjo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand&family=Coming+Soon&family=Architects+Daughter&display=swap" rel="stylesheet">
-<style>
-:root{--red:#c62828;--red-dark:#a51f1f;--red-soft:#fff1f1;--red-line:#ffd6d6;--ink:#252525;--muted:#707070;--bg:#fff8f8;--white:#fff;--shadow:0 18px 50px rgba(130,25,25,.10)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
-button,input{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
-.view{display:none;min-height:100vh}
-.view.active{display:block}
 
-.form-view,.countdown-view,.result-view{position:relative;overflow:hidden;background:radial-gradient(circle at 8% 18%,rgba(198,40,40,.14),transparent 26%),radial-gradient(circle at 92% 78%,rgba(198,40,40,.10),transparent 28%),linear-gradient(135deg,#fff 0%,#fff6f6 48%,#ffe9e9 100%)}
-.form-view:before,.countdown-view:before,.result-view:before{content:"✚   ✚   ✚   ✚   ✚   ✚";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;word-spacing:70px;font-size:110px;font-weight:800;color:rgba(198,40,40,.035);transform:rotate(-14deg);pointer-events:none;white-space:nowrap}
-.form-view.active,.countdown-view.active,.result-view.active{display:flex;align-items:center;justify-content:center;padding:0;min-height:100vh}
-
-.form-shell{position:relative;z-index:2;width:min(1180px,calc(100% - 36px));min-height:100vh;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px;padding:70px 0}
-.form-intro{position:relative}
-.form-intro .mini-kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--red-line);color:var(--red);border-radius:999px;padding:9px 14px;font-size:11px;font-weight:800;margin-bottom:20px}
-.form-intro .mini-kicker i{width:7px;height:7px;border-radius:50%;background:var(--red);display:block}
-.form-intro h1{font-family:Poppins;font-size:clamp(42px,5vw,64px);line-height:1.02;letter-spacing:-2px;margin-bottom:20px}
-.form-intro h1 em{font-style:normal;color:var(--red)}
-.form-intro p{max-width:520px;color:#707070;font-size:14px;line-height:1.8}
-.form-feature-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.form-feature{background:#fff;border:1px solid #eee0e0;border-radius:14px;padding:12px 14px;font-size:11px;font-weight:700;box-shadow:0 8px 25px rgba(80,20,20,.05)}
-.form-feature b{color:var(--red);margin-right:5px}
-.back{display:inline-flex;align-items:center;gap:7px;color:#666;font-size:12px;font-weight:700;background:#fff;border:1px solid #eadede;padding:10px 14px;border-radius:11px;margin-bottom:22px;transition:.2s}
-.back:hover{color:var(--red);transform:translateY(-1px)}
-
-.input-card{width:100%;max-width:540px;margin-left:auto;background:rgba(255,255,255,.94);padding:40px;border-radius:28px;box-shadow:0 25px 70px rgba(130,25,25,.14);border:1px solid #f0dede;position:relative;overflow:hidden;backdrop-filter:blur(8px)}
-.input-card:before{content:"";position:absolute;right:-90px;top:-90px;width:230px;height:230px;border-radius:50%;background:#fff0f0}
-.input-card:after{content:"✚";position:absolute;right:28px;bottom:10px;font-size:100px;font-weight:800;color:rgba(198,40,40,.035);line-height:1}
-.input-card>*{position:relative;z-index:1}
-.corner{display:inline-flex;background:var(--red);color:#fff;padding:8px 13px;border-radius:0 0 13px 13px;font-size:11px;font-weight:800;margin:-40px 0 24px -40px}
-.input-card h2{font-family:Poppins;text-align:left;color:#222;font-size:27px;line-height:1.2;margin-bottom:8px}
-.input-card h2:after{content:"";display:block;width:45px;height:4px;border-radius:20px;background:var(--red);margin-top:12px}
-.motivasi{text-align:center;color:#777;font-size:12px;line-height:1.7;margin:18px 0 25px;font-family:"Gloria Hallelujah",cursive}
-.input-card label{display:block;font-size:12px;font-weight:800;color:#444;margin:0 0 7px}
-.input-wrap{position:relative;margin-bottom:16px}
-.input-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:17px;z-index:2;filter:saturate(.9)}
-.input-wrap input{width:100%;padding:14px 15px 14px 44px;border:1px solid #ddd4d4;border-radius:13px;outline:none;font-size:13px;background:#fff;transition:.2s}
-.input-wrap input:focus{border-color:#dc7777;box-shadow:0 0 0 4px #fff0f0}
-.note{text-align:center;color:#888;font-family:"Coming Soon",cursive;font-size:12px;margin:4px 0 19px}
-.main-btn{width:100%;border:0;padding:14px;border-radius:13px;background:var(--red);color:#fff;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 12px 25px rgba(198,40,40,.20);transition:.2s}
-.main-btn:hover{background:var(--red-dark);transform:translateY(-2px)}
-.tagline{text-align:center;color:var(--red);font-family:"Patrick Hand",cursive;font-size:13px;margin-top:15px}
-.error{display:none;background:#fff0f0;border:1px solid #ffd0d0;color:#a11;padding:10px 12px;border-radius:10px;font-size:11px;margin-bottom:14px}.error.show{display:block}
-.notice{display:block;background:#fff8e8;border:1px solid #f1deb0;color:#7a5a10;padding:10px 12px;border-radius:10px;font-size:11px;margin-bottom:14px}.notice[hidden]{display:none!important}
-
-.count-card{position:relative;z-index:2;text-align:center;background:rgba(255,255,255,.88);border:1px solid #f0dddd;border-radius:30px;padding:50px 70px;box-shadow:0 25px 70px rgba(130,25,25,.12);min-width:min(560px,calc(100vw - 36px));backdrop-filter:blur(8px)}
-.count-orbit{width:190px;height:190px;margin:0 auto 25px;border-radius:50%;display:grid;place-items:center;position:relative;background:#fff;border:1px solid #f2dddd;box-shadow:0 15px 40px rgba(130,25,25,.10)}
-.count-orbit:before{content:"";position:absolute;inset:9px;border-radius:50%;border:5px solid #f8dddd;border-top-color:var(--red);animation:spin 1s linear infinite}
-.count-title{font-family:Poppins;font-size:20px;font-weight:800;color:#222;margin-bottom:8px}.count-card .mini{font-size:12px;color:#888;margin-bottom:20px}
-.count-number{font-family:Poppins;font-size:82px;line-height:1;color:var(--red);font-weight:800;animation:pop .8s ease;position:relative;z-index:2}
-.count-line{width:220px;height:5px;background:#f2d4d4;border-radius:20px;margin:25px auto 0;overflow:hidden}.count-line span{display:block;height:100%;width:100%;background:var(--red);animation:lineShrink var(--countdown-duration,3s) linear forwards}
-@keyframes pop{0%{opacity:0;transform:scale(.55)}60%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}@keyframes lineShrink{from{width:100%}to{width:0}}@keyframes spin{to{transform:rotate(360deg)}}
-
-.result-view{align-items:flex-start!important;padding:55px 0!important;overflow:visible;min-height:100vh}
-.result-page{position:relative;z-index:2;width:min(1000px,calc(100% - 36px));margin:auto}
-.result-container{width:100%;max-width:none;margin:20px auto}
-.result-top{text-align:center;margin-bottom:28px}.result-top .result-kicker{display:inline-flex;padding:8px 13px;border-radius:999px;background:#fff;border:1px solid #eedede;color:var(--red);font-size:10px;font-weight:800;letter-spacing:.8px}.result-top h2{font-family:Poppins;font-size:clamp(25px,4vw,36px);color:#222;letter-spacing:-1px;margin-top:13px}.result-top p{font-size:12px;color:#777;margin-top:6px}
-.status-card{border-radius:25px;padding:34px;color:#fff;box-shadow:0 20px 55px rgba(30,10,10,.18);position:relative;overflow:hidden}.status-card:after{content:"✚";position:absolute;right:-20px;bottom:-60px;font-size:190px;font-weight:800;opacity:.07;line-height:1}
-.status-pass{background:linear-gradient(135deg,#230fcf,#128fe8);border-bottom:5px solid #fff}.status-fail{background:linear-gradient(135deg,#a01616,#7d2020);border-bottom:5px solid #ffb0b0}
-.status-header{font-family:Poppins;font-size:clamp(24px,3vw,42px);font-weight:700;line-height:1.15;margin-bottom:28px;text-transform:uppercase;max-width:900px;position:relative;z-index:1}.status-header small{display:block;font-family:Inter;font-size:11px;font-weight:600;opacity:.72;text-transform:none;margin-bottom:8px}
-.identity{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:rgba(255,255,255,.12);padding:14px;border-radius:14px;position:relative;z-index:1}.identity-item{display:flex;flex-direction:column;padding:12px}.identity .label{font-size:9px;opacity:.72;text-transform:uppercase;letter-spacing:.7px}.identity .value{font-family:Poppins;font-size:15px;font-weight:700;margin-top:4px}
-.info-card{background:#fff;border-radius:0 0 25px 25px;padding:30px;box-shadow:0 12px 35px rgba(80,20,20,.07);border:1px solid #eee2e2;border-top:0}.info-card h4{font-family:Poppins;font-size:17px;margin-bottom:10px}.note-text{font-size:13px;color:#555;line-height:1.8}.result-quote{font-family:"Architects Daughter",cursive;font-size:14px;font-weight:600;color:#666;margin:20px 0 23px;padding:14px 16px;border-left:3px solid var(--red);background:#fff8f8;border-radius:0 12px 12px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:13px 19px;font-size:12px;font-weight:800;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px)}.wa{background:#1c9b57;color:white;box-shadow:0 8px 20px rgba(28,155,87,.18)}.again{background:#f3eeee;color:#555}.not-found{text-align:center;background:#fff;padding:55px 30px;border-radius:25px;box-shadow:0 15px 40px rgba(80,20,20,.08);border:1px solid #eee2e2}.not-found .nf-icon{font-size:45px;margin-bottom:12px}.not-found h3{font-family:Poppins;color:var(--red);margin-bottom:10px}.not-found p{color:#666;font-size:13px;line-height:1.7;margin-bottom:22px}
-.quote-pass{color:#1976d2;background:#eef8ff;border-left:4px solid #42a5f5}
-.quote-fail{color:#d32f2f;background:#fff0f0;border-left:4px solid #ef5350}
-
-@media(max-width:900px){
-  .form-shell{grid-template-columns:1fr;gap:30px;padding:30px 0 40px}
-  .form-intro h1{font-size:44px}
-  .input-card{max-width:none;margin-left:0}
-  .count-card{padding:40px 26px;min-width:0;width:calc(100% - 36px)}
-}
-@media(max-width:560px){
-  .form-shell{width:calc(100% - 28px);gap:24px}
-  .form-intro h1{font-size:40px;letter-spacing:-1.5px}
-  .input-card{padding:30px 22px;border-radius:22px}
-  .corner{margin:-30px 0 20px -22px}
-  .input-card h2{font-size:23px}
-  .identity{grid-template-columns:1fr}
-  .status-card,.info-card{padding:22px}
-  .actions{flex-direction:column}.btn{width:100%}
-}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-.ux-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-#resultPage:focus,#resultPage:focus-visible{outline:none}
-</style>
-</head>
-<body>
+<BaseLayout
+  title="Cek Hasil Seleksi | PMR Wira SMK Negeri 1 Sukoharjo"
+  description="Cek hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo dengan nama lengkap dan kelas."
+  current="cek-hasil"
+  ctaHref={link('informasi/')}
+  ctaLabel="Informasi"
+  mainClass="cek-hasil-main"
+>
   <p class="ux-sr-only" id="resultLive" role="status" aria-live="polite" aria-atomic="true">Formulir cek hasil siap diisi.</p>
 
-  <section id="formView" class="view form-view active">
+  <section id="formView" class="view form-view active" aria-labelledby="cekHasilTitle">
     <div class="form-shell">
       <div class="form-intro">
-        <a class="back" href={withBase('')}>← Kembali ke Beranda</a>
-        <div class="mini-kicker"><i aria-hidden="true"></i><span>PENGUMUMAN RESMI PMR WIRA</span></div>
-        <h1>Selangkah lagi,<br><em>temukan hasilmu.</em></h1>
-        <p>Masukkan data sesuai pendaftaran. Pastikan nama dan kelas ditulis dengan benar agar hasil seleksi dapat ditemukan.</p>
-        <div class="form-feature-row">
-          <div class="form-feature"><b>01</b> Data sesuai pendaftaran</div>
-          <div class="form-feature"><b>02</b> Hasil resmi PMR Wira</div>
-          <div class="form-feature"><b>03</b> Cek dengan mudah</div>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Pengumuman Resmi PMR Wira</p>
+        <h1 id="cekHasilTitle" class="form-title">Selangkah lagi,<br /><span class="form-title-accent">temukan hasilmu.</span></h1>
+        <p class="form-lead">Masukkan nama lengkap dan kelas sesuai data pendaftaran. Pastikan penulisannya sama agar hasil seleksi bisa ditemukan.</p>
+        <div class="form-points" aria-label="Petunjuk singkat">
+          <p class="form-point"><span class="form-point-num">01</span><span>Data sesuai pendaftaran</span></p>
+          <p class="form-point"><span class="form-point-num">02</span><span>Hasil resmi PMR Wira</span></p>
+          <p class="form-point"><span class="form-point-num">03</span><span>Cek dengan tenang dan teliti</span></p>
         </div>
       </div>
+
       <div class="input-card">
-        <div class="corner">❤️🤍 PMR WIRA</div>
-        <h2>Hasil Seleksi PMR WIRA</h2>
-        <div class="motivasi">Apapun hasilnya... you're doing great, keep growing 🌱 Tetap semangat dan jangan berkecil hati ya!</div>
+        <p class="card-kicker">PMR Wira SKANSA</p>
+        <h2 class="card-title">Cek Hasil Seleksi</h2>
+        <p class="card-copy">Apapun hasilnya, usaha kamu tetap berarti. Tetap semangat dan terus bertumbuh.</p>
+
         <div id="publishState" class="notice" hidden aria-live="polite"></div>
         <div id="errorBox" class="error" role="alert" aria-live="assertive" aria-atomic="true"></div>
-        <label for="inputNama">Nama Lengkap</label>
-        <div class="input-wrap"><span>👤</span><input type="text" id="inputNama" autocomplete="name" placeholder="Nama Lengkap" /></div>
-        <label for="inputKelas">Kelas</label>
-        <div class="input-wrap"><span>🎓</span><input type="text" id="inputKelas" placeholder="Contoh: XI TJKT 2" /></div>
-        <div class="note">🩵 Jangan lupa berdoa & percaya diri yaa!</div>
-        <button class="main-btn" id="checkButton" type="button">Lihat Hasil Seleksi →</button>
-        <div class="tagline">PMR Spirit yeah! 💪</div>
-        <div class="tagline">by: Faraz & IG: frzsjaa</div>
+
+        <form id="resultForm" class="result-form" novalidate>
+          <label class="field-label" for="inputNama">Nama Lengkap</label>
+          <div class="input-wrap">
+            <input type="text" id="inputNama" name="nama" autocomplete="name" placeholder="Masukkan nama lengkap" required />
+          </div>
+
+          <label class="field-label" for="inputKelas">Kelas</label>
+          <div class="input-wrap">
+            <input type="text" id="inputKelas" name="kelas" autocomplete="off" placeholder="Contoh: XI TJKT 2" required />
+          </div>
+
+          <p class="note">Pastikan nama dan kelas sesuai data saat pendaftaran.</p>
+          <button class="main-btn" id="checkButton" type="submit">Lihat Hasil Seleksi</button>
+        </form>
+
+        <p class="tagline">Siamo Tutti Fratelli — kita semua bersaudara.</p>
       </div>
     </div>
   </section>
 
-  <section id="countdownView" class="view countdown-view">
+  <section id="countdownView" class="view countdown-view" aria-label="Menyiapkan hasil seleksi">
     <div class="count-card" role="status" aria-live="polite" aria-atomic="true">
-      <div class="count-title" id="countTitle">Hasil seleksi sedang disiapkan</div>
-      <div class="mini">Tenang, hasilmu akan ditampilkan sebentar lagi...</div>
-      <div class="count-orbit"><div id="countdownBox" class="count-number" aria-label="Hitung mundur">3</div></div>
-      <div class="count-line" aria-hidden="true"><span></span></div>
+      <p class="card-kicker count-kicker">PMR Wira SKANSA</p>
+      <p class="count-title" id="countTitle">Hasil seleksi sedang disiapkan</p>
+      <p class="mini">Tenang, hasilmu akan ditampilkan sebentar lagi.</p>
+      <div class="count-orbit" aria-hidden="true">
+        <div id="countdownBox" class="count-number">3</div>
+      </div>
+      <div class="count-line" aria-hidden="true"><span id="countLineBar"></span></div>
     </div>
   </section>
 
-  <section id="resultView" class="view result-view">
-    <div id="resultPage" class="result-page"></div>
+  <section id="resultView" class="view result-view" aria-label="Hasil seleksi">
+    <div id="resultPage" class="result-page" tabindex="-1"></div>
   </section>
 
-  <script>
+  <script slot="scripts">
     import '../scripts/cek-hasil.ts';
   </script>
-</body>
-</html>
+</BaseLayout>
+
+<style>
+  .cek-hasil-main :global(.view) {
+    min-height: calc(100svh - 120px);
+  }
+  .form-view,
+  .countdown-view {
+    position: relative;
+    padding: clamp(28px, 4vw, 56px) 0;
+    background:
+      radial-gradient(circle at 8% 18%, rgba(184, 58, 45, 0.08), transparent 26%),
+      radial-gradient(circle at 92% 78%, rgba(184, 58, 45, 0.06), transparent 28%),
+      linear-gradient(180deg, #faf7f5 0%, #fbf5f3 100%);
+  }
+  .form-view.active,
+  .countdown-view.active {
+    align-items: center;
+    justify-content: center;
+  }
+  .form-shell {
+    width: min(var(--container), calc(100% - 2 * var(--gutter)));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+    gap: clamp(28px, 5vw, 72px);
+  }
+  .form-intro {
+    padding-top: clamp(8px, 2vw, 28px);
+  }
+  .form-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin: 0 0 20px;
+    max-width: 760px;
+    text-wrap: balance;
+  }
+  .form-title-accent {
+    color: var(--red);
+  }
+  .form-lead {
+    max-width: 560px;
+    color: var(--ink-muted);
+    font-size: 1rem;
+    line-height: 1.85;
+    margin: 0;
+  }
+  .form-points {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+    max-width: 420px;
+  }
+  .form-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+  .form-point-num {
+    font-family: var(--font-mono);
+    font-size: var(--type-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--red);
+    min-width: 2.2em;
+    padding-top: 0.25em;
+  }
+  .input-card {
+    width: 100%;
+    max-width: 560px;
+    justify-self: end;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: clamp(24px, 3vw, 36px);
+    box-shadow: var(--shadow);
+  }
+  .card-kicker {
+    margin: 0 0 12px;
+    font-family: var(--font-mono);
+    font-size: var(--type-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .card-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .card-copy {
+    margin: 14px 0 24px;
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+    max-width: 420px;
+  }
+  .result-form {
+    margin-top: 4px;
+  }
+  .countdown-view .count-card {
+    width: min(520px, calc(100% - 2 * var(--gutter)));
+  }
+  .count-kicker {
+    margin-bottom: 14px;
+  }
+  #resultPage:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 6px;
+    border-radius: 10px;
+  }
+  @media (max-width: 980px) {
+    .form-shell {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .input-card {
+      max-width: none;
+      justify-self: stretch;
+    }
+  }
+  @media (max-width: 640px) {
+    .form-view,
+    .countdown-view {
+      padding: 20px 0 28px;
+    }
+    .form-title {
+      font-size: clamp(2rem, 9vw, 3rem);
+    }
+    .input-card {
+      padding: 22px 18px;
+      border-radius: 20px;
+    }
+  }
+</style>
+

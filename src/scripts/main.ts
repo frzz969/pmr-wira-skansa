@@ -1,4 +1,4 @@
-import { validateAndNormalizeConfig } from '../lib/config';
+import { CONFIG_KEY, validateAndNormalizeConfig } from '../lib/config';
 
 export type SiteConfig = {
   admin?: { pin?: string };
@@ -63,7 +63,6 @@ declare global {
   }
 }
 
-const CONFIG_KEY = 'pmr_site_config';
 const base = typeof document !== 'undefined' ? (document.body?.dataset.base || '/') : '/';
 
 let configState: ConfigState = { source: 'default', ok: true, warnings: [] };
@@ -93,17 +92,12 @@ async function loadJSON<T = unknown>(url: string): Promise<T> {
 }
 
 function escapeHTML(text: unknown): string {
-  if (typeof document === 'undefined') {
-    return String(text ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-  const div = document.createElement('div');
-  div.textContent = text == null ? '' : String(text);
-  return div.innerHTML;
+  return String(text ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 export async function getDefaultConfig(): Promise<SiteConfig> {

@@ -62,7 +62,7 @@ function sessionTimestampMs(at: string | null | undefined): number {
 
 export function isSessionExpired(at: string | null | undefined, now: number = Date.now(), ttlMs: number = SESSION_TTL_MS): boolean {
   const ts = sessionTimestampMs(at);
-  if (!Number.isFinite(ts)) return false; // legacy session tanpa timestamp: jangan blokir kompatibilitas
+  if (!Number.isFinite(ts)) return true; // timestamp hilang/rusak -> anggap expired
   return now - ts > ttlMs;
 }
 
@@ -70,7 +70,7 @@ export function readSession(storage: Pick<Storage, 'getItem' | 'removeItem'>, no
   try {
     if (storage.getItem(SESSION_KEY) !== '1') return false;
     const at = storage.getItem(`${SESSION_KEY}_at`);
-    if (at && isSessionExpired(at, now)) {
+    if (isSessionExpired(at, now)) {
       try { clearSessionInfo(storage); } catch { /* noop */ }
       return false;
     }
@@ -88,7 +88,7 @@ export function readSessionInfo(storage?: Pick<Storage, 'getItem' | 'removeItem'
     if (store.getItem(SESSION_KEY) !== '1') return { active: false, user: '', at: '' };
     const user = store.getItem(SESSION_USER_KEY) || 'Pengurus PMR Wira';
     const at = store.getItem(`${SESSION_KEY}_at`) || '';
-    if (at && isSessionExpired(at, now)) {
+    if (isSessionExpired(at, now)) {
       clearSessionInfo(store);
       return { active: false, user: '', at: '' };
     }

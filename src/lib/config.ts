@@ -1,3 +1,4 @@
+import { AUDIT_KEY } from './auth';
 import type { SiteConfig } from '../scripts/main';
 import { makeParticipantKey, normalizeStatus } from './participants';
 
@@ -5,7 +6,6 @@ export const CONFIG_KEY = 'pmr_site_config';
 export const SNAPSHOT_KEY = 'pmr_site_config_snapshots';
 export const SNAPSHOT_LIMIT = 8;
 export const SNAPSHOT_VERSION = 1;
-export const SESSION_TTL_MS = 1000 * 60 * 60 * 8; // 8 jam, gate UI lokal saja
 
 export type ConfigValidation =
   | { ok: true; config: SiteConfig; warnings: string[] }
@@ -37,6 +37,18 @@ function asObject(value: unknown, label: string): Record<string, unknown> {
 
 function asString(value: unknown): string {
   return typeof value === 'string' ? value : value == null ? '' : String(value);
+}
+
+export function sanitizeHttpUrl(value: unknown): string {
+  const raw = asString(value).trim();
+  if (!raw) return '';
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return '';
+    return raw;
+  } catch {
+    return '';
+  }
 }
 
 function normalizePublishAt(value: unknown): string {
@@ -156,7 +168,7 @@ export function validateAndNormalizeConfig(input: unknown): ConfigValidation {
       },
       contact: {
         instagram: asString(contactRaw.instagram).trim(),
-        instagramUrl: asString(contactRaw.instagramUrl).trim(),
+        instagramUrl: sanitizeHttpUrl(contactRaw.instagramUrl),
         email: asString(contactRaw.email).trim(),
         address: asString(contactRaw.address).trim(),
         school: asString(contactRaw.school).trim(),
@@ -166,7 +178,7 @@ export function validateAndNormalizeConfig(input: unknown): ConfigValidation {
         title: asString(annRaw.title).trim(),
         note: asString(annRaw.note).trim(),
         countdownSeconds: normalizeCountdownSeconds(annRaw.countdownSeconds),
-        whatsappGroupUrl: asString(annRaw.whatsappGroupUrl).trim(),
+        whatsappGroupUrl: sanitizeHttpUrl(annRaw.whatsappGroupUrl),
         closedMessage: asString(annRaw.closedMessage).trim(),
         publishAt: normalizePublishAt(annRaw.publishAt),
       },
@@ -300,7 +312,7 @@ export function restoreLatestSnapshot(
 
   // restore audit jika ada; gagal audit tidak merusak config yang sudah valid
   if (Array.isArray(snapshot.audit)) {
-    safeStorageSet(storage, 'pmr_admin_audit', JSON.stringify(snapshot.audit.slice(-200)));
+    safeStorageSet(storage, AUDIT_KEY, JSON.stringify(snapshot.audit.slice(-200)));
   }
   return { ok: true, config: validated.config, snapshot, snapshots };
 }
@@ -309,7 +321,9 @@ export function safeSaveConfig(
   storage: Pick<Storage, 'setItem'> | undefined,
   config: SiteConfig
 ): { ok: true } | { ok: false; error: string } {
-  return safeStorageSet(storage, CONFIG_KEY, JSON.stringify(config));
+  const validated = validateAndNormalizeConfig(config);
+  if (!validated.ok) return { ok: false, error: `Konfigurasi tidak valid: ${validated.errors.join(', ')}` };
+  return safeStorageSet(storage, CONFIG_KEY, JSON.stringify(validated.config));
 }
 
 export function safeResetConfig(

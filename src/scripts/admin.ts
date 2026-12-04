@@ -23,6 +23,7 @@ import {
   restoreLatestSnapshot,
   safeResetConfig,
   safeSaveConfig,
+  sanitizeHttpUrl,
   validateAndNormalizeConfig,
 } from '../lib/config';
 
@@ -406,7 +407,13 @@ function init(): void {
       const status = (document.getElementById('announcementStatus') as HTMLSelectElement).value;
       const publishAt = fromLocalInputValue((document.getElementById('publishAt') as HTMLInputElement).value);
       const seconds = normalizeCountdown((document.getElementById('countdownSeconds') as HTMLInputElement).value);
-      const wa = (document.getElementById('waLink') as HTMLInputElement).value.trim();
+      const waRaw = (document.getElementById('waLink') as HTMLInputElement).value.trim();
+      const wa = sanitizeHttpUrl(waRaw);
+      if (waRaw && !wa) {
+        setMsg('announcementStatusMsg', 'Link grup WA tidak valid. Gunakan URL http/https.', 'err');
+        toast('Link WA tidak valid.', 'error');
+        return;
+      }
       const ok = await askConfirm(
         'Simpan pengumuman?',
         `Status: ${status}. Publish: ${publishAt ? fmtDate(publishAt) : 'segera'}. Countdown: ${seconds} detik. Link WA: ${wa || '(kosong)'}. Perubahan disimpan hanya di browser ini.`,
@@ -431,7 +438,15 @@ function init(): void {
       toast('Pengumuman disimpan.', 'ok');
     });
 
-    document.getElementById('saveScheduleBtn')?.addEventListener('click', () => {
+    document.getElementById('saveScheduleBtn')?.addEventListener('click', async () => {
+      const ok = await askConfirm(
+        'Simpan jadwal/kontak?',
+        'Perubahan jadwal, kontak PIC, Instagram, dan catatan koreksi akan disimpan ke config lokal browser ini. Snapshot lokal dibuat dulu agar bisa di-undo.',
+        'Simpan',
+        false
+      );
+      if (!ok) return;
+      if (!snapshot('before-save-schedule')) return;
       const before = clone(config);
       config.schedule = config.schedule || {};
       config.schedule.orientation = config.schedule.orientation || {};
@@ -451,7 +466,7 @@ function init(): void {
       toast('Jadwal/kontak disimpan.', 'ok');
     });
 
-    document.getElementById('saveParticipantBtn')?.addEventListener('click', () => {
+    document.getElementById('saveParticipantBtn')?.addEventListener('click', async () => {
       const nama = (document.getElementById('pName') as HTMLInputElement).value.trim();
       const kelas = (document.getElementById('pClass') as HTMLInputElement).value.trim();
       const status = normalizeStatus((document.getElementById('pStatus') as HTMLSelectElement).value);
@@ -465,16 +480,28 @@ function init(): void {
         toast('Status tidak valid.', 'error');
         return;
       }
+      const key = makeParticipantKey(nama, kelas);
+      const existing = !!(config.participants && Object.prototype.hasOwnProperty.call(config.participants, key));
+      if (existing) {
+        const prev = normalizeStatus((config.participants || {})[key]) || String((config.participants || {})[key] || '');
+        const ok = await askConfirm(
+          'Timpa data peserta?',
+          `Peserta "${nama} (${kelas})" sudah ada dengan status "${prev}". Data lama akan ditimpa dengan status "${status}". Snapshot lokal dibuat dulu agar bisa di-undo.`,
+          'Ya, timpa',
+          true
+        );
+        if (!ok) return;
+      }
+      if (!snapshot(existing ? 'before-overwrite-participant' : 'before-save-participant')) return;
       const before = clone(config);
       config.participants = config.participants || {};
-      const key = makeParticipantKey(nama, kelas);
       config.participants[key] = status;
       const saved = persistConfig('participantStatusMsg');
       if (!saved) { config = before; renderParticipants(); return; }
-      record('simpan-peserta', key + ' -> ' + status);
+      record('simpan-peserta', key + ' -> ' + status + (existing ? ' (overwrite)' : ''));
       renderParticipants();
-      setMsg('participantStatusMsg', 'Peserta disimpan: ' + nama + ' (' + kelas + ').', 'ok');
-      toast('Peserta disimpan.', 'ok');
+      setMsg('participantStatusMsg', (existing ? 'Peserta diperbarui: ' : 'Peserta disimpan: ') + nama + ' (' + kelas + ').', 'ok');
+      toast(existing ? 'Peserta diperbarui.' : 'Peserta disimpan.', 'ok');
     });
 
     document.getElementById('clearParticipantBtn')?.addEventListener('click', () => {

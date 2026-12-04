@@ -34,9 +34,12 @@ function init(): void {
 
   function escapeHTML(text: unknown): string {
     if (window.PMR?.escapeHTML) return window.PMR.escapeHTML(text);
-    const div = document.createElement('div');
-    div.textContent = text == null ? '' : String(text);
-    return div.innerHTML;
+    return String(text ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   function getAnnouncement() {
@@ -121,13 +124,21 @@ function init(): void {
       clearInterval(countdownTimer);
       countdownTimer = null;
     }
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const count = reducedMotion ? 0 : normalizeCountdown(getAnnouncement().countdownSeconds);
+    if (count === 0) {
+      renderResult();
+      showView('resultView');
+      focusTarget(document.getElementById('resultPage') as HTMLElement | null);
+      return;
+    }
     showView('countdownView');
 
-    let count = normalizeCountdown(getAnnouncement().countdownSeconds);
+    let countdown = count;
     const total = count;
     const box = document.getElementById('countdownBox') as HTMLElement;
     const line = document.querySelector<HTMLElement>('.count-line span');
-    box.textContent = String(count);
+    box.textContent = String(countdown);
     if (line) {
       line.style.setProperty('--countdown-duration', `${total}s`);
       line.style.animation = 'none';
@@ -135,17 +146,10 @@ function init(): void {
       void line.offsetWidth;
       line.style.animation = '';
     }
-    if (count === 0) {
-      renderResult();
-      showView('resultView');
-      focusTarget(document.getElementById('resultPage') as HTMLElement | null);
-      return;
-    }
-
     countdownTimer = window.setInterval(() => {
-      count--;
-      if (count > 0) {
-        box.textContent = String(count);
+      countdown--;
+      if (countdown > 0) {
+        box.textContent = String(countdown);
         box.style.animation = 'none';
         void box.offsetWidth;
         box.style.animation = 'countPop 700ms cubic-bezier(0.23, 1, 0.32, 1)';
@@ -276,21 +280,32 @@ function init(): void {
   }
 
   function gabungWA(): void {
-    const linkWa = (getAnnouncement().whatsappGroupUrl) || '';
-    if (!linkWa || linkWa === 'https://chat.whatsapp.com/') {
+    const raw = String((getAnnouncement().whatsappGroupUrl) || '').trim();
+    if (!raw || raw === 'https://chat.whatsapp.com/') {
       alert('Link grup WhatsApp belum ditambahkan.');
       return;
     }
-    window.open(linkWa, '_blank');
+    try {
+      const url = new URL(raw);
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+        alert('Link grup WhatsApp tidak valid.');
+        return;
+      }
+      window.open(url.href, '_blank', 'noopener,noreferrer');
+    } catch {
+      alert('Link grup WhatsApp tidak valid.');
+    }
   }
 
-  document.getElementById('checkButton')?.addEventListener('click', lihatHasil);
-  document.getElementById('inputNama')?.addEventListener('keydown', (e) => {
-    if ((e as KeyboardEvent).key === 'Enter') (document.getElementById('inputKelas') as HTMLInputElement).focus();
-  });
-  document.getElementById('inputKelas')?.addEventListener('keydown', (e) => {
-    if ((e as KeyboardEvent).key === 'Enter') lihatHasil();
-  });
+  const form = document.getElementById('resultForm') as HTMLFormElement | null;
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      lihatHasil();
+    });
+  } else {
+    document.getElementById('checkButton')?.addEventListener('click', lihatHasil);
+  }
 
   void loadData();
 }

@@ -33,8 +33,9 @@ const ogImage = new URL(`${base}og-image.svg`, site).href;
 const siteName = 'PMR Wira SMK Negeri 1 Sukoharjo';
 ---
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="no-js">
 <head>
+  <script is:inline>document.documentElement.classList.remove('no-js');</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
@@ -66,7 +67,7 @@ const siteName = 'PMR Wira SMK Negeri 1 Sukoharjo';
 </head>
 <body data-base={base}>
   <Nav current={current} ctaHref={ctaHref} ctaLabel={ctaLabel} brandSub={brandSub} />
-  <main class={mainClass}>
+  <main class={mainClass} id="mainContent">
     <slot />
   </main>
   <Footer links={footerLinks} />

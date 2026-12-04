@@ -17,7 +17,7 @@ const link = (p: string) => `${base}${p}`;
     { href: link('cek-hasil/'), label: 'Cek Hasil' },
   ]}
 >
-  <section class="page-hero ux-welcome-hero" id="mainContent" aria-labelledby="welcomeTitle">
+  <section class="page-hero ux-welcome-hero" aria-labelledby="welcomeTitle">
     <div class="page-hero-inner">
       <p class="eyebrow" data-reveal><span class="eyebrow-line" aria-hidden="true"></span><span>Peserta Lolos</span></p>
       <h1 class="page-title ux-headline" id="welcomeTitle" data-reveal data-reveal-delay="60">Selamat datang di <span class="hero-title-accent">PMR Wira.</span></h1>
@@ -216,9 +216,15 @@ const link = (p: string) => `${base}${p}`;
       const labels = Array.from(document.querySelectorAll<HTMLElement>('#dressList li, #itemsList li'))
         .map((li) => (li.textContent || '').trim())
         .filter(Boolean);
+      const esc = (value: string) => value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
       checklist.innerHTML = labels.map((label, i) => {
-        const safe = label.replace(/"/g, '&quot;');
-        return '<li><label class="ux-check-row"><input type="checkbox" data-ux-item="' + safe + '"' + (saved[label] ? ' checked' : '') + ' aria-label="' + safe + '" /><span>' + label + '</span><span class="ux-check-state" aria-hidden="true">' + (i + 1) + '</span></label></li>';
+        const safe = esc(label);
+        return '<li><label class="ux-check-row"><input type="checkbox" data-ux-item="' + safe + '"' + (saved[label] ? ' checked' : '') + ' aria-label="' + safe + '" /><span>' + safe + '</span><span class="ux-check-state" aria-hidden="true">' + (i + 1) + '</span></label></li>';
       }).join('');
       checklist.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((input) => {
         input.addEventListener('change', () => {

@@ -1,15 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import siteConfig from '../../public/data/site-config.json';
 const base = import.meta.env.BASE_URL;
 const link = (p: string) => `${base}${p}`;
-const fallbackFaq = [
-  { q: 'Bagaimana cara cek hasil seleksi?', a: 'Buka halaman Cek Hasil, masukkan nama lengkap dan kelas sesuai data pendaftaran.' },
-  { q: 'Nama saya tidak ditemukan, apa yang harus dilakukan?', a: 'Periksa kembali ejaan nama, spasi, dan penulisan kelas. Jika masih belum ditemukan, hubungi pengurus PMR Wira untuk koreksi data.' },
-  { q: 'Apakah penulisan nama dan kelas harus persis?', a: 'Ya. Sistem mencocokkan data berdasarkan nama dan kelas yang didaftarkan.' },
-  { q: 'Saya lolos seleksi. Apa langkah selanjutnya?', a: 'Pantau informasi dari pengurus PMR Wira dan buka halaman Informasi Peserta Lolos untuk jadwal orientasi, perlengkapan, dan catatan.' },
-  { q: 'Apakah portal ini menyimpan data rahasia?', a: 'Portal ini adalah halaman statis untuk pengumuman. Data yang ditampilkan terbatas pada kebutuhan pengumuman seleksi.' },
-  { q: 'Di mana saya bisa melaporkan kesalahan data?', a: 'Hubungi kontak pengurus yang tercantum di halaman Informasi, sertakan nama lengkap, kelas, dan bukti pendaftaran.' },
-];
+const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
 ---
 
 <BaseLayout
@@ -25,7 +19,7 @@ const fallbackFaq = [
     { href: link('cek-hasil/'), label: 'Cek Hasil' },
   ]}
 >
-  <section class="page-hero" id="mainContent" aria-labelledby="infoTitle">
+  <section class="page-hero" aria-labelledby="infoTitle">
     <div class="page-hero-inner">
       <p class="eyebrow" data-reveal><span class="eyebrow-line" aria-hidden="true"></span><span>Pusat Informasi</span></p>
       <h1 class="page-title ux-headline" id="infoTitle" data-reveal data-reveal-delay="60">Pertanyaan, kontak, <span class="hero-title-accent">koreksi data.</span></h1>

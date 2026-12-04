@@ -18,7 +18,7 @@ const link = (p: string) => `${base}${p}`;
     { href: link('cek-hasil/'), label: 'Cek Hasil' },
   ]}
 >
-  <div class="adm-shell" id="mainContent">
+  <div class="adm-shell">
     <div class="adm-gate" id="adminGate" hidden>
       <p class="section-kicker">Akses Admin</p>
       <h2 class="adm-gate-title">Sesi lokal belum aktif.</h2>
@@ -114,7 +114,7 @@ const link = (p: string) => `${base}${p}`;
               </div>
               <div class="form-row">
                 <label for="adminPin">PIN admin UI</label>
-                <input type="text" id="adminPin" placeholder="PIN" />
+                <input type="password" id="adminPin" placeholder="PIN" autocomplete="off" />
               </div>
             </div>
             <div class="form-row">
@@ -486,6 +486,7 @@ const link = (p: string) => `${base}${p}`;
     overflow-wrap: anywhere;
   }
   .adm-grid {
+    display: grid;
     gap: 20px;
   }
   .adm-grid .admin-card {

@@ -80,12 +80,14 @@ const link = (p: string) => `${base}${p}`;
     top: 0;
     z-index: 50;
     padding-top: env(safe-area-inset-top, 0px);
+    background: rgba(250, 247, 245, 0.9);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 1px 0 rgba(40, 20, 18, 0);
     transition: background-color var(--t-med) var(--ease-out), box-shadow var(--t-med) var(--ease-out);
   }
   .ux-site-header.is-shrunk {
-    background: rgba(250, 247, 245, 0.94);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    background: rgba(250, 247, 245, 0.97);
     box-shadow: 0 8px 24px rgba(40, 20, 18, 0.06);
   }
   .ux-announce {
@@ -119,25 +121,6 @@ const link = (p: string) => `${base}${p}`;
   }
   .ux-announce a:hover {
     text-decoration: underline;
-  }
-  .nav {
-    transition: min-height var(--t-med) var(--ease-out), padding var(--t-med) var(--ease-out);
-  }
-  .is-shrunk .nav {
-    min-height: 62px;
-    padding: 4px 0;
-  }
-  .is-shrunk .brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    font-size: 19px;
-  }
-  .is-shrunk .brand-text strong {
-    font-size: 0.98rem;
-  }
-  .is-shrunk .nav-btn {
-    padding-block: 9px;
   }
   :global(.nav-links.show) {
     top: calc(100% + 2px);
