@@ -3,6 +3,30 @@ import { isPublished as isPublishedNow, lookupParticipant, normalizeCountdown } 
 
 type Result = { nama: string; kelas: string; hasil?: string };
 
+/* Local SVG marks. Decorative parents stay aria-hidden; the status word carries meaning. */
+const SEAL_ACCEPTED = '<svg class="mark-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
+  '<circle class="seal-ring" cx="20" cy="20" r="15" stroke="currentColor" stroke-width="1" opacity="0.45"/>' +
+  '<path class="seal-check" d="M12.5 20.5 17.6 25.4 27.5 14.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '<path class="seal-etch" d="M20 3.6v3.1M20 33.3v3.1M3.6 20h3.1M33.3 20h3.1" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.5"/>' +
+  '</svg>';
+
+const MARK_REJECTED = '<svg class="mark-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
+  '<path class="mark-heart" d="M20 30.5c-1.2-.9-8.6-5.8-10.6-11C7.9 15.9 10 11.5 14.2 11.5c2.7 0 4.6 1.6 5.8 3.4 1.2-1.8 3.1-3.4 5.8-3.4 4.2 0 6.3 4.4 4.8 8-2 5.2-9.4 10.1-10.6 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>' +
+  '<path class="mark-pause" d="M17.6 16.2v7.6M22.4 16.2v7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' +
+  '</svg>';
+
+const MARK_NEUTRAL = '<svg class="mark-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
+  '<circle class="mark-loop" cx="20" cy="20" r="13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="62 23" transform="rotate(-90 20 20)"/>' +
+  '<path class="mark-dot" d="M20 18.4v3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+  '</svg>';
+
+const DRAW_EMPTY = '<svg class="draw-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
+  '<path class="draw-frame" d="M9 11.5h22v17H9z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>' +
+  '<path class="draw-line-a" d="M13.5 18h9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>' +
+  '<path class="draw-line-b" d="M13.5 22.5h5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>' +
+  '<circle class="draw-dot" cx="25.8" cy="23.2" r="2.1" stroke="currentColor" stroke-width="1.3"/>' +
+  '</svg>';
+
 function init(): void {
   const formView = document.getElementById('formView');
   const countdownView = document.getElementById('countdownView');
@@ -202,11 +226,7 @@ function init(): void {
         ? 'Hasil hari ini bukan akhir dari proses belajarmu.'
         : 'Cek kembali datamu dengan tenang, lalu coba lagi.';
     const quoteClass = lolos ? 'quote-pass' : found ? 'quote-fail' : 'quote-neutral';
-    const mark = lolos
-      ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
-      : found
-        ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg>'
-        : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>';
+    const mark = lolos ? SEAL_ACCEPTED : found ? MARK_REJECTED : DRAW_EMPTY;
     const nameLabel = found ? 'Nama' : 'Nama yang dicari';
     const classLabel = found ? 'Kelas' : 'Kelas yang dicari';
     const actions = lolos
@@ -226,11 +246,16 @@ function init(): void {
       <div class="result-hero ' + heroClass + '" data-result="' + variant + '">\
         <span class="result-sheen" aria-hidden="true"></span>\
         <span class="result-tone" aria-hidden="true"></span>\
+        <svg class="result-dimension" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">\
+          <circle cx="160" cy="160" r="118" stroke="currentColor" stroke-width="1" opacity="0.28"/>\
+          <circle cx="160" cy="160" r="86" stroke="currentColor" stroke-width="1" opacity="0.18"/>\
+          <path d="M160 30v260M30 160h260" stroke="currentColor" stroke-width="1" opacity="0.12"/>\
+        </svg>\
         <div class="result-inner">\
           <div class="result-top">\
             <p class="result-kicker result-reveal">PMR Wira · SMK Negeri 1 Sukoharjo</p>\
             <div class="result-status result-reveal" role="status" aria-label="Status seleksi: ' + escapeHTML(statusWord) + '">\
-              <span class="status-mark ' + heroClass + '" aria-hidden="true">' + mark + '</span>\
+              <span class="status-mark ' + heroClass + '" role="img" aria-label="Tanda status: ' + escapeHTML(statusWord) + '">' + mark + '</span>\
               <span class="status-word">' + statusWord + '</span>\
             </div>\
             <h2 class="result-reveal">' + headline + '</h2>\

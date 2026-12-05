@@ -20,6 +20,22 @@ const link = (p: string) => `${base}${p}`;
         <p class="page-lead" id="recruitIntro" data-reveal data-reveal-delay="140">Informasi persyaratan, tahapan, timeline, dan ketentuan rekrutmen PMR Wira SMK Negeri 1 Sukoharjo.</p>
       </div>
       <aside class="rek-hero-note" data-reveal data-reveal-delay="200" aria-label="Catatan rekrutmen">
+        <svg class="rek-volunteer-mark" viewBox="0 0 120 96" fill="none" role="img" aria-labelledby="rekVolunteerTitle">
+          <title id="rekVolunteerTitle">Ilustrasi skematis empat anggota PMR Wira dalam formasi saling menguatkan</title>
+          <g stroke="currentColor" stroke-width="1" opacity=".42">
+            <path d="M8 48h104M60 4v88M24 16l72 64M96 16L24 80"/>
+          </g>
+          <g fill="var(--surface)" stroke="currentColor" stroke-width="1.5">
+            <circle cx="60" cy="20" r="7"/>
+            <circle cx="32" cy="46" r="7"/>
+            <circle cx="88" cy="46" r="7"/>
+            <circle cx="60" cy="72" r="7"/>
+          </g>
+          <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M60 27v12M60 39l-22 4M60 39l22 4M32 53v26M88 53v26M53 79l7 8 7-8"/>
+          </g>
+          <path d="M60 44h0" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>
+        </svg>
         <p class="rek-hero-note-label">PMR Wira SKANSA</p>
         <p class="rek-hero-note-text">Satu proses yang jelas. Dari pendaftaran sampai orientasi, setiap langkah diumumkan lewat kanal resmi.</p>
         <span class="rek-hero-rule" aria-hidden="true"></span>
@@ -39,10 +55,10 @@ const link = (p: string) => `${base}${p}`;
         </a>
       </div>
       <ol class="ux-overview-steps rek-overview-steps" aria-label="Ringkasan alur rekrutmen">
-        <li><span aria-hidden="true">01</span><span class="rek-step-text">Daftar sesuai periode</span></li>
-        <li><span aria-hidden="true">02</span><span class="rek-step-text">Ikuti proses seleksi</span></li>
-        <li><span aria-hidden="true">03</span><span class="rek-step-text">Pantau hasil di portal</span></li>
-        <li><span aria-hidden="true">04</span><span class="rek-step-text">Hadiri orientasi anggota baru</span></li>
+        <li><span class="rek-num"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9"/><path d="M1 23h32"/></svg><span >01</span></span><span class="rek-step-text">Daftar sesuai periode</span></li>
+        <li><span class="rek-num"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9"/><path d="M1 23h32"/></svg><span >02</span></span><span class="rek-step-text">Ikuti proses seleksi</span></li>
+        <li><span class="rek-num"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9"/><path d="M1 23h32"/></svg><span >03</span></span><span class="rek-step-text">Pantau hasil di portal</span></li>
+        <li><span class="rek-num"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9"/><path d="M1 23h32"/></svg><span >04</span></span><span class="rek-step-text">Hadiri orientasi anggota baru</span></li>
       </ol>
     </div>
   </section>
@@ -57,7 +73,7 @@ const link = (p: string) => `${base}${p}`;
         <article class="content-card rek-group rek-group--primary" data-reveal>
           <div class="rek-group-top">
             <p class="section-kicker">Persyaratan · 01</p>
-            <p class="rek-group-mark" aria-hidden="true">01</p>
+            <p class="rek-group-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><path d="M22 3v38M3 22h38"/></svg><span>01</span></p>
           </div>
           <h2 class="content-title">Siapa yang bisa mendaftar</h2>
           <ul class="check-list" id="requirementsList">
@@ -70,7 +86,7 @@ const link = (p: string) => `${base}${p}`;
         <article class="content-card rek-group rek-group--note" data-reveal data-reveal-delay="100">
           <div class="rek-group-top">
             <p class="section-kicker">Ketentuan · 02</p>
-            <p class="rek-group-mark" aria-hidden="true">02</p>
+            <p class="rek-group-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><path d="M22 3v38M3 22h38"/></svg><span>02</span></p>
           </div>
           <h2 class="content-title">Yang perlu diperhatikan</h2>
           <ul class="check-list" id="notesList">
@@ -197,6 +213,23 @@ const link = (p: string) => `${base}${p}`;
   .ux-headline { margin-bottom: 18px; }
   .rek-title-soft { color: var(--ink-muted); }
 
+  /* Volunteer motif: schematic, not stock */
+  .rek-volunteer-mark {
+    display: block;
+    width: clamp(84px, 12vw, 116px);
+    height: auto;
+    margin-bottom: 18px;
+    color: var(--red);
+    overflow: visible;
+    transform-origin: center top;
+    transition: transform var(--t-ui-2) var(--ease-out), opacity var(--t-ui-2) var(--ease-out);
+  }
+  .reveal-ready .rek-hero-note:not(.is-visible) .rek-volunteer-mark {
+    transform: translateY(8px) scale(0.94);
+    opacity: 0.4;
+  }
+  .rek-hero-note:hover .rek-volunteer-mark { transform: translateY(-2px); }
+
   /* Hero */
   .rek-hero-inner {
     max-width: 100%;
@@ -286,12 +319,30 @@ const link = (p: string) => `${base}${p}`;
   .rek-overview-steps li:hover {
     transform: translateX(3px);
   }
-  .rek-overview-steps li span[aria-hidden="true"] {
+  /* Numbered graphic: frame + baseline, repeats as one system */
+  .rek-num {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
     color: var(--red);
     font-size: 0.75rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
+  .rek-num svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    opacity: 0.42;
+  }
+  .rek-num svg path { opacity: 0.6; }
+  .rek-num > span { position: relative; z-index: 1; }
   .rek-step-text { min-width: 0; }
 
   /* Requirements */
@@ -324,14 +375,37 @@ const link = (p: string) => `${base}${p}`;
     margin-bottom: 4px;
   }
   .rek-group-mark {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    color: #d9a9a3;
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     line-height: 1;
-    color: #ead7d4;
     font-weight: 700;
     letter-spacing: -0.03em;
     user-select: none;
+    display: grid;
+    place-items: center;
+    transition: transform var(--t-ui-2) var(--ease-out), opacity var(--t-ui-2) var(--ease-out);
   }
+  .rek-group-mark svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    opacity: 0.7;
+  }
+  .rek-group-mark span { position: relative; z-index: 1; }
+  .reveal-ready .rek-group:not(.is-visible) .rek-group-mark {
+    transform: rotate(-12deg) scale(0.88);
+    opacity: 0.35;
+  }
+  .rek-group:hover .rek-group-mark { transform: rotate(6deg); }
   .rek-group--primary { background: var(--surface); }
   .rek-group--note {
     background: #fcf8f7;
@@ -366,25 +440,51 @@ const link = (p: string) => `${base}${p}`;
     position: absolute;
     left: 0;
     top: 10px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--red);
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--red);
+    border-radius: 3px;
+    background: var(--bg-soft);
     box-shadow: 0 0 0 5px #f6f2f0;
+    transform: rotate(45deg);
   }
   .rek-stages .step-card::after {
     content: "";
     position: absolute;
-    left: 14px;
-    top: 14px;
+    left: 16px;
+    top: 15px;
     right: 0;
     height: 1px;
     background: linear-gradient(90deg, #d8b8b4 0%, var(--line) 100%);
   }
   .rek-stages .step-card:last-child::after { display: none; }
   .rek-stages .step-num {
+    position: relative;
+    width: fit-content;
+    min-width: 44px;
     margin-bottom: 18px;
-    padding-top: 24px;
+    padding: 6px 10px 6px 22px;
+    border: 1px solid #e2d0cd;
+    border-radius: 6px;
+    background: linear-gradient(120deg, var(--red-soft), var(--surface) 78%);
+    color: var(--red-dark);
+    overflow: hidden;
+  }
+  /* SVG-like cross-hatch, lives on pseudo so script re-render cannot remove it */
+  .rek-stages .step-num::before,
+  .rek-stages .step-num::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #e9d6d3;
+  }
+  .rek-stages .step-num::before { left: 12px; }
+  .rek-stages .step-num::after { left: 17px; opacity: 0.6; }
+  .reveal-ready .rek-stages .step-card:not(.is-visible) .step-num {
+    transform: translateY(6px);
+    opacity: 0.45;
   }
   .rek-stages .step-card h3 { letter-spacing: -0.01em; }
 
@@ -484,17 +584,29 @@ const link = (p: string) => `${base}${p}`;
   @media (prefers-reduced-motion: reduce) {
     .rek-overview-steps li,
     .rek-group,
+    .rek-group-mark,
+    .rek-volunteer-mark,
     .rek-stages .step-card,
+    .rek-stages .step-num,
     .ux-overview-link svg,
     .rek-hero-rule {
       transition: none !important;
     }
     .rek-overview-steps li:hover,
     .rek-group:hover,
+    .rek-group:hover .rek-group-mark,
+    .rek-hero-note:hover .rek-volunteer-mark,
     .rek-stages .step-card:hover,
     .ux-overview-link:hover svg,
     .ux-overview-link:focus-visible svg {
       transform: none !important;
+    }
+    .reveal-ready .rek-hero-note:not(.is-visible) .rek-volunteer-mark,
+    .reveal-ready .rek-hero-note:not(.is-visible) .rek-hero-rule,
+    .reveal-ready .rek-group:not(.is-visible) .rek-group-mark,
+    .reveal-ready .rek-stages .step-card:not(.is-visible) .step-num {
+      transform: none !important;
+      opacity: 1 !important;
     }
   }
 </style>

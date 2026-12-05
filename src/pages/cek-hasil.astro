@@ -61,6 +61,10 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
       <p class="count-title" id="countTitle">Hasil seleksi sedang disiapkan</p>
       <p class="mini">Tenang, hasilmu akan ditampilkan sebentar lagi.</p>
       <div class="count-orbit" aria-hidden="true">
+        <svg class="count-draw" viewBox="0 0 160 160" fill="none" focusable="false">
+          <circle class="count-draw-ring" cx="80" cy="80" r="62" stroke="currentColor" stroke-width="1.4" />
+          <path class="count-draw-tick" d="M61 81 74 94 100 66" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
         <div id="countdownBox" class="count-number">3</div>
       </div>
       <div class="count-line" aria-hidden="true"><span id="countLineBar"></span></div>
@@ -207,6 +211,94 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     position: relative;
     z-index: 2;
   }
+  /* Custom status marks: sized to the existing 38px badge, inherit semantic color. */
+  .cek-hasil-main :global(.status-mark .mark-svg) {
+    width: 24px;
+    height: 24px;
+    display: block;
+    overflow: visible;
+  }
+  .cek-hasil-main :global(.status-mark.pass .seal-check) {
+    stroke-dasharray: 26;
+    stroke-dashoffset: 26;
+    animation: markDraw 520ms var(--ease-out) 180ms forwards;
+  }
+  .cek-hasil-main :global(.status-mark.pass .seal-ring) {
+    transform-origin: 20px 20px;
+    transform: scale(0.85);
+    opacity: 0;
+    animation: markRing 620ms var(--ease-out) 80ms forwards;
+  }
+  .cek-hasil-main :global(.status-mark.fail .mark-heart) {
+    stroke-dasharray: 80;
+    stroke-dashoffset: 80;
+    animation: markDraw 620ms var(--ease-out) 120ms forwards;
+  }
+  .cek-hasil-main :global(.status-mark.fail .mark-pause) {
+    opacity: 0;
+    animation: markFade 360ms var(--ease-out) 480ms forwards;
+  }
+  .cek-hasil-main :global(.status-mark.neutral .mark-loop) {
+    transform-origin: 20px 20px;
+    animation: markTurn 900ms var(--ease-out) 120ms 1 both;
+  }
+  /* Loading: stroke-draw only, one-shot. Number stays visible and readable. */
+  .cek-hasil-main :global(.count-draw) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--red);
+    transform: rotate(-90deg);
+  }
+  .cek-hasil-main :global(.count-draw-ring) {
+    stroke-dasharray: 390;
+    stroke-dashoffset: 390;
+    animation: countDraw 900ms var(--ease-out) 80ms forwards;
+  }
+  .cek-hasil-main :global(.count-draw-tick) {
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+    opacity: 0.6;
+  }
+  /* Accepted: restrained dimensional linework, no confetti or glow. */
+  .cek-hasil-main :global(.result-dimension) {
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    width: min(340px, 60vw);
+    height: auto;
+    color: #cfe8f6;
+    transform: translateY(-50%);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 1;
+  }
+  .cek-hasil-main :global(.result-hero.pass .result-dimension) {
+    opacity: 0.5;
+    animation: dimensionIn 900ms var(--ease-out) 320ms 1 both;
+  }
+  .cek-hasil-main :global(.result-hero.fail .result-dimension),
+  .cek-hasil-main :global(.result-hero.neutral .result-dimension) {
+    display: none;
+  }
+  .cek-hasil-main :global(.identity-item .draw-svg) {
+    width: 22px;
+    height: 22px;
+    color: var(--neutral);
+  }
+  .cek-hasil-main :global(.identity-item .draw-frame),
+  .cek-hasil-main :global(.identity-item .draw-line-a),
+  .cek-hasil-main :global(.identity-item .draw-line-b) {
+    stroke-dasharray: 90;
+    stroke-dashoffset: 90;
+    animation: markDraw 620ms var(--ease-out) 460ms forwards;
+  }
+  .cek-hasil-main :global(.identity-item .draw-dot) {
+    stroke-dasharray: 16;
+    stroke-dashoffset: 16;
+    animation: markDraw 420ms var(--ease-out) 700ms forwards;
+  }
   .cek-hasil-main :global(.result-sheen),
   .cek-hasil-main :global(.result-tone) {
     position: absolute;
@@ -285,6 +377,15 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     10% { opacity: 1; }
     100% { transform: translateX(130%); opacity: 0.92; }
   }
+  @keyframes markDraw { to { stroke-dashoffset: 0; } }
+  @keyframes markRing { to { transform: scale(1); opacity: 0.45; } }
+  @keyframes markFade { to { opacity: 1; } }
+  @keyframes markTurn { from { transform: rotate(-25deg); } to { transform: rotate(0); } }
+  @keyframes countDraw { to { stroke-dashoffset: 0; } }
+  @keyframes dimensionIn {
+    from { opacity: 0; transform: translate(14px, -50%); }
+    to { opacity: 0.5; transform: translate(0, -50%); }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .cek-hasil-main :global(.result-sheen),
@@ -297,6 +398,33 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     }
     .cek-hasil-main :global(.result-hero.pass .result-sheen) {
       opacity: 0.35 !important;
+    }
+    .cek-hasil-main :global(.status-mark.pass .seal-check),
+    .cek-hasil-main :global(.status-mark.fail .mark-heart),
+    .cek-hasil-main :global(.status-mark.fail .mark-pause),
+    .cek-hasil-main :global(.count-draw-ring),
+    .cek-hasil-main :global(.count-draw-tick),
+    .cek-hasil-main :global(.identity-item .draw-frame),
+    .cek-hasil-main :global(.identity-item .draw-line-a),
+    .cek-hasil-main :global(.identity-item .draw-line-b),
+    .cek-hasil-main :global(.identity-item .draw-dot) {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+      opacity: 1 !important;
+    }
+    .cek-hasil-main :global(.status-mark.pass .seal-ring) {
+      animation: none !important;
+      transform: none !important;
+      opacity: 0.45 !important;
+    }
+    .cek-hasil-main :global(.status-mark.neutral .mark-loop) {
+      animation: none !important;
+      transform: none !important;
+    }
+    .cek-hasil-main :global(.result-hero.pass .result-dimension) {
+      animation: none !important;
+      opacity: 0.5 !important;
+      transform: translateY(-50%) !important;
     }
   }
   @media (max-width: 980px) {

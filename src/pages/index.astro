@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 
 const base = import.meta.env.BASE_URL;
 const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
@@ -16,11 +17,25 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   <section class="hero hero--editorial" aria-labelledby="homeTitle">
     <div class="hero-stage" aria-hidden="true">
       <p class="hero-index">01</p>
-      <div class="hero-focal">
-        <span class="hero-focal-frame"></span>
+      <div class="hero-focal" data-reveal data-reveal-delay="120">
+        <span class="hero-focal-frame" aria-hidden="true"></span>
         <span class="hero-focal-block">
-          <span class="hero-focal-mark">+</span>
+          <svg class="hero-emblem" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <g class="emblem-grid" stroke="currentColor" stroke-width="1" opacity=".22">
+              <path d="M0 50h200M0 100h200M0 150h200M50 0v200M100 0v200M150 0v200" />
+            </g>
+            <rect class="emblem-plane emblem-plane--back" x="34" y="34" width="132" height="132" rx="12" stroke="currentColor" stroke-width="1.5" opacity=".35" />
+            <g class="emblem-cross">
+              <rect class="emblem-cross-arm emblem-cross-arm--vertical" x="85" y="48" width="30" height="104" rx="4" fill="currentColor" />
+              <rect class="emblem-cross-arm emblem-cross-arm--horizontal" x="48" y="85" width="104" height="30" rx="4" fill="currentColor" />
+            </g>
+            <path class="emblem-heartbeat" d="M18 100h26l10-18 12 36 14-54 16 72 12-36h28l8-12 8 12h48" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle class="emblem-node" cx="100" cy="100" r="4" fill="currentColor" />
+          </svg>
           <span class="hero-focal-label">Hasil Resmi</span>
+          <span class="hero-float hero-float--heart"><Icon name="heart" size={22} strokeWidth={1.75} /></span>
+          <span class="hero-float hero-float--kit"><Icon name="kit" size={22} strokeWidth={1.75} /></span>
+          <span class="hero-float hero-float--shield"><Icon name="shield" size={22} strokeWidth={1.75} /></span>
         </span>
       </div>
       <p class="hero-rail"><span>PMR Wira</span><span class="hero-rail-dot"></span><span>SMK Negeri 1 Sukoharjo</span></p>
@@ -70,22 +85,38 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
 
     <div class="info-grid">
       <article class="info-card" data-reveal>
-        <p class="info-num">01</p>
+        <svg class="info-mark" viewBox="0 0 56 36" fill="none" aria-hidden="true">
+          <path class="info-mark-line" d="M2 18h52" stroke="currentColor" stroke-width="1.5" />
+          <circle class="info-mark-node" cx="28" cy="18" r="7" stroke="currentColor" stroke-width="1.5" />
+          <text class="info-mark-num" x="28" y="21" text-anchor="middle">01</text>
+        </svg>
         <p class="info-label">Pengumuman</p>
         <p class="info-value">Hasil Seleksi PMR Wira</p>
       </article>
       <article class="info-card" data-reveal>
-        <p class="info-num">02</p>
+        <svg class="info-mark" viewBox="0 0 56 36" fill="none" aria-hidden="true">
+          <path class="info-mark-line" d="M2 18h52" stroke="currentColor" stroke-width="1.5" />
+          <rect class="info-mark-node" x="21" y="11" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5" />
+          <text class="info-mark-num" x="28" y="21" text-anchor="middle">02</text>
+        </svg>
         <p class="info-label">Status</p>
         <p class="info-value">Hasil dapat diperiksa</p>
       </article>
       <article class="info-card" data-reveal>
-        <p class="info-num">03</p>
+        <svg class="info-mark" viewBox="0 0 56 36" fill="none" aria-hidden="true">
+          <path class="info-mark-line" d="M2 18h52" stroke="currentColor" stroke-width="1.5" />
+          <path class="info-mark-node" d="M28 9l7 9-7 9-7-9 7-9Z" stroke="currentColor" stroke-width="1.5" />
+          <text class="info-mark-num" x="28" y="21" text-anchor="middle">03</text>
+        </svg>
         <p class="info-label">Data peserta</p>
         <p class="info-value">Nama dan kelas sesuai pendaftaran</p>
       </article>
       <article class="info-card" data-reveal>
-        <p class="info-num">04</p>
+        <svg class="info-mark" viewBox="0 0 56 36" fill="none" aria-hidden="true">
+          <path class="info-mark-line" d="M2 18h52" stroke="currentColor" stroke-width="1.5" />
+          <path class="info-mark-node" d="M28 9.5 35 12v5.5c0 4.2-2.8 7-7 8.5-4.2-1.5-7-4.3-7-8.5V12l7-2.5Z" stroke="currentColor" stroke-width="1.5" />
+          <text class="info-mark-num" x="28" y="21" text-anchor="middle">04</text>
+        </svg>
         <p class="info-label">Tahap selanjutnya</p>
         <p class="info-value">Ikuti informasi dari PMR Wira</p>
       </article>
@@ -95,7 +126,11 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   <section class="about" id="about" aria-labelledby="aboutTitle">
     <div class="about-inner">
       <div class="about-visual" data-reveal>
-        <p class="about-visual-mark" aria-hidden="true">+</p>
+        <svg class="about-visual-mark" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+          <rect class="about-mark-frame" x="10" y="10" width="52" height="52" rx="6" stroke="currentColor" stroke-width="1.5" opacity=".45" />
+          <path class="about-mark-cross" d="M30 18h12v12h12v12H42v12H30V42H18V30h12V18Z" fill="currentColor" />
+          <path class="about-mark-line" d="M4 36h10m44 0h10M36 4v10m0 44v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
         <p class="about-visual-kicker">PMR Wira SKANSA</p>
         <h3>Langkah awal menjadi bagian dari PMR Wira.</h3>
         <p class="about-visual-desc">
@@ -208,22 +243,68 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     inset: 0;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    padding: clamp(22px, 3vw, 34px);
+    padding: clamp(18px, 2.4vw, 28px);
     background: var(--red);
     color: var(--on-red-aa);
     border-radius: 30px;
     box-shadow: 0 24px 60px rgba(184, 58, 45, 0.18);
   }
-  .hero-focal-mark {
-    font-family: var(--font-display);
-    font-size: clamp(84px, 9vw, 132px);
-    line-height: 0.85;
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    margin-top: -6px;
+  .hero-emblem {
+    display: block;
+    width: min(100%, 220px);
+    height: auto;
+    margin: auto 0;
+    color: rgba(255, 255, 255, 0.9);
+    overflow: visible;
+    clip-path: inset(0 0 100% 0);
   }
+  .hero-focal.is-visible .hero-emblem {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path var(--t-large-1) var(--ease-out);
+  }
+  .emblem-grid { color: rgba(255, 255, 255, 0.9); }
+  .emblem-plane { color: rgba(255, 255, 255, 0.9); }
+  .emblem-cross { color: var(--on-red-aa); }
+  .emblem-heartbeat { color: var(--on-red-aa); }
+  .emblem-node { color: var(--on-red-aa); }
+  .emblem-heartbeat {
+    stroke-dasharray: 320;
+    stroke-dashoffset: 320;
+  }
+  .hero-focal.is-visible .emblem-heartbeat {
+    animation: emblemDraw 900ms var(--ease-out) 220ms forwards;
+  }
+  @keyframes emblemDraw {
+    to { stroke-dashoffset: 0; }
+  }
+  .hero-float {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    color: var(--on-red-aa);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .hero-float--heart { top: 14%; right: -10%; }
+  .hero-float--kit { top: 48%; left: -12%; }
+  .hero-float--shield { bottom: 22%; right: -8%; }
+  .hero-focal.is-visible .hero-float {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity var(--t-reveal-1) var(--ease-out),
+      transform var(--t-reveal-1) var(--ease-out);
+  }
+  .hero-focal.is-visible .hero-float--heart { transition-delay: 380ms; }
+  .hero-focal.is-visible .hero-float--kit { transition-delay: 460ms; }
+  .hero-focal.is-visible .hero-float--shield { transition-delay: 540ms; }
   .hero-focal-label {
     font-family: var(--font-body);
     font-size: 0.75rem;
@@ -387,6 +468,67 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     to { transform: translateY(0); }
   }
 
+  /* Numbered metadata marks: one draw per section reveal. */
+  .info-mark {
+    display: block;
+    width: 56px;
+    height: 36px;
+    margin-bottom: 16px;
+    color: var(--red);
+  }
+  .info-mark-line {
+    stroke-dasharray: 56;
+    stroke-dashoffset: 56;
+  }
+  .info-mark-node {
+    stroke-dasharray: 64;
+    stroke-dashoffset: 64;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  .info-mark-num {
+    font-family: var(--font-body);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    fill: currentColor;
+    opacity: 0;
+  }
+  .info-card.is-visible .info-mark-line { animation: markDraw 620ms var(--ease-out) forwards; }
+  .info-card.is-visible .info-mark-node { animation: markNode 520ms var(--ease-out) 160ms forwards; }
+  .info-card.is-visible .info-mark-num { animation: markFade 320ms var(--ease-out) 300ms forwards; }
+  @keyframes markDraw { to { stroke-dashoffset: 0; } }
+  @keyframes markNode {
+    to { stroke-dashoffset: 0; transform: scale(1); opacity: 1; }
+  }
+  @keyframes markFade { to { opacity: 1; } }
+
+  .about-visual-mark {
+    width: 72px;
+    height: 72px;
+    color: rgba(255, 255, 255, 0.16);
+    pointer-events: none;
+  }
+  .about-mark-cross {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  .about-mark-frame {
+    stroke-dasharray: 208;
+    stroke-dashoffset: 208;
+  }
+  .about-mark-line {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+  }
+  .about-visual.is-visible .about-mark-frame { animation: markDraw 700ms var(--ease-out) 120ms forwards; }
+  .about-visual.is-visible .about-mark-cross { animation: markNode 620ms var(--ease-out) 260ms forwards; }
+  .about-visual.is-visible .about-mark-line { animation: markDraw 560ms var(--ease-out) 380ms forwards; }
+
   @media (max-width: 1120px) {
     .hero--editorial .hero-copy {
       max-width: min(700px, 68vw);
@@ -517,8 +659,27 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     }
     .hero-cta-arrow,
     .hero-secondary::after,
-    .cta-action-arrow {
+    .cta-action-arrow,
+    .hero-float,
+    .hero-emblem {
       transition: none !important;
+    }
+    .hero-emblem { clip-path: inset(0 0 0 0) !important; }
+    .emblem-heartbeat,
+    .info-mark-line,
+    .info-mark-node,
+    .about-mark-frame,
+    .about-mark-line {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+    .info-mark-node,
+    .info-mark-num,
+    .about-mark-cross,
+    .hero-float {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
     }
   }
 </style>
