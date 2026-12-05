@@ -14,6 +14,7 @@ function init(): void {
   let currentResult: Result | null = null;
   let countdownTimer: number | null = null;
   let lastErrorKey: string | null = null;
+  let isChecking = false;
   const base = window.PMR?.base || document.body.dataset.base || '/';
   const link = (p: string) => `${base}${p}`;
 
@@ -21,10 +22,12 @@ function init(): void {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
-  function focusTarget(el: HTMLElement | null): void {
+  function focusTarget(el: HTMLElement | null, allowScroll = false): void {
     if (!el) return;
     if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
-    el.focus({ preventScroll: true });
+    // allowScroll lets the browser bring the target into view (e.g. returning to the form on mobile).
+    if (allowScroll) el.focus();
+    else el.focus({ preventScroll: true });
   }
 
   function setFieldError(input: HTMLInputElement | null, errorEl: HTMLElement | null, message: string | null): void {
@@ -41,6 +44,7 @@ function init(): void {
   }
 
   function setChecking(on: boolean): void {
+    isChecking = on;
     const btn = document.getElementById('checkButton') as HTMLButtonElement | null;
     if (!btn) return;
     btn.disabled = on;
@@ -122,7 +126,7 @@ function init(): void {
     const nama = namaInput?.value.trim() || '';
     const kelas = kelasInput?.value.trim() || '';
     const errorBox = document.getElementById('errorBox') as HTMLElement | null;
-    if (!errorBox) return;
+    if (!errorBox || isChecking) return;
 
     const nameErrorEl = document.getElementById('cekNameError') as HTMLElement | null;
     const classErrorEl = document.getElementById('cekClassError') as HTMLElement | null;
@@ -188,9 +192,6 @@ function init(): void {
       countdown--;
       if (countdown > 0) {
         box.textContent = String(countdown);
-        box.style.animation = 'none';
-        void box.offsetWidth;
-        box.style.animation = 'countPop 700ms cubic-bezier(0.23, 1, 0.32, 1)';
       } else {
         if (countdownTimer !== null) clearInterval(countdownTimer);
         countdownTimer = null;
@@ -310,7 +311,7 @@ function init(): void {
     if (again) again.addEventListener('click', () => {
       setChecking(false);
       showView('formView');
-      focusTarget(document.getElementById('inputNama') as HTMLElement | null);
+      focusTarget(document.getElementById('inputNama') as HTMLElement | null, true);
     });
     const wa = document.getElementById('waButton');
     if (wa) wa.addEventListener('click', gabungWA);

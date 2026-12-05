@@ -47,7 +47,7 @@ const siteName = 'PMR Wira SMK Negeri 1 Sukoharjo';
   <script is:inline>document.documentElement.classList.remove('no-js');</script>
   <script is:inline>try{if(!/\/(admin|login)\//.test(location.pathname)&&localStorage.getItem('pmr_lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
   {noindex ? <meta name="robots" content="noindex,nofollow" /> : <meta name="robots" content="index,follow" />}
@@ -74,9 +74,8 @@ const siteName = 'PMR Wira SMK Negeri 1 Sukoharjo';
     href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <style>
-    html { scroll-padding-top: 6.5rem; }
-  </style>
+  <!-- Anchor offset owned by html scroll-padding-top in global.css
+       (tracks the sticky Nav shell per breakpoint). No inline copy. -->
 </head>
 <body data-base={base} data-translate={isPublic ? 'on' : 'off'}>
   <Nav current={current} ctaHref={ctaHref} ctaLabel={ctaLabel} ctaKey={ctaKey} secondaryHref={secondaryHref} secondaryLabel={secondaryLabel} secondaryKey={secondaryKey} brandSub={brandSub} />

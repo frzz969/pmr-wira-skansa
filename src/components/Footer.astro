@@ -82,7 +82,7 @@ const linkKey = (href: string) => {
   .footer-inner {
     width: min(var(--container), calc(100% - 2 * var(--gutter)));
     margin: 0 auto;
-    padding: clamp(36px, 5vw, 56px) 0 calc(32px + env(safe-area-inset-bottom, 0px));
+    padding: clamp(28px, 4vw, 44px) 0 calc(28px + env(safe-area-inset-bottom, 0px));
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: clamp(28px, 5vw, 72px);
@@ -117,7 +117,7 @@ const linkKey = (href: string) => {
     display: block;
     color: var(--bg);
     font-family: var(--font-display);
-    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
     font-weight: var(--font-weight-display);
     letter-spacing: -0.045em;
     line-height: 0.92;
@@ -143,7 +143,7 @@ const linkKey = (href: string) => {
     align-items: center;
     gap: 12px;
     max-width: 30ch;
-    margin: clamp(22px, 4vw, 36px) 0 0;
+    margin: clamp(18px, 3vw, 28px) 0 0;
     color: var(--bg);
     font-family: var(--font-display);
     font-size: clamp(1.05rem, 1.6vw, 1.35rem);
@@ -160,7 +160,7 @@ const linkKey = (href: string) => {
   .footer-side {
     display: flex;
     flex-direction: column;
-    gap: 26px;
+    gap: 22px;
     min-width: 0;
   }
   .footer-nav-label {
@@ -210,7 +210,7 @@ const linkKey = (href: string) => {
     list-style: none;
     display: flex;
     gap: 10px;
-    margin: 26px 0 0;
+    margin: 20px 0 0;
     padding: 0;
   }
   .footer-social {
@@ -236,6 +236,8 @@ const linkKey = (href: string) => {
   .footer-meta {
     display: grid;
     gap: 4px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
     color: rgba(255, 255, 255, 0.64);
     font-size: 0.8125rem;
     line-height: 1.6;

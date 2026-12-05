@@ -123,6 +123,7 @@ export const TRANSLATION_ENTRIES: TranslationEntry[] = [
   ['cek.formatTitle', 'Tulis persis seperti saat mendaftar', 'Type it exactly as you registered'],
   ['cek.formatNameExample', 'Nama sesuai bukti pendaftaran', 'Name as shown on your registration proof'],
   ['cek.formatClassExample', 'Contoh: XI TJKT 2', 'Example: XI TJKT 2'],
+  ['cek.formatExactDesc', 'Ejaan nama, spasi, dan penulisan kelas harus sama.', 'Name spelling, spacing, and class format must match exactly.'],
   ['cek.cardTitle', 'Cek Hasil Seleksi', 'Check Selection Result'],
   ['cek.cardCopy', 'Apa pun hasilnya, usaha yang sudah dijalani tetap berarti. Tetap semangat dan terus bertumbuh.', 'Whatever the result, the effort you made still matters. Keep your spirit and keep growing.'],
   ['cek.nameLabel', 'Nama Lengkap', 'Full Name'],

@@ -22,24 +22,33 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
         <h1 id="cekHasilTitle" class="form-title"><span data-i18n="cek.title1">Hasil seleksi PMR Wira,</span><br /><span class="form-title-accent" data-i18n="cek.titleAccent">langsung di sini.</span></h1>
         <p class="form-lead" data-i18n="cek.lead">Masukkan nama lengkap dan kelas sesuai data pendaftaran. Pastikan penulisannya sama agar hasil seleksi bisa ditemukan.</p>
         <div class="form-format" aria-label="Contoh format pengisian" data-i18n-aria-label="cek.formatAria">
-          <p class="form-format-title" data-i18n="cek.formatTitle">Tulis persis seperti saat mendaftar</p>
-          <dl class="form-format-list">
-            <div class="form-format-row">
-              <dt data-i18n="cek.nameLabel">Nama Lengkap</dt>
-              <dd data-i18n="cek.formatNameExample">Nama sesuai bukti pendaftaran</dd>
-            </div>
-            <div class="form-format-row">
-              <dt data-i18n="cek.classLabel">Kelas</dt>
-              <dd data-i18n="cek.formatClassExample">Contoh: XI TJKT 2</dd>
-            </div>
-          </dl>
+          <ol class="form-format-list">
+            <li class="form-format-row">
+              <span class="form-format-num" aria-hidden="true">01</span>
+              <div class="form-format-body">
+                <p class="form-format-name" data-i18n="cek.nameLabel">Nama Lengkap</p>
+                <p class="form-format-desc" data-i18n="cek.formatNameExample">Nama sesuai bukti pendaftaran</p>
+              </div>
+            </li>
+            <li class="form-format-row">
+              <span class="form-format-num" aria-hidden="true">02</span>
+              <div class="form-format-body">
+                <p class="form-format-name" data-i18n="cek.classLabel">Kelas</p>
+                <p class="form-format-desc" data-i18n="cek.formatClassExample">Contoh: XI TJKT 2</p>
+              </div>
+            </li>
+            <li class="form-format-row">
+              <span class="form-format-num" aria-hidden="true">03</span>
+              <div class="form-format-body">
+                <p class="form-format-name" data-i18n="cek.formatTitle">Tulis persis seperti saat mendaftar</p>
+                <p class="form-format-desc" data-i18n="cek.formatExactDesc">Ejaan nama, spasi, dan penulisan kelas harus sama.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
 
       <div class="input-card">
-        <div class="card-head">
-          <p class="card-kicker">PMR Wira SKANSA</p>
-        </div>
         <h2 class="card-title" data-i18n="cek.cardTitle">Cek Hasil Seleksi</h2>
         <p class="card-copy" data-i18n="cek.cardCopy">Apa pun hasilnya, usaha yang sudah dijalani tetap berarti. Tetap semangat dan terus bertumbuh.</p>
 
@@ -50,7 +59,7 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
           <div class="field">
             <label class="field-label" for="inputNama"><span data-i18n="cek.nameLabel">Nama Lengkap</span> <span class="req-mark" aria-hidden="true">*</span></label>
             <div class="input-wrap">
-              <input type="text" id="inputNama" name="nama" autocomplete="name" placeholder="Masukkan nama lengkap" data-i18n-placeholder="cek.namePlaceholder" aria-describedby="cekNameError" required />
+              <input type="text" id="inputNama" name="nama" autocomplete="name" spellcheck="false" placeholder="Masukkan nama lengkap" data-i18n-placeholder="cek.namePlaceholder" aria-describedby="cekNameError cekFormNote" required />
             </div>
             <p class="cek-field-error" id="cekNameError" hidden></p>
           </div>
@@ -58,12 +67,12 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
           <div class="field">
             <label class="field-label" for="inputKelas"><span data-i18n="cek.classLabel">Kelas</span> <span class="req-mark" aria-hidden="true">*</span></label>
             <div class="input-wrap">
-              <input type="text" id="inputKelas" name="kelas" autocomplete="off" placeholder="Contoh: XI TJKT 2" data-i18n-placeholder="cek.classPlaceholder" aria-describedby="cekClassError" required />
+              <input type="text" id="inputKelas" name="kelas" autocomplete="off" spellcheck="false" placeholder="Contoh: XI TJKT 2" data-i18n-placeholder="cek.classPlaceholder" aria-describedby="cekClassError cekFormNote" required />
             </div>
             <p class="cek-field-error" id="cekClassError" hidden></p>
           </div>
 
-          <p class="note" data-i18n="cek.note">Pastikan nama dan kelas sesuai data saat pendaftaran.</p>
+          <p class="note" id="cekFormNote" data-i18n="cek.note">Pastikan nama dan kelas sesuai data saat pendaftaran.</p>
           <button class="main-btn" id="checkButton" type="submit" data-i18n="cek.submit">Lihat Hasil Seleksi</button>
         </form>
 
@@ -80,10 +89,6 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
       <p class="count-title" id="countTitle" data-i18n="cek.countTitle">Hasil seleksi sedang disiapkan</p>
       <p class="mini" data-i18n="cek.countMini">Tenang, hasilmu akan ditampilkan sebentar lagi.</p>
       <div class="count-orbit" aria-hidden="true">
-        <svg class="count-draw" viewBox="0 0 160 160" fill="none" focusable="false">
-          <circle class="count-draw-ring" cx="80" cy="80" r="62" stroke="currentColor" stroke-width="1.4" />
-          <path class="count-draw-tick" d="M61 81 74 94 100 66" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
         <div id="countdownBox" class="count-number">3</div>
       </div>
       <div class="count-line" aria-hidden="true"><span id="countLineBar"></span></div>
@@ -107,10 +112,11 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   .countdown-view {
     position: relative;
     padding: clamp(28px, 4vw, 56px) 0;
-    background:
-      radial-gradient(circle at 6% 12%, rgba(184, 58, 45, 0.07), transparent 30%),
-      radial-gradient(circle at 94% 88%, rgba(184, 58, 45, 0.05), transparent 30%),
-      var(--bg);
+    background: var(--bg);
+  }
+  .form-intro .eyebrow {
+    color: var(--ink-muted);
+    margin-bottom: 20px;
   }
   .form-view.active,
   .countdown-view.active {
@@ -126,36 +132,27 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     gap: clamp(28px, 5vw, 80px);
   }
   .form-intro {
+    grid-column: auto;
     min-width: 0;
     padding-top: clamp(8px, 2vw, 26px);
   }
   .form-title {
     font-family: var(--font-display);
     font-size: clamp(2.4rem, 5.4vw, 4.4rem);
-    line-height: 0.98;
-    letter-spacing: -0.045em;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
     font-weight: 700;
     color: var(--ink);
-    margin: 0 0 24px;
+    margin: 0 0 20px;
     max-width: 760px;
     text-wrap: balance;
   }
   .form-title-accent {
     display: inline-block;
-    color: var(--red);
-    font-family: var(--font-accent, var(--font-display));
+    color: var(--red-dark);
+    font-family: var(--font-display);
     font-style: normal;
-    letter-spacing: -0.01em;
-  }
-  .form-title-accent::after {
-    content: "";
-    display: block;
-    width: 2.2em;
-    max-width: 100%;
-    height: 5px;
-    margin-top: 10px;
-    border-radius: 2px;
-    background: var(--red);
+    letter-spacing: -0.03em;
   }
   .form-lead {
     max-width: 54ch;
@@ -166,27 +163,38 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     text-wrap: pretty;
   }
   .form-format {
-    margin-top: 32px;
-    max-width: 440px;
+    margin-top: 36px;
+    max-width: 520px;
     min-width: 0;
-  }
-  .form-format-title {
-    margin: 0 0 6px;
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--ink);
   }
   .form-format-list {
     margin: 0;
+    padding: 0;
+    list-style: none;
     border-top: 1px solid var(--line);
   }
   .form-format-row {
     min-width: 0;
-    padding: 12px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
     border-bottom: 1px solid var(--line);
   }
-  .form-format-row dt {
-    margin: 0 0 4px;
+  .form-format-num {
+    flex: 0 0 auto;
+    min-width: 2ch;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--red-dark);
+  }
+  .form-format-body {
+    min-width: 0;
+  }
+  .form-format-name {
+    margin: 0 0 3px;
     font-size: 11px;
     line-height: 1.3;
     font-weight: 700;
@@ -194,7 +202,7 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     text-transform: uppercase;
     color: var(--ink-muted);
   }
-  .form-format-row dd {
+  .form-format-desc {
     margin: 0;
     font-size: 0.9375rem;
     line-height: 1.6;
@@ -204,15 +212,16 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   }
   .input-card {
     position: relative;
+    grid-column: auto;
     width: 100%;
-    max-width: 540px;
+    max-width: 560px;
     min-width: 0;
     justify-self: end;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--ink);
-    border-radius: 4px;
-    padding: clamp(24px, 3vw, 38px);
+    background: transparent;
+    border: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    padding: 4px 0 4px clamp(28px, 3vw, 48px);
     box-shadow: none;
   }
   .card-head {
@@ -234,24 +243,36 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   .card-title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3vw, 2.6rem);
-    line-height: 1.08;
-    letter-spacing: -0.035em;
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     color: var(--ink);
     text-wrap: balance;
   }
   .card-copy {
-    margin: 14px 0 24px;
+    margin: 10px 0 24px;
     color: var(--ink-muted);
     font-size: 0.9375rem;
-    line-height: 1.8;
-    max-width: 42ch;
+    line-height: 1.7;
+    max-width: 44ch;
+  }
+  .input-card .notice {
+    margin: 0 0 20px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--ink-muted);
+    border-radius: 4px;
+    background: var(--bg-soft);
+  }
+  .input-card .notice-warn {
+    border-left-color: var(--red-dark);
+    background: var(--red-soft);
   }
   .result-form {
     margin-top: 4px;
   }
   .field {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
   .field-label {
     display: block;
@@ -273,38 +294,61 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     font-size: 1rem;
     line-height: 1.4;
     color: var(--ink);
-    transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    transition: border-color var(--t-micro-2) var(--ease-out), box-shadow var(--t-micro-2) var(--ease-out), background-color var(--t-micro-2) var(--ease-out);
   }
   .input-wrap input::placeholder {
-    color: var(--ink-faint);
+    color: var(--ink-faint-aa);
   }
   .input-wrap input:hover {
-    border-color: #bfb5b2;
+    border-color: var(--interactive-border-hover);
   }
   .input-wrap input:focus {
     outline: none;
     border-color: var(--red-dark);
     background: var(--surface);
-    box-shadow: var(--focus-strong);
+    box-shadow: var(--focus);
+  }
+  .input-wrap input:focus-visible {
+    outline: 2px solid var(--red-dark);
+    outline-offset: 2px;
+    border-color: var(--red-dark);
+    background: var(--surface);
+    box-shadow: none;
   }
   .input-wrap input:user-invalid {
     border-color: var(--fail);
     background: var(--rejected-soft);
   }
-  .input-wrap input:user-invalid:focus {
-    box-shadow: 0 0 0 3px var(--rejected-soft);
+  .input-wrap input:user-invalid:focus-visible {
+    outline-color: var(--rejected-strong);
+    box-shadow: none;
   }
   .input-wrap input[aria-invalid="true"] {
     border-color: var(--rejected);
-    box-shadow: 0 0 0 3px var(--rejected-soft);
+    background: var(--rejected-soft);
   }
-  .req-mark { color: var(--red); font-weight: 700; }
+  .input-wrap input[aria-invalid="true"]:focus-visible {
+    outline-color: var(--rejected-strong);
+    box-shadow: none;
+  }
+  .req-mark { color: var(--red-dark); font-weight: 700; }
   .cek-field-error {
     margin: 6px 0 0;
+    min-height: 1.5em;
     color: var(--rejected-strong);
     font-size: 0.8125rem;
-    line-height: 1.6;
+    line-height: 1.5;
     font-weight: 600;
+  }
+  .cek-field-error[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+  .cek-field-error::before {
+    content: "!";
+    display: inline-block;
+    margin-right: 8px;
+    font-weight: 700;
   }
   .note {
     margin: 2px 0 20px;
@@ -320,23 +364,18 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     color: var(--on-red-aa);
     font-weight: 600;
     letter-spacing: 0.01em;
+    touch-action: manipulation;
+    transition: background-color var(--t-micro-2) var(--ease-out);
   }
   .main-btn:disabled { cursor: not-allowed; opacity: 0.85; }
-  .main-btn.is-loading::after {
-    content: "";
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    margin-left: 10px;
-    vertical-align: -3px;
-    border: 2px solid currentColor;
-    border-top-color: transparent;
-    border-radius: 50%;
-    animation: cekSpin 700ms linear infinite;
-  }
-  @keyframes cekSpin { to { transform: rotate(360deg); } }
+  .main-btn.is-loading { opacity: 1; pointer-events: none; }
+  .main-btn.is-loading::after { display: none; }
   .main-btn:hover:not(:disabled) {
     background: var(--red-dark);
+    transform: none;
+  }
+  .main-btn:active:not(:disabled) {
+    transform: none;
   }
   .main-btn:focus-visible {
     outline: 2px solid var(--ink);
@@ -352,8 +391,15 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     line-height: 1.7;
   }
   .error {
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
     border-left: 3px solid var(--fail);
     border-radius: 4px;
+    background: var(--red-soft);
+    color: var(--rejected-strong);
+    font-size: 0.875rem;
+    line-height: 1.6;
   }
   .error.show {
     animation: alertIn 240ms var(--ease-out) both;
@@ -365,11 +411,10 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   .countdown-view .count-card {
     width: min(560px, calc(100% - 2 * var(--gutter)));
     text-align: left;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--ink);
-    border-radius: 4px;
-    padding: clamp(28px, 4vw, 44px);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
     box-shadow: none;
   }
   .count-head {
@@ -390,40 +435,41 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     text-wrap: balance;
   }
   .countdown-view .mini {
-    margin: 0 0 28px;
+    margin: 0 0 26px;
     color: var(--ink-muted);
     font-size: 0.9375rem;
     line-height: 1.75;
     max-width: 44ch;
   }
   .countdown-view .count-orbit {
-    width: 160px;
-    height: 160px;
-    margin: 0 auto 26px;
-    background: var(--bg);
-    border: 1px solid var(--line);
+    width: auto;
+    height: auto;
+    margin: 0;
+    background: none;
+    border: 0;
+    display: block;
   }
   .countdown-view :global(.count-orbit)::before {
-    animation: none;
-    border-color: var(--line);
-    border-top-color: var(--red);
+    display: none;
   }
   .countdown-view .count-number {
     font-family: var(--font-display);
-    font-size: clamp(3.2rem, 7vw, 4.6rem);
+    font-size: clamp(3.4rem, 9vw, 5rem);
     line-height: 1;
-    color: var(--red);
+    color: var(--ink);
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    animation: none;
   }
   .countdown-view .count-line {
     width: 100%;
-    max-width: 220px;
-    height: 4px;
-    margin: 0 auto;
+    max-width: 240px;
+    height: 3px;
+    margin: 18px 0 0;
     background: var(--line-soft);
   }
   .countdown-view .count-line span {
-    background: var(--red);
+    background: var(--red-dark);
   }
   #resultPage:focus-visible {
     outline: 2px solid var(--red);
@@ -431,35 +477,8 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     border-radius: 4px;
   }
 
-  /* Loading: stroke-draw only, one-shot. Number stays visible and readable. */
-  :global(.cek-hasil-main .count-draw) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    color: var(--red);
-    transform: rotate(-90deg);
-  }
-  :global(.cek-hasil-main .count-draw-ring) {
-    stroke-dasharray: 390;
-    stroke-dashoffset: 390;
-    animation: countDraw 900ms var(--ease-out) 80ms forwards;
-  }
-  :global(.cek-hasil-main .count-draw-tick) {
-    stroke-dasharray: 50;
-    stroke-dashoffset: 50;
-    opacity: 0.6;
-  }
-  @keyframes countDraw { to { stroke-dashoffset: 0; } }
-
   @media (prefers-reduced-motion: reduce) {
     .main-btn.is-loading::after { animation: none; }
-    :global(.cek-hasil-main .count-draw-ring),
-    :global(.cek-hasil-main .count-draw-tick) {
-      animation: none !important;
-      stroke-dashoffset: 0 !important;
-      opacity: 1 !important;
-    }
     .error.show {
       animation: none !important;
       opacity: 1 !important;
@@ -478,6 +497,9 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
       max-width: 560px;
       justify-self: stretch;
       margin-left: 0;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+      padding: 28px 0 0;
     }
   }
   @media (max-width: 640px) {
@@ -493,24 +515,13 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
       margin-top: 26px;
     }
     .input-card {
-      padding: 24px 18px;
-      border-radius: 4px;
+      padding: 24px 0 0;
     }
     .countdown-view .count-card {
-      padding: 26px 18px;
-      border-radius: 4px;
-    }
-    .countdown-view .count-orbit {
-      width: 140px;
-      height: 140px;
+      padding: 0;
     }
   }
   @media (max-width: 360px) {
-    .input-card,
-    .countdown-view .count-card {
-      padding-left: 16px;
-      padding-right: 16px;
-    }
     .form-title {
       font-size: clamp(1.85rem, 9.5vw, 2.4rem);
     }
@@ -556,7 +567,7 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   :global(.cek-hasil-main .ann-head) {
     width: 100%;
     color: var(--surface);
-    animation: annHeadIn 420ms var(--ease-out) both;
+    animation: annHeadIn 320ms var(--ease-out) both;
   }
   :global(.cek-hasil-main .ann-head.pass) { background: var(--ann-pass); }
   :global(.cek-hasil-main .ann-head.fail) { background: var(--ann-fail); }
@@ -632,7 +643,7 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     border: 1px solid var(--ann-line);
     border-top: 0;
     border-radius: 4px;
-    animation: annFadeIn 460ms var(--ease-out) 80ms both;
+    animation: annFadeIn 360ms var(--ease-out) 60ms both;
   }
   :global(.cek-hasil-main .ann-identity) {
     padding: 30px 32px 24px;
@@ -728,12 +739,12 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     display: flex;
     align-items: center;
     gap: 14px;
-    font-family: var(--font-accent, var(--font-display));
+    font-family: var(--font-display);
     font-style: normal;
     font-size: clamp(2.1rem, 6vw, 3.4rem);
     line-height: 1.05;
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     overflow-wrap: anywhere;
   }
   :global(.cek-hasil-main .ann-status-accent) {
@@ -843,11 +854,11 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   }
 
   @keyframes annHeadIn {
-    from { opacity: 0; transform: translateY(-8px); }
+    from { opacity: 0; transform: translateY(-6px); }
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes annFadeIn {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
