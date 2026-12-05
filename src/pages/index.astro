@@ -100,46 +100,11 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   <section class="about-ed" id="tentang" aria-labelledby="aboutTitle">
     <div class="about-ed-grid">
       <p class="about-field-kicker" data-i18n="home.aboutVisualKicker">Sejak awal, untuk sesama</p>
-      <h2 class="about-statement" data-reveal data-reveal-delay="80" data-i18n="home.aboutStatement">PMR Wira adalah tempat belajar pertolongan pertama, kepemimpinan, dan kerja sama.</h2>
+      <h2 class="about-statement" data-reveal data-reveal-delay="80" data-i18n="home.aboutStatement">PMR Wira hadir sejak 2021 sebagai ekstrakurikuler kepalangmerahan di SMK Negeri 1 Sukoharjo.</h2>
       <p class="about-field-desc" data-i18n="home.aboutVisualDesc">
-        Berdiri untuk menciptakan generasi yang siap bantu sesama dalam setiap kondisi.
+        Dari beberapa relawan mulai, kini telah banyak generasi yang telah melolosati dan melanjutkan misi bakti sosial di sekolah dan masyarakat.
       </p>
     </div>
-  </section>
-
-  <!-- RECRUITMENT CTA: full-bleed red field, oversized type, open left-aligned close -->
-  <section class="cta-ed" id="cta" aria-labelledby="ctaTitle">
-      Siamo Tutti Fratelli. Kita semua bersaudara.
-    </p>
-
-    <div class="skills" aria-labelledby="infoTitle">
-      <div class="skills-head" data-reveal>
-        <p class="section-kicker" data-i18n="home.infoKicker">Yang kamu dapat</p>
-        <h2 class="section-title skills-title" id="infoTitle" data-i18n="home.infoTitle">Keterampilan yang berguna seumur hidup.</h2>
-        <p class="section-lead" data-i18n="home.infoLead">Empat hal yang tumbuh bersama anggota PMR Wira.</p>
-      </div>
-      <div class="skills-row ux-skill-list">
-        <article class="skill-item ux-skill-row" data-reveal>
-          <span class="ux-skill-num" aria-hidden="true">01</span>
-          <h3 class="skill-label" data-i18n="home.info1Label">Pertolongan pertama</h3>
-          <p class="skill-value" data-i18n="home.info1Value">Belajar menangani luka, evakuasi, dan bantuan dasar dengan tenang.</p>
-        </article>
-        <article class="skill-item ux-skill-row" data-reveal>
-          <span class="ux-skill-num" aria-hidden="true">02</span>
-          <h3 class="skill-label" data-i18n="home.info2Label">Kepemimpinan</h3>
-          <p class="skill-value" data-i18n="home.info2Value">Berlatih mengambil keputusan dan memimpin tim kecil.</p>
-        </article>
-        <article class="skill-item ux-skill-row" data-reveal>
-          <span class="ux-skill-num" aria-hidden="true">03</span>
-          <h3 class="skill-label" data-i18n="home.info3Label">Kerja sama tim</h3>
-          <p class="skill-value" data-i18n="home.info3Value">Bekerja bersama dalam kegiatan sekolah dan aksi sosial.</p>
-        </article>
-        <article class="skill-item ux-skill-row" data-reveal>
-          <span class="ux-skill-num" aria-hidden="true">04</span>
-          <h3 class="skill-label" data-i18n="home.info4Label">Kepedulian sosial</h3>
-          <p class="skill-value" data-i18n="home.info4Value">Menjaga empati dan kesiapan membantu sesama.</p>
-        </article>
-      </div>
   </section>
 
   <section class="values-ed" id="nilai" aria-labelledby="valuesTitle">
@@ -308,37 +273,9 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     </div>
   </section>
 
-  <!-- QUICK ACCESS: editorial strip, not dashboard cards -->
-  <section class="quick-strip" aria-labelledby="quickStripTitle">
-    <p class="section-kicker" data-i18n="home.quickKicker">Akses cepat</p>
-    <p class="quick-strip-title" id="quickStripTitle" data-i18n="home.quickTitle">Mulai dari sini.</p>
-    <div class="quick-strip-list">
-      <a class="quick-strip-item" href={link('rekrutmen/')}>
-        <span class="quick-strip-number">01</span>
-        <span class="quick-strip-label" data-i18n="home.quick1Label">Rekrutmen</span>
-        <span class="quick-strip-copy" data-i18n="home.quick1Copy">Persyaratan, tahapan, dan alur pendaftaran anggota baru.</span>
-        <svg class="quick-strip-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-      </a>
-      <span class="quick-strip-divider">|</span>
-      <a class="quick-strip-item" href={link('informasi/')}>
-        <span class="quick-strip-number">02</span>
-        <span class="quick-strip-label" data-i18n="home.quick2Label">Informasi</span>
-        <span class="quick-strip-copy" data-i18n="home.quick2Copy">Pengumuman, pertanyaan umum, dan kontak pengurus.</span>
-        <svg class="quick-strip-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-      </a>
-      <span class="quick-strip-divider">|</span>
-      <a class="quick-strip-item" href={link('cek-hasil/')}>
-        <span class="quick-strip-number">03</span>
-        <span class="quick-strip-label" data-i18n="home.quick3Label">Cek Hasil</span>
-        <span class="quick-strip-copy" data-i18n="home.quick3Copy">Lihat status seleksi dengan nama lengkap dan kelas.</span>
-        <svg class="quick-strip-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-      </a>
-    </div>
-  </section>
-
   <!-- RECRUITMENT CTA: strong background contrast, oversized type, open composition -->
   <section class="cta-ed" id="cta" aria-labelledby="ctaTitle">
-    <img class="ux-cta-cross" src={link('assets/brand/cross.svg')} alt="" width="360" height="360" aria-hidden="true" />
+    <img class="ux-cta-cross" src={link('assets/brand/cross.svg')} alt="" width="360" height="360" aria-hidden="true" loading="lazy" />
     <div class="cta-main">
       <p class="section-kicker section-kicker--light" data-i18n="home.ctaKicker">Rekrutmen</p>
       <h2 class="cta-title" id="ctaTitle" data-i18n="home.ctaTitle">Gabung dan mulai berlatih.</h2>
@@ -394,7 +331,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     margin: 0 0 18px;
     font-size: 0.76rem;
     font-weight: 600;
-    letter-spacing: 0.13em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-muted);
     max-width: 44ch;
@@ -412,7 +349,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     display: block;
     font-family: var(--font-display);
     font-size: clamp(2.9rem, 7vw, 6.2rem);
-    line-height: 0.97;
+    line-height: 1.0;
     font-weight: 700;
     letter-spacing: -0.045em;
     color: var(--ink);
@@ -490,9 +427,9 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     padding: 12px 0 0;
     list-style: none;
     border-top: 1px solid var(--line);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-faint-aa);
   }
@@ -638,9 +575,9 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     gap: 10px;
     flex-wrap: wrap;
     margin-top: 16px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-faint-aa);
   }
@@ -661,7 +598,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     margin-bottom: 14px;
     font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--red-dark);
   }
@@ -768,7 +705,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   .ux-values-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: clamp(28px, 4vw, 56px);
+    gap: clamp(32px, 5vw, 64px);
     align-items: start;
     min-width: 0;
   }
@@ -780,6 +717,12 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     text-transform: uppercase;
     color: var(--ink-muted);
     margin-bottom: 8px;
+  }
+  .ux-values-part {
+    background: var(--field-warm);
+    border-radius: var(--radius-editorial);
+    padding: clamp(20px) 0;
+    min-width: 0;
   }
   .tri-list { list-style: none; border-top: 2px solid var(--ink); }
   .tri-row {
@@ -823,7 +766,9 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     grid-column: 9 / -1;
     min-width: 0;
     padding-left: clamp(20px, 3vw, 40px);
-    border-left: 1px solid var(--line);
+    border-left: 1px solid var(--red);
+    background: var(--bg);
+    border-radius: var(--radius-editorial);
   }
   .ux-principle-list {
     list-style: none;

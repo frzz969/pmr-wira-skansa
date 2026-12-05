@@ -34,11 +34,28 @@ function init(): void {
     if (!input || !errorEl) return;
     if (message) {
       input.setAttribute('aria-invalid', 'true');
-      errorEl.textContent = message;
+      // Build: <span class="field-error-icon"><i>!</i></span><span class="field-error-text">message</span>
+      const icon = document.createElement('span');
+      icon.className = 'field-error-icon';
+      icon.textContent = '!';
+      const text = document.createElement('span');
+      text.className = 'field-error-text';
+      text.textContent = message;
+      // Replace existing content with icon + text
+      const existing = errorEl.firstElementChild;
+      if (existing && existing.classList?.contains('field-error-icon')) {
+        // reuse existing icon, just update text
+        text = existing.nextElementSibling as HTMLSpanElement || text;
+        text.textContent = message;
+      } else {
+        errorEl.innerHTML = '';
+        errorEl.appendChild(icon);
+        errorEl.appendChild(text);
+      }
       errorEl.hidden = false;
     } else {
       input.removeAttribute('aria-invalid');
-      errorEl.textContent = '';
+      errorEl.innerHTML = '';
       errorEl.hidden = true;
     }
   }

@@ -94,11 +94,11 @@
   --font-weight-button:600;
 
   --type-display:clamp(3rem,8vw,6rem);
-  --type-display-line-height:1.04;
+  --type-display-line-height:1.1;
   --type-display-tracking:-0.04em;
 
   --type-hero:clamp(2.6rem,7.2vw,6.4rem);
-  --type-hero-line-height:1.04;
+  --type-hero-line-height:1.1;
   --type-hero-tracking:-0.045em;
 
   --type-page:clamp(2.125rem,5vw,4.25rem);
@@ -118,20 +118,20 @@
   --type-card-tracking:-0.025em;
 
   --type-body-lg:clamp(1.125rem,1.4vw,1.25rem);
-  --type-body-lg-line-height:1.7;
+  --type-body-lg-line-height:1.6;
   --type-body-lg-tracking:0;
 
   --type-body:1rem;
-  --type-body-line-height:1.7;
+  --type-body-line-height:1.6;
   --type-body-tracking:0;
 
   --type-support:clamp(1rem,1.2vw,1.0625rem);
-  --type-support-line-height:1.8;
+  --type-support-line-height:1.7;
   --type-support-tracking:0;
 
-  --type-metadata:0.75rem;
-  --type-metadata-line-height:1.5;
-  --type-metadata-tracking:0.08em;
+  --type-metadata:0.875rem;
+  --type-metadata-line-height:1.6;
+  --type-metadata-tracking:0;
 
   --type-microcopy:0.8125rem;
   --type-microcopy-line-height:1.7;

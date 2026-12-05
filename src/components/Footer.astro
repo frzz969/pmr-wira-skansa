@@ -165,7 +165,7 @@ const linkKey = (href: string) => {
   }
   .footer-nav-label {
     margin: 0 0 4px;
-    color: rgba(255, 255, 255, 0.62);
+    color: var(--blush);
     font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -183,13 +183,14 @@ const linkKey = (href: string) => {
     gap: 12px;
     min-height: 44px;
     padding: 10px 2px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid var(--line-soft);
     color: var(--bg);
     font-size: 0.9375rem;
+    font-weight: 500;
     text-decoration: none;
     transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
   }
-  .footer-links a:first-child { border-top: 1px solid rgba(255, 255, 255, 0.16); }
+  .footer-links a:first-child { border-top: 1px solid var(--line-soft); }
   .footer-links a:hover {
     color: #f0c9c4;
     border-color: rgba(255, 255, 255, 0.34);
