@@ -13,14 +13,18 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   ctaLabel="Lihat Hasil"
   mainClass="home-main"
 >
-  <section class="hero hero--single" aria-labelledby="homeTitle">
+  <section class="hero hero--editorial" aria-labelledby="homeTitle">
+    <div class="hero-focal" aria-hidden="true">
+      <span class="hero-focal-mark">+</span>
+    </div>
     <div class="hero-copy">
       <p class="eyebrow" data-reveal>
         <span class="eyebrow-line" aria-hidden="true"></span>
         <span>Pengumuman Resmi PMR Wira</span>
       </p>
       <h1 class="hero-title" id="homeTitle" data-reveal data-reveal-delay="60">
-        Pengumuman Hasil<br /><span class="hero-title-accent">Seleksi PMR Wira.</span>
+        <span class="hero-title-line"><span>Pengumuman Hasil</span></span><br />
+        <span class="hero-title-line"><span class="hero-title-accent">Seleksi PMR Wira.</span></span>
       </h1>
       <p class="hero-desc" data-reveal data-reveal-delay="120">
         Temukan hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo dengan mudah.
@@ -104,15 +108,60 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
 </BaseLayout>
 
 <style>
-  .hero--single {
+  .hero--editorial {
+    position: relative;
+    overflow: hidden;
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
-    min-height: auto;
     align-items: start;
-    padding-top: clamp(56px, 8vw, 96px);
-    padding-bottom: clamp(40px, 6vw, 72px);
+    min-height: auto;
+    background:
+      radial-gradient(circle at 85% 12%, var(--red-veil) 0, transparent 42%),
+      radial-gradient(circle at 12% 88%, var(--blush) 0, transparent 46%),
+      var(--bg);
   }
-  .hero--single .hero-copy {
+  .hero--editorial .hero-copy {
+    position: relative;
+    z-index: 2;
     max-width: 760px;
-    padding-bottom: 0;
+    padding-bottom: 28px;
+  }
+  .hero-focal {
+    position: absolute;
+    right: clamp(0px, 4vw, 56px);
+    bottom: clamp(24px, 8vw, 80px);
+    width: min(280px, 62%);
+    aspect-ratio: 1;
+    background: var(--red);
+    border-radius: 32px;
+    display: grid;
+    place-items: center;
+    color: var(--on-red-aa);
+  }
+  .hero-focal-mark {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 10vw, 112px);
+    line-height: 1;
+    font-weight: var(--font-weight-display);
+  }
+  .hero-title-line {
+    display: block;
+    overflow: hidden;
+  }
+  .hero-title-line > span {
+    display: block;
+    transform: translateY(110%);
+    animation: heroTitleLine 900ms var(--ease-out) forwards;
+  }
+  .hero-title-line:first-of-type > span {
+    animation-delay: 0ms;
+  }
+  .hero-title-line:last-of-type > span {
+    animation-delay: 140ms;
+  }
+  @keyframes heroTitleLine {
+    to {
+      transform: translateY(0);
+    }
   }
 </style>

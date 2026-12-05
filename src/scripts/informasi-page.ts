@@ -1,4 +1,5 @@
 import type { SiteConfig } from './main';
+import { syncReveal } from './main';
 
 export type FaqItem = { q: string; a: string };
 export type FaqCategory = 'semua' | 'hasil' | 'data' | 'lolos' | 'privasi';
@@ -113,8 +114,6 @@ async function init(): Promise<void> {
   if (!list || list.dataset.faqReady === 'true') return;
   list.dataset.faqReady = 'true';
 
-  const { syncReveal } = await import('./main');
-
   const urlState = readFaqStateFromUrl(window.location.search);
   const state: FaqState = {
     data: readFallbackFaq(list),
@@ -166,10 +165,10 @@ async function init(): Promise<void> {
     }
   };
 
-  const rerender = (): void => {
+  const rerender = (syncUrl: boolean): void => {
     renderList(list, state.data);
     syncReveal(list);
-    apply(false);
+    apply(syncUrl);
   };
 
   search?.addEventListener('input', () => {
@@ -219,8 +218,7 @@ async function init(): Promise<void> {
       : [];
     if (faq.length) {
       state.data = faq;
-      rerender();
-      apply(true);
+      rerender(true);
     }
 
     const note = document.getElementById('correctionNote');

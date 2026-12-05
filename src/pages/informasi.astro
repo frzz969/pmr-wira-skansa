@@ -19,80 +19,108 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     { href: link('cek-hasil/'), label: 'Cek Hasil' },
   ]}
 >
-  <section class="page-hero" aria-labelledby="infoTitle">
-    <div class="page-hero-inner">
-      <p class="eyebrow" data-reveal><span class="eyebrow-line" aria-hidden="true"></span><span>Pusat Informasi</span></p>
-      <h1 class="page-title ux-headline" id="infoTitle" data-reveal data-reveal-delay="60">Pertanyaan, kontak, <span class="hero-title-accent">koreksi data.</span></h1>
-      <p class="page-lead" data-reveal data-reveal-delay="140">Temukan jawaban umum seputar rekrutmen dan pengumuman PMR Wira. Jika ada masalah data, gunakan kontak resmi di bawah.</p>
+  <section class="page-hero info-hero" aria-labelledby="infoTitle">
+    <div class="page-hero-inner info-hero-inner">
+      <div class="info-hero-copy">
+        <p class="eyebrow" data-reveal><span class="eyebrow-line" aria-hidden="true"></span><span>Pusat Informasi</span></p>
+        <h1 class="page-title ux-headline" id="infoTitle" data-reveal data-reveal-delay="60">Pertanyaan, kontak, <span class="hero-title-accent">koreksi data.</span></h1>
+        <p class="page-lead" data-reveal data-reveal-delay="140">Temukan jawaban umum seputar rekrutmen dan pengumuman PMR Wira. Jika ada masalah data, gunakan kontak resmi di bawah.</p>
+      </div>
+      <aside class="info-hero-aside" data-reveal data-reveal-delay="200" aria-label="Catatan layanan informasi">
+        <p class="info-aside-label">Bantuan resmi</p>
+        <p class="info-aside-text">Jawaban di sini untuk pertanyaan umum. Urusan data pribadi tetap lewat pengurus PMR Wira.</p>
+      </aside>
     </div>
   </section>
 
   <section class="section page-section section-soft" aria-labelledby="faqTitle">
-    <div class="section-head" data-reveal>
-      <div>
-        <p class="section-kicker">FAQ</p>
-        <h2 class="section-title" id="faqTitle">Pertanyaan umum.</h2>
-      </div>
-      <p class="section-lead" id="faqCount" role="status" aria-live="polite">Menampilkan seluruh pertanyaan.</p>
-    </div>
+    <div class="info-faq-layout">
+      <div class="info-faq-rail" data-reveal>
+        <div class="section-head info-faq-head">
+          <div>
+            <p class="section-kicker">FAQ</p>
+            <h2 class="section-title" id="faqTitle">Pertanyaan <span class="info-title-soft">umum.</span></h2>
+          </div>
+          <p class="section-lead info-faq-lead">Pilih kategori atau cari kata kunci yang paling dekat dengan masalahmu.</p>
+        </div>
 
-    <div class="ux-faq-controls" data-reveal>
-      <div class="ux-search-wrap">
-        <label class="field-label" for="faqSearch">Cari jawaban</label>
-        <div class="ux-search-input">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="faqSearch" placeholder="Cari kata kunci, misalnya nama tidak ditemukan" aria-controls="faqList" aria-describedby="faqCount" autocomplete="off" />
+        <div class="ux-faq-controls">
+          <div class="ux-search-wrap">
+            <label class="field-label" for="faqSearch">Cari jawaban</label>
+            <div class="ux-search-input">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="faqSearch" placeholder="Contoh: nama tidak ditemukan" aria-controls="faqList" aria-describedby="faqCount" autocomplete="off" />
+            </div>
+          </div>
+          <div class="ux-chips" role="group" aria-label="Filter kategori FAQ">
+            <button type="button" class="ux-chip is-active" data-ux-category="semua" aria-pressed="true">Semua</button>
+            <button type="button" class="ux-chip" data-ux-category="hasil" aria-pressed="false">Hasil seleksi</button>
+            <button type="button" class="ux-chip" data-ux-category="data" aria-pressed="false">Data &amp; koreksi</button>
+            <button type="button" class="ux-chip" data-ux-category="lolos" aria-pressed="false">Peserta lolos</button>
+            <button type="button" class="ux-chip" data-ux-category="privasi" aria-pressed="false">Privasi</button>
+          </div>
+          <p class="section-lead info-faq-count" id="faqCount" role="status" aria-live="polite">Menampilkan seluruh pertanyaan.</p>
         </div>
       </div>
-      <div class="ux-chips" role="group" aria-label="Filter kategori FAQ">
-        <button type="button" class="ux-chip is-active" data-ux-category="semua" aria-pressed="true">Semua</button>
-        <button type="button" class="ux-chip" data-ux-category="hasil" aria-pressed="false">Hasil seleksi</button>
-        <button type="button" class="ux-chip" data-ux-category="data" aria-pressed="false">Data & koreksi</button>
-        <button type="button" class="ux-chip" data-ux-category="lolos" aria-pressed="false">Peserta lolos</button>
-        <button type="button" class="ux-chip" data-ux-category="privasi" aria-pressed="false">Privasi</button>
-      </div>
-    </div>
 
-    <div class="faq-list ux-faq-list" id="faqList" aria-label="Daftar pertanyaan umum">
-      {fallbackFaq.map((item) => (
-        <details class="faq-item" data-reveal>
-          <summary>{item.q}</summary>
-          <div class="faq-answer">{item.a}</div>
-        </details>
-      ))}
-    </div>
+      <div class="info-faq-main" data-reveal data-reveal-delay="80">
+        <div class="faq-list ux-faq-list" id="faqList" aria-label="Daftar pertanyaan umum">
+          {fallbackFaq.map((item) => (
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <div class="faq-answer">{item.a}</div>
+            </details>
+          ))}
+        </div>
 
-    <div class="notice notice-info ux-faq-empty" id="faqEmpty" hidden>
-      <strong>Tidak ada pertanyaan yang cocok.</strong>
-      <p>Coba kata kunci lain atau pilih kategori berbeda. Jika pertanyaan Anda belum tercantum, hubungi pengurus melalui kontak di bawah.</p>
-      <div class="actions">
-        <button type="button" class="btn btn-secondary" id="faqReset">Hapus filter</button>
-        <a class="btn home-link" href="#kontak">Lihat kontak</a>
+        <div class="notice notice-info ux-faq-empty" id="faqEmpty" hidden>
+          <strong>Tidak ada pertanyaan yang cocok.</strong>
+          <p>Coba kata kunci lain atau pilih kategori berbeda. Jika pertanyaan Anda belum tercantum, hubungi pengurus melalui kontak di bawah.</p>
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" id="faqReset">Hapus filter</button>
+            <a class="btn home-link" href="#kontak">Lihat kontak</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section page-section" aria-labelledby="kontakTitle">
-    <div class="content-grid">
-      <div class="content-card contact-card" id="kontak" data-reveal>
+    <div class="info-contact-layout">
+      <div class="content-card contact-card info-contact-card" id="kontak" data-reveal>
         <p class="section-kicker">Kontak</p>
         <h2 class="content-title" id="kontakTitle">Butuh bantuan?</h2>
-        <p id="correctionNote">Jika data tidak ditemukan atau ada kesalahan penulisan, hubungi pengurus PMR Wira dengan membawa bukti pendaftaran.</p>
-        <p><strong>Sekolah:</strong> <span id="contactSchool">SMK Negeri 1 Sukoharjo</span></p>
-        <p><strong>Instagram:</strong> <a id="contactInstagram" href="https://instagram.com/pmrwira.sknsa" target="_blank" rel="noopener noreferrer">@pmrwira.sknsa</a></p>
-        <p><strong>Email:</strong> <span id="contactEmail">-</span></p>
-        <p><strong>Alamat:</strong> <span id="contactAddress">SMK Negeri 1 Sukoharjo</span></p>
+        <p class="info-contact-lead" id="correctionNote">Jika data tidak ditemukan atau ada kesalahan penulisan, hubungi pengurus PMR Wira dengan membawa bukti pendaftaran.</p>
+        <dl class="info-contact-list">
+          <div class="info-contact-row">
+            <dt>Sekolah</dt>
+            <dd><span id="contactSchool">SMK Negeri 1 Sukoharjo</span></dd>
+          </div>
+          <div class="info-contact-row">
+            <dt>Instagram</dt>
+            <dd><a id="contactInstagram" href="https://instagram.com/pmrwira.sknsa" target="_blank" rel="noopener noreferrer">@pmrwira.sknsa</a></dd>
+          </div>
+          <div class="info-contact-row">
+            <dt>Email</dt>
+            <dd><span id="contactEmail">-</span></dd>
+          </div>
+          <div class="info-contact-row">
+            <dt>Alamat</dt>
+            <dd><span id="contactAddress">SMK Negeri 1 Sukoharjo</span></dd>
+          </div>
+        </dl>
         <div class="notice notice-info ux-contact-note">
           <strong>Catatan koreksi data</strong>
           <p>Sertakan nama lengkap, kelas, dan bukti pendaftaran saat menghubungi pengurus.</p>
         </div>
       </div>
-      <aside class="content-card ux-contact-aside" aria-label="Langkah koreksi data" data-reveal data-reveal-delay="100">
+      <aside class="content-card ux-contact-aside info-contact-aside" aria-label="Langkah koreksi data" data-reveal data-reveal-delay="100">
         <p class="section-kicker">Langkah koreksi</p>
-        <ol class="ux-overview-steps">
-          <li><span aria-hidden="true">01</span> Cek ejaan nama dan kelas</li>
-          <li><span aria-hidden="true">02</span> Siapkan bukti pendaftaran</li>
-          <li><span aria-hidden="true">03</span> Hubungi pengurus resmi PMR Wira</li>
+        <h3 class="content-title info-aside-title">Tiga langkah singkat.</h3>
+        <ol class="ux-overview-steps info-steps">
+          <li><span aria-hidden="true">01</span><span>Cek ejaan nama dan kelas</span></li>
+          <li><span aria-hidden="true">02</span><span>Siapkan bukti pendaftaran</span></li>
+          <li><span aria-hidden="true">03</span><span>Hubungi pengurus resmi PMR Wira</span></li>
         </ol>
         <a class="secondary-btn ux-contact-link" href={link('cek-hasil/')}>Kembali ke Cek Hasil</a>
       </aside>
@@ -105,13 +133,58 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
 </BaseLayout>
 
 <style>
-  .ux-headline {
-    margin-bottom: 18px;
+  .ux-headline { margin-bottom: 18px; }
+  .info-title-soft { color: var(--ink-muted); }
+
+  /* Hero */
+  .info-hero-inner {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: end;
   }
+  .info-hero-aside {
+    padding: 0 0 0 24px;
+    border-left: 1px solid var(--line);
+    max-width: 34ch;
+    justify-self: end;
+  }
+  .info-aside-label {
+    font-size: var(--type-metadata);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+  .info-aside-text {
+    color: var(--ink-muted);
+    line-height: 1.85;
+    font-size: 0.9375rem;
+  }
+
+  /* FAQ layout */
+  .info-faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: start;
+  }
+  .info-faq-head {
+    display: block;
+    margin-bottom: 24px;
+  }
+  .info-faq-lead { margin-top: 16px; max-width: 30ch; }
+  .info-faq-count {
+    margin-top: 4px;
+    font-size: 0.875rem;
+    max-width: none;
+  }
+
   .ux-faq-controls {
     display: grid;
     gap: 20px;
-    margin-bottom: 28px;
   }
   .ux-search-input {
     position: relative;
@@ -132,10 +205,9 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     border-radius: 12px;
     background: var(--surface);
     font-size: 0.9375rem;
+    transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
   }
-  .ux-search-input input::placeholder {
-    color: var(--ink-faint);
-  }
+  .ux-search-input input::placeholder { color: var(--ink-faint); }
   .ux-search-input input:focus {
     outline: none;
     border-color: #cf8a82;
@@ -155,54 +227,188 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     color: var(--ink-muted);
     font-size: 0.8125rem;
     font-weight: 600;
-    transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease;
+    transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t-fast) ease;
   }
   .ux-chip:hover {
     border-color: #cfc6c3;
     color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .ux-chip:focus-visible {
+    outline: none;
+    box-shadow: var(--focus);
   }
   .ux-chip.is-active {
     background: var(--red);
     border-color: var(--red);
     color: #fff;
   }
-  .ux-faq-list .faq-item[hidden] {
-    display: none;
+  .ux-chip.is-active:hover {
+    color: #fff;
+    border-color: var(--red-dark);
+    background: var(--red-dark);
   }
-  .ux-faq-empty {
-    margin-top: 16px;
+
+  /* FAQ list */
+  .info-faq-main { min-width: 0; }
+  .ux-faq-list {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--line);
   }
-  .ux-faq-empty .actions {
-    margin-top: 16px;
+  .ux-faq-list :global(.faq-item) {
+    border-bottom: 1px solid var(--line-soft);
+    background: transparent;
   }
-  .ux-contact-note {
-    margin-top: 20px;
+  .ux-faq-list :global(.faq-item[hidden]) { display: none !important; }
+  .ux-faq-list :global(.faq-item summary) {
+    list-style: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 0;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 1rem;
+    transition: color var(--t-fast) ease;
   }
-  .ux-contact-aside {
-    background: #f6f2f0;
+  .ux-faq-list :global(.faq-item summary::-webkit-details-marker) { display: none; }
+  .ux-faq-list :global(.faq-item summary::after) {
+    content: "+";
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    color: var(--red);
+    font-size: 1rem;
+    line-height: 1;
+    margin-top: 2px;
+    transition: transform var(--t-micro-2) var(--ease-out), background-color var(--t-fast) ease, border-color var(--t-fast) ease;
   }
-  .ux-overview-steps {
+  .ux-faq-list :global(.faq-item[open] summary::after) {
+    transform: rotate(45deg);
+    background: var(--red-soft);
+    border-color: #ebd2ce;
+  }
+  .ux-faq-list :global(.faq-item summary:hover) { color: var(--red-dark); }
+  .ux-faq-list :global(.faq-item summary:focus-visible) {
+    outline: 2px solid var(--red);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+  .ux-faq-list :global(.faq-answer) {
+    padding: 0 44px 24px 0;
+    color: var(--ink-muted);
+    line-height: 1.85;
+    font-size: 0.9375rem;
+    max-width: 68ch;
+  }
+
+  .ux-faq-empty { margin-top: 20px; }
+  .ux-faq-empty .actions { margin-top: 16px; }
+
+  /* Contact */
+  .info-contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  .info-contact-card { min-width: 0; }
+  .info-contact-lead {
+    color: var(--ink-muted);
+    line-height: 1.85;
+    margin-bottom: 24px;
+    max-width: 58ch;
+  }
+  .info-contact-list {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .info-contact-row {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line-soft);
+    align-items: baseline;
+  }
+  .info-contact-row dt {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink-faint-aa);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .info-contact-row dd { color: var(--ink); line-height: 1.7; min-width: 0; overflow-wrap: break-word; }
+  .info-contact-row a { color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .ux-contact-note { margin-top: 22px; }
+  .info-contact-aside { background: #f6f2f0; min-width: 0; }
+  .info-aside-title { font-size: 1.35rem; margin-bottom: 8px; }
+  .info-steps {
     list-style: none;
     border-top: 1px solid var(--line);
     padding-top: 12px;
+    margin: 0;
   }
-  .ux-overview-steps li {
-    display: flex;
+  .info-steps li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
     align-items: baseline;
     gap: 14px;
-    padding: 12px 0;
+    padding: 14px 0;
     border-bottom: 1px solid var(--line-soft);
     color: var(--ink);
+    line-height: 1.7;
   }
-  .ux-overview-steps li span {
+  .info-steps li span[aria-hidden="true"] {
     color: var(--red);
     font-size: 0.75rem;
     font-weight: 700;
   }
-  .ux-contact-link {
-    margin-top: 24px;
+  .ux-contact-link { margin-top: 24px; }
+
+  @media (max-width: 980px) {
+    .info-hero-inner,
+    .info-faq-layout,
+    .info-contact-layout {
+      grid-template-columns: 1fr;
+    }
+    .info-hero-aside {
+      justify-self: start;
+      max-width: 60ch;
+      padding-left: 18px;
+    }
+    .info-faq-lead { max-width: 60ch; }
   }
-  [data-reveal-delay="60"] { transition-delay: 60ms; }
-  [data-reveal-delay="100"] { transition-delay: 100ms; }
-  [data-reveal-delay="140"] { transition-delay: 140ms; }
+  @media (max-width: 640px) {
+    .info-hero-aside { padding-left: 14px; }
+    .info-contact-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .ux-faq-list :global(.faq-item summary),
+    .ux-faq-list .faq-item summary { padding: 18px 0; gap: 14px; }
+    .ux-faq-list :global(.faq-answer),
+    .ux-faq-list .faq-answer { padding-right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ux-chip,
+    .ux-search-input input,
+    .ux-faq-list :global(.faq-item summary),
+    .ux-faq-list .faq-item summary,
+    .ux-faq-list :global(.faq-item summary::after),
+    .ux-faq-list .faq-item summary::after {
+      transition: none !important;
+    }
+    .ux-chip:hover { transform: none !important; }
+  }
 </style>

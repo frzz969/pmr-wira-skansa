@@ -223,6 +223,57 @@ if (typeof window !== 'undefined') {
 
 let revealObserver: IntersectionObserver | null = null;
 
+function prefersReducedMotion(): boolean {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function applyRevealStagger(items: HTMLElement[]): void {
+  // Purposeful stagger: only for sibling reveal groups, capped, never decorative loop.
+  const groups = new Map<HTMLElement, HTMLElement[]>();
+  items.forEach((el) => {
+    const ds = ((el as any).dataset as Record<string, string> | undefined);
+    const style = ((el as any).style as CSSStyleDeclaration | undefined);
+    if (ds?.revealDelay) return;
+    if (style?.transitionDelay) return;
+    const parent = (el.parentElement as HTMLElement | null) || (document.body as unknown as HTMLElement);
+    const list = groups.get(parent) || [];
+    list.push(el);
+    groups.set(parent, list);
+  });
+
+  groups.forEach((group) => {
+    if (group.length < 2) return;
+    group.forEach((el, index) => {
+      const ds = ((el as any).dataset as Record<string, string> | undefined);
+      const style = ((el as any).style as CSSStyleDeclaration | undefined);
+      if (ds?.revealDelay || style?.transitionDelay) return;
+      const ms = Math.min(index * 60, 240);
+      if (style) style.transitionDelay = `${ms}ms`;
+      if (ds) ds.revealDelay = 'auto';
+    });
+  });
+}
+
+function revealNow(el: HTMLElement): void {
+  el.classList.add('is-visible');
+  // Clear auto stagger after transition window so late DOM changes stay clean.
+  const ds = ((el as any).dataset as Record<string, string> | undefined);
+  const style = ((el as any).style as CSSStyleDeclaration | undefined);
+  if (ds?.revealDelay === 'auto') {
+    const clear = () => {
+      if (style) style.transitionDelay = '';
+      if (ds) delete ds.revealDelay;
+    };
+    if (prefersReducedMotion()) {
+      clear();
+    } else {
+      const t = (globalThis as any).setTimeout as ((fn: () => void, ms: number) => unknown) | undefined;
+      if (t) t(clear, 800);
+      else clear();
+    }
+  }
+}
+
 function getRevealObserver(): IntersectionObserver | null {
   if (revealObserver) return revealObserver;
   const IO = typeof IntersectionObserver !== 'undefined' ? IntersectionObserver : null;
@@ -230,11 +281,11 @@ function getRevealObserver(): IntersectionObserver | null {
   revealObserver = new IO((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        (entry.target as HTMLElement).classList.add('is-visible');
+        revealNow(entry.target as HTMLElement);
         revealObserver?.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
   return revealObserver;
 }
 
@@ -243,21 +294,31 @@ export function syncReveal(root: ParentNode = document): void {
   if (root instanceof HTMLElement && root.matches('[data-reveal]')) items.push(root);
   const pending = items.filter((el) => !el.classList.contains('is-visible'));
   if (!pending.length) return;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const reduce = prefersReducedMotion();
   if (reduce) {
-    pending.forEach((el) => el.classList.add('is-visible'));
+    pending.forEach((el) => {
+      const ds = ((el as any).dataset as Record<string, string> | undefined);
+      const style = ((el as any).style as CSSStyleDeclaration | undefined);
+      if (style) style.transitionDelay = '';
+      if (ds?.revealDelay === 'auto') delete ds.revealDelay;
+      el.classList.add('is-visible');
+    });
     return;
   }
+
+  applyRevealStagger(pending);
+
   const io = getRevealObserver();
   if (!io) {
-    pending.forEach((el) => el.classList.add('is-visible'));
+    pending.forEach((el) => revealNow(el));
     return;
   }
   pending.forEach((el) => io.observe(el));
 }
 
 function watchRevealMutations(): void {
-  if (!('MutationObserver' in window)) return;
+  if (!('MutationObserver' in window) || !document.body) return;
   const mo = new MutationObserver((mutations) => {
     for (const m of mutations) {
       for (const node of Array.from(m.addedNodes)) {
@@ -276,16 +337,22 @@ if (typeof window !== 'undefined' && !window.__pmrMainLoaded) {
   const nav = document.getElementById('mainNav');
   const btn = document.getElementById('mobileMenuButton') as HTMLButtonElement | null;
 
+  function setMenuLabel(isOpen: boolean): void {
+    if (!btn) return;
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    btn.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
+  }
+
   function closeMenu(): void {
     if (!nav || !btn) return;
     nav.classList.remove('show');
-    btn.setAttribute('aria-expanded', 'false');
+    setMenuLabel(false);
   }
 
   function toggleMobileMenu(): void {
     if (!nav || !btn) return;
     const isOpen = nav.classList.toggle('show');
-    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    setMenuLabel(isOpen);
   }
 
   window.toggleMobileMenu = toggleMobileMenu;
@@ -306,6 +373,11 @@ if (typeof window !== 'undefined' && !window.__pmrMainLoaded) {
 
   nav?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', closeMenu);
+  });
+
+  window.addEventListener('resize', () => {
+    if (!nav || !btn) return;
+    if (window.innerWidth > 900 && nav.classList.contains('show')) closeMenu();
   });
 
   document.documentElement.classList.add('reveal-ready');

@@ -133,6 +133,8 @@ function init(): void {
       return;
     }
     showView('countdownView');
+    const live = document.getElementById('resultLive');
+    if (live) live.textContent = 'Hasil seleksi sedang disiapkan.';
 
     let countdown = count;
     const total = count;
@@ -171,79 +173,72 @@ function init(): void {
     const page = document.getElementById('resultPage') as HTMLElement;
     const lolos = hasil === 'Lolos';
     const found = hasil === 'Lolos' || hasil === 'Tidak Lolos';
+    const variant: 'accepted' | 'rejected' | 'neutral' = lolos ? 'accepted' : found ? 'rejected' : 'neutral';
+    const heroClass = lolos ? 'pass' : found ? 'fail' : 'neutral';
     const namaAman = escapeHTML(nama);
     const kelasAman = escapeHTML(kelas);
 
-    if (!found) {
-      page.innerHTML = '\
-      <div class="result-container">\
-        <div class="result-hero neutral">\
-          <div class="result-inner">\
-            <div class="result-top">\
-              <p class="result-kicker result-reveal">PMR Wira · SMK Negeri 1 Sukoharjo</p>\
-              <div class="result-status result-reveal">\
-                <span class="status-mark neutral" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg></span>\
-                <span class="status-word">Data tidak ditemukan</span>\
-              </div>\
-              <h2 class="result-reveal">Nama ini belum terdaftar.</h2>\
-              <p class="result-lead result-reveal">Periksa kembali nama lengkap dan kelas. Penulisan harus sama dengan data saat pendaftaran.</p>\
-            </div>\
-            <div class="identity result-reveal">\
-              <div class="identity-item"><span class="label">Nama yang dicari</span><span class="value">' + namaAman + '</span></div>\
-              <div class="identity-item"><span class="label">Kelas yang dicari</span><span class="value">' + kelasAman + '</span></div>\
-              <div class="identity-item"><span class="label">Sekolah</span><span class="value">SMK Negeri 1 Sukoharjo</span></div>\
-            </div>\
-          </div>\
-        </div>\
-        <div class="result-body">\
-          <div class="result-details">\
-            <div class="result-next result-reveal">\
-              <p class="result-next-label">Yang bisa dilakukan</p>\
-              <h4>Coba periksa lagi datamu.</h4>\
-              <p class="note-text">Pastikan ejaan nama lengkap, spasi, dan penulisan kelas sama seperti saat mendaftar. Jika masih belum ditemukan, hubungi pengurus PMR Wira melalui halaman Informasi.</p>\
-            </div>\
-            <div class="actions result-reveal">\
-              <button type="button" class="btn primary-action" id="checkAgainBtn">Periksa lagi</button>\
-              <a class="btn again" href="' + link('informasi/') + '">Lapor koreksi data</a>\
-              <a class="btn home-link" href="' + link('') + '">Kembali ke beranda</a>\
-            </div>\
-          </div>\
-        </div>\
-      </div>';
-      bindResultActions();
-      return;
-    }
-
-    const statusWord = lolos ? 'Lolos seleksi' : 'Belum lolos';
-    const headline = lolos ? 'Selamat, ' + namaAman + '.' : 'Terima kasih sudah mencoba, ' + namaAman + '.';
+    const statusWord = lolos ? 'Lolos seleksi' : found ? 'Belum lolos' : 'Data tidak ditemukan';
+    const headline = lolos
+      ? 'Selamat, ' + namaAman + '.'
+      : found
+        ? 'Terima kasih sudah mencoba, ' + namaAman + '.'
+        : 'Nama ini belum terdaftar.';
     const lead = lolos
       ? 'Kamu tercatat sebagai peserta yang lolos seleksi anggota PMR Wira SMK Negeri 1 Sukoharjo.'
-      : 'Kali ini kamu belum terpilih dalam seleksi anggota PMR Wira. Usaha dan keberanianmu untuk mencoba tetap berarti.';
-    const nextTitle = lolos ? 'Satu langkah lagi.' : 'Tetap melangkah.';
+      : found
+        ? 'Kali ini kamu belum terpilih dalam seleksi anggota PMR Wira. Usaha dan keberanianmu untuk mencoba tetap berarti.'
+        : 'Periksa kembali nama lengkap dan kelas. Penulisan harus sama dengan data saat pendaftaran.';
+    const nextLabel = found ? 'Langkah selanjutnya' : 'Yang bisa dilakukan';
+    const nextTitle = lolos ? 'Satu langkah lagi.' : found ? 'Tetap melangkah.' : 'Coba periksa lagi datamu.';
     const nextText = lolos
       ? 'Selamat bergabung. Pantau informasi dari pengurus PMR Wira untuk jadwal pertemuan dan kegiatan selanjutnya. Lihat juga informasi peserta lolos.'
-      : 'Terima kasih sudah mengikuti proses seleksi. Tetap semangat belajar, jaga kepedulian, dan terus ikut kegiatan positif di sekolah.';
-    const quote = lolos ? 'Sampai jumpa di kegiatan PMR Wira.' : 'Hasil hari ini bukan akhir dari proses belajarmu.';
+      : found
+        ? 'Terima kasih sudah mengikuti proses seleksi. Tetap semangat belajar, jaga kepedulian, dan terus ikut kegiatan positif di sekolah.'
+        : 'Pastikan ejaan nama lengkap, spasi, dan penulisan kelas sama seperti saat mendaftar. Jika masih belum ditemukan, hubungi pengurus PMR Wira melalui halaman Informasi.';
+    const quote = lolos
+      ? 'Sampai jumpa di kegiatan PMR Wira.'
+      : found
+        ? 'Hasil hari ini bukan akhir dari proses belajarmu.'
+        : 'Cek kembali datamu dengan tenang, lalu coba lagi.';
+    const quoteClass = lolos ? 'quote-pass' : found ? 'quote-fail' : 'quote-neutral';
     const mark = lolos
       ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
-      : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg>';
+      : found
+        ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>';
+    const nameLabel = found ? 'Nama' : 'Nama yang dicari';
+    const classLabel = found ? 'Kelas' : 'Kelas yang dicari';
+    const actions = lolos
+      ? '<button type="button" class="btn wa" id="waButton">Gabung grup WhatsApp</button>\
+            <a class="btn primary-action" href="' + link('diterima/') + '">Info peserta lolos</a>\
+            <button type="button" class="btn again" id="checkAgainBtn">Cek nama lain</button>\
+            <a class="btn home-link" href="' + link('') + '">Ke beranda</a>'
+      : found
+        ? '<button type="button" class="btn primary-action" id="checkAgainBtn">Cek nama lain</button>\
+            <a class="btn home-link" href="' + link('') + '">Ke beranda</a>'
+        : '<button type="button" class="btn primary-action" id="checkAgainBtn">Periksa lagi</button>\
+            <a class="btn again" href="' + link('informasi/') + '">Lapor koreksi data</a>\
+            <a class="btn home-link" href="' + link('') + '">Kembali ke beranda</a>';
 
     page.innerHTML = '\
-    <div class="result-container">\
-      <div class="result-hero ' + (lolos ? 'pass' : 'fail') + '">\
+    <div class="result-container" data-result="' + variant + '">\
+      <div class="result-hero ' + heroClass + '" data-result="' + variant + '">\
+        <span class="result-sheen" aria-hidden="true"></span>\
+        <span class="result-tone" aria-hidden="true"></span>\
         <div class="result-inner">\
           <div class="result-top">\
             <p class="result-kicker result-reveal">PMR Wira · SMK Negeri 1 Sukoharjo</p>\
-            <div class="result-status result-reveal">\
-              <span class="status-mark ' + (lolos ? 'pass' : 'fail') + '" aria-hidden="true">' + mark + '</span>\
+            <div class="result-status result-reveal" role="status" aria-label="Status seleksi: ' + escapeHTML(statusWord) + '">\
+              <span class="status-mark ' + heroClass + '" aria-hidden="true">' + mark + '</span>\
               <span class="status-word">' + statusWord + '</span>\
             </div>\
             <h2 class="result-reveal">' + headline + '</h2>\
             <p class="result-lead result-reveal">' + lead + '</p>\
           </div>\
           <div class="identity result-reveal" aria-label="Identitas peserta">\
-            <div class="identity-item"><span class="label">Nama</span><span class="value">' + namaAman + '</span></div>\
-            <div class="identity-item"><span class="label">Kelas</span><span class="value">' + kelasAman + '</span></div>\
+            <div class="identity-item"><span class="label">' + nameLabel + '</span><span class="value">' + namaAman + '</span></div>\
+            <div class="identity-item"><span class="label">' + classLabel + '</span><span class="value">' + kelasAman + '</span></div>\
             <div class="identity-item"><span class="label">Sekolah</span><span class="value">SMK Negeri 1 Sukoharjo</span></div>\
           </div>\
         </div>\
@@ -251,21 +246,20 @@ function init(): void {
       <div class="result-body">\
         <div class="result-details">\
           <div class="result-next result-reveal">\
-            <p class="result-next-label">Langkah selanjutnya</p>\
+            <p class="result-next-label">' + nextLabel + '</p>\
             <h4>' + nextTitle + '</h4>\
             <p class="note-text">' + nextText + '</p>\
           </div>\
-          <p class="result-quote ' + (lolos ? 'quote-pass' : 'quote-fail') + ' result-reveal">' + quote + '</p>\
+          <p class="result-quote ' + quoteClass + ' result-reveal">' + quote + '</p>\
           <div class="actions result-reveal">\
-            ' + (lolos ? '<button type="button" class="btn wa" id="waButton">Gabung grup WhatsApp</button>' : '') + '\
-            ' + (lolos ? '<a class="btn primary-action" href="' + link('diterima/') + '">Info peserta lolos</a>' : '') + '\
-            <button type="button" class="btn ' + (lolos ? 'again' : 'primary-action') + '" id="checkAgainBtn">Cek nama lain</button>\
-            <a class="btn home-link" href="' + link('') + '">Ke beranda</a>\
+            ' + actions + '\
           </div>\
         </div>\
       </div>\
     </div>';
 
+    const live = document.getElementById('resultLive');
+    if (live) live.textContent = 'Hasil seleksi: ' + statusWord + '. ' + (found ? ('Nama ' + nama + ', kelas ' + kelas + '.') : 'Data tidak ditemukan.');
     bindResultActions();
   }
 

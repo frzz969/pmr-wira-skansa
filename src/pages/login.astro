@@ -19,13 +19,27 @@ const link = (p: string) => `${base}${p}`;
   ]}
 >
   <div class="login-shell" id="loginShell">
+    <div class="login-ambient" aria-hidden="true">
+      <span class="login-glow login-glow--a"></span>
+      <span class="login-glow login-glow--b"></span>
+      <span class="login-grid"></span>
+    </div>
+
     <div class="login-layout">
       <section class="login-panel" aria-labelledby="loginTitle">
         <nav class="login-breadcrumb" aria-label="Breadcrumb">
           <a href={link('')}>Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Akses Admin</span>
         </nav>
 
-        <p class="section-kicker">Konsol Lokal</p>
+        <div class="login-kicker-row">
+          <span class="login-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" focusable="false">
+              <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6V4Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <p class="section-kicker login-kicker">Konsol Lokal</p>
+        </div>
+
         <h1 class="login-title" id="loginTitle">Buka panel admin.</h1>
         <p class="login-lead">
           Halaman ini membuka konsol pengelolaan konten yang berjalan di browser ini saja.
@@ -60,7 +74,15 @@ const link = (p: string) => `${base}${p}`;
       </section>
 
       <aside class="login-aside" aria-label="Keterbatasan akses">
-        <p class="section-kicker">Batasan</p>
+        <div class="login-aside-top">
+          <span class="login-aside-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" focusable="false">
+              <path d="M12 3 4.5 6.2V11c0 4.7 3.2 7.8 7.5 9.8 4.3-2 7.5-5.1 7.5-9.8V6.2L12 3Z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M9.2 12.1 11 14l3.9-4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <p class="section-kicker login-kicker">Batasan</p>
+        </div>
         <h2 class="login-aside-title">Ini penghalang UI, bukan keamanan server.</h2>
         <ul class="login-notes">
           <li>Situs statis di GitHub Pages tidak punya server auth.</li>
@@ -80,48 +102,135 @@ const link = (p: string) => `${base}${p}`;
 
 <style>
   .login-shell {
+    position: relative;
     width: min(var(--container), calc(100% - 2 * var(--gutter)));
     margin-inline: auto;
     padding-block: clamp(40px, 7vw, 96px) clamp(64px, 9vw, 120px);
+    isolation: isolate;
+  }
+  .login-ambient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: clip;
+  }
+  .login-glow {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(2px);
+  }
+  .login-glow--a {
+    width: min(420px, 48vw);
+    aspect-ratio: 1;
+    top: -40px;
+    left: -60px;
+    background: radial-gradient(circle at 35% 35%, rgba(186, 54, 42, 0.16), rgba(186, 54, 42, 0.02) 62%, transparent 72%);
+  }
+  .login-glow--b {
+    width: min(320px, 36vw);
+    aspect-ratio: 1;
+    right: 6%;
+    top: 18%;
+    background: radial-gradient(circle at 40% 40%, rgba(186, 54, 42, 0.1), rgba(186, 54, 42, 0.015) 60%, transparent 74%);
+  }
+  .login-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(156, 34, 26, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(156, 34, 26, 0.025) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 70% 70% at 20% 25%, #000 20%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 20% 25%, #000 20%, transparent 100%);
   }
   .login-layout {
+    position: relative;
+    z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
-    gap: clamp(28px, 5vw, 72px);
-    align-items: start;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.72fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: stretch;
+  }
+  .login-panel,
+  .login-aside {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 2px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,251,250,0.96));
+    box-shadow: 0 1px 2px rgba(45, 20, 18, 0.03), 0 14px 34px rgba(70, 28, 24, 0.05);
   }
   .login-panel {
-    min-width: 0;
+    padding: clamp(24px, 4vw, 44px);
+    position: relative;
+    overflow: clip;
+    animation: login-rise 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .login-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--red), rgba(186, 54, 42, 0.15) 65%, transparent);
+    border-radius: 2px;
   }
   .login-breadcrumb {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-bottom: clamp(24px, 4vw, 44px);
+    margin-bottom: clamp(22px, 3.5vw, 38px);
     color: var(--ink-faint-aa);
     font-family: var(--font-mono);
     font-size: var(--type-eyebrow);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
+  .login-breadcrumb a {
+    transition: color 180ms ease;
+  }
   .login-breadcrumb a:hover {
     color: var(--red);
   }
+  .login-kicker-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .login-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    color: var(--red);
+    background: linear-gradient(180deg, #fff6f5, #fbefee);
+    border: 1px solid #f0ddda;
+    box-shadow: 0 4px 10px rgba(156, 34, 26, 0.06);
+    flex: 0 0 auto;
+  }
+  .login-kicker {
+    margin-bottom: 0;
+  }
   .login-title {
     font-family: var(--font-display);
-    font-size: clamp(2.1rem, 5vw, 3.6rem);
+    font-size: clamp(2rem, 4.8vw, 3.5rem);
     line-height: 1.06;
     letter-spacing: -0.03em;
-    max-width: 18ch;
-    margin-bottom: 18px;
+    max-width: 14ch;
+    margin-bottom: 16px;
+    color: var(--ink);
   }
   .login-lead {
-    max-width: 52ch;
+    max-width: 50ch;
     color: var(--ink-muted);
     font-size: var(--type-body-lg);
-    line-height: 1.7;
-    margin-bottom: 28px;
+    line-height: 1.75;
+    margin-bottom: 30px;
   }
   .login-form {
     display: grid;
@@ -136,43 +245,64 @@ const link = (p: string) => `${base}${p}`;
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--ink);
+    letter-spacing: 0.01em;
   }
   .login-field input {
-    min-height: 48px;
+    min-height: 50px;
     width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
+    border: 1px solid #d8cfcc;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #fff, #fcfafa);
     padding: 12px 14px;
     font-size: 1rem;
+    color: var(--ink);
+    box-shadow: inset 0 1px 2px rgba(40, 20, 18, 0.03);
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+  .login-field input::placeholder {
+    color: #9a9290;
+  }
+  .login-field input:hover {
+    border-color: #cbbab7;
   }
   .login-field input:focus-visible {
     outline: 2px solid var(--red);
     outline-offset: 2px;
     border-color: var(--red);
-    box-shadow: var(--focus);
+    box-shadow: var(--focus), inset 0 1px 2px rgba(40, 20, 18, 0.02);
   }
   .login-field input[aria-invalid='true'] {
     border-color: var(--fail);
+    background: #fffaf9;
   }
   .login-error {
     color: var(--fail);
     font-size: 0.875rem;
     font-weight: 600;
+    line-height: 1.5;
   }
   .login-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+    padding-top: 4px;
   }
   .login-actions .btn {
     min-height: 48px;
     flex: 1 1 180px;
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+  .login-actions .btn:hover {
+    transform: translateY(-1px);
+  }
+  .login-actions .btn:active {
+    transform: translateY(0);
   }
   .login-status {
     min-height: 1.4em;
     font-size: 0.8125rem;
     color: var(--ink-muted);
+    line-height: 1.6;
   }
   .login-status.is-ok {
     color: var(--pass);
@@ -182,29 +312,55 @@ const link = (p: string) => `${base}${p}`;
   }
   .login-hint {
     max-width: 52ch;
-    margin-top: 24px;
+    margin-top: 26px;
     padding-top: 20px;
     border-top: 1px solid var(--line-soft);
     color: var(--ink-muted);
     font-size: 0.8125rem;
-    line-height: 1.75;
+    line-height: 1.8;
   }
   .login-hint code {
     font-family: var(--font-mono);
     color: var(--ink);
+    background: #f7f2f1;
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid #efe7e5;
   }
   .login-aside {
-    min-width: 0;
     padding: clamp(22px, 3vw, 32px);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
+    align-self: start;
+    background:
+      linear-gradient(180deg, rgba(255,250,249,0.98), rgba(252,246,245,0.98));
+    border-color: #eadedd;
+    animation: login-rise 560ms cubic-bezier(0.2, 0.8, 0.2, 1) 90ms both;
+  }
+  .login-aside-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .login-aside-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    color: var(--red);
+    background: #fff;
+    border: 1px solid #ecdedd;
+    box-shadow: 0 6px 14px rgba(90, 30, 26, 0.05);
+    flex: 0 0 auto;
   }
   .login-aside-title {
     font-family: var(--font-display);
     font-size: clamp(1.35rem, 2.4vw, 1.85rem);
     line-height: 1.2;
     margin-bottom: 18px;
+    color: var(--ink);
+    max-width: 18ch;
   }
   .login-notes {
     display: grid;
@@ -212,7 +368,9 @@ const link = (p: string) => `${base}${p}`;
     list-style: none;
     color: var(--ink-muted);
     font-size: 0.875rem;
-    line-height: 1.7;
+    line-height: 1.75;
+    margin: 0;
+    padding: 0;
   }
   .login-notes li {
     padding-left: 18px;
@@ -222,34 +380,86 @@ const link = (p: string) => `${base}${p}`;
     content: '';
     position: absolute;
     left: 0;
-    top: 0.7em;
-    width: 8px;
-    height: 1px;
-    background: var(--red);
+    top: 0.72em;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #c98a84;
+    box-shadow: 0 0 0 3px rgba(186, 54, 42, 0.06);
+    transform: translateY(-50%);
   }
   .login-aside-link {
-    display: inline-block;
-    margin-top: 24px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line-soft);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 20px;
     color: var(--red);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #e4beb9;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 180ms ease, color 180ms ease;
   }
   .login-aside-link:hover {
-    color: var(--red-dark);
+    text-decoration-color: currentColor;
   }
-  @media (max-width: 820px) {
+  .login-aside-link:focus-visible,
+  .login-breadcrumb a:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @keyframes login-rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 900px) {
     .login-layout {
       grid-template-columns: 1fr;
+      gap: 20px;
     }
     .login-aside {
-      order: -1;
+      order: 2;
     }
   }
-  @media (max-width: 420px) {
+  @media (max-width: 640px) {
+    .login-shell {
+      padding-block: 28px 56px;
+    }
+    .login-panel,
+    .login-aside {
+      padding: 22px 18px;
+      border-radius: 16px;
+    }
+    .login-title {
+      max-width: none;
+    }
+    .login-lead {
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
     .login-actions .btn {
       flex-basis: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .login-panel,
+    .login-aside,
+    .login-actions .btn,
+    .login-field input,
+    .login-breadcrumb a,
+    .login-aside-link {
+      animation: none !important;
+      transition: none !important;
     }
   }
 </style>

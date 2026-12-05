@@ -19,7 +19,18 @@ const link = (p: string) => `${base}${p}`;
   ]}
 >
   <div class="adm-shell">
+    <div class="adm-ambient" aria-hidden="true">
+      <span class="adm-glow adm-glow--a"></span>
+      <span class="adm-glow adm-glow--b"></span>
+      <span class="adm-grid-bg"></span>
+    </div>
+
     <div class="adm-gate" id="adminGate" hidden>
+      <div class="adm-gate-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" focusable="false">
+          <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6V4Z" fill="currentColor"/>
+        </svg>
+      </div>
       <p class="section-kicker">Akses Admin</p>
       <h2 class="adm-gate-title">Sesi lokal belum aktif.</h2>
       <p class="adm-gate-lead">
@@ -32,7 +43,14 @@ const link = (p: string) => `${base}${p}`;
 
     <div id="adminApp" class="adm-layout" hidden>
       <aside class="adm-sidebar" aria-label="Navigasi admin">
-        <p class="adm-sidebar-title">Panel</p>
+        <div class="adm-sidebar-head">
+          <span class="adm-sidebar-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" focusable="false">
+              <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6V4Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <p class="adm-sidebar-title">Panel</p>
+        </div>
         <nav class="adm-sidebar-nav" aria-label="Bagian pengaturan">
           <p class="adm-nav-group">Konten</p>
           <a href="#admAnnouncement" class="is-active" aria-current="true"><span aria-hidden="true">01</span> Pengumuman</a>
@@ -61,9 +79,13 @@ const link = (p: string) => `${base}${p}`;
             </div>
           </div>
           <div class="adm-toolbar">
-            <div>
+            <div class="adm-title-wrap">
               <p class="section-kicker">Konsol</p>
               <h1 class="adm-title">Kelola konten portal.</h1>
+            </div>
+            <div class="adm-header-meta" aria-label="Mode kerja">
+              <span class="adm-meta-pill">Lokal</span>
+              <span class="adm-meta-note">Tersimpan di browser ini</span>
             </div>
           </div>
           <p class="page-lead adm-lead">Admin ini berjalan di browser (localStorage) untuk GitHub Pages statis. Bukan sistem keamanan server. Untuk mempublikasikan perubahan ke pengunjung, export JSON lalu commit file <code>public/data/site-config.json</code>.</p>
@@ -94,6 +116,7 @@ const link = (p: string) => `${base}${p}`;
 
         <div class="adm-grid">
           <section class="admin-card" id="admAnnouncement" aria-labelledby="admAnnouncementHeading">
+            <div class="adm-card-kicker"><span aria-hidden="true">01</span><span>Pengumuman</span></div>
             <h2 id="admAnnouncementHeading">Pengumuman</h2>
             <p class="muted">Atur status publikasi, jadwal publish, countdown, dan link grup.</p>
             <div class="form-row">
@@ -133,6 +156,7 @@ const link = (p: string) => `${base}${p}`;
           </section>
 
           <section class="admin-card" id="admSchedule" aria-labelledby="admScheduleHeading">
+            <div class="adm-card-kicker"><span aria-hidden="true">02</span><span>Jadwal & Kontak</span></div>
             <h2 id="admScheduleHeading">Jadwal & Kontak</h2>
             <p class="muted">Info untuk peserta lolos dan kontak koreksi data.</p>
             <div class="form-row"><label for="orientDate">Tanggal orientasi</label><input type="text" id="orientDate" /></div>
@@ -149,6 +173,7 @@ const link = (p: string) => `${base}${p}`;
           </section>
 
           <section class="admin-card full" id="admParticipants" aria-labelledby="admParticipantsHeading">
+            <div class="adm-card-kicker"><span aria-hidden="true">03</span><span>Data Peserta</span></div>
             <div class="adm-card-head">
               <div>
                 <h2 id="admParticipantsHeading">Data Peserta</h2>
@@ -217,6 +242,7 @@ const link = (p: string) => `${base}${p}`;
           </section>
 
           <section class="admin-card full" id="admConfig" aria-labelledby="admConfigHeading">
+            <div class="adm-card-kicker"><span aria-hidden="true">04</span><span>Export / Import</span></div>
             <h2 id="admConfigHeading">Export / Import Config</h2>
             <p class="muted">Export untuk backup atau publish. Import untuk memuat config JSON. Reset lokal menghapus override localStorage pada browser ini.</p>
             <div class="admin-actions">
@@ -233,6 +259,7 @@ const link = (p: string) => `${base}${p}`;
           </section>
 
           <section class="admin-card full" id="admAudit" aria-labelledby="admAuditHeading">
+            <div class="adm-card-kicker"><span aria-hidden="true">05</span><span>Audit Lokal</span></div>
             <div class="adm-card-head">
               <div>
                 <h2 id="admAuditHeading">Audit Log Lokal</h2>
@@ -272,23 +299,82 @@ const link = (p: string) => `${base}${p}`;
 
 <style>
   .adm-shell {
+    position: relative;
     width: min(var(--container), calc(100% - 2 * var(--gutter)));
     margin-inline: auto;
-    padding-block: 24px 72px;
+    padding-block: 28px 76px;
+    isolation: isolate;
   }
+  .adm-ambient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: clip;
+  }
+  .adm-glow {
+    position: absolute;
+    border-radius: 999px;
+  }
+  .adm-glow--a {
+    width: min(420px, 44vw);
+    aspect-ratio: 1;
+    top: 10px;
+    left: -80px;
+    background: radial-gradient(circle at 35% 35%, rgba(186, 54, 42, 0.12), rgba(186, 54, 42, 0.015) 62%, transparent 74%);
+  }
+  .adm-glow--b {
+    width: min(340px, 34vw);
+    aspect-ratio: 1;
+    right: 2%;
+    top: 120px;
+    background: radial-gradient(circle at 40% 40%, rgba(186, 54, 42, 0.08), rgba(186, 54, 42, 0.01) 62%, transparent 74%);
+  }
+  .adm-grid-pattern, .adm-grid {
+    /* adm-grid is real layout below; pattern handled by .adm-grid-bg */
+  }
+  .adm-ambient .adm-grid-bg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background-image:
+      linear-gradient(rgba(156, 34, 26, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(156, 34, 26, 0.018) 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: radial-gradient(ellipse 65% 45% at 15% 10%, #000 10%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 65% 45% at 15% 10%, #000 10%, transparent 100%);
+  }
+
   .adm-gate {
+    position: relative;
+    z-index: 1;
     max-width: 560px;
     margin: clamp(24px, 6vw, 72px) auto;
     padding: clamp(24px, 4vw, 40px);
     border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
+    border-radius: calc(var(--radius) + 2px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,250,249,0.97));
+    box-shadow: 0 1px 2px rgba(45, 20, 18, 0.03), 0 16px 36px rgba(70, 28, 24, 0.06);
+  }
+  .adm-gate-mark {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    color: var(--red);
+    background: #fff5f4;
+    border: 1px solid #f0ddda;
+    box-shadow: 0 6px 14px rgba(156, 34, 26, 0.06);
   }
   .adm-gate-title {
     font-family: var(--font-display);
     font-size: clamp(1.7rem, 3vw, 2.4rem);
     line-height: 1.12;
     margin-bottom: 12px;
+    letter-spacing: -0.02em;
   }
   .adm-gate-lead {
     color: var(--ink-muted);
@@ -300,9 +386,12 @@ const link = (p: string) => `${base}${p}`;
     flex-wrap: wrap;
     gap: 10px;
   }
+
   .adm-layout {
+    position: relative;
+    z-index: 1;
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 228px minmax(0, 1fr);
     gap: clamp(20px, 3vw, 32px);
     align-items: start;
   }
@@ -310,10 +399,29 @@ const link = (p: string) => `${base}${p}`;
     position: sticky;
     top: 118px;
     min-width: 0;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
+    border: 1px solid #e7dddb;
+    border-radius: calc(var(--radius) + 2px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(252,248,247,0.96));
     padding: 18px;
+    box-shadow: 0 1px 2px rgba(45, 20, 18, 0.03), 0 10px 24px rgba(70, 28, 24, 0.04);
+  }
+  .adm-sidebar-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .adm-sidebar-mark {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    color: var(--red);
+    background: #fff5f4;
+    border: 1px solid #f0ddda;
+    flex: 0 0 auto;
   }
   .adm-sidebar-title {
     font-family: var(--font-mono);
@@ -322,7 +430,7 @@ const link = (p: string) => `${base}${p}`;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-faint-aa);
-    margin-bottom: 12px;
+    margin: 0;
   }
   .adm-sidebar-nav {
     display: grid;
@@ -335,6 +443,7 @@ const link = (p: string) => `${base}${p}`;
     text-transform: uppercase;
     color: var(--ink-faint-aa);
     margin-top: 12px;
+    padding-inline: 4px;
   }
   .adm-sidebar-nav a {
     display: flex;
@@ -342,9 +451,10 @@ const link = (p: string) => `${base}${p}`;
     gap: 10px;
     min-height: 44px;
     padding: 8px 10px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 0.875rem;
     color: var(--ink-muted);
+    transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
   }
   .adm-sidebar-nav a span {
     color: var(--ink-faint-aa);
@@ -353,17 +463,24 @@ const link = (p: string) => `${base}${p}`;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-  .adm-sidebar-nav a:hover,
-  .adm-sidebar-nav a.is-active {
-    background: var(--red-soft);
-    color: var(--red);
+  .adm-sidebar-nav a:hover {
+    background: #fbf3f2;
+    color: var(--ink);
   }
   .adm-sidebar-nav a.is-active {
+    background: linear-gradient(180deg, #fff6f5, #fbefee);
+    color: var(--red);
     font-weight: 700;
-    box-shadow: inset 2px 0 0 var(--red);
+    box-shadow: inset 2px 0 0 var(--red), inset 0 0 0 1px #f1dfdd;
   }
   .adm-sidebar-nav a.is-active span {
     color: var(--red);
+  }
+  .adm-sidebar-nav a:focus-visible,
+  .adm-breadcrumb a:focus-visible,
+  .adm-file-label:focus-within {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
   }
   .adm-sidebar-note {
     margin-top: 16px;
@@ -371,8 +488,9 @@ const link = (p: string) => `${base}${p}`;
     border-top: 1px solid var(--line-soft);
     color: var(--ink-faint-aa);
     font-size: 0.75rem;
-    line-height: 1.7;
+    line-height: 1.75;
   }
+
   .adm-main {
     min-width: 0;
   }
@@ -391,25 +509,20 @@ const link = (p: string) => `${base}${p}`;
     color: var(--ink-faint-aa);
     margin-bottom: 18px;
   }
-  .adm-breadcrumb a:hover {
-    color: var(--red);
-  }
+  .adm-breadcrumb a:hover { color: var(--red); }
   .adm-userbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 12px;
-    padding: 12px 16px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
+    padding: 14px 16px;
+    border: 1px solid #e7dddb;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(252,248,247,0.96));
+    box-shadow: 0 1px 2px rgba(45, 20, 18, 0.03), 0 8px 20px rgba(70, 28, 24, 0.04);
   }
-  .adm-user {
-    display: grid;
-    gap: 2px;
-    min-width: 0;
-  }
+  .adm-user { display: grid; gap: 2px; min-width: 0; }
   .adm-user-label {
     font-family: var(--font-mono);
     font-size: 0.625rem;
@@ -417,18 +530,9 @@ const link = (p: string) => `${base}${p}`;
     text-transform: uppercase;
     color: var(--ink-faint-aa);
   }
-  .adm-user strong {
-    font-size: 0.875rem;
-    overflow-wrap: anywhere;
-  }
-  .adm-toolbar-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .adm-toolbar-actions .btn {
-    min-height: 44px;
-  }
+  .adm-user strong { font-size: 0.9rem; overflow-wrap: anywhere; color: var(--ink); }
+  .adm-toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .adm-toolbar-actions .btn { min-height: 44px; }
   .adm-toolbar {
     display: flex;
     align-items: flex-end;
@@ -437,19 +541,43 @@ const link = (p: string) => `${base}${p}`;
     flex-wrap: wrap;
     margin-top: 24px;
   }
+  .adm-title-wrap { min-width: 0; }
   .adm-title {
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
-    line-height: 1.12;
-    letter-spacing: -0.025em;
+    font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
   }
-  .adm-lead {
-    margin-top: 14px;
-    font-size: 0.875rem;
+  .adm-header-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    flex-wrap: wrap;
   }
-  .adm-notice {
-    margin-bottom: 20px;
+  .adm-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fff5f4;
+    border: 1px solid #efdedd;
+    color: var(--red);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
+  .adm-meta-note {
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+  }
+  .adm-lead { margin-top: 14px; font-size: 0.9rem; max-width: 72ch; }
+  .adm-notice { margin-bottom: 20px; box-shadow: 0 1px 2px rgba(45,20,18,0.02); }
+
   .adm-summary {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -457,13 +585,26 @@ const link = (p: string) => `${base}${p}`;
     margin-bottom: 20px;
   }
   .adm-summary-item {
+    position: relative;
     display: grid;
-    gap: 4px;
-    padding: 16px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
+    gap: 5px;
+    padding: 18px 16px 16px;
+    border: 1px solid #e7dddb;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.97), rgba(252,248,247,0.96));
     min-width: 0;
+    box-shadow: 0 1px 2px rgba(45, 20, 18, 0.03), 0 8px 18px rgba(70, 28, 24, 0.035);
+    overflow: clip;
+  }
+  .adm-summary-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 14px;
+    right: 14px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(186,54,42,0.75), rgba(186,54,42,0.08));
+    border-radius: 2px;
   }
   .adm-summary-label {
     font-family: var(--font-mono);
@@ -479,11 +620,13 @@ const link = (p: string) => `${base}${p}`;
     line-height: 1.1;
     letter-spacing: -0.02em;
     overflow-wrap: anywhere;
+    color: var(--ink);
   }
   .adm-summary-detail {
     font-size: 0.75rem;
     color: var(--ink-muted);
     overflow-wrap: anywhere;
+    line-height: 1.6;
   }
   .adm-grid {
     display: grid;
@@ -491,6 +634,38 @@ const link = (p: string) => `${base}${p}`;
   }
   .adm-grid .admin-card {
     scroll-margin-top: 120px;
+    position: relative;
+    border-color: #e7dddb;
+    border-radius: calc(var(--radius) + 2px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(252,249,248,0.98));
+    box-shadow: 0 1px 2px rgba(45, 20, 18, 0.03), 0 10px 24px rgba(70, 28, 24, 0.04);
+    overflow: clip;
+  }
+  .adm-grid .admin-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(186,54,42,0.65), rgba(186,54,42,0.06) 70%, transparent);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .adm-card-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint-aa);
+  }
+  .adm-card-kicker span:first-child {
+    color: var(--red);
+    font-weight: 700;
   }
   .adm-card-head {
     display: flex;
@@ -507,14 +682,13 @@ const link = (p: string) => `${base}${p}`;
   }
   .adm-table-wrap {
     width: 100%;
+    max-width: 100%;
     overflow-x: auto;
+    border-radius: 12px;
   }
-  .adm-table-wrap table {
-    min-width: 520px;
-  }
-  .adm-table-wrap tr[hidden] {
-    display: none;
-  }
+  .adm-table-wrap table { min-width: 520px; }
+  .adm-table-wrap tr[hidden] { display: none; }
+
   .adm-file-label {
     min-height: 44px;
     display: inline-flex;
@@ -524,20 +698,19 @@ const link = (p: string) => `${base}${p}`;
   .adm-confirm {
     width: min(440px, calc(100% - 32px));
     max-width: calc(100% - 32px);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border: 1px solid #e7dddb;
+    border-radius: calc(var(--radius) + 2px);
     padding: 26px;
     color: var(--ink);
-    background: var(--surface);
-    box-shadow: var(--shadow-hover);
+    background: linear-gradient(180deg, #fff, #fcf9f8);
+    box-shadow: 0 18px 48px rgba(35, 18, 16, 0.18);
   }
-  .adm-confirm::backdrop {
-    background: rgba(31, 29, 27, 0.45);
-  }
+  .adm-confirm::backdrop { background: rgba(31, 29, 27, 0.45); }
   .adm-confirm h2 {
     font-family: var(--font-display);
     font-size: 1.45rem;
     margin-bottom: 10px;
+    line-height: 1.2;
   }
   .adm-confirm p:not(.section-kicker) {
     color: var(--ink-muted);
@@ -551,19 +724,18 @@ const link = (p: string) => `${base}${p}`;
     z-index: 80;
     max-width: min(360px, calc(100% - 40px));
     padding: 12px 16px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid #e3d9d7;
+    background: rgba(255,255,255,0.96);
     color: var(--ink);
-    box-shadow: var(--shadow-hover);
+    box-shadow: 0 10px 28px rgba(35, 18, 16, 0.12);
     font-size: 0.875rem;
+    line-height: 1.6;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
   }
-  .adm-toast.is-ok {
-    border-color: var(--pass);
-  }
-  .adm-toast.is-error {
-    border-color: var(--fail);
-  }
+  .adm-toast.is-ok { border-color: #bfd7c6; background: #f8fcf9; }
+  .adm-toast.is-error { border-color: #ebcfcc; background: #fff9f8; }
   .adm-visually-hidden {
     position: absolute;
     width: 1px;
@@ -575,9 +747,7 @@ const link = (p: string) => `${base}${p}`;
     white-space: nowrap;
     border: 0;
   }
-  [hidden] {
-    display: none !important;
-  }
+  [hidden] { display: none !important; }
   .adm-subheading {
     font-family: var(--font-display);
     font-size: 1rem;
@@ -604,36 +774,56 @@ const link = (p: string) => `${base}${p}`;
   .adm-csv-errors:empty { display: none; }
   .admin-card { min-width: 0; }
   .adm-main, .adm-layout { min-width: 0; }
-  .adm-table-wrap { max-width: 100%; }
   .admin-card code { overflow-wrap: anywhere; }
+
+  /* subtle entrance */
+  .adm-userbar { animation: adm-rise 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .adm-summary-item { animation: adm-rise 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .adm-summary-item:nth-child(2) { animation-delay: 60ms; }
+  .adm-summary-item:nth-child(3) { animation-delay: 120ms; }
+  .adm-grid .admin-card { animation: adm-rise 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .adm-grid .admin-card:nth-child(2) { animation-delay: 50ms; }
+  .adm-grid .admin-card:nth-child(3) { animation-delay: 90ms; }
+  .adm-grid .admin-card:nth-child(4) { animation-delay: 130ms; }
+  .adm-grid .admin-card:nth-child(5) { animation-delay: 170ms; }
+
+  @keyframes adm-rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   @media (max-width: 980px) {
-    .adm-layout {
-      grid-template-columns: 1fr;
-    }
-    .adm-sidebar {
-      position: static;
-    }
+    .adm-layout { grid-template-columns: 1fr; }
+    .adm-sidebar { position: static; }
     .adm-sidebar-nav {
       grid-auto-flow: column;
       grid-auto-columns: max-content;
       overflow-x: auto;
+      gap: 6px;
+      padding-bottom: 2px;
     }
-    .adm-nav-group {
-      display: none;
-    }
+    .adm-nav-group { display: none; }
+  }
+  @media (max-width: 720px) {
+    .adm-header-meta { width: 100%; padding-top: 0; }
   }
   @media (max-width: 640px) {
-    .adm-table-filters {
-      grid-template-columns: 1fr;
-    }
-    .adm-toolbar-actions {
-      width: 100%;
-    }
-    .adm-toolbar-actions .btn {
-      flex: 1;
-    }
-    .adm-card-head > div:first-child {
-      width: 100%;
+    .adm-shell { padding-block: 22px 56px; }
+    .adm-table-filters { grid-template-columns: 1fr; width: 100%; }
+    .adm-toolbar-actions { width: 100%; }
+    .adm-toolbar-actions .btn { flex: 1; }
+    .adm-card-head > div:first-child { width: 100%; }
+    .adm-grid .admin-card { padding: 22px 18px; }
+    .adm-userbar { padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .adm-userbar,
+    .adm-summary-item,
+    .adm-grid .admin-card,
+    .adm-sidebar-nav a,
+    .adm-toast {
+      animation: none !important;
+      transition: none !important;
     }
   }
 </style>

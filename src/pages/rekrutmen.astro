@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 const link = (p: string) => `${base}${p}`;
-const stageStatuses = ['Pendaftaran dibuka', 'Seleksi berjalan', 'Hasil diumumkan', 'Orientasi dilaksanakan'];
 ---
 
 <BaseLayout
@@ -13,56 +12,79 @@ const stageStatuses = ['Pendaftaran dibuka', 'Seleksi berjalan', 'Hasil diumumka
   ctaLabel="Lihat Hasil"
   mainClass="page-main"
 >
-  <section class="page-hero" aria-labelledby="rekrutmenTitle">
-    <div class="page-hero-inner">
-      <p class="eyebrow" data-reveal><span class="eyebrow-line" aria-hidden="true"></span><span>Rekrutmen</span></p>
-      <h1 class="page-title ux-headline" id="rekrutmenTitle" data-reveal data-reveal-delay="60">Bergabung dengan <span class="hero-title-accent">PMR Wira.</span></h1>
-      <p class="page-lead" id="recruitIntro" data-reveal data-reveal-delay="140">Informasi persyaratan, tahapan, timeline, dan ketentuan rekrutmen PMR Wira SMK Negeri 1 Sukoharjo.</p>
+  <section class="page-hero rek-hero" aria-labelledby="rekrutmenTitle">
+    <div class="page-hero-inner rek-hero-inner">
+      <div class="rek-hero-copy">
+        <p class="eyebrow" data-reveal><span class="eyebrow-line" aria-hidden="true"></span><span>Rekrutmen</span></p>
+        <h1 class="page-title ux-headline" id="rekrutmenTitle" data-reveal data-reveal-delay="60">Bergabung dengan <span class="hero-title-accent">PMR Wira.</span></h1>
+        <p class="page-lead" id="recruitIntro" data-reveal data-reveal-delay="140">Informasi persyaratan, tahapan, timeline, dan ketentuan rekrutmen PMR Wira SMK Negeri 1 Sukoharjo.</p>
+      </div>
+      <aside class="rek-hero-note" data-reveal data-reveal-delay="200" aria-label="Catatan rekrutmen">
+        <p class="rek-hero-note-label">PMR Wira SKANSA</p>
+        <p class="rek-hero-note-text">Satu proses yang jelas. Dari pendaftaran sampai orientasi, setiap langkah diumumkan lewat kanal resmi.</p>
+        <span class="rek-hero-rule" aria-hidden="true"></span>
+      </aside>
     </div>
   </section>
 
   <section class="section page-section section-soft" aria-labelledby="overviewTitle">
-    <div class="ux-overview" data-reveal>
+    <div class="ux-overview rek-overview" data-reveal>
       <div class="ux-overview-lead">
         <p class="section-kicker">Ringkasan</p>
-        <h2 class="section-title" id="overviewTitle">Satu jalur, empat tahap.</h2>
+        <h2 class="section-title" id="overviewTitle">Satu jalur, <span class="rek-title-soft">empat tahap.</span></h2>
         <p class="section-lead">Proses rekrutmen dijalankan pengurus PMR Wira. Persiapkan data diri, ikuti seleksi, pantau pengumuman, lalu hadiri orientasi jika lolos.</p>
-        <a class="secondary-btn ux-overview-link" href={link('cek-hasil/')}>Cek hasil seleksi</a>
+        <a class="secondary-btn ux-overview-link" href={link('cek-hasil/')}>
+          <span>Cek hasil seleksi</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
-      <ol class="ux-overview-steps" aria-label="Ringkasan alur rekrutmen">
-        <li><span aria-hidden="true">01</span> Daftar sesuai periode</li>
-        <li><span aria-hidden="true">02</span> Ikuti proses seleksi</li>
-        <li><span aria-hidden="true">03</span> Pantau hasil di portal</li>
-        <li><span aria-hidden="true">04</span> Hadiri orientasi anggota baru</li>
+      <ol class="ux-overview-steps rek-overview-steps" aria-label="Ringkasan alur rekrutmen">
+        <li><span aria-hidden="true">01</span><span class="rek-step-text">Daftar sesuai periode</span></li>
+        <li><span aria-hidden="true">02</span><span class="rek-step-text">Ikuti proses seleksi</span></li>
+        <li><span aria-hidden="true">03</span><span class="rek-step-text">Pantau hasil di portal</span></li>
+        <li><span aria-hidden="true">04</span><span class="rek-step-text">Hadiri orientasi anggota baru</span></li>
       </ol>
     </div>
   </section>
 
   <section class="section page-section" aria-label="Persyaratan dan ketentuan rekrutmen">
-    <div class="content-grid ux-groups">
-      <article class="content-card" data-reveal>
-        <p class="section-kicker">Persyaratan · 01</p>
-        <h2 class="content-title">Siapa yang bisa mendaftar</h2>
-        <ul class="check-list" id="requirementsList">
-          <li>Siswa aktif SMK Negeri 1 Sukoharjo.</li>
-          <li>Memiliki minat pada kegiatan kepalangmerahan.</li>
-          <li>Bersedia mengikuti seleksi dan pembinaan.</li>
-        </ul>
-      </article>
+    <div class="rek-require-wrap">
+      <div class="rek-require-head" data-reveal>
+        <p class="section-kicker">Sebelum daftar</p>
+        <h2 class="section-title rek-require-title">Siap ikut dengan <span class="rek-title-soft">tanggung jawab.</span></h2>
+      </div>
+      <div class="rek-groups">
+        <article class="content-card rek-group rek-group--primary" data-reveal>
+          <div class="rek-group-top">
+            <p class="section-kicker">Persyaratan · 01</p>
+            <p class="rek-group-mark" aria-hidden="true">01</p>
+          </div>
+          <h2 class="content-title">Siapa yang bisa mendaftar</h2>
+          <ul class="check-list" id="requirementsList">
+            <li>Siswa aktif SMK Negeri 1 Sukoharjo.</li>
+            <li>Memiliki minat pada kegiatan kepalangmerahan.</li>
+            <li>Bersedia mengikuti seleksi dan pembinaan.</li>
+          </ul>
+        </article>
 
-      <article class="content-card" data-reveal data-reveal-delay="100">
-        <p class="section-kicker">Ketentuan · 02</p>
-        <h2 class="content-title">Yang perlu diperhatikan</h2>
-        <ul class="check-list" id="notesList">
-          <li>Informasi resmi mengikuti pengumuman pengurus PMR Wira.</li>
-          <li>Data pendaftaran harus diisi dengan benar.</li>
-        </ul>
-      </article>
+        <article class="content-card rek-group rek-group--note" data-reveal data-reveal-delay="100">
+          <div class="rek-group-top">
+            <p class="section-kicker">Ketentuan · 02</p>
+            <p class="rek-group-mark" aria-hidden="true">02</p>
+          </div>
+          <h2 class="content-title">Yang perlu diperhatikan</h2>
+          <ul class="check-list" id="notesList">
+            <li>Informasi resmi mengikuti pengumuman pengurus PMR Wira.</li>
+            <li>Data pendaftaran harus diisi dengan benar.</li>
+          </ul>
+          <p class="rek-note-foot">Saat ragu, cek kanal resmi PMR Wira sebelum bertindak.</p>
+        </article>
+      </div>
     </div>
   </section>
 
   <section class="section page-section section-soft" aria-labelledby="stagesTitle">
-    <div class="section-head" data-reveal>
+    <div class="section-head rek-stages-head" data-reveal>
       <div>
         <p class="section-kicker">Tahapan</p>
         <h2 class="section-title" id="stagesTitle">Alur rekrutmen.</h2>
@@ -70,7 +92,7 @@ const stageStatuses = ['Pendaftaran dibuka', 'Seleksi berjalan', 'Hasil diumumka
       <p class="section-lead">Tahapan dapat menyesuaikan kebijakan dan jadwal pengurus PMR Wira.</p>
     </div>
     <p class="ux-sr-only" id="stageStatusHelp">Status tahapan: Pendaftaran dibuka, Seleksi berjalan, Hasil diumumkan, Orientasi dilaksanakan.</p>
-    <div class="steps-grid ux-stages" id="stagesList" role="list" aria-label="Tahapan seleksi" aria-describedby="stageStatusHelp">
+    <div class="steps-grid ux-stages rek-stages" id="stagesList" role="list" aria-label="Tahapan seleksi" aria-describedby="stageStatusHelp">
       <div class="step-card" role="listitem" data-reveal>
         <p class="step-num">01</p>
         <h3>Pendaftaran</h3>
@@ -95,21 +117,23 @@ const stageStatuses = ['Pendaftaran dibuka', 'Seleksi berjalan', 'Hasil diumumka
   </section>
 
   <section class="section page-section" aria-labelledby="timelineTitle">
-    <div class="section-head" data-reveal>
-      <div>
-        <p class="section-kicker">Timeline</p>
-        <h2 class="section-title" id="timelineTitle">Perkiraan jadwal.</h2>
+    <div class="rek-timeline-layout">
+      <div class="section-head rek-timeline-head" data-reveal>
+        <div>
+          <p class="section-kicker">Timeline</p>
+          <h2 class="section-title" id="timelineTitle">Perkiraan <span class="rek-title-soft">jadwal.</span></h2>
+        </div>
+        <p class="section-lead">Tanggal detail diumumkan oleh pengurus. Cek halaman ini atau kanal resmi PMR Wira.</p>
       </div>
-      <p class="section-lead">Tanggal detail diumumkan oleh pengurus. Cek halaman ini atau kanal resmi PMR Wira.</p>
-    </div>
-    <div class="timeline ux-timeline" id="timelineList" role="list" aria-label="Perkiraan jadwal rekrutmen">
-      <div class="timeline-item" role="listitem" data-reveal>
-        <p class="timeline-name">Pendaftaran</p>
-        <p class="timeline-date">Menyesuaikan pengumuman pengurus</p>
-      </div>
-      <div class="timeline-item" role="listitem" data-reveal data-reveal-delay="80">
-        <p class="timeline-name">Pengumuman hasil</p>
-        <p class="timeline-date">Lihat portal cek hasil</p>
+      <div class="timeline ux-timeline rek-timeline" id="timelineList" role="list" aria-label="Perkiraan jadwal rekrutmen">
+        <div class="timeline-item" role="listitem" data-reveal>
+          <p class="timeline-name">Pendaftaran</p>
+          <p class="timeline-date">Menyesuaikan pengumuman pengurus</p>
+        </div>
+        <div class="timeline-item" role="listitem" data-reveal data-reveal-delay="80">
+          <p class="timeline-name">Pengumuman hasil</p>
+          <p class="timeline-date">Lihat portal cek hasil</p>
+        </div>
       </div>
     </div>
   </section>
@@ -122,8 +146,9 @@ const stageStatuses = ['Pendaftaran dibuka', 'Seleksi berjalan', 'Hasil diumumka
       </div>
       <p class="section-lead">Siapkan hal-hal berikut agar proses pendaftaran dan seleksi berjalan lancar.</p>
     </div>
-    <div class="content-grid">
-      <div class="content-card" data-reveal>
+    <div class="rek-prep-grid">
+      <div class="content-card rek-prep-card" data-reveal>
+        <p class="rek-prep-label">Data</p>
         <h3 class="content-title">Data pendaftaran</h3>
         <ul class="check-list">
           <li>Nama lengkap sesuai data sekolah.</li>
@@ -131,7 +156,8 @@ const stageStatuses = ['Pendaftaran dibuka', 'Seleksi berjalan', 'Hasil diumumka
           <li>Informasi resmi dari pengurus PMR Wira.</li>
         </ul>
       </div>
-      <div class="content-card" data-reveal data-reveal-delay="100">
+      <div class="content-card rek-prep-card rek-prep-card--warm" data-reveal data-reveal-delay="100">
+        <p class="rek-prep-label">Sikap</p>
         <h3 class="content-title">Sikap dan kesiapan</h3>
         <ul class="check-list">
           <li>Minat pada kegiatan kepalangmerahan.</li>
@@ -142,7 +168,7 @@ const stageStatuses = ['Pendaftaran dibuka', 'Seleksi berjalan', 'Hasil diumumka
     </div>
   </section>
 
-  <section class="cta" aria-labelledby="rekrutmenCtaTitle" data-reveal>
+  <section class="cta rek-cta" aria-labelledby="rekrutmenCtaTitle" data-reveal>
     <div class="cta-copy">
       <p class="section-kicker section-kicker--light">Sudah mendaftar?</p>
       <h2 id="rekrutmenCtaTitle">Cek hasil seleksimu.</h2>
@@ -157,42 +183,6 @@ const stageStatuses = ['Pendaftaran dibuka', 'Seleksi berjalan', 'Hasil diumumka
 </BaseLayout>
 
 <style>
-  .ux-headline {
-    margin-bottom: 18px;
-  }
-  .ux-overview {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: 56px;
-    align-items: start;
-  }
-  .ux-overview-link {
-    margin-top: 24px;
-  }
-  .ux-overview-steps {
-    list-style: none;
-    border-top: 1px solid var(--line);
-    padding-top: 12px;
-  }
-  .ux-overview-steps li {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line-soft);
-    color: var(--ink);
-    font-weight: 500;
-  }
-  .ux-overview-steps li span {
-    color: var(--red);
-    font-size: 0.75rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-  .content-card h3.content-title {
-    font-size: 1.35rem;
-    margin-bottom: 16px;
-  }
   .ux-sr-only {
     position: absolute;
     width: 1px;
@@ -204,76 +194,296 @@ const stageStatuses = ['Pendaftaran dibuka', 'Seleksi berjalan', 'Hasil diumumka
     white-space: nowrap;
     border: 0;
   }
-  .ux-stages .step-card {
-    position: relative;
-    padding-top: 42px;
+  .ux-headline { margin-bottom: 18px; }
+  .rek-title-soft { color: var(--ink-muted); }
+
+  /* Hero */
+  .rek-hero-inner {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: end;
   }
-  .ux-stages .step-card::before {
+  .rek-hero-note {
+    position: relative;
+    padding: 0 0 0 24px;
+    border-left: 1px solid var(--line);
+    max-width: 34ch;
+    justify-self: end;
+  }
+  .rek-hero-note-label {
+    font-size: var(--type-metadata);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+  .rek-hero-note-text {
+    color: var(--ink-muted);
+    line-height: 1.85;
+    font-size: 0.9375rem;
+  }
+  .rek-hero-rule {
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: var(--red);
+    margin-top: 20px;
+    transform-origin: left;
+    transition: transform var(--t-ui-2) var(--ease-out), opacity var(--t-ui-2) var(--ease-out);
+  }
+  .reveal-ready .rek-hero-note:not(.is-visible) .rek-hero-rule {
+    transform: scaleX(0.3);
+    opacity: 0.4;
+  }
+  .reveal-ready .rek-hero-note.is-visible .rek-hero-rule {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  /* Overview */
+  .rek-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  .ux-overview-link {
+    margin-top: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ux-overview-link svg {
+    transition: transform var(--t-micro-2) var(--ease-out);
+  }
+  .ux-overview-link:hover svg,
+  .ux-overview-link:focus-visible svg {
+    transform: translateX(4px);
+  }
+  .rek-overview-steps {
+    list-style: none;
+    border-top: 1px solid var(--line);
+    padding-top: 4px;
+    margin: 0;
+  }
+  .rek-overview-steps li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--ink);
+    font-weight: 500;
+    transition: transform var(--t-micro-2) var(--ease-out), color var(--t-micro-2) var(--ease-out);
+  }
+  .rek-overview-steps li:hover {
+    transform: translateX(3px);
+  }
+  .rek-overview-steps li span[aria-hidden="true"] {
+    color: var(--red);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .rek-step-text { min-width: 0; }
+
+  /* Requirements */
+  .rek-require-wrap { display: grid; gap: 28px; }
+  .rek-require-head { max-width: 680px; }
+  .rek-require-title { max-width: 18ch; }
+  .rek-groups {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  .rek-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: transform var(--t-micro-2) var(--ease-out), box-shadow var(--t-micro-2) var(--ease-out), border-color var(--t-micro-2) var(--ease-out);
+  }
+  .rek-group:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    border-color: #dccfcc;
+  }
+  .rek-group-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 4px;
+  }
+  .rek-group-mark {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #ead7d4;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    user-select: none;
+  }
+  .rek-group--primary { background: var(--surface); }
+  .rek-group--note {
+    background: #fcf8f7;
+  }
+  .rek-group--note .check-list li::before {
+    background: #b86a61;
+  }
+  .rek-note-foot {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-soft);
+    color: var(--ink-muted);
+    font-size: var(--type-microcopy);
+    line-height: 1.75;
+    max-width: 34ch;
+  }
+
+  /* Stages */
+  .rek-stages {
+    position: relative;
+  }
+  .rek-stages .step-card {
+    position: relative;
+    min-width: 0;
+    transition: transform var(--t-micro-2) var(--ease-out);
+  }
+  .rek-stages .step-card:hover {
+    transform: translateY(-2px);
+  }
+  .rek-stages .step-card::before {
     content: "";
     position: absolute;
-    left: 6px;
-    top: 4px;
-    width: 22px;
-    height: 22px;
+    left: 0;
+    top: 10px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    border: 1.5px solid var(--line);
-    background: var(--surface);
+    background: var(--red);
+    box-shadow: 0 0 0 5px #f6f2f0;
   }
-  .ux-stages .step-card:nth-child(1)::before {
-    border-color: var(--red);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='%23b83a2d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-  }
-  .ux-stages .step-card:nth-child(2)::before {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='12' height='12' fill='none' stroke='%235f5a57' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-  }
-  .ux-stages .step-card:nth-child(3)::before {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='12' height='12' fill='none' stroke='%235f5a57' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h10'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-  }
-  .ux-stages .step-card:nth-child(4)::before {
-    border-color: var(--red);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='12' height='12' fill='none' stroke='%23b83a2d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7h8v10H8zM9 7V5h6v2'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-  }
-  .ux-stages .step-card::after {
+  .rek-stages .step-card::after {
     content: "";
-    display: block;
-    margin-bottom: 8px;
-    font-size: 0.6875rem;
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, #d8b8b4 0%, var(--line) 100%);
+  }
+  .rek-stages .step-card:last-child::after { display: none; }
+  .rek-stages .step-num {
+    margin-bottom: 18px;
+    padding-top: 24px;
+  }
+  .rek-stages .step-card h3 { letter-spacing: -0.01em; }
+
+  /* Timeline */
+  .rek-timeline-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(28px, 4vw, 72px);
+    align-items: start;
+  }
+  .rek-timeline-head { margin-bottom: 0; display: block; }
+  .rek-timeline-head .section-lead { margin-top: 18px; max-width: 34ch; }
+  .rek-timeline {
+    margin-top: 8px;
+  }
+  .rek-timeline .timeline-item {
+    grid-template-columns: minmax(120px, 220px) minmax(0, 1fr);
+    gap: 16px 28px;
+    padding: 22px 0;
+    align-items: start;
+  }
+  .rek-timeline .timeline-name {
+    position: relative;
+    padding-left: 16px;
+  }
+  .rek-timeline .timeline-name::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  /* Prep */
+  .rek-prep-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  .rek-prep-card { min-width: 0; }
+  .rek-prep-card--warm { background: #fcf8f7; }
+  .rek-prep-label {
+    font-size: var(--type-metadata);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--ink-faint-aa);
+    margin-bottom: 12px;
   }
-  .ux-stages .step-card:nth-child(1)::after { content: "Pendaftaran dibuka"; }
-  .ux-stages .step-card:nth-child(2)::after { content: "Seleksi berjalan"; }
-  .ux-stages .step-card:nth-child(3)::after { content: "Hasil diumumkan"; }
-  .ux-stages .step-card:nth-child(4)::after { content: "Orientasi dilaksanakan"; }
-  .ux-timeline .timeline-item {
-    position: relative;
-    padding-left: 34px;
-  }
-  .ux-timeline .timeline-item::before {
-    content: "";
-    position: absolute;
-    left: 6px;
-    top: 27px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    border: 2px solid var(--red);
-    background: var(--bg);
-  }
+  .rek-prep-card .content-title { margin-bottom: 16px; font-size: 1.35rem; }
+
+  /* CTA */
+  .rek-cta { overflow: clip; }
+
   @media (max-width: 980px) {
-    .ux-overview {
+    .rek-hero-inner,
+    .rek-overview,
+    .rek-groups,
+    .rek-timeline-layout,
+    .rek-prep-grid {
       grid-template-columns: 1fr;
-      gap: 32px;
+    }
+    .rek-hero-note {
+      justify-self: start;
+      max-width: 60ch;
+      padding-left: 18px;
+    }
+    .rek-timeline-head .section-lead { max-width: 60ch; }
+    .rek-stages .step-card::after { display: none; }
+  }
+  @media (max-width: 640px) {
+    .rek-hero-note {
+      padding-left: 14px;
+    }
+    .rek-overview-steps li { padding: 14px 0; }
+    .rek-group { padding: 22px 18px; }
+    .rek-timeline .timeline-item {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 18px 0;
+    }
+    .rek-timeline .timeline-name { padding-left: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rek-overview-steps li,
+    .rek-group,
+    .rek-stages .step-card,
+    .ux-overview-link svg,
+    .rek-hero-rule {
+      transition: none !important;
+    }
+    .rek-overview-steps li:hover,
+    .rek-group:hover,
+    .rek-stages .step-card:hover,
+    .ux-overview-link:hover svg,
+    .ux-overview-link:focus-visible svg {
+      transform: none !important;
     }
   }
 </style>

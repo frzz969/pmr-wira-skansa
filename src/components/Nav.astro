@@ -16,32 +16,44 @@ const link = (p: string) => `${base}${p}`;
   <div class="ux-announce" role="note" aria-label="Pengumuman portal">
     <div class="ux-announce-inner">
       <span class="ux-announce-dot" aria-hidden="true"></span>
-      <span>Pengumuman hasil seleksi dan informasi resmi PMR Wira SKANSA.</span>
-      <a href={link('cek-hasil/')}>Cek hasil seleksi <span aria-hidden="true">↗</span></a>
+      <p class="ux-announce-text">
+        <span class="ux-announce-label">Portal resmi PMR Wira</span>
+        <span class="ux-announce-copy">Pengumuman hasil seleksi dan informasi terbaru.</span>
+      </p>
+      <a class="ux-announce-link" href={link('cek-hasil/')}>
+        <span>Cek hasil seleksi</span>
+        <span class="ux-announce-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 
-  <header class="nav">
+  <header class="nav" aria-label="Navigasi situs">
     <a href={link('')} class="brand" aria-label="PMR Wira, kembali ke beranda">
-      <div class="brand-mark" aria-hidden="true">+</div>
-      <div class="brand-text">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="brand-mark-plus">+</span>
+      </span>
+      <span class="brand-text">
         <strong>PMR WIRA</strong>
         <span>{brandSub}</span>
-      </div>
+      </span>
     </a>
 
     <nav class="nav-links" id="mainNav" aria-label="Navigasi utama">
-      <a href={link('')} data-nav class:list={{'is-current': current === 'home'}} aria-current={current === 'home' ? 'page' : undefined}>Beranda</a>
-      <a href={link('rekrutmen/')} data-nav class:list={{'is-current': current === 'rekrutmen'}} aria-current={current === 'rekrutmen' ? 'page' : undefined}>Rekrutmen</a>
-      <a href={link('cek-hasil/')} data-nav class:list={{'is-current': current === 'cek-hasil'}} aria-current={current === 'cek-hasil' ? 'page' : undefined}>Cek Hasil</a>
-      <a href={link('informasi/')} data-nav class:list={{'is-current': current === 'informasi'}} aria-current={current === 'informasi' ? 'page' : undefined}>Informasi</a>
-      {current === 'admin' && <a href={link('admin/')} data-nav class:list={{'is-current': current === 'admin'}} aria-current="page">Admin</a>}
+      <a href={link('')} data-nav class:list={{'is-current': current === 'home'}} aria-current={current === 'home' ? 'page' : undefined}><span class="nav-link-label">Beranda</span></a>
+      <a href={link('rekrutmen/')} data-nav class:list={{'is-current': current === 'rekrutmen'}} aria-current={current === 'rekrutmen' ? 'page' : undefined}><span class="nav-link-label">Rekrutmen</span></a>
+      <a href={link('cek-hasil/')} data-nav class:list={{'is-current': current === 'cek-hasil'}} aria-current={current === 'cek-hasil' ? 'page' : undefined}><span class="nav-link-label">Cek Hasil</span></a>
+      <a href={link('informasi/')} data-nav class:list={{'is-current': current === 'informasi'}} aria-current={current === 'informasi' ? 'page' : undefined}><span class="nav-link-label">Informasi</span></a>
+      {current === 'admin' && <a href={link('admin/')} data-nav class:list={{'is-current': current === 'admin'}} aria-current="page"><span class="nav-link-label">Admin</span></a>}
     </nav>
 
     <div class="nav-actions">
-      <a class="nav-btn" href={ctaHref || link('cek-hasil/')}>{ctaLabel}</a>
+      <a class="nav-btn" href={ctaHref || link('cek-hasil/')}>
+        <span>{ctaLabel}</span>
+        <svg class="nav-btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
       <button type="button" class="mobile-menu" id="mobileMenuButton" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg class="mobile-menu-icon mobile-menu-icon--open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg class="mobile-menu-icon mobile-menu-icon--close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
       </button>
     </div>
   </header>
@@ -69,43 +81,39 @@ const link = (p: string) => `${base}${p}`;
     font-size: 0.875rem;
     font-weight: 600;
   }
-  .ux-skip:focus {
-    top: 0;
-  }
-  .brand { min-width: 0; }
-  .brand-text { min-width: 0; }
-  .brand-text strong, .brand-text span { overflow-wrap: anywhere; }
+  .ux-skip:focus { top: 0; }
+
   .ux-site-header {
     position: sticky;
     top: 0;
     z-index: 50;
     padding-top: env(safe-area-inset-top, 0px);
     background: rgba(250, 247, 245, 0.9);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     box-shadow: 0 1px 0 rgba(40, 20, 18, 0);
     transition: background-color var(--t-med) var(--ease-out), box-shadow var(--t-med) var(--ease-out);
   }
   .ux-site-header.is-shrunk {
-    background: rgba(250, 247, 245, 0.97);
-    box-shadow: 0 8px 24px rgba(40, 20, 18, 0.06);
+    background: rgba(250, 247, 245, 0.98);
+    box-shadow: 0 10px 28px rgba(40, 20, 18, 0.06);
   }
+
   .ux-announce {
-    border-bottom: 1px solid var(--line);
-    background: var(--red-soft);
+    border-bottom: 1px solid rgba(184, 58, 45, 0.1);
+    background: linear-gradient(180deg, #fdf6f5 0%, var(--red-soft) 100%);
   }
   .ux-announce-inner {
     width: min(var(--container), calc(100% - 2 * var(--gutter)));
     margin: 0 auto;
-    min-height: 32px;
+    min-height: 36px;
     display: flex;
     align-items: center;
     gap: 10px;
-    flex-wrap: wrap;
     font-size: 0.75rem;
     color: var(--ink-muted);
     line-height: 1.5;
-    padding: 4px 0;
+    padding: 6px 0;
   }
   .ux-announce-dot {
     width: 7px;
@@ -113,26 +121,210 @@ const link = (p: string) => `${base}${p}`;
     border-radius: 50%;
     background: var(--red);
     flex: 0 0 auto;
+    box-shadow: 0 0 0 4px rgba(184, 58, 45, 0.08);
   }
-  .ux-announce a {
+  .ux-announce-text {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .ux-announce-label {
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .ux-announce-copy { color: var(--ink-muted); }
+  .ux-announce-link {
     color: var(--red);
     font-weight: 600;
     margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    white-space: nowrap;
+    transition: color var(--t-fast) ease, transform var(--t-fast) ease;
   }
-  .ux-announce a:hover {
-    text-decoration: underline;
+  .ux-announce-link:hover { color: var(--red-dark); }
+  .ux-announce-link:hover .ux-announce-arrow { transform: translate(1px, -1px); }
+  .ux-announce-arrow {
+    display: inline-block;
+    transition: transform var(--t-fast) var(--ease-out);
   }
-  :global(.nav-links.show) {
-    top: calc(100% + 2px);
+
+  .brand { min-width: 0; gap: 13px; }
+  .brand-mark {
+    position: relative;
+    box-shadow: 0 8px 18px rgba(184, 58, 45, 0.18);
+    transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
   }
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 15px;
+    border: 1px solid rgba(184, 58, 45, 0.14);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  .brand-mark-plus { position: relative; top: -0.5px; }
+  .brand:hover .brand-mark {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(184, 58, 45, 0.22);
+  }
+  .brand-text { min-width: 0; }
+  .brand-text strong,
+  .brand-text span { overflow-wrap: anywhere; }
+  .brand-text strong { letter-spacing: 0.01em; }
+
+  .nav-links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .nav-link-label { position: relative; z-index: 1; }
+  .nav-links a.is-current {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .nav-links a.is-current::after {
+    transform: scaleX(1);
+    height: 2px;
+  }
+
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 18px rgba(184, 58, 45, 0.14);
+  }
+  .nav-btn-icon {
+    transition: transform var(--t-fast) var(--ease-out);
+    flex: 0 0 auto;
+  }
+  .nav-btn:hover .nav-btn-icon { transform: translateX(3px); }
+
+  .mobile-menu {
+    position: relative;
+    transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t-fast) ease;
+  }
+  .mobile-menu:hover {
+    border-color: #d7c9c6;
+    background: #fcf8f7;
+  }
+  .mobile-menu:active { transform: scale(0.98); }
+  .mobile-menu-icon { transition: opacity var(--t-fast) ease, transform var(--t-fast) var(--ease-out); }
+  .mobile-menu-icon--close {
+    position: absolute;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.7);
+  }
+  .mobile-menu[aria-expanded="true"] .mobile-menu-icon--open {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.7);
+  }
+  .mobile-menu[aria-expanded="true"] .mobile-menu-icon--close {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+  .mobile-menu[aria-expanded="true"] {
+    background: var(--red-soft);
+    border-color: #e8cfc9;
+    color: var(--red);
+  }
+
+  @media (max-width: 900px) {
+    .nav-links {
+      display: flex !important;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+      pointer-events: none;
+      visibility: hidden;
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 14px;
+      border-color: transparent;
+      box-shadow: none;
+      transition:
+        opacity var(--t-med) var(--ease-out),
+        transform var(--t-med) var(--ease-out),
+        max-height var(--t-ui-2) var(--ease-out),
+        padding var(--t-med) var(--ease-out),
+        visibility 0s linear var(--t-med);
+    }
+    .nav-links.show {
+      top: calc(100% + 8px);
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+      max-height: 420px;
+      padding: 12px 14px;
+      border-color: var(--line);
+      box-shadow: 0 18px 36px rgba(40, 20, 18, 0.08);
+      transition:
+        opacity var(--t-med) var(--ease-out),
+        transform var(--t-med) var(--ease-out),
+        max-height var(--t-ui-2) var(--ease-out),
+        padding var(--t-med) var(--ease-out),
+        visibility 0s linear 0s;
+    }
+    .nav-links a {
+      padding: 12px 12px;
+      border-radius: 10px;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      transition: background-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t-fast) ease;
+    }
+    .nav-links a:hover {
+      background: #f8f2f1;
+      transform: translateX(2px);
+    }
+    .nav-links a::after { display: none; }
+    .nav-links a.is-current {
+      background: var(--red-soft);
+      color: var(--red-dark);
+      box-shadow: inset 3px 0 0 var(--red);
+      font-weight: 700;
+    }
+  }
+
   @media (max-width: 640px) {
     .ux-announce-inner {
       width: min(var(--container), calc(100% - 2 * var(--gutter)));
       font-size: 0.6875rem;
-      gap: 6px;
+      gap: 8px;
+      align-items: flex-start;
     }
-    .ux-announce a {
-      margin-left: 0;
+    .ux-announce-label { display: none; }
+    .ux-announce-link { margin-left: 0; }
+    .brand-text span { font-size: 0.7rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ux-site-header,
+    .ux-announce-link,
+    .ux-announce-arrow,
+    .brand-mark,
+    .nav-btn-icon,
+    .mobile-menu,
+    .mobile-menu-icon,
+    .nav-links,
+    .nav-links a {
+      transition: none !important;
+    }
+    .nav-links a:hover,
+    .brand:hover .brand-mark,
+    .nav-btn:hover .nav-btn-icon,
+    .ux-announce-link:hover .ux-announce-arrow {
+      transform: none !important;
     }
   }
 </style>
