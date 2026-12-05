@@ -202,46 +202,6 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     border-radius: 10px;
   }
 
-  /* Result semantic motion/visuals (scoped to this page; markup injected at runtime) */
-  .cek-hasil-main :global(.result-hero) {
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .cek-hasil-main :global(.result-hero .result-inner) {
-    position: relative;
-    z-index: 2;
-  }
-  /* Custom status marks: sized to the existing 38px badge, inherit semantic color. */
-  .cek-hasil-main :global(.status-mark .mark-svg) {
-    width: 24px;
-    height: 24px;
-    display: block;
-    overflow: visible;
-  }
-  .cek-hasil-main :global(.status-mark.pass .seal-check) {
-    stroke-dasharray: 26;
-    stroke-dashoffset: 26;
-    animation: markDraw 520ms var(--ease-out) 180ms forwards;
-  }
-  .cek-hasil-main :global(.status-mark.pass .seal-ring) {
-    transform-origin: 20px 20px;
-    transform: scale(0.85);
-    opacity: 0;
-    animation: markRing 620ms var(--ease-out) 80ms forwards;
-  }
-  .cek-hasil-main :global(.status-mark.fail .mark-heart) {
-    stroke-dasharray: 80;
-    stroke-dashoffset: 80;
-    animation: markDraw 620ms var(--ease-out) 120ms forwards;
-  }
-  .cek-hasil-main :global(.status-mark.fail .mark-pause) {
-    opacity: 0;
-    animation: markFade 360ms var(--ease-out) 480ms forwards;
-  }
-  .cek-hasil-main :global(.status-mark.neutral .mark-loop) {
-    transform-origin: 20px 20px;
-    animation: markTurn 900ms var(--ease-out) 120ms 1 both;
-  }
   /* Loading: stroke-draw only, one-shot. Number stays visible and readable. */
   .cek-hasil-main :global(.count-draw) {
     position: absolute;
@@ -261,170 +221,14 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     stroke-dashoffset: 50;
     opacity: 0.6;
   }
-  /* Accepted: restrained dimensional linework, no confetti or glow. */
-  .cek-hasil-main :global(.result-dimension) {
-    position: absolute;
-    right: -60px;
-    top: 50%;
-    width: min(340px, 60vw);
-    height: auto;
-    color: #cfe8f6;
-    transform: translateY(-50%);
-    pointer-events: none;
-    opacity: 0;
-    z-index: 1;
-  }
-  .cek-hasil-main :global(.result-hero.pass .result-dimension) {
-    opacity: 0.5;
-    animation: dimensionIn 900ms var(--ease-out) 320ms 1 both;
-  }
-  .cek-hasil-main :global(.result-hero.fail .result-dimension),
-  .cek-hasil-main :global(.result-hero.neutral .result-dimension) {
-    display: none;
-  }
-  .cek-hasil-main :global(.identity-item .draw-svg) {
-    width: 22px;
-    height: 22px;
-    color: var(--neutral);
-  }
-  .cek-hasil-main :global(.identity-item .draw-frame),
-  .cek-hasil-main :global(.identity-item .draw-line-a),
-  .cek-hasil-main :global(.identity-item .draw-line-b) {
-    stroke-dasharray: 90;
-    stroke-dashoffset: 90;
-    animation: markDraw 620ms var(--ease-out) 460ms forwards;
-  }
-  .cek-hasil-main :global(.identity-item .draw-dot) {
-    stroke-dasharray: 16;
-    stroke-dashoffset: 16;
-    animation: markDraw 420ms var(--ease-out) 700ms forwards;
-  }
-  .cek-hasil-main :global(.result-sheen),
-  .cek-hasil-main :global(.result-tone) {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-  }
-  /* Accepted: subtle blue light sweep across card (semantic blue, one-time) */
-  .cek-hasil-main :global(.result-hero.pass .result-sheen) {
-    opacity: 1;
-    background: linear-gradient(110deg,
-      transparent 0%,
-      rgba(170, 225, 255, 0) 38%,
-      rgba(170, 225, 255, 0.16) 46%,
-      rgba(214, 244, 255, 0.28) 50%,
-      rgba(170, 225, 255, 0.14) 54%,
-      rgba(170, 225, 255, 0) 62%,
-      transparent 100%);
-    transform: translateX(-130%);
-    animation: resultSweep 2200ms cubic-bezier(0.22, 1, 0.36, 1) 420ms 1 both;
-    will-change: transform;
-  }
-  .cek-hasil-main :global(.result-hero.pass .result-tone) {
-    opacity: 1;
-    background:
-      radial-gradient(ellipse 60% 70% at 85% 20%, rgba(120, 210, 235, 0.18), transparent 70%),
-      linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.06));
-  }
-  /* Rejected: red semantic, calm and respectful. No warm red-to-neutral transition. */
-  .cek-hasil-main :global(.result-hero.fail .result-tone) {
-    opacity: 1;
-    background:
-      radial-gradient(ellipse 55% 60% at 18% 18%, rgba(164, 68, 58, 0.12), transparent 72%),
-      linear-gradient(180deg, rgba(164, 68, 58, 0.10) 0%, rgba(164, 68, 58, 0.05) 100%);
-  }
-  .cek-hasil-main :global(.result-hero.fail .result-sheen) {
-    opacity: 0;
-  }
-  /* Neutral: calm, no dramatic motion */
-  .cek-hasil-main :global(.result-hero.neutral .result-tone) {
-    opacity: 1;
-    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.05));
-  }
-  .cek-hasil-main :global(.result-hero.neutral .result-sheen) {
-    opacity: 0;
-  }
-  .cek-hasil-main :global(.result-quote.quote-neutral) {
-    color: var(--ink-muted);
-    border-left-color: #b8b1ae;
-  }
-  /* Entrance choreography: badge, heading, name, metadata, CTA stagger */
-  .cek-hasil-main :global(.result-top .result-kicker.result-reveal) { animation-delay: 40ms; }
-  .cek-hasil-main :global(.result-status.result-reveal) { animation-delay: 140ms; }
-  .cek-hasil-main :global(.result-top h2.result-reveal) { animation-delay: 240ms; }
-  .cek-hasil-main :global(.result-lead.result-reveal) { animation-delay: 340ms; }
-  /* Name + metadata stagger inside identity block */
-  .cek-hasil-main :global(.identity.result-reveal) {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-  .cek-hasil-main :global(.identity-item) {
-    opacity: 0;
-    transform: translateY(10px);
-    animation: resultReveal 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  .cek-hasil-main :global(.identity-item:nth-child(1)) { animation-delay: 420ms; }
-  .cek-hasil-main :global(.identity-item:nth-child(2)) { animation-delay: 520ms; }
-  .cek-hasil-main :global(.identity-item:nth-child(3)) { animation-delay: 620ms; }
-  .cek-hasil-main :global(.result-next.result-reveal) { animation-delay: 160ms; }
-  .cek-hasil-main :global(.result-quote.result-reveal) { animation-delay: 260ms; }
-  .cek-hasil-main :global(.actions.result-reveal) { animation-delay: 360ms; }
-
-  @keyframes resultSweep {
-    0% { transform: translateX(-130%); opacity: 0; }
-    10% { opacity: 1; }
-    100% { transform: translateX(130%); opacity: 0.92; }
-  }
-  @keyframes markDraw { to { stroke-dashoffset: 0; } }
-  @keyframes markRing { to { transform: scale(1); opacity: 0.45; } }
-  @keyframes markFade { to { opacity: 1; } }
-  @keyframes markTurn { from { transform: rotate(-25deg); } to { transform: rotate(0); } }
   @keyframes countDraw { to { stroke-dashoffset: 0; } }
-  @keyframes dimensionIn {
-    from { opacity: 0; transform: translate(14px, -50%); }
-    to { opacity: 0.5; transform: translate(0, -50%); }
-  }
 
   @media (prefers-reduced-motion: reduce) {
-    .cek-hasil-main :global(.result-sheen),
-    .cek-hasil-main :global(.result-tone),
-    .cek-hasil-main :global(.identity-item) {
-      animation: none !important;
-      transition: none !important;
-      transform: none !important;
-      opacity: 1 !important;
-    }
-    .cek-hasil-main :global(.result-hero.pass .result-sheen) {
-      opacity: 0.35 !important;
-    }
-    .cek-hasil-main :global(.status-mark.pass .seal-check),
-    .cek-hasil-main :global(.status-mark.fail .mark-heart),
-    .cek-hasil-main :global(.status-mark.fail .mark-pause),
     .cek-hasil-main :global(.count-draw-ring),
-    .cek-hasil-main :global(.count-draw-tick),
-    .cek-hasil-main :global(.identity-item .draw-frame),
-    .cek-hasil-main :global(.identity-item .draw-line-a),
-    .cek-hasil-main :global(.identity-item .draw-line-b),
-    .cek-hasil-main :global(.identity-item .draw-dot) {
+    .cek-hasil-main :global(.count-draw-tick) {
       animation: none !important;
       stroke-dashoffset: 0 !important;
       opacity: 1 !important;
-    }
-    .cek-hasil-main :global(.status-mark.pass .seal-ring) {
-      animation: none !important;
-      transform: none !important;
-      opacity: 0.45 !important;
-    }
-    .cek-hasil-main :global(.status-mark.neutral .mark-loop) {
-      animation: none !important;
-      transform: none !important;
-    }
-    .cek-hasil-main :global(.result-hero.pass .result-dimension) {
-      animation: none !important;
-      opacity: 0.5 !important;
-      transform: translateY(-50%) !important;
     }
   }
   @media (max-width: 980px) {
@@ -451,168 +255,366 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     }
   }
 
-  /* SNBP-style result announcement panel */
-  .cek-hasil-main .result-view {
-    background:
-      radial-gradient(ellipse 70% 60% at 28% 18%, #4b4e51 0%, transparent 62%),
-      radial-gradient(ellipse 60% 55% at 76% 72%, #383b3e 0%, transparent 66%),
-      linear-gradient(180deg, #26282a 0%, #1e2022 100%);
+  /* SNBP-style result announcement */
+  .cek-hasil-main {
+    --ann-pass: #0876b9;
+    --ann-fail: #c52b35;
+    --ann-neutral: #4a4543;
+    --ann-ink: #1f2326;
+    --ann-muted: #5b6369;
+    --ann-line: #dfe4e8;
+    --ann-line-soft: #edf0f2;
+    --ann-soft: #f4f7f9;
   }
-  .cek-hasil-main :global(.result-snbp) {
-    width: min(920px, calc(100% - 40px));
-    margin: 0 auto;
-    padding: clamp(24px, 5vw, 56px) 0;
+  :global(body.is-result) {
+    background: #fff;
   }
-  .cek-hasil-main :global(.rp-panel) {
-    background: #303234;
+  :global(body.is-result .ux-site-header),
+  :global(body.is-result .site-footer) {
+    display: none;
+  }
+  :global(body.is-result) .cek-hasil-main {
+    padding-bottom: 0;
+  }
+  .cek-hasil-main :global(.result-view) {
+    background: #fff;
+  }
+  .cek-hasil-main :global(.result-view.active) {
+    min-height: 100svh;
+    padding: 0;
+  }
+  .cek-hasil-main :global(.ann) {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: var(--ann-ink);
+    font-family: Arial, Roboto, Helvetica, sans-serif;
+  }
+  .cek-hasil-main :global(.ann-head) {
+    width: 100%;
     color: #fff;
-    border-radius: 3px;
-    overflow: hidden;
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    animation: annHeadIn 420ms var(--ease-out) both;
   }
-  .cek-hasil-main :global(.rp-header) {
+  .cek-hasil-main :global(.ann-head.pass) { background: var(--ann-pass); }
+  .cek-hasil-main :global(.ann-head.fail) { background: var(--ann-fail); }
+  .cek-hasil-main :global(.ann-head.neutral) { background: var(--ann-neutral); }
+  .cek-hasil-main :global(.ann-head-inner) {
+    width: min(1000px, calc(100% - 40px));
+    margin: 0 auto;
+    min-height: 120px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    padding: 22px 30px;
-    min-height: 102px;
+    gap: 24px;
+    padding: 22px 0;
   }
-  .cek-hasil-main :global(.rp-header.pass) { background: #0876b9; }
-  .cek-hasil-main :global(.rp-header.fail) { background: #c62828; }
-  .cek-hasil-main :global(.rp-header.neutral) { background: #4a4d50; }
-  .cek-hasil-main :global(.rp-header-copy) { min-width: 0; }
-  .cek-hasil-main :global(.rp-header-kicker) {
-    margin: 0 0 6px;
+  .cek-hasil-main :global(.ann-head-copy) {
+    min-width: 0;
+  }
+  .cek-hasil-main :global(.ann-kicker) {
+    margin: 0 0 10px;
     font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    opacity: 0.82;
-  }
-  .cek-hasil-main :global(.rp-header-title) {
-    margin: 0;
-    font-family: Arial, Roboto, sans-serif;
-    font-size: clamp(17px, 2.2vw, 22px);
-    line-height: 1.3;
+    line-height: 1.4;
     font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    max-width: 70ch;
+    color: #fff;
   }
-  .cek-hasil-main :global(.rp-header-brand) {
+  .cek-hasil-main :global(.ann-title) {
+    margin: 0;
+    max-width: 64ch;
+    font-family: Arial, Roboto, Helvetica, sans-serif;
+    font-size: clamp(20px, 2.2vw, 25px);
+    line-height: 1.28;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+    color: #fff;
+    text-wrap: balance;
+  }
+  .cek-hasil-main :global(.ann-brand) {
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
-    gap: 8px;
-    flex: 0 0 auto;
-    font-family: Arial, Roboto, sans-serif;
+    gap: 9px;
     font-size: 12px;
+    line-height: 1;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-  .cek-hasil-main :global(.rp-header-brand svg) {
-    width: 30px;
-    height: 30px;
-  }
-  .cek-hasil-main :global(.rp-body) {
-    padding: 30px;
-    font-family: Arial, Roboto, sans-serif;
-  }
-  .cek-hasil-main :global(.rp-label) {
-    margin: 0 0 6px;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #aeb6bc;
-  }
-  .cek-hasil-main :global(.rp-name) {
-    margin: 0 0 6px;
-    font-family: Arial, Roboto, sans-serif;
-    font-size: clamp(22px, 3vw, 30px);
-    line-height: 1.15;
-    font-weight: 700;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-  }
-  .cek-hasil-main :global(.rp-designation) {
-    margin: 0 0 2px;
-    font-size: 15px;
-    font-weight: 600;
-  }
-  .cek-hasil-main :global(.rp-school) {
-    margin: 0;
-    font-size: 14px;
-    color: #aeb6bc;
-  }
-  .cek-hasil-main :global(.rp-data) {
+  .cek-hasil-main :global(.ann-brand-mark) {
+    width: 34px;
+    height: 34px;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 28px;
-    margin: 26px 0 0;
-    padding: 22px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  }
-  .cek-hasil-main :global(.rp-data-item dt) {
-    margin: 0 0 4px;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #aeb6bc;
-  }
-  .cek-hasil-main :global(.rp-data-item dd) {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 600;
-    overflow-wrap: anywhere;
-  }
-  .cek-hasil-main :global(.rp-status.is-pass) { color: #7ec8f0; }
-  .cek-hasil-main :global(.rp-status.is-fail) { color: #f0a09a; }
-  .cek-hasil-main :global(.rp-status.is-neutral) { color: #c8ccd0; }
-  .cek-hasil-main :global(.rp-notice) {
-    margin-top: 26px;
-    padding: 16px 18px;
+    place-items: center;
     border-radius: 3px;
     background: #fff;
-    color: #34383b;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
   }
-  .cek-hasil-main :global(.rp-notice h4) {
+  .cek-hasil-main :global(.ann-head.pass .ann-brand-mark) { color: var(--ann-pass); }
+  .cek-hasil-main :global(.ann-head.fail .ann-brand-mark) { color: var(--ann-fail); }
+  .cek-hasil-main :global(.ann-head.neutral .ann-brand-mark) { color: var(--ann-neutral); }
+  .cek-hasil-main :global(.ann-body) {
+    flex: 1;
+    background: #fff;
+    padding: 0 20px 56px;
+  }
+  .cek-hasil-main :global(.ann-sheet) {
+    width: min(1000px, 100%);
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--ann-line);
+    border-top: 0;
+    border-radius: 0 0 4px 4px;
+    animation: annFadeIn 460ms var(--ease-out) 80ms both;
+  }
+  .cek-hasil-main :global(.ann-identity) {
+    padding: 30px 32px 24px;
+    border-bottom: 1px solid var(--ann-line);
+  }
+  .cek-hasil-main :global(.ann-label) {
     margin: 0 0 6px;
-    font-family: Arial, Roboto, sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.06em;
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+    color: var(--ann-muted);
   }
-  .cek-hasil-main :global(.rp-notice p) {
+  .cek-hasil-main :global(.ann-name) {
+    margin: 0 0 8px;
+    font-family: Arial, Roboto, Helvetica, sans-serif;
+    font-size: clamp(25px, 3vw, 30px);
+    line-height: 1.16;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--ann-ink);
+    overflow-wrap: anywhere;
+  }
+  .cek-hasil-main :global(.ann-designation) {
+    margin: 0 0 3px;
+    font-size: clamp(15px, 1.5vw, 17px);
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--ann-ink);
+  }
+  .cek-hasil-main :global(.ann-school) {
     margin: 0;
-    font-size: 13.5px;
-    line-height: 1.7;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ann-muted);
   }
-  .cek-hasil-main :global(.rp-footnote) {
-    margin: 16px 0 0;
+  .cek-hasil-main :global(.ann-data) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0 32px;
+    border-bottom: 1px solid var(--ann-line);
+  }
+  .cek-hasil-main :global(.ann-data-item) {
+    min-width: 0;
+    padding: 16px 24px 16px 0;
+    border-bottom: 1px solid var(--ann-line-soft);
+  }
+  .cek-hasil-main :global(.ann-data-item:nth-child(even)) {
+    padding: 16px 0 16px 24px;
+    border-left: 1px solid var(--ann-line-soft);
+  }
+  .cek-hasil-main :global(.ann-data-item dt) {
+    margin: 0 0 4px;
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ann-muted);
+  }
+  .cek-hasil-main :global(.ann-data-item dd) {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--ann-ink);
+    overflow-wrap: anywhere;
+  }
+  .cek-hasil-main :global(.ann-status) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cek-hasil-main :global(.ann-status::before) {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex: 0 0 auto;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  .cek-hasil-main :global(.ann-status.is-pass) { color: var(--ann-pass); }
+  .cek-hasil-main :global(.ann-status.is-fail) { color: var(--ann-fail); }
+  .cek-hasil-main :global(.ann-status.is-neutral) { color: var(--ann-neutral); }
+  .cek-hasil-main :global(.ann-notice) {
+    margin: 24px 32px 0;
+    padding: 16px 18px;
+    background: var(--ann-soft);
+    border: 1px solid var(--ann-line);
+    border-radius: 3px;
+  }
+  .cek-hasil-main :global(.ann-notice h3) {
+    margin: 0 0 6px;
+    font-family: Arial, Roboto, Helvetica, sans-serif;
     font-size: 12px;
-    line-height: 1.6;
-    color: #aeb6bc;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ann-muted);
   }
-  .cek-hasil-main :global(.rp-actions) { margin-top: 24px; }
+  .cek-hasil-main :global(.ann-notice p) {
+    margin: 0;
+    max-width: 72ch;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ann-ink);
+  }
+  .cek-hasil-main :global(.ann-footnote) {
+    margin: 16px 32px 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--ann-line-soft);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ann-muted);
+  }
+  .cek-hasil-main :global(.ann-actions) {
+    margin: 22px 32px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cek-hasil-main :global(.ann-btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid #767f86;
+    border-radius: 3px;
+    background: #fff;
+    color: var(--ann-ink);
+    font-family: Arial, Roboto, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+  }
+  .cek-hasil-main :global(.ann-btn:hover) {
+    background: var(--ann-soft);
+    border-color: #5b6369;
+  }
+  .cek-hasil-main :global(.ann-btn:active) {
+    background: #e8edf1;
+    transform: translateY(1px);
+  }
+  .cek-hasil-main :global(.ann-btn:focus-visible) {
+    outline: 2px solid var(--ann-pass);
+    outline-offset: 2px;
+  }
+  .cek-hasil-main :global(.ann-btn-primary) {
+    background: var(--ann-ink);
+    border-color: var(--ann-ink);
+    color: #fff;
+  }
+  .cek-hasil-main :global(.ann-btn-primary:hover) {
+    background: #000;
+    border-color: #000;
+    color: #fff;
+  }
+  .cek-hasil-main :global(.ann[data-result="accepted"] .ann-btn-primary) {
+    background: var(--ann-pass);
+    border-color: var(--ann-pass);
+  }
+  .cek-hasil-main :global(.ann[data-result="accepted"] .ann-btn-primary:hover) {
+    background: #06659f;
+    border-color: #06659f;
+  }
+  .cek-hasil-main :global(.ann[data-result="rejected"] .ann-btn-primary) {
+    background: var(--ann-fail);
+    border-color: var(--ann-fail);
+  }
+  .cek-hasil-main :global(.ann[data-result="rejected"] .ann-btn-primary:hover) {
+    background: #a9222b;
+    border-color: #a9222b;
+  }
+
+  @keyframes annHeadIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes annFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   @media (max-width: 600px) {
-    .cek-hasil-main :global(.result-snbp) {
+    .cek-hasil-main :global(.ann-head-inner) {
       width: calc(100% - 24px);
-      padding: 16px 0;
-    }
-    .cek-hasil-main :global(.rp-header) {
-      padding: 18px;
-      min-height: 90px;
+      min-height: 0;
+      align-items: flex-start;
       gap: 12px;
+      padding: 20px 0;
     }
-    .cek-hasil-main :global(.rp-header-brand span) { display: none; }
-    .cek-hasil-main :global(.rp-header-brand svg) { width: 24px; height: 24px; }
-    .cek-hasil-main :global(.rp-body) { padding: 18px; }
-    .cek-hasil-main :global(.rp-name) { font-size: 21px; }
-    .cek-hasil-main :global(.rp-data) {
+    .cek-hasil-main :global(.ann-kicker) {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+    .cek-hasil-main :global(.ann-title) {
+      font-size: 18px;
+      line-height: 1.3;
+    }
+    .cek-hasil-main :global(.ann-brand-mark) {
+      width: 28px;
+      height: 28px;
+      font-size: 20px;
+    }
+    .cek-hasil-main :global(.ann-brand-text) { display: none; }
+    .cek-hasil-main :global(.ann-body) { padding: 0 12px 32px; }
+    .cek-hasil-main :global(.ann-identity) { padding: 22px 18px 18px; }
+    .cek-hasil-main :global(.ann-name) { font-size: 23px; }
+    .cek-hasil-main :global(.ann-data) {
       grid-template-columns: 1fr;
-      gap: 14px;
-      margin-top: 20px;
-      padding: 18px 0;
+      padding: 0 18px;
+    }
+    .cek-hasil-main :global(.ann-data-item),
+    .cek-hasil-main :global(.ann-data-item:nth-child(even)) {
+      padding: 14px 0;
+      border-left: 0;
+    }
+    .cek-hasil-main :global(.ann-notice),
+    .cek-hasil-main :global(.ann-footnote),
+    .cek-hasil-main :global(.ann-actions) {
+      margin-left: 18px;
+      margin-right: 18px;
+    }
+    .cek-hasil-main :global(.ann-actions) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .cek-hasil-main :global(.ann-btn) { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cek-hasil-main :global(.ann-head),
+    .cek-hasil-main :global(.ann-sheet) {
+      animation: none !important;
     }
   }
 </style>

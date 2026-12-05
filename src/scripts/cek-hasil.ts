@@ -29,6 +29,7 @@ function init(): void {
     [formView, countdownView, resultView].forEach((v) => v.classList.remove('active'));
     const target = document.getElementById(id);
     if (target) target.classList.add('active');
+    document.body.classList.toggle('is-result', id === 'resultView');
     scrollPageTop();
   }
 
@@ -182,9 +183,10 @@ function init(): void {
     const headerTitle = lolos
       ? 'Selamat! Anda dinyatakan lulus seleksi PMR Wira'
       : found
-        ? 'Mohon maaf, Anda dinyatakan tidak lulus seleksi PMR Wira'
+        ? 'Anda dinyatakan tidak lulus seleksi PMR Wira'
         : 'Data peserta tidak ditemukan';
-    const statusValue = lolos ? 'Lolos' : found ? 'Tidak lolos' : 'Tidak ditemukan';
+    const headerKicker = 'Pengumuman hasil seleksi PMR Wira' + (config?.site?.year ? ' ' + config.site.year : '');
+    const statusValue = lolos ? 'Lolos seleksi' : found ? 'Tidak lolos seleksi' : 'Tidak ditemukan';
     const statusClass = lolos ? 'is-pass' : found ? 'is-fail' : 'is-neutral';
     const school = config?.site?.school || 'SMK Negeri 1 Sukoharjo';
     const year = config?.site?.year || '';
@@ -195,49 +197,54 @@ function init(): void {
         ? 'Terima kasih sudah mengikuti proses seleksi. Tetap semangat belajar, jaga kepedulian, dan terus ikut kegiatan positif di sekolah.'
         : (config?.correctionNote || 'Pastikan ejaan nama lengkap, spasi, dan penulisan kelas sama seperti saat mendaftar. Jika masih belum ditemukan, hubungi pengurus PMR Wira melalui halaman Informasi.');
     const actions = lolos
-      ? '<button type="button" class="btn wa" id="waButton">Gabung grup WhatsApp</button>\
-            <a class="btn primary-action" href="' + link('diterima/') + '">Info peserta lolos</a>\
-            <button type="button" class="btn again" id="checkAgainBtn">Cek nama lain</button>\
-            <a class="btn home-link" href="' + link('') + '">Ke beranda</a>'
+      ? '<button type="button" class="ann-btn" id="waButton">Gabung grup WhatsApp</button>\
+            <a class="ann-btn ann-btn-primary" href="' + link('diterima/') + '">Info peserta lolos</a>\
+            <a class="ann-btn" href="' + link('informasi/') + '">Informasi</a>\
+            <button type="button" class="ann-btn" id="checkAgainBtn">Cek nama lain</button>'
       : found
-        ? '<button type="button" class="btn primary-action" id="checkAgainBtn">Cek nama lain</button>\
-            <a class="btn home-link" href="' + link('') + '">Ke beranda</a>'
-        : '<button type="button" class="btn primary-action" id="checkAgainBtn">Periksa lagi</button>\
-            <a class="btn again" href="' + link('informasi/') + '">Lapor koreksi data</a>\
-            <a class="btn home-link" href="' + link('') + '">Kembali ke beranda</a>';
+        ? '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">Cek nama lain</button>\
+            <a class="ann-btn" href="' + link('informasi/') + '">Informasi</a>\
+            <a class="ann-btn" href="' + link('') + '">Beranda</a>'
+        : '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">Periksa lagi</button>\
+            <a class="ann-btn" href="' + link('informasi/') + '">Lapor koreksi data</a>\
+            <a class="ann-btn" href="' + link('') + '">Beranda</a>';
+
+    const dataItems = [
+      '<div class="ann-data-item"><dt>Kelas</dt><dd>' + kelasAman + '</dd></div>',
+      '<div class="ann-data-item"><dt>Sekolah</dt><dd>' + escapeHTML(school) + '</dd></div>',
+      year ? '<div class="ann-data-item"><dt>Tahun seleksi</dt><dd>' + escapeHTML(year) + '</dd></div>' : '',
+      '<div class="ann-data-item"><dt>Status</dt><dd class="ann-status ' + statusClass + '">' + statusValue + '</dd></div>',
+    ].filter(Boolean).join('');
 
     page.innerHTML = '\
-    <div class="result-container result-snbp" data-result="' + variant + '">\
-      <div class="rp-panel">\
-        <header class="rp-header ' + heroClass + '">\
-          <div class="rp-header-copy">\
-            <p class="rp-header-kicker">Pengumuman hasil seleksi</p>\
-            <h2 class="rp-header-title">' + headerTitle + '</h2>\
+    <div class="ann" data-result="' + variant + '">\
+      <header class="ann-head ' + heroClass + '">\
+        <div class="ann-head-inner">\
+          <div class="ann-head-copy">\
+            <p class="ann-kicker">' + escapeHTML(headerKicker) + '</p>\
+            <h1 class="ann-title">' + headerTitle + '</h1>\
           </div>\
-          <div class="rp-header-brand" aria-hidden="true">\
-            <svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3Z" fill="currentColor"/></svg>\
-            <span>PMR Wira</span>\
+          <div class="ann-brand" aria-hidden="true">\
+            <span class="ann-brand-mark">+</span>\
+            <span class="ann-brand-text">PMR Wira</span>\
           </div>\
-        </header>\
-        <div class="rp-body">\
-          <div class="rp-identity result-reveal">\
-            <p class="rp-label">Nama peserta</p>\
-            <h3 class="rp-name">' + namaAman + '</h3>\
-            <p class="rp-designation">Calon anggota PMR Wira</p>\
-            <p class="rp-school">' + escapeHTML(school) + '</p>\
+        </div>\
+      </header>\
+      <div class="ann-body">\
+        <div class="ann-sheet">\
+          <div class="ann-identity">\
+            <p class="ann-label">Nama peserta</p>\
+            <h2 class="ann-name">' + namaAman + '</h2>\
+            <p class="ann-designation">Calon anggota PMR Wira</p>\
+            <p class="ann-school">' + escapeHTML(school) + '</p>\
           </div>\
-          <dl class="rp-data">\
-            <div class="rp-data-item"><dt>Asal kelas</dt><dd>' + kelasAman + '</dd></div>\
-            <div class="rp-data-item"><dt>Asal sekolah</dt><dd>' + escapeHTML(school) + '</dd></div>\
-            ' + (year ? '<div class="rp-data-item"><dt>Tahun seleksi</dt><dd>' + escapeHTML(year) + '</dd></div>' : '') + '\
-            <div class="rp-data-item"><dt>Status</dt><dd class="rp-status ' + statusClass + '">' + statusValue + '</dd></div>\
-          </dl>\
-          <div class="rp-notice result-reveal">\
-            <h4>' + noticeTitle + '</h4>\
+          <dl class="ann-data">' + dataItems + '</dl>\
+          <div class="ann-notice">\
+            <h3>' + noticeTitle + '</h3>\
             <p>' + escapeHTML(noticeText) + '</p>\
           </div>\
-          <p class="rp-footnote">Pengumuman hasil seleksi calon anggota PMR Wira SMK Negeri 1 Sukoharjo.</p>\
-          <div class="actions rp-actions result-reveal">\
+          <p class="ann-footnote">Pengumuman hasil seleksi calon anggota PMR Wira SMK Negeri 1 Sukoharjo.</p>\
+          <div class="ann-actions">\
             ' + actions + '\
           </div>\
         </div>\
@@ -245,7 +252,7 @@ function init(): void {
     </div>';
 
     const live = document.getElementById('resultLive');
-    if (live) live.textContent = 'Hasil seleksi: ' + statusWord + '. ' + (found ? ('Nama ' + nama + ', kelas ' + kelas + '.') : 'Data tidak ditemukan.');
+    if (live) live.textContent = 'Hasil seleksi: ' + statusValue + '. ' + (found ? ('Nama ' + nama + ', kelas ' + kelas + '.') : 'Data tidak ditemukan.');
     bindResultActions();
   }
 
