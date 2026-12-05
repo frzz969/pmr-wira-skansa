@@ -96,30 +96,19 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     </div>
   </section>
 
-  <!-- ABOUT: editorial statement with whitespace, motto quote as closing line -->
+  <!-- ABOUT PMR: editorial statement, not two columns -->
   <section class="about-ed" id="tentang" aria-labelledby="aboutTitle">
-    <div class="ed-grid about-ed-grid">
-      <div class="about-field" data-reveal>
-        <p class="about-field-kicker" data-i18n="home.aboutVisualKicker">Sejak awal, untuk sesama</p>
-        <h3 data-i18n="home.aboutVisualTitle">Bertumbuh lewat kepedulian.</h3>
-        <p class="about-field-desc" data-i18n="home.aboutVisualDesc">
-          Anggota PMR Wira belajar, berlatih, dan bergerak bersama. Bukan untuk sekadar aktif di sekolah,
-          tetapi untuk siap membantu ketika dibutuhkan.
-        </p>
-      </div>
-
-      <div class="about-ed-copy" data-reveal data-reveal-delay="100">
-        <p class="section-kicker" data-i18n="home.aboutKicker">Tentang PMR Wira</p>
-        <h2 class="section-title" id="aboutTitle" data-i18n="home.aboutTitle">Lebih dari ekstrakurikuler.</h2>
-        <p class="about-text" data-i18n="home.aboutText">
-          PMR Wira adalah wadah bagi pelajar untuk belajar kepalangmerahan, membangun karakter,
-          dan menumbuhkan kepedulian terhadap sesama. Kegiatan berjalan sepanjang tahun,
-          dari pelatihan rutin sampai aksi sosial di sekolah.
-        </p>
-      </div>
+    <div class="about-ed-grid">
+      <p class="about-field-kicker" data-i18n="home.aboutVisualKicker">Sejak awal, untuk sesama</p>
+      <h2 class="about-statement" data-reveal data-reveal-delay="80" data-i18n="home.aboutStatement">PMR Wira adalah tempat belajar pertolongan pertama, kepemimpinan, dan kerja sama.</h2>
+      <p class="about-field-desc" data-i18n="home.aboutVisualDesc">
+        Berdiri untuk menciptakan generasi yang siap bantu sesama dalam setiap kondisi.
+      </p>
     </div>
+  </section>
 
-    <p class="about-quote ux-about-quote" data-reveal data-i18n="home.quote">
+  <!-- RECRUITMENT CTA: full-bleed red field, oversized type, open left-aligned close -->
+  <section class="cta-ed" id="cta" aria-labelledby="ctaTitle">
       Siamo Tutti Fratelli. Kita semua bersaudara.
     </p>
 
@@ -151,10 +140,8 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
           <p class="skill-value" data-i18n="home.info4Value">Menjaga empati dan kesiapan membantu sesama.</p>
         </article>
       </div>
-    </div>
   </section>
 
-  <!-- VALUES: two-part editorial composition, Tri Bakti left, principles right -->
   <section class="values-ed" id="nilai" aria-labelledby="valuesTitle">
     <div class="values-inner">
       <div class="values-head" data-reveal>
@@ -279,11 +266,6 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
             <path d="M28 35c6 1 10 1 12 1" stroke-dasharray="3.5 4" />
           </svg>
         </div>
-        <div class="ux-act-caption">
-          <span class="ux-act-index" aria-hidden="true">04</span>
-          <h3 data-i18n="home.act4Title">Simulasi Evakuasi</h3>
-          <p data-i18n="home.act4Copy">Berlatih menyusun jalur aman, menolong dengan urutan benar, dan tetap tenang saat situasi mendesak.</p>
-        </div>
       </article>
     </div>
   </section>
@@ -293,32 +275,30 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     <div class="ed-grid why-grid">
       <div class="why-copy">
         <h2 class="section-title why-title" id="whyTitle" data-reveal data-i18n="home.whyTitle">Alasan PMR terasa berbeda.</h2>
-        <ul class="why-list">
-          <li class="why-item ux-why-item" data-reveal>
-            <span class="ux-why-num" aria-hidden="true">01</span>
-            <div>
-              <h3 data-i18n="home.why1Title">Terlatih untuk situasi nyata</h3>
-              <p data-i18n="home.why1Copy">Pertolongan pertama, evakuasi, dan kesiapan darurat dilatih berulang, bukan hanya dibaca.</p>
-            </div>
-          </li>
-          <li class="why-item ux-why-item" data-reveal>
-            <span class="ux-why-num" aria-hidden="true">02</span>
-            <div>
-              <h3 data-i18n="home.why2Title">Bertumbuh bersama tim</h3>
-              <p data-i18n="home.why2Copy">Belajar memimpin, berbagi tugas, dan menjaga kepercayaan antaranggota.</p>
-            </div>
-          </li>
-          <li class="why-item ux-why-item" data-reveal>
-            <span class="ux-why-num" aria-hidden="true">03</span>
-            <div>
-              <h3 data-i18n="home.why3Title">Manfaat yang terasa</h3>
-              <p data-i18n="home.why3Copy">Kegiatan sekolah dan aksi sosial menyentuh orang di sekitar, bukan hanya di dalam kelas.</p>
-            </div>
-          </li>
-        </ul>
+        <p data-i18n="home.whyIntro">Tiga alasan utama bergabung dengan kami.</p>
       </div>
 
-      <aside class="why-statement" data-reveal data-reveal-delay="120" aria-label="Ajakan bergabung" data-i18n-aria-label="home.whyPanelAria">
+      <div class="why-points">
+        <article class="why-point" data-reveal data-reveal-delay="80">
+          <span class="why-num" aria-hidden="true">01</span>
+          <h3 data-i18n="home.why1Title">Terlatih untuk situasi nyata</h3>
+          <p data-i18n="home.why1Copy">Pertolongan pertama, evakuasi, dan kesiapan darurat dilatih berulang, bukan hanya dibaca.</p>
+        </article>
+
+        <article class="why-point" data-reveal data-reveal-delay="100">
+          <span class="why-num" aria-hidden="true">02</span>
+          <h3 data-i18n="home.why2Title">Bertumbuh bersama tim</h3>
+          <p data-i18n="home.why2Copy">Belajar memimpin, berbagi tugas, dan menjaga kepercayaan antaranggota.</p>
+        </article>
+
+        <article class="why-point" data-reveal data-reveal-delay="120">
+          <span class="why-num" aria-hidden="true">03</span>
+          <h3 data-i18n="home.why3Title">Manfaat yang terasa</h3>
+          <p data-i18n="home.why3Copy">Kegiatan sekolah dan aksi sosial menyentuh orang di sekitar, bukan hanya di dalam kelas.</p>
+        </article>
+      </div>
+
+      <aside class="why-statement" data-reveal data-reveal-delay="140" aria-label="Ajakan bergabung" data-i18n-aria-label="home.whyPanelAria">
         <p class="why-statement-line" data-i18n="home.whyPanelLine">Kepedulian dilatih, bukan hanya diucapkan.</p>
         <a class="why-statement-cta" href={link('rekrutmen/')}>
           <span data-i18n="home.whyPanelCta">Lihat alur rekrutmen</span>
@@ -328,22 +308,48 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     </div>
   </section>
 
-  <!-- RECRUITMENT CTA: full-bleed red field, oversized type, open left-aligned close -->
+  <!-- QUICK ACCESS: editorial strip, not dashboard cards -->
+  <section class="quick-strip" aria-labelledby="quickStripTitle">
+    <p class="section-kicker" data-i18n="home.quickKicker">Akses cepat</p>
+    <p class="quick-strip-title" id="quickStripTitle" data-i18n="home.quickTitle">Mulai dari sini.</p>
+    <div class="quick-strip-list">
+      <a class="quick-strip-item" href={link('rekrutmen/')}>
+        <span class="quick-strip-number">01</span>
+        <span class="quick-strip-label" data-i18n="home.quick1Label">Rekrutmen</span>
+        <span class="quick-strip-copy" data-i18n="home.quick1Copy">Persyaratan, tahapan, dan alur pendaftaran anggota baru.</span>
+        <svg class="quick-strip-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+      </a>
+      <span class="quick-strip-divider">|</span>
+      <a class="quick-strip-item" href={link('informasi/')}>
+        <span class="quick-strip-number">02</span>
+        <span class="quick-strip-label" data-i18n="home.quick2Label">Informasi</span>
+        <span class="quick-strip-copy" data-i18n="home.quick2Copy">Pengumuman, pertanyaan umum, dan kontak pengurus.</span>
+        <svg class="quick-strip-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+      </a>
+      <span class="quick-strip-divider">|</span>
+      <a class="quick-strip-item" href={link('cek-hasil/')}>
+        <span class="quick-strip-number">03</span>
+        <span class="quick-strip-label" data-i18n="home.quick3Label">Cek Hasil</span>
+        <span class="quick-strip-copy" data-i18n="home.quick3Copy">Lihat status seleksi dengan nama lengkap dan kelas.</span>
+        <svg class="quick-strip-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- RECRUITMENT CTA: strong background contrast, oversized type, open composition -->
   <section class="cta-ed" id="cta" aria-labelledby="ctaTitle">
     <img class="ux-cta-cross" src={link('assets/brand/cross.svg')} alt="" width="360" height="360" aria-hidden="true" />
-    <div class="ed-grid cta-grid">
-      <div class="cta-copy" data-reveal>
-        <p class="section-kicker section-kicker--light" data-i18n="home.ctaKicker">Rekrutmen</p>
-        <h2 class="cta-title" id="ctaTitle" data-i18n="home.ctaTitle">Gabung dan mulai berlatih.</h2>
-        <p class="cta-desc" data-i18n="home.ctaDesc">Kenali alur pendaftaran, siapkan diri, lalu bergabung bersama PMR Wira.</p>
-      </div>
-      <div class="cta-actions" data-reveal data-reveal-delay="140">
-        <a class="btn-editorial cta-primary" href={link('rekrutmen/')}>
-          <span data-i18n="home.ctaPrimary">Gabung Bersama Kami</span>
-          <svg class="cta-action-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-        </a>
-        <a class="cta-secondary" href={link('cek-hasil/')} data-i18n="home.ctaSecondary">Sudah mendaftar? Cek hasil</a>
-      </div>
+    <div class="cta-main">
+      <p class="section-kicker section-kicker--light" data-i18n="home.ctaKicker">Rekrutmen</p>
+      <h2 class="cta-title" id="ctaTitle" data-i18n="home.ctaTitle">Gabung dan mulai berlatih.</h2>
+      <p class="cta-desc" data-i18n="home.ctaDesc">Kenali alur pendaftaran, siapkan diri, lalu bergabung bersama PMR Wira.</p>
+    </div>
+    <div class="cta-actions" data-reveal data-reveal-delay="140">
+      <a class="btn-editorial cta-primary" href={link('rekrutmen/')}>
+        <span data-i18n="home.ctaPrimary">Gabung Bersama Kami</span>
+        <svg class="cta-action-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+      </a>
+      <a class="cta-secondary" href={link('cek-hasil/')} data-i18n="home.ctaSecondary">Sudah mendaftar? Cek hasil</a>
     </div>
   </section>
 </BaseLayout>
@@ -395,11 +401,12 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   }
   .hero-title { margin: 0 0 24px; }
   .hero-title-line { display: block; }
-  /* Mask wrapper for the per-line reveal: overflow hidden + descender room. */
+  /* Mask wrapper for the per-line reveal. Padding scales with the h1 type
+     size, not the mask's own 1rem, so descenders clear the clip box. */
   .ux-line-mask {
     overflow: hidden;
-    padding-bottom: 0.14em;
-    margin-bottom: -0.14em;
+    padding-bottom: 0.3em;
+    margin-bottom: -0.3em;
   }
   .hero-title-word {
     display: block;
@@ -1103,6 +1110,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     .about-field { margin-top: 0; }
     .about-ed-copy { padding-top: 32px; }
     .ux-about-quote { margin-left: 0; }
+    .ux-values-grid { grid-template-columns: minmax(0, 1fr); }
     .ux-values-part,
     .ux-principles { grid-column: 1 / -1; }
     .ux-principles {

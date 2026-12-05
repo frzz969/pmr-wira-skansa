@@ -98,6 +98,8 @@ export const TRANSLATION_ENTRIES: TranslationEntry[] = [
   ['home.principle6', 'Kesatuan', 'Unity'],
   ['home.principle7', 'Kesemestaan', 'Universality'],
   ['home.whyTitle', 'Alasan PMR terasa berbeda.', 'Why PMR feels different.'],
+  ['home.whyIntro', 'Tiga alasan utama bergabung dengan kami.', 'Three main reasons to join us.'],
+  ['home.aboutStatement', 'PMR Wira adalah tempat belajar pertolongan pertama, kepemimpinan, dan kerja sama.', 'PMR Wira is a place to learn first aid, leadership, and collaboration.'],
   ['home.why1Title', 'Terlatih untuk situasi nyata', 'Trained for real situations'],
   ['home.why1Copy', 'Pertolongan pertama, evakuasi, dan kesiapan darurat dilatih berulang, bukan hanya dibaca.', 'First aid, evacuation, and emergency readiness are practiced repeatedly, not just read.'],
   ['home.why2Title', 'Bertumbuh bersama tim', 'Growing with a team'],
