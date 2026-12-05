@@ -13,6 +13,15 @@ const link = (p: string) => `${base}${p}`;
   ctaKey="nav.ctaView"
   mainClass="page-main"
 >
+  <!-- Breadcrumb -->
+  <nav aria-label="Breadcrumb navigasi" role="breadcrumb" class="ux-breadcrumb">
+    <ul>
+      <li><a href={link('')} data-nav aria-current="page">Beranda</a></li>
+      <li><span>Rekrutmen</span></li>
+    </ul>
+  </nav>
+
+  <section class="page-hero rek-hero" aria-labelledby="rekrutmenTitle">
   <section class="page-hero rek-hero" aria-labelledby="rekrutmenTitle">
     <div class="page-hero-inner rek-hero-inner ed-grid">
       <div class="rek-hero-main ed-span-8" data-reveal>

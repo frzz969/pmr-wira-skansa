@@ -20,6 +20,14 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     { href: link('cek-hasil/'), label: 'Cek Hasil' },
   ]}
 >
+  <!-- Breadcrumb -->
+  <nav aria-label="Breadcrumb navigasi" role="breadcrumb" class="ux-breadcrumb">
+    <ul>
+      <li><a href={link('')} data-nav aria-current="page">Beranda</a></li>
+      <li><span>Informasi</span></li>
+    </ul>
+  </nav>
+
   <section class="page-hero info-hero" aria-labelledby="infoTitle">
     <div class="page-hero-inner info-hero-inner ed-grid">
       <div class="info-hero-copy ed-span-8" data-reveal>

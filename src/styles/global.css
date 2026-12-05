@@ -909,7 +909,7 @@ footer{
   color:var(--ink);
   transition:border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
 }
-.input-wrap input::placeholder{color:#a8a2a0}
+.input-wrap input::placeholder{color:var(--ink-faint-aa)}
 .input-wrap input:hover{border-color:#bfb5b2}
 .input-wrap input:focus{
   /* Strong line, no halo: 2px outline + darker border. */

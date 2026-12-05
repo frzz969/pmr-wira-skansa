@@ -444,7 +444,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     min-height: 52px;
     border-radius: 2px;
   }
-  .hero-cta-arrow { flex: 0 0 auto; transition: transform var(--t-ui-2, 400ms) var(--ease-out); }
+  .hero-cta-arrow { flex: 0 0 auto; transition: transform var(--t-fast, 220ms) var(--ease-out); }
   .hero-cta:hover .hero-cta-arrow,
   .hero-cta:focus-visible .hero-cta-arrow { transform: translateX(5px); }
   .hero-secondary {
@@ -934,6 +934,10 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   .act-4 { grid-column: 9 / -1; margin-top: clamp(80px, 11vw, 140px); }
   .act-4 h3 { font-size: clamp(1.35rem, 2vw, 1.8rem); }
   .act-4 .ux-act-caption p { max-width: 40ch; font-size: 0.94rem; }
+  /* --- activities gallery hover: subtle scale + caption fade --- */
+  .act:hover .ux-act-media { transform: scale(1.02); transition: transform var(--t-fast, 220ms) var(--ease-out); }
+  .act:hover .ux-act-caption { opacity: 1; transform: translateY(-4px); transition: opacity var(--t-fast, 220ms) var(--ease-out), transform var(--t-fast, 220ms) var(--ease-out); }
+  .ux-act-caption { opacity: 0; transform: translateY(4px); transition: opacity var(--t-fast, 220ms) var(--ease-out), transform var(--t-fast, 220ms) var(--ease-out); min-width: 0; }
 
   /* ===== WHY JOIN ===== */
   .why-ed { overflow: clip; }

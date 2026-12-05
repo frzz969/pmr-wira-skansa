@@ -40,6 +40,37 @@ const site = Astro.site ?? new URL(base, 'https://frzz969.github.io');
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL(`${base}og-image.svg`, site).href;
 const siteName = 'PMR Wira SMK Negeri 1 Sukoharjo';
+
+// Helper to get breadcrumb links based on current page
+const getBreadcrumbLinks = (currentPage: string) => {
+  const base = '/pmr-wira-skansa/';
+  const pageLinks: Array<{ label: string; href: string }> = {
+    home: [{ label: 'Beranda', href: '/' }],
+    rekrutmen: [
+      { label: 'Beranda', href: '/' },
+      { label: 'Rekrutmen', href: base + 'rekrutmen/' },
+    ],
+    'cek-hasil': [
+      { label: 'Beranda', href: '/' },
+      { label: 'Cek Hasil', href: base + 'cek-hasil/' },
+    ],
+    informasi: [
+      { label: 'Beranda', href: '/' },
+      { label: 'Informasi', href: base + 'informasi/' },
+    ],
+    diterima: [
+      { label: 'Beranda', href: '/' },
+      { label: 'Diterima', href: base + 'diterima/' },
+    ],
+    admin: [
+      { label: 'Beranda', href: '/' },
+      { label: 'Admin', href: base + 'admin/' },
+    ],
+  };
+  return pageLinks[currentPage] || pageLinks.home;
+};
+
+const currentLinks = getBreadcrumbLinks(current);
 ---
 <!DOCTYPE html>
 <html lang="id" class="no-js">
@@ -79,7 +110,24 @@ const siteName = 'PMR Wira SMK Negeri 1 Sukoharjo';
 </head>
 <body data-base={base} data-translate={isPublic ? 'on' : 'off'}>
   <Nav current={current} ctaHref={ctaHref} ctaLabel={ctaLabel} ctaKey={ctaKey} secondaryHref={secondaryHref} secondaryLabel={secondaryLabel} secondaryKey={secondaryKey} brandSub={brandSub} />
+  <!-- Breadcrumb -->
+  <nav class="bc-breadcrumb" aria-label="Breadcrumb" role="navigation">
+    <ul>
+      {currentLinks.map((link, index) => (
+        <li key={index}>
+          {index > 0 ? ' / ' : ''}
+          <a href={link.href} class="bc-breadcrumb-link">
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
   <main class={mainClass} id="mainContent" tabindex="-1">
+    <a class="bc-skip-link" href="#main-content">
+      <span class="bc-skip-link-text">Lewati ke konten utama</span>
+    </a>
     <slot />
   </main>
   <Footer links={footerLinks} />

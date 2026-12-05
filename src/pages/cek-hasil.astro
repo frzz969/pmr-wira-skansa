@@ -13,6 +13,15 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   ctaKey="nav.recruitment"
   mainClass="cek-hasil-main"
 >
+  <!-- Breadcrumb -->
+  <nav aria-label="Breadcrumb navigasi" role="breadcrumb" class="ux-breadcrumb">
+    <ul>
+      <li><a href={link('')} data-nav aria-current="page">Beranda</a></li>
+      <li><span>Cek Hasil</span></li>
+    </ul>
+  </nav>
+
+  <section id="formView" class="view form-view active" aria-labelledby="cekHasilTitle">
   <p class="ux-sr-only" id="resultLive" role="status" aria-live="polite" aria-atomic="true" data-i18n="cek.liveReady">Formulir cek hasil siap diisi.</p>
 
   <section id="formView" class="view form-view active" aria-labelledby="cekHasilTitle">
