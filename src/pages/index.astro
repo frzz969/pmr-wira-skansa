@@ -46,10 +46,10 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
         <span class="eyebrow-line" aria-hidden="true"></span>
         <span class="hero-eyebrow-text">Palang Merah Remaja · Wira</span>
       </p>
-      <p class="hero-kicker" data-reveal data-reveal-delay="40">PMR Wira SMK Negeri 1 Sukoharjo</p>
+      <p class="hero-kicker" data-reveal data-reveal-delay="40">Ekstrakurikuler kepalangmerahan · SMK Negeri 1 Sukoharjo</p>
       <h1 class="hero-title" id="homeTitle">
-        <span class="hero-title-line" data-reveal data-reveal-delay="80"><span class="hero-title-word">Bukan sekadar</span></span>
-        <span class="hero-title-line" data-reveal data-reveal-delay="140"><span class="hero-title-word">organisasi. Ini <em class="hero-title-em">kepedulian.</em></span></span>
+        <span class="hero-title-line" data-reveal data-reveal-delay="80"><span class="hero-title-word">Pertolongan pertama,</span></span>
+        <span class="hero-title-line" data-reveal data-reveal-delay="140"><span class="hero-title-word">kepedulian <em class="hero-title-em">sehari-hari.</em></span></span>
       </h1>
       <div class="hero-body" data-reveal data-reveal-delay="280">
         <p class="hero-desc">
@@ -69,6 +69,11 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
           <span class="hero-note-mark" aria-hidden="true"></span>
           Sudah mendaftar? Cek hasil seleksi melalui menu Cek Hasil.
         </p>
+        <ul class="hero-meta" aria-label="Fokus kegiatan">
+          <li>Pelatihan rutin</li>
+          <li>Aksi sosial</li>
+          <li>Kesiapan darurat</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -151,6 +156,56 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     </div>
   </section>
 
+  <section class="activities" id="kegiatan" aria-labelledby="activitiesTitle">
+    <div class="activities-inner">
+      <div class="activities-head" data-reveal>
+        <div>
+          <p class="section-kicker">Jelajahi kegiatan</p>
+          <h2 class="section-title" id="activitiesTitle">Belajar dengan cara ikut bergerak.</h2>
+        </div>
+        <p class="activities-lead">Empat kegiatan yang rutin dijalani anggota, dari ruang kelas sampai lingkungan sekolah.</p>
+      </div>
+
+      <div class="activities-grid">
+        <article class="activity-card" data-reveal>
+          <div class="activity-top">
+            <span class="activity-num">01</span>
+            <span class="activity-icon"><Icon name="kit" size={26} strokeWidth={1.6} /></span>
+          </div>
+          <h3 class="activity-title">Pelatihan Pertolongan Pertama</h3>
+          <p class="activity-copy">Menangani luka ringan, membalut, dan menilai keadaan dengan tenang sebelum bantuan datang.</p>
+        </article>
+
+        <article class="activity-card" data-reveal data-reveal-delay="80">
+          <div class="activity-top">
+            <span class="activity-num">02</span>
+            <span class="activity-icon"><Icon name="heart" size={26} strokeWidth={1.6} /></span>
+          </div>
+          <h3 class="activity-title">Aksi Sosial</h3>
+          <p class="activity-copy">Datang ke warga yang membutuhkan, berbagi bantuan, dan belajar mendengar sebelum bertindak.</p>
+        </article>
+
+        <article class="activity-card" data-reveal data-reveal-delay="160">
+          <div class="activity-top">
+            <span class="activity-num">03</span>
+            <span class="activity-icon"><Icon name="spark" size={26} strokeWidth={1.6} /></span>
+          </div>
+          <h3 class="activity-title">Kegiatan Sekolah</h3>
+          <p class="activity-copy">Mengisi hari sekolah bersama PMR lain lewat bakti sosial, penyuluhan, dan kerja bareng.</p>
+        </article>
+
+        <article class="activity-card" data-reveal data-reveal-delay="240">
+          <div class="activity-top">
+            <span class="activity-num">04</span>
+            <span class="activity-icon"><Icon name="shield" size={26} strokeWidth={1.6} /></span>
+          </div>
+          <h3 class="activity-title">Simulasi Evakuasi</h3>
+          <p class="activity-copy">Berlatih menyusun jalur aman, menolong dengan urutan benar, dan tetap tenang saat situasi mendesak.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="about" id="tentang" aria-labelledby="aboutTitle">
     <div class="about-inner">
       <div class="about-visual" data-reveal>
@@ -213,10 +268,54 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     </div>
   </section>
 
+  <section class="why-join" id="alasan" aria-labelledby="whyTitle">
+    <div class="why-inner">
+      <div class="why-copy" data-reveal>
+        <p class="section-kicker">Kenapa bergabung</p>
+        <h2 class="section-title" id="whyTitle">Alasan PMR terasa berbeda.</h2>
+        <ol class="why-list">
+          <li class="why-item">
+            <span class="why-num">01</span>
+            <div>
+              <h3 class="why-item-title">Terlatih untuk situasi nyata</h3>
+              <p class="why-item-copy">Pertolongan pertama, evakuasi, dan kesiapan darurat dilatih berulang, bukan hanya dibaca.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <span class="why-num">02</span>
+            <div>
+              <h3 class="why-item-title">Bertumbuh bersama tim</h3>
+              <p class="why-item-copy">Belajar memimpin, berbagi tugas, dan menjaga kepercayaan antaranggota.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <span class="why-num">03</span>
+            <div>
+              <h3 class="why-item-title">Manfaat yang terasa</h3>
+              <p class="why-item-copy">Kegiatan sekolah dan aksi sosial menyentuh orang di sekitar, bukan hanya di dalam kelas.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <aside class="why-panel" data-reveal data-reveal-delay="120" aria-label="Ajakan bergabung">
+        <span class="why-panel-mark" aria-hidden="true">PMR</span>
+        <div class="why-panel-body">
+          <p class="why-panel-kicker">PMR Wira SKANSA</p>
+          <p class="why-panel-line">Kepedulian dilatih, bukan hanya diucapkan.</p>
+          <a class="why-panel-cta" href={link('rekrutmen/')}>
+            <span>Lihat alur rekrutmen</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <section class="cta" id="cta" aria-labelledby="ctaTitle" data-reveal>
     <div class="cta-copy">
       <p class="section-kicker cta-kicker">Rekrutmen</p>
-      <h2 id="ctaTitle">Perjalananmu dimulai di sini.</h2>
+      <h2 id="ctaTitle">Gabung dan mulai berlatih.</h2>
       <p class="cta-desc">Kenali alur pendaftaran, siapkan diri, lalu bergabung bersama PMR Wira.</p>
     </div>
     <div class="cta-actions">
@@ -712,6 +811,253 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     }
   }
 
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: 22px 0 0;
+    padding: 14px 0 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+    max-width: 34rem;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint-aa);
+  }
+  .hero-meta li {
+    position: relative;
+    padding-left: 16px;
+  }
+  .hero-meta li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  /* Activities: editorial index, no photo claims */
+  .activities {
+    width: min(var(--container), calc(100% - 2 * var(--gutter)));
+    margin: 0 auto;
+    padding: var(--section-y) 0;
+  }
+  .activities-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    margin-bottom: clamp(28px, 4vw, 44px);
+  }
+  .activities-head .section-title {
+    max-width: 620px;
+  }
+  .activities-lead {
+    max-width: 340px;
+    font-size: 0.9375rem;
+    line-height: 1.8;
+    color: var(--ink-muted);
+  }
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 2.4vw, 28px);
+  }
+  .activity-card {
+    min-width: 0;
+    padding: clamp(18px, 2vw, 24px) 0 0;
+    border-top: 1px solid var(--ink);
+    transition: transform var(--t-ui-2) var(--ease-out), opacity var(--t-ui-2) var(--ease-out);
+  }
+  .activity-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: clamp(28px, 5vw, 64px);
+  }
+  .activity-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--red);
+  }
+  .activity-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: var(--red);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    transition: transform var(--t-ui-2) var(--ease-out), opacity var(--t-ui-2) var(--ease-out);
+  }
+  .activity-title {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .activity-copy {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--ink-muted);
+    max-width: 30ch;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .activity-card:hover {
+      transform: translateY(-4px);
+    }
+    .activity-card:hover .activity-icon {
+      transform: translateY(-2px);
+    }
+  }
+  .activity-card:focus-within .activity-icon {
+    transform: translateY(-2px);
+  }
+
+  /* Why join */
+  .why-join {
+    padding: var(--section-y) 0;
+    border-top: 1px solid var(--line);
+  }
+  .why-inner {
+    width: min(var(--container), calc(100% - 2 * var(--gutter)));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: stretch;
+  }
+  .why-copy {
+    min-width: 0;
+  }
+  .why-list {
+    list-style: none;
+    margin: clamp(24px, 3vw, 36px) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .why-item {
+    display: grid;
+    grid-template-columns: 3.4em minmax(0, 1fr);
+    gap: 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .why-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--red);
+    padding-top: 0.25em;
+  }
+  .why-item-title {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1.4vw, 1.28rem);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .why-item-copy {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: var(--ink-muted);
+    max-width: 44ch;
+  }
+  .why-panel {
+    position: relative;
+    min-width: 0;
+    min-height: 380px;
+    display: flex;
+    align-items: flex-end;
+    padding: clamp(24px, 3vw, 36px);
+    border-radius: 24px;
+    background: var(--red);
+    color: #fff;
+    overflow: hidden;
+  }
+  .why-panel-mark {
+    position: absolute;
+    top: -0.18em;
+    right: -0.04em;
+    font-family: var(--font-display);
+    font-size: clamp(7rem, 16vw, 12rem);
+    line-height: 0.8;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    color: rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+    user-select: none;
+  }
+  .why-panel-body {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .why-panel-kicker {
+    margin: 0 0 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .why-panel-line {
+    margin: 0 0 22px;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+  .why-panel-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform var(--t-ui-2) var(--ease-out), opacity var(--t-ui-2) var(--ease-out);
+  }
+  .why-panel-cta svg {
+    flex: 0 0 auto;
+    transition: transform var(--t-ui-2) var(--ease-out);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .why-panel-cta:hover {
+      transform: translateY(-2px);
+    }
+    .why-panel-cta:hover svg {
+      transform: translateX(4px);
+    }
+  }
+
   /* Quick access panel */
   .quick-access {
     padding: 0 0 clamp(40px, 6vw, 72px);
@@ -892,6 +1238,17 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   @media (max-width: 900px) {
     .quick-grid { grid-template-columns: 1fr; }
     .values-grid { grid-template-columns: 1fr; }
+    .activities-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .activities-lead { max-width: 44rem; }
+    .activities-grid { grid-template-columns: 1fr; }
+    .activity-top { margin-bottom: 24px; }
+    .activity-copy { max-width: none; }
+    .why-inner { grid-template-columns: 1fr; }
+    .why-panel { min-height: 320px; }
   }
   @media (max-width: 640px) {
     .quick-access-inner {
@@ -914,8 +1271,13 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     .hero-secondary::after,
     .cta-action-arrow,
     .hero-float,
-    .hero-emblem {
+    .hero-emblem,
+    .activity-card,
+    .activity-icon,
+    .why-panel-cta,
+    .why-panel-cta svg {
       transition: none !important;
+      transform: none !important;
     }
     .hero-emblem { clip-path: inset(0 0 0 0) !important; }
     .emblem-heartbeat,
