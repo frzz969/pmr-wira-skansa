@@ -169,6 +169,8 @@ export function validateAndNormalizeConfig(input: unknown): ConfigValidation {
       contact: {
         instagram: asString(contactRaw.instagram).trim(),
         instagramUrl: sanitizeHttpUrl(contactRaw.instagramUrl),
+        tiktok: asString(contactRaw.tiktok).trim(),
+        tiktokUrl: sanitizeHttpUrl(contactRaw.tiktokUrl),
         email: asString(contactRaw.email).trim(),
         address: asString(contactRaw.address).trim(),
         school: asString(contactRaw.school).trim(),

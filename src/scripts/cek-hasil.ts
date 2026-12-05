@@ -27,6 +27,27 @@ function init(): void {
     el.focus({ preventScroll: true });
   }
 
+  function setFieldError(input: HTMLInputElement | null, errorEl: HTMLElement | null, message: string | null): void {
+    if (!input || !errorEl) return;
+    if (message) {
+      input.setAttribute('aria-invalid', 'true');
+      errorEl.textContent = message;
+      errorEl.hidden = false;
+    } else {
+      input.removeAttribute('aria-invalid');
+      errorEl.textContent = '';
+      errorEl.hidden = true;
+    }
+  }
+
+  function setChecking(on: boolean): void {
+    const btn = document.getElementById('checkButton') as HTMLButtonElement | null;
+    if (!btn) return;
+    btn.disabled = on;
+    btn.classList.toggle('is-loading', on);
+    btn.textContent = on ? translate('cek.checking') : translate('cek.submit');
+  }
+
   function showView(id: string): void {
     [formView, countdownView, resultView].forEach((v) => v.classList.remove('active'));
     const target = document.getElementById(id);
@@ -103,13 +124,19 @@ function init(): void {
     const errorBox = document.getElementById('errorBox') as HTMLElement | null;
     if (!errorBox) return;
 
+    const nameErrorEl = document.getElementById('cekNameError') as HTMLElement | null;
+    const classErrorEl = document.getElementById('cekClassError') as HTMLElement | null;
     if (!nama || !kelas) {
+      setFieldError(namaInput, nameErrorEl, !nama ? translate('cek.errNameRequired') : null);
+      setFieldError(kelasInput, classErrorEl, !kelas ? translate('cek.errClassRequired') : null);
       lastErrorKey = 'cek.errorRequired';
       errorBox.textContent = translate('cek.errorRequired');
       errorBox.classList.add('show');
       focusTarget((!nama ? namaInput : kelasInput) as HTMLElement | null);
       return;
     }
+    setFieldError(namaInput, nameErrorEl, null);
+    setFieldError(kelasInput, classErrorEl, null);
     if (!isPublished()) {
       lastErrorKey = 'cek.errorNotPublished';
       errorBox.textContent = translate('cek.errorNotPublished');
@@ -120,6 +147,7 @@ function init(): void {
     }
     lastErrorKey = null;
     errorBox.classList.remove('show');
+    setChecking(true);
 
     const lookup = lookupParticipant(config?.participants, nama, kelas);
     currentResult = {
@@ -134,6 +162,7 @@ function init(): void {
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const count = reducedMotion ? 0 : normalizeCountdown(getAnnouncement().countdownSeconds);
     if (count === 0) {
+      setChecking(false);
       renderResult();
       showView('resultView');
       focusTarget(document.getElementById('resultPage') as HTMLElement | null);
@@ -165,6 +194,7 @@ function init(): void {
       } else {
         if (countdownTimer !== null) clearInterval(countdownTimer);
         countdownTimer = null;
+        setChecking(false);
         renderResult();
         showView('resultView');
         focusTarget(document.getElementById('resultPage') as HTMLElement | null);
@@ -226,7 +256,6 @@ function init(): void {
       '<div class="ann-data-item"><dt>' + escapeHTML(translate('cek.labelClass')) + '</dt><dd>' + kelasAman + '</dd></div>',
       '<div class="ann-data-item"><dt>' + escapeHTML(translate('cek.labelSchool')) + '</dt><dd>' + escapeHTML(school) + '</dd></div>',
       year ? '<div class="ann-data-item"><dt>' + escapeHTML(translate('cek.labelYear')) + '</dt><dd>' + escapeHTML(year) + '</dd></div>' : '',
-      '<div class="ann-data-item"><dt>' + escapeHTML(translate('cek.labelStatus')) + '</dt><dd class="ann-status ' + statusClass + '">' + escapeHTML(statusValue) + '</dd></div>',
     ].filter(Boolean).join('');
 
     page.innerHTML = '\
@@ -250,6 +279,10 @@ function init(): void {
             <h2 class="ann-name">' + namaAman + '</h2>\
             <p class="ann-designation">' + escapeHTML(translate('cek.designation')) + '</p>\
             <p class="ann-school">' + escapeHTML(school) + '</p>\
+          </div>\
+          <div class="ann-status-hero ' + statusClass + '">\
+            <p class="ann-status-label">' + escapeHTML(translate('cek.labelStatus')) + '</p>\
+            <p class="ann-status-word"><span class="ann-status-dot" aria-hidden="true"></span><span class="ann-status-accent">' + escapeHTML(statusValue) + '</span></p>\
           </div>\
           <dl class="ann-data">' + dataItems + '</dl>\
           <div class="ann-notice">\
@@ -275,6 +308,7 @@ function init(): void {
   function bindResultActions(): void {
     const again = document.getElementById('checkAgainBtn');
     if (again) again.addEventListener('click', () => {
+      setChecking(false);
       showView('formView');
       focusTarget(document.getElementById('inputNama') as HTMLElement | null);
     });
@@ -310,10 +344,29 @@ function init(): void {
     document.getElementById('checkButton')?.addEventListener('click', lihatHasil);
   }
 
+  const namaInputEl = document.getElementById('inputNama') as HTMLInputElement | null;
+  const kelasInputEl = document.getElementById('inputKelas') as HTMLInputElement | null;
+  namaInputEl?.addEventListener('input', () => {
+    setFieldError(namaInputEl, document.getElementById('cekNameError'), null);
+  });
+  kelasInputEl?.addEventListener('input', () => {
+    setFieldError(kelasInputEl, document.getElementById('cekClassError'), null);
+  });
+
   document.addEventListener('pmr:languagechange', () => {
     showPublishState();
     const errorBox = document.getElementById('errorBox');
     if (lastErrorKey && errorBox?.classList.contains('show')) errorBox.textContent = translate(lastErrorKey);
+    if (namaInputEl?.getAttribute('aria-invalid') === 'true') {
+      setFieldError(namaInputEl, document.getElementById('cekNameError'), translate('cek.errNameRequired'));
+    }
+    if (kelasInputEl?.getAttribute('aria-invalid') === 'true') {
+      setFieldError(kelasInputEl, document.getElementById('cekClassError'), translate('cek.errClassRequired'));
+    }
+    queueMicrotask(() => {
+      const btn = document.getElementById('checkButton') as HTMLButtonElement | null;
+      if (btn?.classList.contains('is-loading')) btn.textContent = translate('cek.checking');
+    });
     if (resultView.classList.contains('active') && currentResult) renderResult();
   });
 

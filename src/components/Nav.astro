@@ -4,12 +4,45 @@ interface Props {
   ctaHref?: string;
   ctaLabel?: string;
   ctaKey?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  secondaryKey?: string;
   brandSub?: string;
 }
-const { current = 'home', ctaHref, ctaLabel = 'Lihat Hasil', ctaKey, brandSub = 'SMK Negeri 1 Sukoharjo' } = Astro.props;
+const { current = 'home', ctaHref, ctaLabel, ctaKey, secondaryHref, secondaryLabel, secondaryKey, brandSub = 'SMK Negeri 1 Sukoharjo' } = Astro.props;
+// Primary action defaults to Rekrutmen; pages that pass cta* keep their
+// per-page primary (e.g. Informasi on Cek Hasil, Preview on Admin).
+const primaryHref = ctaHref || `${import.meta.env.BASE_URL}rekrutmen/`;
+const primaryLabel = ctaLabel ?? 'Rekrutmen';
+const primaryKey = ctaKey ?? (ctaHref ? undefined : 'nav.recruitment');
+const secondaryHrefResolved = secondaryHref || `${import.meta.env.BASE_URL}cek-hasil/`;
+const secondaryLabelResolved = secondaryLabel ?? 'Cek Hasil';
+const secondaryKeyResolved = secondaryKey ?? 'nav.ctaResults';
+// Never render the same destination twice, and don't offer the default
+// secondary link on the page it already points to.
+const showSecondary = secondaryHrefResolved !== primaryHref && !(secondaryHref === undefined && current === 'cek-hasil');
 const showLanguage = current !== 'admin';
 const base = import.meta.env.BASE_URL;
 const link = (p: string) => `${base}${p}`;
+// Desktop dedupe + active state. The bar already carries the primary pill
+// and (usually) the secondary link, so a list link is a duplicate only
+// when its destination is one of those visible carriers — that varies by
+// page (e.g. on Rekrutmen the pill points to Cek Hasil and there is no
+// secondary). Duplicate list items get .nav-link-dup (hidden ≥981px in
+// the scoped style; always shown in the ≤980px panel).
+// If a carrier ever points at the current page itself, it takes
+// aria-current + .is-current and the duplicate list link drops both, so
+// exactly one element carries aria-current="page" and it stays visible.
+const recruitmentHref = link('rekrutmen/');
+const resultsHref = link('cek-hasil/');
+const currentPaths = { home: '', rekrutmen: 'rekrutmen/', 'cek-hasil': 'cek-hasil/', informasi: 'informasi/', diterima: 'diterima/', admin: 'admin/' } as const;
+const currentHref = link(currentPaths[current] ?? '');
+const primaryIsCurrent = primaryHref === currentHref;
+const secondaryIsCurrent = showSecondary && secondaryHrefResolved === currentHref;
+const recruitmentInBar = primaryHref === recruitmentHref || (showSecondary && secondaryHrefResolved === recruitmentHref);
+const resultsInBar = primaryHref === resultsHref || (showSecondary && secondaryHrefResolved === resultsHref);
+const recruitmentIsCurrent = current === 'rekrutmen' && !(primaryIsCurrent && primaryHref === recruitmentHref) && !(secondaryIsCurrent && secondaryHrefResolved === recruitmentHref);
+const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primaryHref === resultsHref) && !(secondaryIsCurrent && secondaryHrefResolved === resultsHref);
 ---
 
 <a class="ux-skip" href="#mainContent" data-i18n="nav.skip">Lewati ke konten utama</a>
@@ -42,8 +75,8 @@ const link = (p: string) => `${base}${p}`;
 
     <nav class="nav-links" id="mainNav" aria-label="Navigasi utama" data-i18n-aria-label="nav.mainAria">
       <a href={link('')} data-nav class:list={{'is-current': current === 'home'}} aria-current={current === 'home' ? 'page' : undefined}><span class="nav-link-label" data-i18n="nav.home">Beranda</span></a>
-      <a href={link('rekrutmen/')} data-nav class:list={{'is-current': current === 'rekrutmen', 'nav-link-recruit': true}} aria-current={current === 'rekrutmen' ? 'page' : undefined}><span class="nav-link-label" data-i18n="nav.recruitment">Rekrutmen</span></a>
-      <a href={link('cek-hasil/')} data-nav class:list={{'is-current': current === 'cek-hasil'}} aria-current={current === 'cek-hasil' ? 'page' : undefined}><span class="nav-link-label" data-i18n="nav.results">Cek Hasil</span></a>
+      <a href={link('rekrutmen/')} data-nav class:list={{'is-current': recruitmentIsCurrent, 'nav-link-recruit': true, 'nav-link-dup': recruitmentInBar}} aria-current={recruitmentIsCurrent ? 'page' : undefined}><span class="nav-link-label" data-i18n="nav.recruitment">Rekrutmen</span></a>
+      <a href={link('cek-hasil/')} data-nav class:list={{'is-current': resultsIsCurrent, 'nav-link-dup': resultsInBar}} aria-current={resultsIsCurrent ? 'page' : undefined}><span class="nav-link-label" data-i18n="nav.results">Cek Hasil</span></a>
       <a href={link('informasi/')} data-nav class:list={{'is-current': current === 'informasi'}} aria-current={current === 'informasi' ? 'page' : undefined}><span class="nav-link-label" data-i18n="nav.info">Informasi</span></a>
       {current === 'admin' && <a href={link('admin/')} data-nav class:list={{'is-current': current === 'admin'}} aria-current="page"><span class="nav-link-label">Admin</span></a>}
       {showLanguage && (
@@ -58,8 +91,13 @@ const link = (p: string) => `${base}${p}`;
     </nav>
 
     <div class="nav-actions">
-      <a class="nav-btn" href={ctaHref || link('cek-hasil/')}>
-        <span data-i18n={ctaKey}>{ctaLabel}</span>
+      {showSecondary && (
+        <a class="nav-btn-secondary" href={secondaryHrefResolved} class:list={{'is-current': secondaryIsCurrent}} aria-current={secondaryIsCurrent ? 'page' : undefined}>
+          <span data-i18n={secondaryKeyResolved}>{secondaryLabelResolved}</span>
+        </a>
+      )}
+      <a class="nav-btn" href={primaryHref} class:list={{'is-current': primaryIsCurrent}} aria-current={primaryIsCurrent ? 'page' : undefined}>
+        <span data-i18n={primaryKey}>{primaryLabel}</span>
         <svg class="nav-btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
       <button type="button" class="mobile-menu" id="mobileMenuButton" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">
@@ -104,7 +142,7 @@ const link = (p: string) => `${base}${p}`;
     background: var(--red);
     color: #fff;
     padding: 10px 16px;
-    border-radius: 0 0 10px 10px;
+    border-radius: 0 0 6px 6px;
     font-size: 0.875rem;
     font-weight: 600;
   }
@@ -120,13 +158,18 @@ const link = (p: string) => `${base}${p}`;
     border-bottom: 1px solid transparent;
     transition:
       background-color var(--t-med) var(--ease-out),
-      border-color var(--t-med) var(--ease-out),
-      box-shadow var(--t-med) var(--ease-out);
+      border-color var(--t-med) var(--ease-out);
+    animation: navHeaderIn var(--t-med) var(--ease-out) both;
   }
+  /* Scroll state changes only the surface rule — header height never
+     shrinks, so nothing shifts. Load fade is one-shot and cheap. */
   .ux-site-header.is-shrunk {
     background: var(--bg);
     border-bottom-color: var(--line);
-    box-shadow: 0 14px 30px -26px rgba(40, 20, 18, 0.55);
+  }
+  @keyframes navHeaderIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   /* Announcement strip: slim metadata row. */
@@ -201,7 +244,7 @@ const link = (p: string) => `${base}${p}`;
   .brand-mark {
     width: 36px;
     height: 36px;
-    border-radius: 8px;
+    border-radius: 6px;
     box-shadow: none;
     transition: transform var(--t-fast) var(--ease-out);
   }
@@ -220,6 +263,8 @@ const link = (p: string) => `${base}${p}`;
   /* Primary links: quiet, with one clear active rule. */
   .nav-links {
     gap: clamp(14px, 1.8vw, 26px);
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 0.8125rem;
     letter-spacing: 0.01em;
   }
@@ -246,6 +291,14 @@ const link = (p: string) => `${base}${p}`;
     outline-offset: 2px;
     border-radius: 2px;
   }
+  /* Desktop dedupe (≥981px): list items whose destination is already
+     carried by the pill/secondary in .nav-actions are hidden, leaving
+     Beranda + Informasi as the text links. The current page's item is
+     never hidden (it holds the visible aria-current). At ≤980px the
+     panel shows every link; only the bar secondary yields there. */
+  @media (min-width: 981px) {
+    .nav-links a.nav-link-dup:not(.is-current) { display: none; }
+  }
 
   /* Language switch stays a first-class control. */
   .nav-lang {
@@ -266,7 +319,7 @@ const link = (p: string) => `${base}${p}`;
     padding: 8px 30px 8px 10px;
     background-position: right 9px center;
     font-weight: 600;
-    border-radius: 8px;
+    border-radius: 6px;
   }
 
   /* CTA: strongest control in the bar. */
@@ -275,10 +328,47 @@ const link = (p: string) => `${base}${p}`;
     align-items: center;
     gap: 8px;
     padding: 11px 18px;
-    border-radius: 8px;
+    border-radius: 999px;
     box-shadow: none;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 0.8125rem;
     letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  /* Secondary action: quiet text link beside the solid primary. */
+  .nav-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 4px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 4px;
+    transition: color var(--t-fast) var(--ease-out), text-decoration-color var(--t-fast) var(--ease-out);
+  }
+  .nav-btn-secondary:hover { color: var(--red); text-decoration-color: var(--red); }
+  .nav-btn-secondary:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  /* Bar carrier is the current page: visible state beyond colour alone
+     (inset paper ring on the pill; heavier weight + 2px rule on the
+     secondary). aria-current is set in markup alongside .is-current. */
+  .nav-btn.is-current {
+    box-shadow: inset 0 0 0 2px var(--bg);
+    font-weight: 700;
+  }
+  .nav-btn-secondary.is-current {
+    color: var(--red-dark);
+    font-weight: 700;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 2px;
   }
   .nav-btn-icon {
     transition: transform var(--t-fast) var(--ease-out);
@@ -325,12 +415,16 @@ const link = (p: string) => `${base}${p}`;
       top: calc(100% + 6px);
       gap: 2px;
       padding: 8px;
-      border-radius: 12px;
+      border-radius: 8px;
       animation: navPanelIn var(--t-med) var(--ease-out) both;
     }
+    /* Primary CTA stays visible in the bar; the secondary lives in the
+       panel as the Cek Hasil nav link, so it yields space on mobile. */
+    .nav-btn-secondary { display: none; }
+    .nav-btn { padding: 10px 14px; min-height: 44px; font-size: 0.75rem; }
     .nav-links a {
       padding: 11px 12px;
-      border-radius: 8px;
+      border-radius: 6px;
       min-height: 44px;
       justify-content: flex-start;
     }
@@ -376,13 +470,16 @@ const link = (p: string) => `${base}${p}`;
     .nav { gap: 10px; }
     .nav-actions { gap: 8px; }
     .brand { gap: 8px; }
-    .brand-mark { width: 34px; height: 34px; border-radius: 7px; font-size: 18px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 6px; font-size: 18px; }
     .brand-text strong { font-size: 0.95rem; }
     .ux-announce-text { flex: 1 1 180px; }
   }
 
   @media (max-width: 360px) {
     .brand-text span { display: none; }
+    /* Keep brand + CTA + toggle inside a 320px bar: drop the arrow glyph. */
+    .nav-btn-icon { display: none; }
+    .nav-btn { padding: 9px 12px; }
   }
 
   @keyframes navPanelIn {
@@ -408,5 +505,7 @@ const link = (p: string) => `${base}${p}`;
       transform: none !important;
     }
     .nav-links.show { animation: none !important; }
+    .ux-site-header { animation: none !important; }
+    .nav-btn-secondary { transition: none !important; }
   }
 </style>

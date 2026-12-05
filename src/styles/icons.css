@@ -1,4 +1,6 @@
-/* Shared icon utilities. One geometry, one stroke language, one motion family. */
+/* Shared icon utilities. One geometry, one stroke language (1.75–2, round
+   caps/joins via Icon.astro defaults), one motion family. Exception:
+   .icon--tiktok is a filled brand glyph, never stroked — see Icon.astro. */
 
 .icon {
   display: inline-block;

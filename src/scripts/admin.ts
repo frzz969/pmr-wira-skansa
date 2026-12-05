@@ -325,6 +325,8 @@ function init(): void {
     (document.getElementById('picName') as HTMLInputElement).value = pic.name || '';
     (document.getElementById('picContact') as HTMLInputElement).value = pic.contact || '';
     (document.getElementById('contactInstagram') as HTMLInputElement).value = c.instagram || '';
+    const tiktokInput = document.getElementById('contactTiktok') as HTMLInputElement | null;
+    if (tiktokInput) tiktokInput.value = c.tiktok || '';
     (document.getElementById('correctionNote') as HTMLTextAreaElement).value = config.correctionNote || '';
     renderParticipants();
     renderAudit();
@@ -441,7 +443,7 @@ function init(): void {
     document.getElementById('saveScheduleBtn')?.addEventListener('click', async () => {
       const ok = await askConfirm(
         'Simpan jadwal/kontak?',
-        'Perubahan jadwal, kontak PIC, Instagram, dan catatan koreksi akan disimpan ke config lokal browser ini. Snapshot lokal dibuat dulu agar bisa di-undo.',
+        'Perubahan jadwal, kontak PIC, Instagram, TikTok, dan catatan koreksi akan disimpan ke config lokal browser ini. Snapshot lokal dibuat dulu agar bisa di-undo.',
         'Simpan',
         false
       );
@@ -458,6 +460,8 @@ function init(): void {
       config.schedule.pic.name = (document.getElementById('picName') as HTMLInputElement).value.trim();
       config.schedule.pic.contact = (document.getElementById('picContact') as HTMLInputElement).value.trim();
       config.contact.instagram = (document.getElementById('contactInstagram') as HTMLInputElement).value.trim();
+      const tiktokInput = document.getElementById('contactTiktok') as HTMLInputElement | null;
+      if (tiktokInput) config.contact.tiktok = tiktokInput.value.trim();
       config.correctionNote = (document.getElementById('correctionNote') as HTMLTextAreaElement).value.trim();
       const saved = persistConfig('scheduleStatusMsg');
       if (!saved) { config = before; fillForm(); return; }

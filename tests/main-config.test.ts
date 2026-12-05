@@ -4,7 +4,7 @@ import { getConfig, getConfigState, getDefaultConfig, resetConfig, saveConfig } 
 const DEFAULT_CONFIG = {
   admin: { pin: 'pmrwira26' },
   site: { name: 'PMR Wira', unit: 'Wira', school: 'SMK Negeri 1 Sukoharjo', motto: 'Siamo Tutti Fratelli', year: '2026' },
-  contact: { instagram: '@pmrwira_skanssa', instagramUrl: 'https://www.instagram.com/pmrwira_skanssa/', email: 'pmr.skansa@gmail.com', address: 'Kepuh, Cemani, Grogol, Sukoharjo', school: 'SMK Negeri 1 Sukoharjo' },
+  contact: { instagram: '@pmrwira_smkn1skh', instagramUrl: 'https://www.instagram.com/pmrwira_smkn1skh/', tiktok: '@pmrwiraskansaa', tiktokUrl: 'https://www.tiktok.com/@pmrwiraskansaa', email: 'pmr.skansa@gmail.com', address: 'Kepuh, Cemani, Grogol, Sukoharjo', school: 'SMK Negeri 1 Sukoharjo' },
   announcement: { status: 'open', title: 'Pengumuman', note: 'Catatan', countdownSeconds: 3, whatsappGroupUrl: '', closedMessage: '', publishAt: '2026-03-01T00:00:00.000Z' },
   correctionNote: '',
   recruitment: { title: 'Recruitment', intro: 'Intro', requirements: ['A'], stages: [{ name: 'Tahap 1', desc: 'Desc' }], timeline: [{ item: 'Daftar', date: 'Besok' }], notes: ['Note'] },

@@ -3,7 +3,7 @@ import { CONFIG_KEY, validateAndNormalizeConfig } from '../lib/config';
 export type SiteConfig = {
   admin?: { pin?: string };
   site?: { name?: string; unit?: string; school?: string; motto?: string; year?: string };
-  contact?: { instagram?: string; instagramUrl?: string; email?: string; address?: string; school?: string };
+  contact?: { instagram?: string; instagramUrl?: string; tiktok?: string; tiktokUrl?: string; email?: string; address?: string; school?: string };
   announcement?: {
     status?: 'open' | 'closed' | string;
     title?: string;
@@ -227,12 +227,25 @@ function prefersReducedMotion(): boolean {
   return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
+function parseRevealDelay(value: string | undefined): number | null {
+  if (!value) return null;
+  const ms = Number.parseFloat(value);
+  return Number.isFinite(ms) && ms >= 0 ? ms : null;
+}
+
 function applyRevealStagger(items: HTMLElement[]): void {
   // Purposeful stagger: only for sibling reveal groups, capped, never decorative loop.
   const groups = new Map<HTMLElement, HTMLElement[]>();
   items.forEach((el) => {
     const ds = ((el as any).dataset as Record<string, string> | undefined);
     const style = ((el as any).style as CSSStyleDeclaration | undefined);
+    // Explicit data-reveal-delay="N" wins and is consumed here; its numeric
+    // dataset value also marks it so auto-stagger below never overrides it.
+    const explicit = parseRevealDelay(ds?.revealDelay);
+    if (explicit !== null) {
+      if (style && !style.transitionDelay) style.transitionDelay = `${explicit}ms`;
+      return;
+    }
     if (ds?.revealDelay) return;
     if (style?.transitionDelay) return;
     const parent = (el.parentElement as HTMLElement | null) || (document.body as unknown as HTMLElement);
@@ -247,7 +260,7 @@ function applyRevealStagger(items: HTMLElement[]): void {
       const ds = ((el as any).dataset as Record<string, string> | undefined);
       const style = ((el as any).style as CSSStyleDeclaration | undefined);
       if (ds?.revealDelay || style?.transitionDelay) return;
-      const ms = Math.min(index * 60, 240);
+      const ms = Math.min(index * 80, 320);
       if (style) style.transitionDelay = `${ms}ms`;
       if (ds) ds.revealDelay = 'auto';
     });
@@ -259,7 +272,8 @@ function revealNow(el: HTMLElement): void {
   // Clear auto stagger after transition window so late DOM changes stay clean.
   const ds = ((el as any).dataset as Record<string, string> | undefined);
   const style = ((el as any).style as CSSStyleDeclaration | undefined);
-  if (ds?.revealDelay === 'auto') {
+  const explicitDelay = parseRevealDelay(ds?.revealDelay);
+  if (ds?.revealDelay === 'auto' || explicitDelay !== null) {
     const clear = () => {
       if (style) style.transitionDelay = '';
       if (ds) delete ds.revealDelay;
@@ -268,7 +282,7 @@ function revealNow(el: HTMLElement): void {
       clear();
     } else {
       const t = (globalThis as any).setTimeout as ((fn: () => void, ms: number) => unknown) | undefined;
-      if (t) t(clear, 800);
+      if (t) t(clear, 800 + (explicitDelay ?? 0));
       else clear();
     }
   }
@@ -301,7 +315,7 @@ export function syncReveal(root: ParentNode = document): void {
       const ds = ((el as any).dataset as Record<string, string> | undefined);
       const style = ((el as any).style as CSSStyleDeclaration | undefined);
       if (style) style.transitionDelay = '';
-      if (ds?.revealDelay === 'auto') delete ds.revealDelay;
+      if (ds?.revealDelay === 'auto' || parseRevealDelay(ds?.revealDelay) !== null) delete ds.revealDelay;
       el.classList.add('is-visible');
     });
     return;

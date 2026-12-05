@@ -10,6 +10,9 @@ interface Props {
   ctaHref?: string;
   ctaLabel?: string;
   ctaKey?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  secondaryKey?: string;
   brandSub?: string;
   footerLinks?: Array<{ href: string; label: string }>;
   noindex?: boolean;
@@ -23,6 +26,9 @@ const {
   ctaHref,
   ctaLabel,
   ctaKey,
+  secondaryHref,
+  secondaryLabel,
+  secondaryKey,
   brandSub,
   footerLinks,
   noindex = false,
@@ -65,7 +71,7 @@ const siteName = 'PMR Wira SMK Negeri 1 Sukoharjo';
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -73,7 +79,7 @@ const siteName = 'PMR Wira SMK Negeri 1 Sukoharjo';
   </style>
 </head>
 <body data-base={base} data-translate={isPublic ? 'on' : 'off'}>
-  <Nav current={current} ctaHref={ctaHref} ctaLabel={ctaLabel} ctaKey={ctaKey} brandSub={brandSub} />
+  <Nav current={current} ctaHref={ctaHref} ctaLabel={ctaLabel} ctaKey={ctaKey} secondaryHref={secondaryHref} secondaryLabel={secondaryLabel} secondaryKey={secondaryKey} brandSub={brandSub} />
   <main class={mainClass} id="mainContent" tabindex="-1">
     <slot />
   </main>

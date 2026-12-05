@@ -232,8 +232,26 @@ async function init(): Promise<void> {
     if (c.instagram) {
       const ig = document.getElementById('contactInstagram') as HTMLAnchorElement | null;
       if (ig) {
-        ig.textContent = c.instagram;
+        const label = document.createElement('span');
+        label.textContent = c.instagram;
+        ig.replaceChildren(label);
         ig.href = c.instagramUrl || ('https://instagram.com/' + c.instagram.replace('@', ''));
+      }
+    }
+    if (c.tiktok) {
+      const tk = document.getElementById('contactTiktok') as HTMLAnchorElement | null;
+      if (tk) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'currentColor');
+        svg.setAttribute('aria-hidden', 'true');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M16.7 2c-.2 2.5-1.6 4-4 4.1v2.6c1.5.1 2.9-.4 4-1.2v5.6c0 4.3-3.1 7.3-7.3 7.3-3.7 0-6.6-2.8-6.6-6.4 0-3.7 3-6.4 6.7-6.4.4 0 .8 0 1.2.1v2.8c-.4-.1-.8-.2-1.2-.2-2.1 0-3.7 1.6-3.7 3.7s1.6 3.7 3.7 3.7c2.2 0 3.8-1.7 3.8-4V2h3.4z');
+        svg.appendChild(path);
+        const label = document.createElement('span');
+        label.textContent = c.tiktok;
+        tk.replaceChildren(svg, label);
+        tk.href = c.tiktokUrl || ('https://www.tiktok.com/' + c.tiktok.replace('@', ''));
       }
     }
     const email = document.getElementById('contactEmail');

@@ -13,7 +13,7 @@ When sources conflict, use this order:
 3. Master visual/motion spec and responsive spec supplied by user.
 4. Existing code and rendered identity.
 
-Current user decision: stay static. No Supabase, no server, no backend. Admin is client-side with honest limits. The master spec's backend/auth sections are direction only, not active scope.
+Current user decision: stay static. No Supabase, no server, no backend. Admin is client-side with honest limits. The master spec's backend/auth sections are direction only, not active scope. Fonts/direction decided 2026-12-05 per user: Playful Editorial, anti-boxy — expressive type and organic composition, no uniform card grids.
 
 ## First move
 
@@ -45,9 +45,9 @@ Load the matching skill before acting. If a listed skill is unavailable, state i
 
 ## Design contract
 
-Direction: Modern Editorial x Institutional. Swiss grid, asymmetric composition, controlled whitespace, documentary photography, restrained purposeful motion. Avoid generic SaaS cards, glassmorphism, glow, fake illustrations, and decorative loops.
+Direction: Playful Editorial x Institutional. Expressive typography, asymmetric organic composition with full-bleed sections where content calls for it, controlled whitespace, documentary photography, restrained purposeful motion. Avoid generic aligned SaaS card grids, glassmorphism, glow, fake illustrations, and decorative loops.
 
-Type: Space Grotesk for display/headings, Inter for body/UI, IBM Plex Mono for metadata. Use fluid `clamp()` with independently tuned mobile scale.
+Type: Bricolage Grotesque for display/headings/nav, Baloo 2 for accents and big numbers only, Plus Jakarta Sans for body/UI and metadata (uppercase + letter-spacing). Use fluid `clamp()` with independently tuned mobile scale.
 
 Motion: use a small set of repeated patterns. CSS for simple motion, Intersection Observer for viewport triggers, GSAP only for genuinely complex timelines. Prefer `transform` and `opacity`. No scroll hijacking, heavy filters, or continuous animation loops.
 

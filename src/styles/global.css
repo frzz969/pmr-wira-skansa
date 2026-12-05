@@ -35,10 +35,12 @@
   --neutral:#4a4543;
   --neutral-soft:rgba(31,29,27,.08);
 
-  --radius:14px;
-  --radius-lg:24px;
-  --shadow:0 12px 40px rgba(40,20,18,.06);
-  --shadow-hover:0 18px 44px rgba(40,20,18,.10);
+  /* Editorial radius scale: plates/cards 2–8px; buttons may stay pill (999px). */
+  --radius:6px;
+  --radius-lg:8px;
+  /* Flat by default: borders and rules carry separation, not shadows. */
+  --shadow:none;
+  --shadow-hover:none;
   --focus:0 0 0 3px rgba(184,58,45,.18);
   --focus-strong:0 0 0 3px rgba(184,58,45,.28);
 
@@ -68,9 +70,13 @@
   --t-med:var(--t-ui-1);
   --stagger:80ms;
 
-  /* Two-family limit: Space Grotesk display, Inter body and metadata. */
-  --font-display:"Space Grotesk","Avenir Next",Arial,sans-serif;
-  --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  /* Type roles (decided 2026-12-05, see AGENTS.md): Bricolage Grotesque
+     display/headings/nav, Baloo 2 accents only (hero highlight, big
+     numbers, stickers), Plus Jakarta Sans body/UI/metadata. All SIL OFL
+     via Google Fonts, latin + latin-ext subsets. */
+  --font-display:'Bricolage Grotesque',"Avenir Next",Arial,sans-serif;
+  --font-accent:'Baloo 2',"Avenir Next",Arial,sans-serif;
+  --font-body:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   --font-mono:var(--font-body);
 
   /* Fluid type tokens: display, hero, page, section, sub, card, body, support. */
@@ -318,7 +324,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
 }
 .brand{display:inline-flex;align-items:center;gap:12px;flex:0 0 auto;min-height:44px}
 .brand-mark{
-  width:42px;height:42px;border-radius:12px;
+  width:42px;height:42px;border-radius:6px;
   background:var(--red);color:#fff;
   display:grid;place-items:center;
   font-size:22px;font-weight:700;line-height:1;
@@ -340,7 +346,8 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
 }
 .nav-links{
   display:flex;align-items:center;gap:28px;
-  font-size:0.875rem;font-weight:500;color:var(--ink-muted);
+  font-family:var(--font-display);
+  font-size:0.875rem;font-weight:600;color:var(--ink-muted);
 }
 .nav-links a{
   position:relative;
@@ -366,7 +373,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
   border:1px solid var(--line);
   background:var(--surface);
   color:var(--ink-muted);
-  border-radius:10px;
+  border-radius:6px;
   padding:10px 36px 10px 12px;
   font-size:0.8125rem;
   min-height:44px;
@@ -382,7 +389,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
   border:1px solid transparent;
   background:var(--red);
   color:var(--on-red-aa);
-  border-radius:10px;
+  border-radius:999px;
   padding:12px 22px;
   font-family:var(--font-body);
   font-size:var(--type-button);
@@ -403,7 +410,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
   min-height:44px;min-width:44px;
   border:1px solid var(--line);
   background:var(--surface);
-  border-radius:10px;
+  border-radius:999px;
   color:var(--ink);
   font-size:18px;line-height:1;
 }
@@ -444,7 +451,8 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
   margin-bottom:24px;
   text-wrap:balance;
 }
-.hero-title-accent{color:var(--red);font-style:normal;font-weight:var(--font-weight-display)}
+/* Accent role: Baloo 2 only for hero highlight words, big numbers, stickers. */
+.hero-title-accent{font-family:var(--font-accent);color:var(--red);font-style:normal;font-weight:700}
 .hero-desc{
   max-width:56ch;
   font-size:var(--type-body-lg);
@@ -484,7 +492,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
   margin-left:auto;
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:24px;
+  border-radius:8px;
   padding:28px;
   box-shadow:var(--shadow);
   position:relative;
@@ -501,7 +509,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
   color:var(--ink-muted);
   padding:8px 12px;
   border:1px solid var(--line);
-  border-radius:999px;
+  border-radius:2px;
   background:#fcfafa;
 }
 .art-year{
@@ -519,7 +527,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
 .art-cross{
   width:132px;height:132px;
   background:var(--red);
-  border-radius:28px;
+  border-radius:8px;
   position:relative;
   flex:0 0 auto;
 }
@@ -620,7 +628,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
 .about-visual{
   background:var(--red);
   color:#fff;
-  border-radius:24px;
+  border-radius:8px;
   padding:36px 32px;
   min-height:340px;
   display:flex;
@@ -688,7 +696,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
   margin:clamp(64px,8vw,120px) auto;
   background:#2a2524;
   color:#fff;
-  border-radius:24px;
+  border-radius:8px;
   padding:44px 44px;
   display:flex;
   justify-content:space-between;
@@ -715,10 +723,10 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
 
 /* ===== Footer ===== */
 footer{
-  border-top:1px solid var(--line);
+  border-top:1px solid var(--ink);
   padding:28px var(--gutter) calc(36px + env(safe-area-inset-bottom,0px));
-  background:transparent;
-  color:var(--ink-muted);
+  background:var(--ink);
+  color:rgba(255,255,255,.72);
 }
 .footer-inner{
   width:min(var(--container),100%);
@@ -731,7 +739,7 @@ footer{
   font-size:0.8125rem;
   line-height:1.8;
 }
-.footer-inner strong{color:var(--ink);font-weight:600}
+.footer-inner strong{color:var(--bg);font-weight:600}
 /* ===== Form / Countdown / Result shells ===== */
 .form-view,.countdown-view,.result-view{
   position:relative;
@@ -789,7 +797,7 @@ footer{
   display:inline-flex;align-items:center;gap:10px;
   padding:10px 14px;
   border:1px solid var(--line);
-  border-radius:999px;
+  border-radius:2px;
   background:var(--surface);
   font-size:0.8125rem;
   color:var(--ink-muted);
@@ -809,7 +817,7 @@ footer{
   margin-left:auto;
   background:var(--surface);
   padding:36px 32px 32px;
-  border-radius:24px;
+  border-radius:8px;
   border:1px solid var(--line);
   box-shadow:var(--shadow);
 }
@@ -852,7 +860,7 @@ footer{
   border:1px solid #f0d6d3;
   color:#9a2f26;
   padding:12px 14px;
-  border-radius:10px;
+  border-radius:6px;
   font-size:0.875rem;
   line-height:1.6;
   margin-bottom:18px;
@@ -871,7 +879,7 @@ footer{
   min-height:50px;
   padding:12px 16px;
   border:1px solid #d8d1ce;
-  border-radius:12px;
+  border-radius:6px;
   background:#fff;
   font-size:1rem;
   line-height:1.4;
@@ -896,7 +904,7 @@ footer{
   border:0;
   min-height:50px;
   padding:14px 20px;
-  border-radius:12px;
+  border-radius:999px;
   background:var(--red);
   color:var(--on-red-aa);
   font-family:var(--font-body);
@@ -921,7 +929,7 @@ footer{
   text-align:center;
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:28px;
+  border-radius:8px;
   padding:48px 40px;
   box-shadow:var(--shadow);
   width:min(520px,calc(100vw - 48px));
@@ -959,7 +967,7 @@ footer{
   animation:spin 1s linear infinite;
 }
 .count-number{
-  font-family:var(--font-display);
+  font-family:var(--font-accent);
   font-size:var(--type-section);
   line-height:1;
   color:var(--red);
@@ -1049,7 +1057,7 @@ footer{
 }
 .status-mark{
   width:38px;height:38px;
-  border-radius:11px;
+  border-radius:6px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -1167,7 +1175,7 @@ footer{
 .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .btn{
   border:1px solid transparent;
-  border-radius:10px;
+  border-radius:999px;
   padding:13px 22px;
   font-size:0.9375rem;
   font-weight:600;
@@ -1189,6 +1197,39 @@ footer{
   border-color:#d8d1ce;
 }
 .home-link:hover{color:var(--ink);border-color:#bfb5b2;background:#faf8f7}
+
+/* Button shapes — one system, two roles:
+   pill (radius 999px: .btn / .primary-btn / .nav-btn / .main-btn) =
+   nav primary, form submits, compact actions. Editorial (radius 2px,
+   .btn-editorial) = page-hero / section CTAs only. So a screen carries
+   one solid pill (in the nav bar) plus sharp editorial CTAs in the
+   page — never two competing solid pills. .btn-editorial is complete
+   standalone; it may also replace .btn/.primary-action on a CTA. */
+.btn-editorial{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:12px 22px;
+  border:1px solid transparent;border-radius:2px;
+  background:var(--red-dark);color:var(--bg);
+  font-family:var(--font-display);
+  font-size:var(--type-button);font-weight:600;
+  line-height:var(--type-button-line-height);letter-spacing:var(--type-button-tracking);
+  text-decoration:none;cursor:pointer;
+  transition:background-color var(--t-fast) var(--ease-out),transform var(--t-fast) var(--ease-out),box-shadow var(--t-fast) var(--ease-out);
+}
+.btn-editorial svg{flex:0 0 auto;transition:transform var(--t-fast) var(--ease-out)}
+.btn-editorial:hover{transform:translateY(-2px)}
+.btn-editorial:hover svg{transform:translateX(3px)}
+.btn-editorial:active{transform:translateY(0)}
+.btn-editorial:focus-visible{
+  outline:2px solid var(--red);outline-offset:3px;box-shadow:var(--focus);
+}
+.btn-editorial:disabled,.btn-editorial[aria-disabled="true"]{
+  opacity:.55;transform:none;box-shadow:none;pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce){
+  .btn-editorial:hover,.btn-editorial:active{transform:none}
+  .btn-editorial:hover svg{transform:none}
+}
 
 .not-found{
   width:min(1120px,calc(100% - 32px));
@@ -1278,16 +1319,17 @@ footer{
     overscroll-behavior:contain;
     background:var(--surface);
     border:1px solid var(--line);
-    border-radius:14px;
+    border-radius:6px;
     padding:10px;
-    box-shadow:0 16px 40px rgba(40,20,18,.08);
+    box-shadow:none;
     z-index:30;
   }
   .nav-links a{padding:12px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
   .nav-links a::after{display:none}
   .nav-links a:hover{background:#f7f3f2}
   .mobile-menu{display:inline-grid;place-items:center}
-  .nav-btn{display:none}
+  /* Primary CTA stays in the mobile bar as a compact pill, never hidden. */
+  .nav-btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px}
   .hero{
     grid-template-columns:minmax(0,1fr);
     gap:40px;
@@ -1336,11 +1378,11 @@ footer{
     --type-body-lg:clamp(1.0625rem,4vw,1.125rem);
   }
   .nav{min-height:72px;width:calc(100% - 2 * var(--gutter))}
-  .brand-mark{width:38px;height:38px;border-radius:11px;font-size:20px}
+  .brand-mark{width:38px;height:38px;border-radius:6px;font-size:20px}
   .brand-text strong{font-size:0.98rem}
   .brand-text span{font-size:0.6875rem}
-  .lang{padding:9px 32px 9px 10px;font-size:0.75rem;min-height:42px}
-  .mobile-menu{min-height:42px;min-width:42px}
+  .lang{padding:9px 32px 9px 10px;font-size:0.75rem;min-height:44px}
+  .mobile-menu{min-height:44px;min-width:44px}
   .hero{width:calc(100% - 2 * var(--gutter));padding:40px 0 56px;gap:36px}
   .eyebrow{font-size:0.75rem;gap:10px;margin-bottom:20px}
   .eyebrow-line{width:22px}
@@ -1348,12 +1390,12 @@ footer{
   .hero-desc{font-size:1rem;line-height:1.8;margin-bottom:28px}
   .hero-buttons{flex-direction:column;align-items:stretch}
   .primary-btn,.secondary-btn{width:100%;justify-content:center}
-  .secondary-btn{border:1px solid var(--line);border-radius:10px;padding:12px 20px}
+  .secondary-btn{border:1px solid var(--line);border-radius:999px;padding:12px 20px}
   .secondary-btn:hover{border-color:#cfc6c3}
   .hero-note{margin-top:24px}
-  .art-card{padding:24px;border-radius:20px}
+  .art-card{padding:24px;border-radius:8px}
   .art-top{margin-bottom:36px}
-  .art-cross{width:108px;height:108px;border-radius:24px}
+  .art-cross{width:108px;height:108px;border-radius:8px}
   .art-cross::before{width:30px;height:72px;left:39px;top:18px}
   .art-cross::after{width:72px;height:30px;left:18px;top:39px}
   .art-label{font-size:1.75rem}
@@ -1373,11 +1415,11 @@ footer{
   .info-value{max-width:none}
 
   .about-inner{width:calc(100% - 2 * var(--gutter));padding:64px 0;gap:32px}
-  .about-visual{padding:28px 24px;min-height:260px;border-radius:20px}
+  .about-visual{padding:28px 24px;min-height:260px;border-radius:8px}
   .about-visual h3{font-size:1.75rem}
   .quote-box{font-size:1.0625rem}
 
-  .cta{width:calc(100% - 2 * var(--gutter));margin:64px auto;padding:32px 24px;border-radius:20px}
+  .cta{width:calc(100% - 2 * var(--gutter));margin:64px auto;padding:32px 24px;border-radius:8px}
   .cta .primary-btn{width:100%}
 
   .footer-inner{flex-direction:column;gap:10px}
@@ -1386,11 +1428,11 @@ footer{
   .form-shell{width:calc(100% - 2 * var(--gutter));gap:32px;padding:16px 0 40px}
   .form-intro-title{font-size:2.2rem}
   .form-feature-row{flex-direction:column;align-items:flex-start}
-  .input-card{padding:28px 20px;border-radius:20px}
+  .input-card{padding:28px 20px;border-radius:8px}
   .form-card-title{font-size:1.75rem}
   .motivasi{max-width:none}
 
-  .count-card{width:calc(100vw - 2 * var(--gutter));padding:40px 24px;border-radius:24px}
+  .count-card{width:calc(100vw - 2 * var(--gutter));padding:40px 24px;border-radius:8px}
   .count-orbit{width:140px;height:140px}
   .count-number{font-size:var(--type-section)}
 
@@ -1483,9 +1525,9 @@ footer{
 .content-card{
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:20px;
+  border-radius:8px;
   padding:28px;
-  box-shadow:0 8px 24px rgba(40,20,18,.03);
+  box-shadow:none;
 }
 .content-title{
   font-family:var(--font-display);
@@ -1553,7 +1595,7 @@ footer{
 .faq-item{
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:16px;
+  border-radius:6px;
   padding:0;
   overflow:hidden;
 }
@@ -1585,7 +1627,7 @@ footer{
 .contact-card p{color:var(--ink-muted);line-height:1.8;margin-bottom:10px}
 .contact-card a{color:var(--red);font-weight:600}
 .notice{
-  border-radius:14px;
+  border-radius:6px;
   padding:16px 18px;
   margin-bottom:20px;
   border:1px solid transparent;
@@ -1601,9 +1643,9 @@ footer{
 .admin-card{
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:20px;
+  border-radius:8px;
   padding:24px;
-  box-shadow:0 8px 24px rgba(40,20,18,.03);
+  box-shadow:none;
 }
 .admin-card.full{grid-column:1/-1}
 .admin-card h2{
@@ -1620,7 +1662,7 @@ footer{
   min-height:48px;
   padding:12px 14px;
   border:1px solid #d8d1ce;
-  border-radius:12px;
+  border-radius:6px;
   background:#fff;
   font:inherit;
   color:var(--ink);
@@ -1648,7 +1690,7 @@ footer{
 }
 .admin-status.ok{color:var(--accepted)}
 .admin-status.err{color:var(--rejected)}
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:6px}
 .admin-table{width:100%;border-collapse:collapse;min-width:620px;background:#fff}
 .admin-table th,.admin-table td{
   padding:12px 14px;
@@ -1661,14 +1703,14 @@ footer{
 .admin-table tr:last-child td{border-bottom:0}
 .table-actions{display:flex;gap:8px;flex-wrap:wrap}
 .small-btn{
-  min-height:44px;padding:8px 12px;font-size:0.8rem;border-radius:8px;
+  min-height:44px;padding:8px 12px;font-size:0.8rem;border-radius:999px;
 }
 .admin-lock{
   max-width:520px;
   margin:32px auto 0;
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:20px;
+  border-radius:8px;
   padding:28px;
   box-shadow:var(--shadow);
 }
@@ -1720,7 +1762,7 @@ footer{
 }
 
 /* Buttons: default / hover / focus / active / disabled / loading. */
-.btn,.primary-btn,.nav-btn,.main-btn,.btn-secondary,.btn-danger,.small-btn,.mobile-menu{
+.btn,.primary-btn,.nav-btn,.main-btn,.btn-secondary,.btn-danger,.small-btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -1778,7 +1820,8 @@ footer{
   filter:grayscale(.25);
 }
 .btn.is-loading,.primary-btn.is-loading,.main-btn.is-loading{
-  color:transparent;
+  /* Label stays readable while loading; the spinner overlays the centre. */
+  opacity:.75;
   pointer-events:none;
   position:relative;
 }
@@ -1842,7 +1885,7 @@ input[aria-invalid="false"]:not(:placeholder-shown){
 
 /* Accordion: native details, state shown by marker and border, not color alone. */
 .faq-item{border-color:var(--line)}
-.faq-item[open]{border-color:var(--red);box-shadow:0 8px 24px rgba(40,20,18,.05)}
+.faq-item[open]{border-color:var(--red);box-shadow:none}
 .faq-item summary:focus-visible{outline:2px solid var(--red);outline-offset:-3px}
 .faq-item summary::after{transition:transform var(--t-micro-2) var(--ease-out)}
 .faq-item[open] summary::after{transform:rotate(180deg)}
@@ -1866,7 +1909,7 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   border:1px solid var(--line);
   border-radius:var(--radius);
   padding:clamp(20px,4vw,32px);
-  box-shadow:0 24px 64px rgba(31,29,27,.22);
+  box-shadow:0 12px 32px rgba(31,29,27,.18);
   animation:modalIn var(--t-ui-2) var(--ease-out) both;
 }
 .modal h2{font-family:var(--font-display);font-size:var(--type-sub);margin-bottom:12px}
@@ -1876,7 +1919,7 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   width:44px;height:44px;
   display:grid;place-items:center;
   border:1px solid var(--line);
-  border-radius:10px;
+  border-radius:6px;
   background:var(--surface);
   color:var(--ink);
 }
@@ -1889,7 +1932,7 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   display:flex;align-items:center;gap:10px;
   max-width:min(440px,calc(100vw - 2 * var(--gutter)));
   padding:12px 16px;
-  border-radius:12px;
+  border-radius:6px;
   border:1px solid var(--line);
   background:var(--surface);
   color:var(--ink);
@@ -2024,7 +2067,7 @@ input[aria-invalid="false"]:not(:placeholder-shown){
 .ed-index{
   display:block;
   max-width:100%;
-  font-family:var(--font-display);
+  font-family:var(--font-accent);
   font-size:var(--type-index);
   font-weight:var(--font-weight-display);
   line-height:.82;
@@ -2113,7 +2156,10 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   color:var(--red);
 }
 
-/* Motion: rule draws, index unmasks, plate rises. Pair with data-reveal/observer. */
+/* Motion: rule draws, index unmasks, plate rises. Pair with data-reveal/observer:
+   either the utility element itself carries data-reveal (same-element
+   .is-visible below), or a data-reveal ancestor gains .is-visible and
+   releases utility descendants (parent selectors after the plate rules). */
 .reveal-rule,
 .reveal-index,
 .reveal-plate{
@@ -2129,6 +2175,11 @@ input[aria-invalid="false"]:not(:placeholder-shown){
 .reveal-ready .reveal-index.is-visible{clip-path:inset(0 0 0 0)}
 .reveal-ready .reveal-plate{opacity:0;transform:translateY(16px)}
 .reveal-ready .reveal-plate.is-visible{opacity:1;transform:none}
+/* Parent pattern: observer adds .is-visible to the [data-reveal] element
+   only, so descendants release when their revealed ancestor does. */
+.reveal-ready [data-reveal].is-visible .reveal-rule{transform:scaleX(1)}
+.reveal-ready [data-reveal].is-visible .reveal-index{clip-path:inset(0 0 0 0)}
+.reveal-ready [data-reveal].is-visible .reveal-plate{opacity:1;transform:none}
 
 /* Keep editorial reveal content visible without JS. */
 .no-js .reveal-rule,
@@ -2156,5 +2207,78 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   .ed-grid{grid-template-columns:minmax(0,1fr)}
   .ed-span-3,.ed-span-4,.ed-span-6,.ed-span-8,.ed-span-12,.ed-span-full{grid-column:1/-1}
   .ed-note{max-width:100%}
+}
+
+/* ===== Playful editorial utilities (shared contract for page lanes) =====
+   Principles, not a uniform template: tokens above fix type roles, palette,
+   spacing rhythm, radius language (plates 2–8px, buttons pill), one stroke
+   icon system, and restrained motion. Sections are NOT forced into one
+   centered max-width box, one column count, or one heading alignment.
+   The existing .section/.page-hero container remains the default reading
+   measure; use .full-bleed below when a section should break out to the
+   viewport edge, span asymmetrically (.ed-grid spans), or overshoot
+   decoratively inside an overflow-hidden parent. Keep breakouts inside
+   the viewport at 320px — body overflow-x:hidden is a guard, not a layout. */
+
+/* Baloo 2 accent role: hero highlight words, big numbers, sticker labels. */
+.font-accent{
+  font-family:var(--font-accent);
+  font-weight:700;
+}
+.num-display{
+  font-family:var(--font-accent);
+  font-size:clamp(2.75rem,6vw,4.5rem);
+  font-weight:700;
+  line-height:.95;
+  letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Sticker: rotated Baloo label on red-dark with one hard offset shadow.
+   Use sparingly (once per composition); pair with aria-hidden if purely
+   decorative, or real text if it carries meaning. */
+.sticker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  max-width:100%;
+  padding:6px 14px;
+  border-radius:999px;
+  background:var(--red-dark);
+  color:var(--bg);
+  font-family:var(--font-accent);
+  font-size:1rem;
+  font-weight:700;
+  line-height:1.2;
+  transform:rotate(-3deg);
+  box-shadow:3px 3px 0 var(--ink);
+}
+
+/* Wavy divider: wave rendered by mask so the colour follows currentColor.
+   Markup: <div class="wavy-divider" aria-hidden="true"></div> */
+.wavy-divider{
+  display:block;
+  width:100%;
+  height:24px;
+  color:var(--red);
+  background-color:currentColor;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cpath d='M0 12 Q12 2 24 12 T48 12' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cpath d='M0 12 Q12 2 24 12 T48 12' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x;
+  mask-repeat:repeat-x;
+  -webkit-mask-position:center;
+  mask-position:center;
+  -webkit-mask-size:48px 24px;
+  mask-size:48px 24px;
+}
+
+/* Full-bleed breakout: place inside a centered container to stretch a
+   section edge-to-edge (full-width background, oversized type, edge
+   imagery). No-op when the parent is already full width. */
+.full-bleed{
+  width:100vw;
+  max-width:100vw;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
 }
 

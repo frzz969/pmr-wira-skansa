@@ -194,18 +194,19 @@ const link = (p: string) => `${base}${p}`;
 
       <form class="rek-form ed-span-8" id="readinessForm" action="#kesiapan" method="get" novalidate>
         <div class="rek-form-error" id="readinessError" role="alert" tabindex="-1" hidden></div>
+        <p class="rek-required-note"><span class="req-mark" aria-hidden="true">*</span> <span data-i18n="rek.requiredNote">Wajib diisi</span></p>
 
         <fieldset class="rek-fieldset">
           <legend class="rek-legend"><span data-i18n="rek.prepLabelData">Data</span></legend>
           <div class="rek-field-grid">
             <div class="rek-field">
-              <label class="field-label" for="readyName" data-i18n="cek.nameLabel">Nama Lengkap</label>
+              <label class="field-label" for="readyName"><span data-i18n="cek.nameLabel">Nama Lengkap</span> <span class="req-mark" aria-hidden="true">*</span></label>
               <input id="readyName" type="text" autocomplete="name" placeholder="Masukkan nama lengkap" data-i18n-placeholder="cek.namePlaceholder" aria-describedby="readyNameHelp readyNameError" required />
               <p class="ed-caption" id="readyNameHelp" data-i18n="rek.readyNameHelp">Tulis nama sesuai data sekolah.</p>
               <p class="rek-field-error" id="readyNameError" hidden></p>
             </div>
             <div class="rek-field">
-              <label class="field-label" for="readyClass" data-i18n="cek.classLabel">Kelas</label>
+              <label class="field-label" for="readyClass"><span data-i18n="cek.classLabel">Kelas</span> <span class="req-mark" aria-hidden="true">*</span></label>
               <input id="readyClass" type="text" autocomplete="off" placeholder="Contoh: XI TJKT 2" data-i18n-placeholder="cek.classPlaceholder" aria-describedby="readyClassHelp readyClassError" required />
               <p class="ed-caption" id="readyClassHelp" data-i18n="rek.readyClassHelp">Tulis kelas saat mendaftar.</p>
               <p class="rek-field-error" id="readyClassError" hidden></p>
@@ -218,11 +219,11 @@ const link = (p: string) => `${base}${p}`;
           <legend class="rek-legend"><span data-i18n="rek.prepLabelAttitude">Sikap</span></legend>
           <div class="rek-checks">
             <label class="rek-check">
-              <input type="checkbox" id="readyInterest" aria-describedby="readyChecksError" />
+              <input type="checkbox" id="readyInterest" aria-describedby="readyChecksError" required />
               <span data-i18n="rek.req2">Memiliki minat pada kegiatan kepalangmerahan.</span>
             </label>
             <label class="rek-check">
-              <input type="checkbox" id="readyCommit" aria-describedby="readyChecksError" />
+              <input type="checkbox" id="readyCommit" aria-describedby="readyChecksError" required />
               <span data-i18n="rek.req3">Bersedia mengikuti seleksi dan pembinaan.</span>
             </label>
           </div>
@@ -296,10 +297,24 @@ const link = (p: string) => `${base}${p}`;
       setError(nameInput, nameError, null);
       setError(classInput, classError, null);
       setError(interest, checksError, null);
+      setError(commit, checksError, null);
       if (summary) { summary.hidden = true; summary.textContent = ''; }
       if (status) { status.textContent = ''; status.removeAttribute('data-state'); }
       if (success) success.hidden = true;
     }
+
+    nameInput?.addEventListener('input', () => setError(nameInput, nameError, null));
+    classInput?.addEventListener('input', () => setError(classInput, classError, null));
+    const clearChecksWhenDone = (): void => {
+      if (interest?.checked) interest.removeAttribute('aria-invalid');
+      if (commit?.checked) commit.removeAttribute('aria-invalid');
+      if (interest?.checked && commit?.checked && checksError) {
+        checksError.textContent = '';
+        checksError.hidden = true;
+      }
+    };
+    interest?.addEventListener('change', clearChecksWhenDone);
+    commit?.addEventListener('change', clearChecksWhenDone);
 
     form?.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -315,7 +330,8 @@ const link = (p: string) => `${base}${p}`;
       }
       if (!interest?.checked || !commit?.checked) {
         errors.push(translate('rek.readyErrSummaryChecks'));
-        setError(interest, checksError, translate('rek.readyErrChecks'));
+        if (!interest?.checked) setError(interest, checksError, translate('rek.readyErrChecks'));
+        if (!commit?.checked) setError(commit, checksError, translate('rek.readyErrChecks'));
       }
       if (errors.length) {
         if (summary) {
@@ -349,7 +365,11 @@ const link = (p: string) => `${base}${p}`;
     border: 0;
   }
 
-  .rek-title-accent { color: var(--red); }
+  .rek-title-accent {
+    color: var(--red);
+    font-family: var(--font-accent, var(--font-display));
+    letter-spacing: -0.01em;
+  }
   .rek-title-soft { color: var(--ink-muted); }
 
   /* Header: compact editorial masthead, not a full-height hero. */
@@ -374,9 +394,7 @@ const link = (p: string) => `${base}${p}`;
     margin-bottom: 16px;
     color: var(--red);
     overflow: visible;
-    transition: transform var(--t-ui-2) var(--ease-out);
   }
-  .rek-hero-note:hover .rek-volunteer-mark { transform: translateY(-2px); }
   .rek-hero-note-text { color: var(--ink-muted); line-height: 1.85; font-size: 0.9375rem; }
   .rek-hero-rule { margin-top: 20px; transform-origin: left; transition: transform var(--t-ui-2) var(--ease-out); }
   .reveal-ready .rek-hero-note:not(.is-visible) .rek-hero-rule { transform: scaleX(0.35); }
@@ -453,9 +471,18 @@ const link = (p: string) => `${base}${p}`;
     max-width: 34ch;
   }
 
-  /* Stages: numbered timeline, works with script-rendered .step-card. */
+  /* Stages: connected journey. One vertical line threads the accent number nodes. */
   .rek-section-head { margin-bottom: 24px; }
-  .rek-stages { display: grid; border-top: 1px solid var(--line); }
+  .rek-stages { position: relative; display: grid; border-top: 1px solid var(--line); }
+  .rek-stages::before {
+    content: "";
+    position: absolute;
+    left: 27px;
+    top: 44px;
+    bottom: 44px;
+    width: 2px;
+    background: var(--interactive-border);
+  }
   .rek-stages .step-card {
     display: grid;
     grid-template-columns: 56px minmax(0, 1fr);
@@ -469,19 +496,29 @@ const link = (p: string) => `${base}${p}`;
   .rek-stages .step-card:last-child { border-bottom: 0; }
   .rek-stages .step-num {
     grid-row: 1 / span 2;
-    margin: 0;
+    margin: 0 auto;
     padding: 0;
-    width: auto;
+    width: 44px;
+    height: 44px;
     min-width: 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--red);
+    font-family: var(--font-accent, var(--font-display));
+    font-size: 1.05rem;
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.04em;
+    letter-spacing: 0.01em;
     color: var(--red);
-    background: none;
-    border: 0;
+    position: relative;
+    z-index: 1;
     overflow: visible;
+  }
+  .rek-stages .step-card:last-child .step-num {
+    background: var(--red);
+    color: var(--surface);
   }
   .rek-stages .step-card h3 {
     font-size: clamp(1.15rem, 1.6vw, 1.4rem);
@@ -520,24 +557,33 @@ const link = (p: string) => `${base}${p}`;
   }
   .rek-prep-card .ed-stamp { margin-bottom: 16px; }
   .rek-prep-card .content-title { font-size: 1.35rem; margin-bottom: 16px; }
-  .rek-prep-card--warm { background: var(--bg-soft); }
+  .rek-prep-card--warm { border-top: 2px solid var(--red); }
 
   /* Readiness form */
   .rek-form-layout { align-items: start; }
   .rek-form-intro .section-title { margin-bottom: 18px; }
+  /* Open editorial field: fieldsets and rules do the grouping, no boxed card. */
   .rek-form {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    padding: clamp(20px, 3vw, 32px);
+    border: 0;
+    background: transparent;
+    padding: 0;
     min-width: 0;
+  }
+  .req-mark { color: var(--red); font-weight: 700; }
+  .rek-required-note {
+    margin: 0 0 18px;
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.6;
   }
   .rek-form-error {
     margin-bottom: 20px;
     padding: 12px 14px;
-    border: 1px solid #f0d6d3;
-    border-radius: 8px;
-    background: #fbefed;
-    color: #9a2f26;
+    border: 1px solid var(--rejected);
+    border-radius: 4px;
+    background: var(--rejected-soft);
+    color: var(--rejected-strong);
     font-size: 0.875rem;
     line-height: 1.6;
   }
@@ -568,8 +614,8 @@ const link = (p: string) => `${base}${p}`;
     min-height: 48px;
     padding: 12px 14px;
     border: 1px solid var(--interactive-border);
-    border-radius: 10px;
-    background: #fff;
+    border-radius: 6px;
+    background: var(--surface);
     font-size: 1rem;
     color: var(--ink);
     transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
@@ -579,7 +625,7 @@ const link = (p: string) => `${base}${p}`;
   .rek-field input:focus { outline: none; border-color: var(--interactive-border-hover); box-shadow: var(--focus); }
   .rek-field input[aria-invalid="true"] { border-color: var(--rejected); box-shadow: 0 0 0 3px var(--rejected-soft); }
   .rek-field .ed-caption { margin-top: 6px; }
-  .rek-field-error { margin-top: 6px; color: #9a2f26; font-size: 0.8125rem; line-height: 1.6; }
+  .rek-field-error { margin-top: 6px; color: var(--rejected-strong); font-size: 0.8125rem; line-height: 1.6; font-weight: 600; }
   .rek-form-note { margin: 14px 0 0; }
   .rek-checks { display: grid; gap: 10px; }
   .rek-check {
@@ -609,7 +655,7 @@ const link = (p: string) => `${base}${p}`;
     padding: 16px 18px;
     border: 1px solid var(--line);
     background: var(--bg-soft);
-    border-radius: 10px;
+    border-radius: 4px;
     color: var(--ink-muted);
     line-height: 1.75;
   }
@@ -631,9 +677,11 @@ const link = (p: string) => `${base}${p}`;
     .rek-hero-note { padding-left: 14px; }
     .rek-ledger li { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 15px 0; }
     .rek-stages .step-card { grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; padding: 18px 0; }
+    .rek-stages::before { left: 21px; top: 40px; bottom: 40px; }
+    .rek-stages .step-num { width: 38px; height: 38px; font-size: 0.95rem; }
     .rek-timeline .timeline-item { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
     .rek-note-foot { max-width: none; }
-    .rek-form { padding: 20px 16px; }
+    .rek-form { padding: 0; }
     .rek-submit { width: 100%; }
     .rek-form-links .btn { width: 100%; }
   }
@@ -643,11 +691,9 @@ const link = (p: string) => `${base}${p}`;
   }
   @media (prefers-reduced-motion: reduce) {
     .rek-inline-link svg,
-    .rek-volunteer-mark,
     .rek-hero-rule { transition: none !important; }
     .rek-inline-link:hover svg,
-    .rek-inline-link:focus-visible svg,
-    .rek-hero-note:hover .rek-volunteer-mark { transform: none !important; }
+    .rek-inline-link:focus-visible svg { transform: none !important; }
     .reveal-ready .rek-hero-note:not(.is-visible) .rek-hero-rule { transform: none !important; }
   }
 </style>
