@@ -245,20 +245,29 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
         <div class="why-list">
           <article class="ux-why-item" data-reveal data-reveal-delay="80">
             <span class="ux-why-num" aria-hidden="true">01</span>
-            <h3 data-i18n="home.why1Title">Terlatih untuk situasi nyata</h3>
-            <p data-i18n="home.why1Copy">Pertolongan pertama, evakuasi, dan kesiapan darurat dilatih berulang, bukan hanya dibaca.</p>
+            
+            <div class="ux-why-body">
+              <h3 data-i18n="home.why1Title">Terlatih untuk situasi nyata</h3>
+              <p data-i18n="home.why1Copy">Pertolongan pertama, evakuasi, dan kesiapan darurat dilatih berulang, bukan hanya dibaca.</p>
+            </div>
           </article>
 
           <article class="ux-why-item" data-reveal data-reveal-delay="100">
             <span class="ux-why-num" aria-hidden="true">02</span>
-            <h3 data-i18n="home.why2Title">Bertumbuh bersama tim</h3>
-            <p data-i18n="home.why2Copy">Belajar memimpin, berbagi tugas, dan menjaga kepercayaan antaranggota.</p>
+            
+            <div class="ux-why-body">
+              <h3 data-i18n="home.why2Title">Bertumbuh bersama tim</h3>
+              <p data-i18n="home.why2Copy">Belajar memimpin, berbagi tugas, dan menjaga kepercayaan antaranggota.</p>
+            </div>
           </article>
 
           <article class="ux-why-item" data-reveal data-reveal-delay="120">
             <span class="ux-why-num" aria-hidden="true">03</span>
-            <h3 data-i18n="home.why3Title">Manfaat yang terasa</h3>
-            <p data-i18n="home.why3Copy">Kegiatan sekolah dan aksi sosial menyentuh orang di sekitar, bukan hanya di dalam kelas.</p>
+            
+            <div class="ux-why-body">
+              <h3 data-i18n="home.why3Title">Manfaat yang terasa</h3>
+              <p data-i18n="home.why3Copy">Kegiatan sekolah dan aksi sosial menyentuh orang di sekitar, bukan hanya di dalam kelas.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -828,6 +837,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     border-bottom: 1px solid var(--line);
     min-width: 0;
   }
+  .ux-why-body { min-width: 0; }
   .ux-why-num {
     font-family: var(--font-accent, var(--font-display), sans-serif);
     font-size: clamp(1.5rem, 2.2vw, 2rem);
