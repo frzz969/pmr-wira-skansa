@@ -136,8 +136,8 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
 <style>
   .ux-skip {
     position: absolute;
-    left: 12px;
-    top: -60px;
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    top: calc(-72px - env(safe-area-inset-top, 0px));
     z-index: 100;
     background: var(--red);
     color: #fff;
@@ -145,8 +145,12 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     border-radius: 0 0 6px 6px;
     font-size: 0.875rem;
     font-weight: 600;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
-  .ux-skip:focus { top: 0; }
+  /* Visually hidden until keyboard focus; clears sticky header + safe-area. */
+  .ux-skip:focus { top: env(safe-area-inset-top, 0px); }
 
   /* Header surface: flat editorial paper, hairline rule on scroll, no glass. */
   .ux-site-header {
@@ -154,6 +158,8 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     top: 0;
     z-index: 50;
     padding-top: env(safe-area-inset-top, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
     background: var(--bg);
     border-bottom: 1px solid transparent;
     transition:
@@ -393,8 +399,12 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
   .mobile-menu-icon { transition: opacity var(--t-fast) ease, transform var(--t-fast) var(--ease-out); }
   .mobile-menu-icon--close {
     position: absolute;
+    inset: 0;
+    margin: auto;
     opacity: 0;
     transform: rotate(-90deg) scale(0.7);
+    transform-box: fill-box;
+    transform-origin: center;
   }
   .mobile-menu[aria-expanded="true"] .mobile-menu-icon--open {
     opacity: 0;
@@ -421,6 +431,8 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
          page content and must separate from whatever scrolls beneath. */
       box-shadow: 0 16px 40px rgba(31, 29, 27, 0.16);
       animation: navPanelIn var(--t-med) var(--ease-out) both;
+      overscroll-behavior: contain;
+      scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
     .nav-links a { font-size: 1rem; }
     /* Primary CTA stays visible in the bar; the secondary lives in the
@@ -432,6 +444,7 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
       border-radius: 6px;
       min-height: 44px;
       justify-content: flex-start;
+      scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
     .nav-links a.nav-link-recruit {
       background: var(--red-soft);
@@ -453,8 +466,9 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
       background: var(--surface);
       border-top: 1px solid var(--line-soft);
+      scroll-margin-bottom: 96px;
     }
-    .nav-lang .lang { flex: 0 0 auto; }
+    .nav-lang .lang { flex: 0 0 auto; scroll-margin-bottom: 96px; }
   }
 
   @media (max-width: 640px) {

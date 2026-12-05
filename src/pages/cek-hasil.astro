@@ -14,14 +14,13 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   mainClass="cek-hasil-main"
 >
   <!-- Breadcrumb -->
-  <nav aria-label="Breadcrumb navigasi" role="breadcrumb" class="ux-breadcrumb">
-    <ul>
-      <li><a href={link('')} data-nav aria-current="page">Beranda</a></li>
-      <li><span>Cek Hasil</span></li>
-    </ul>
+  <nav aria-label="Breadcrumb navigasi" class="ux-breadcrumb">
+    <ol>
+      <li><a href={link('')} data-nav>Beranda</a></li>
+      <li><span aria-current="page">Cek Hasil</span></li>
+    </ol>
   </nav>
 
-  <section id="formView" class="view form-view active" aria-labelledby="cekHasilTitle">
   <p class="ux-sr-only" id="resultLive" role="status" aria-live="polite" aria-atomic="true" data-i18n="cek.liveReady">Formulir cek hasil siap diisi.</p>
 
   <section id="formView" class="view form-view active" aria-labelledby="cekHasilTitle">
@@ -68,7 +67,7 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
           <div class="field">
             <label class="field-label" for="inputNama"><span data-i18n="cek.nameLabel">Nama Lengkap</span> <span class="req-mark" aria-hidden="true">*</span></label>
             <div class="input-wrap">
-              <input type="text" id="inputNama" name="nama" autocomplete="name" spellcheck="false" placeholder="Masukkan nama lengkap" data-i18n-placeholder="cek.namePlaceholder" aria-describedby="cekNameError cekFormNote" required />
+              <input type="text" id="inputNama" name="nama" autocomplete="name" spellcheck="false" placeholder="…" aria-describedby="cekNameError cekFormNote" required />
             </div>
             <p class="cek-field-error" id="cekNameError" hidden></p>
           </div>
@@ -76,7 +75,7 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
           <div class="field">
             <label class="field-label" for="inputKelas"><span data-i18n="cek.classLabel">Kelas</span> <span class="req-mark" aria-hidden="true">*</span></label>
             <div class="input-wrap">
-              <input type="text" id="inputKelas" name="kelas" autocomplete="off" spellcheck="false" placeholder="Contoh: XI TJKT 2" data-i18n-placeholder="cek.classPlaceholder" aria-describedby="cekClassError cekFormNote" required />
+              <input type="text" id="inputKelas" name="kelas" autocomplete="off" spellcheck="false" placeholder="…" aria-describedby="cekClassError cekFormNote" required />
             </div>
             <p class="cek-field-error" id="cekClassError" hidden></p>
           </div>
@@ -310,12 +309,6 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   .input-wrap input:hover {
     border-color: var(--interactive-border-hover);
   }
-  .input-wrap input:focus {
-    outline: none;
-    border-color: var(--red-dark);
-    background: var(--surface);
-    box-shadow: var(--focus);
-  }
   .input-wrap input:focus-visible {
     outline: 2px solid var(--red-dark);
     outline-offset: 2px;
@@ -489,6 +482,9 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   .countdown-view .count-line span {
     background: var(--red-dark);
   }
+  /* No-JS (P1): only the form view renders; countdown/result views need showView. */
+  :global(.no-js) #countdownView,
+  :global(.no-js) #resultView { display: none; }
   #resultPage:focus-visible {
     outline: 2px solid var(--red);
     outline-offset: 6px;
@@ -812,6 +808,15 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+  }
+  :global(.cek-hasil-main .ann-wa-group) {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  :global(.cek-hasil-main .ann-wa-group .field-error) {
+    margin-top: 0;
   }
   :global(.cek-hasil-main .ann-btn) {
     display: inline-flex;

@@ -55,16 +55,25 @@ const link = (p: string) => `${base}${p}`;
               name="pin"
               autocomplete="current-password"
               inputmode="text"
-              placeholder="Masukkan PIN"
+              spellcheck="false"
+              placeholder="…"
               aria-describedby="loginHint loginError"
               required
             />
+            <p class="login-error" id="loginError" role="alert" aria-live="assertive" hidden></p>
           </div>
-          <p class="login-error" id="loginError" role="alert" aria-live="assertive" hidden></p>
           <div class="login-actions">
-            <button type="submit" class="btn primary-action" id="loginSubmit">Masuk ke Panel</button>
+            <button type="submit" class="btn primary-action" id="loginSubmit">
+              <span class="login-spinner" aria-hidden="true"></span>
+              <span class="login-submit-label" id="loginSubmitLabel">Masuk ke Panel</span>
+            </button>
             <a class="btn btn-secondary" href={link('')}>Batal</a>
           </div>
+          <noscript>
+            <p class="login-noscript">
+              Kirim PIN memerlukan JavaScript. Tanpa JavaScript, konten halaman tetap terlihat tetapi panel admin tidak dapat dibuka. Tidak ada keberhasilan masuk yang ditampilkan.
+            </p>
+          </noscript>
           <p class="login-status" id="loginStatus" role="status" aria-live="polite"></p>
         </form>
 
@@ -298,6 +307,45 @@ const link = (p: string) => `${base}${p}`;
   .login-actions .btn:active {
     transform: translateY(0);
   }
+  .login-actions .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .login-actions .btn:disabled:hover,
+  .login-actions .btn:disabled:active {
+    transform: none;
+  }
+  .login-submit-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .login-spinner {
+    display: none;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+  }
+  .login-actions #loginSubmit.is-submitting .login-spinner {
+    display: inline-block;
+    animation: login-spin 700ms linear infinite;
+  }
+  /* disabled while submitting keeps cursor: not-allowed from .login-actions .btn:disabled */
+  .login-noscript {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--fail);
+    border-radius: 10px;
+    color: var(--fail);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  @keyframes login-spin {
+    to { transform: rotate(360deg); }
+  }
   .login-status {
     min-height: 1.4em;
     font-size: 0.8125rem;
@@ -457,7 +505,8 @@ const link = (p: string) => `${base}${p}`;
     .login-actions .btn,
     .login-field input,
     .login-breadcrumb a,
-    .login-aside-link {
+    .login-aside-link,
+    .login-actions #loginSubmit.is-submitting .login-spinner {
       animation: none !important;
       transition: none !important;
     }

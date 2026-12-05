@@ -83,6 +83,8 @@ const linkKey = (href: string) => {
     width: min(var(--container), calc(100% - 2 * var(--gutter)));
     margin: 0 auto;
     padding: clamp(28px, 4vw, 44px) 0 calc(28px + env(safe-area-inset-bottom, 0px));
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: clamp(28px, 5vw, 72px);
@@ -142,7 +144,7 @@ const linkKey = (href: string) => {
     display: flex;
     align-items: center;
     gap: 12px;
-    max-width: 30ch;
+    /* No max-width: motto flows organically, not confined to a chord box. */
     margin: clamp(18px, 3vw, 28px) 0 0;
     color: var(--bg);
     font-family: var(--font-display);

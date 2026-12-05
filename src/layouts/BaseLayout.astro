@@ -41,36 +41,34 @@ const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL(`${base}og-image.svg`, site).href;
 const siteName = 'PMR Wira SMK Negeri 1 Sukoharjo';
 
-// Helper to get breadcrumb links based on current page
-const getBreadcrumbLinks = (currentPage: string) => {
-  const base = '/pmr-wira-skansa/';
-  const pageLinks: Array<{ label: string; href: string }> = {
-    home: [{ label: 'Beranda', href: '/' }],
-    rekrutmen: [
-      { label: 'Beranda', href: '/' },
-      { label: 'Rekrutmen', href: base + 'rekrutmen/' },
-    ],
-    'cek-hasil': [
-      { label: 'Beranda', href: '/' },
-      { label: 'Cek Hasil', href: base + 'cek-hasil/' },
-    ],
-    informasi: [
-      { label: 'Beranda', href: '/' },
-      { label: 'Informasi', href: base + 'informasi/' },
-    ],
-    diterima: [
-      { label: 'Beranda', href: '/' },
-      { label: 'Diterima', href: base + 'diterima/' },
-    ],
-    admin: [
-      { label: 'Beranda', href: '/' },
-      { label: 'Admin', href: base + 'admin/' },
-    ],
-  };
-  return pageLinks[currentPage] || pageLinks.home;
-};
+// Single breadcrumb source. Pages that render their own breadcrumb
+// (rekrutmen / informasi / cek-hasil render `.ux-breadcrumb`; admin renders
+// `.adm-breadcrumb`; login renders `.login-breadcrumb`) are NOT duplicated:
+// the injected `.bc-breadcrumb` only appears when the page has none.
+// `base` is NOT shadowed; home crumb href === import.meta.env.BASE_URL.
+// (uses `base` declared above)
 
-const currentLinks = getBreadcrumbLinks(current);
+const BREADCRUMB_LABELS: Record<string, string> = {
+  home: 'Beranda',
+  rekrutmen: 'Rekrutmen',
+  'cek-hasil': 'Cek Hasil',
+  informasi: 'Informasi',
+  diterima: 'Diterima',
+  admin: 'Admin',
+};
+const CURRENT_PAGE_LABEL = BREADCRUMB_LABELS[current] ?? 'Beranda';
+
+// Pages with their own breadcrumb landmark; skip injecting ours.
+const PAGE_OWNED_BREADCRUMB_PAGES = new Set(['rekrutmen', 'informasi', 'cek-hasil', 'admin']);
+const pageHasOwnBreadcrumb = PAGE_OWNED_BREADCRUMB_PAGES.has(current);
+
+interface Crumb { label: string; href?: string; current?: boolean; }
+const crumbs: Crumb[] = current === 'home'
+  ? [{ label: 'Beranda', current: true }]
+  : [
+      { label: 'Beranda', href: base },
+      { label: CURRENT_PAGE_LABEL, current: true },
+    ];
 ---
 <!DOCTYPE html>
 <html lang="id" class="no-js">
@@ -83,7 +81,7 @@ const currentLinks = getBreadcrumbLinks(current);
   <meta name="description" content={description} />
   {noindex ? <meta name="robots" content="noindex,nofollow" /> : <meta name="robots" content="index,follow" />}
   <link rel="canonical" href={canonical} />
-  <meta name="theme-color" content="#b83a2d" />
+  <meta name="theme-color" content="#faf7f5" />
 
   <meta property="og:locale" content="id_ID" />
   <meta property="og:type" content="website" />
@@ -110,24 +108,25 @@ const currentLinks = getBreadcrumbLinks(current);
 </head>
 <body data-base={base} data-translate={isPublic ? 'on' : 'off'}>
   <Nav current={current} ctaHref={ctaHref} ctaLabel={ctaLabel} ctaKey={ctaKey} secondaryHref={secondaryHref} secondaryLabel={secondaryLabel} secondaryKey={secondaryKey} brandSub={brandSub} />
-  <!-- Breadcrumb -->
-  <nav class="bc-breadcrumb" aria-label="Breadcrumb" role="navigation">
-    <ul>
-      {currentLinks.map((link, index) => (
-        <li key={index}>
-          {index > 0 ? ' / ' : ''}
-          <a href={link.href} class="bc-breadcrumb-link">
-            {link.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+  <!-- Breadcrumb: valid <nav aria-label> + <ol>/<li>; single source,
+       no duplicate when the page renders its own breadcrumb. -->
+  {!pageHasOwnBreadcrumb && (
+    <nav class="bc-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        {crumbs.map((crumb, index) => (
+          <li class:list={{ 'bc-breadcrumb-current': crumb.current }} aria-current={crumb.current ? 'page' : undefined}>
+            {index > 0 ? <span class="bc-breadcrumb-sep" aria-hidden="true"> / </span> : null}
+            {crumb.current
+              ? <span class="bc-breadcrumb-current-label">{crumb.label}</span>
+              : <a href={crumb.href} class="bc-breadcrumb-link">{crumb.label}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )}
 
+  <!-- Single skip link lives in Nav (.ux-skip -> #mainContent). -->
   <main class={mainClass} id="mainContent" tabindex="-1">
-    <a class="bc-skip-link" href="#main-content">
-      <span class="bc-skip-link-text">Lewati ke konten utama</span>
-    </a>
     <slot />
   </main>
   <Footer links={footerLinks} />
@@ -136,5 +135,35 @@ const currentLinks = getBreadcrumbLinks(current);
     import '../scripts/i18n.ts';
   </script>
   <slot name="scripts" />
+  <!-- Normalize page-owned `.ux-breadcrumb` (pages outside this layout's
+       scope): drop invalid role="breadcrumb", clear misplaced aria-current,
+       mark CURRENT item (last <li>) aria-current="page". No markup rewrite.
+       `.adm-breadcrumb` / `.login-breadcrumb` already set aria-current on
+       the current item and carry no invalid role; left untouched. -->
+  <script is:inline>
+    (function () {
+      var sel = '.ux-breadcrumb';
+      document.querySelectorAll(sel).forEach(function (nav) {
+        if (nav.getAttribute('role') === 'breadcrumb') nav.removeAttribute('role');
+        nav.querySelectorAll('[aria-current="page"]').forEach(function (el) { el.removeAttribute('aria-current'); });
+        var items = nav.querySelectorAll('li');
+        if (items.length) items[items.length - 1].setAttribute('aria-current', 'page');
+      });
+    })();
+  </script>
 </body>
 </html>
+
+<style>
+  /* Breadcrumb chrome. Single injected `.bc-breadcrumb`; not a redesign,
+     just valid landmark + list semantics on existing tokens. */
+  .bc-breadcrumb { margin: 0; padding: 8px 0; }
+  .bc-breadcrumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .bc-breadcrumb li { margin: 0; }
+  .bc-breadcrumb-sep { color: var(--ink-muted); }
+  .bc-breadcrumb a { color: var(--ink-muted); }
+  .bc-breadcrumb a:hover { color: var(--red); }
+  .bc-breadcrumb a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 2px; }
+  .bc-breadcrumb-current-label { color: var(--ink); font-weight: 600; }
+  .bc-breadcrumb [aria-current="page"] { color: var(--ink); font-weight: 600; }
+</style>

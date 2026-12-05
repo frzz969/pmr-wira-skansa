@@ -200,7 +200,10 @@ body{
   min-height:100vh;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
-  overflow-x:hidden;
+  /* overflow-x:clip prevents horizontal scrolling without creating a
+     scroll container: position:sticky keeps working and real overflow
+     is clipped, not hidden. html keeps its own overflow untouched. */
+  overflow-x:clip;
   -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
 }
@@ -219,7 +222,7 @@ a[href],button,summary,select,label[for]{cursor:pointer}
 button:disabled,[aria-disabled="true"]{cursor:not-allowed}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
+p,h1,h2,h3,h4,h5,h6,li,dd,dt,summary,a,span,button,label,strong,td,th{overflow-wrap:break-word}
 ::selection{background:var(--red-veil);color:var(--ink)}
 
 :focus-visible{
@@ -230,14 +233,31 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
 :focus:not(:focus-visible){outline:none}
 
 @media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
+  html{scroll-behavior:auto!important}
   *,*::before,*::after{
-    animation-duration:0.01ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:0.01ms !important;
-    animation-delay:0ms !important;
-    transition-delay:0ms !important;
-    scroll-behavior:auto !important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    animation-delay:0ms!important;
+    transition-delay:0ms!important;
+    scroll-behavior:auto!important;
+  }
+  /* Explicit reset: view children + activity captions + reveals end
+     visible, untransformed, non-retained, no infinite loops. */
+  .view.active > *{
+    animation:none!important;
+    animation-iteration-count:1!important;
+    animation-fill-mode:none!important;
+    transform:none!important;
+    opacity:1!important;
+  }
+  .ux-act-caption,
+  .act:hover .ux-act-caption,
+  .act:focus-within .ux-act-caption{
+    animation:none!important;
+    transition:none!important;
+    transform:none!important;
+    opacity:1!important;
   }
   .result-reveal,
   [data-reveal],
@@ -297,7 +317,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
   width:28px;height:2px;border-radius:2px;background:var(--red);flex:0 0 auto;
 }
 .section-kicker{color:var(--red);margin-bottom:14px}
-.section-kicker--light{color:#f0c9c4}
+.section-kicker--light{color:var(--red-soft)}
 .section-title{
   font-family:var(--font-display);
   font-size:var(--type-section);
@@ -318,6 +338,10 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
 /* ===== Views ===== */
 .view{display:none;min-height:100vh}
 .view.active{display:block}
+/* No-JS fallback: without JS no .active is toggled; keep all views visible.
+   JS removes .no-js from <html>, restoring .view/.view.active toggling. */
+.no-js .view{display:block}
+.no-js .view.active{display:block}
 .view.active.form-view,
 .view.active.countdown-view{display:flex;align-items:center;justify-content:center}
 
@@ -337,7 +361,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
 .brand{display:inline-flex;align-items:center;gap:12px;flex:0 0 auto;min-height:44px}
 .brand-mark{
   width:42px;height:42px;border-radius:6px;
-  background:var(--blush);color:#fff;
+  background:var(--blush);color:var(--on-red-aa);
   display:grid;place-items:center;
   font-size:22px;font-weight:700;line-height:1;
 }
@@ -414,7 +438,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
 .nav-btn:hover,.primary-btn:hover{background:var(--red-dark);transform:translateY(-1px)}
 .nav-btn:active,.primary-btn:active{transform:translateY(0)}
 .primary-btn--light{
-  background:#fff;color:var(--ink);
+  background:var(--surface);color:var(--ink);
 }
 .primary-btn--light:hover{background:#f6f1ef;color:var(--ink)}
 .mobile-menu{
@@ -546,7 +570,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
   flex:0 0 auto;
 }
 .art-cross::before,.art-cross::after{
-  content:"";position:absolute;background:#fff;border-radius:5px;
+  content:"";position:absolute;background:var(--surface);border-radius:5px;
 }
 .art-cross::before{width:36px;height:88px;left:48px;top:22px}
 .art-cross::after{width:88px;height:36px;left:22px;top:48px}
@@ -574,9 +598,12 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
 }
 
 /* ===== Sections ===== */
-/* Anchor offset lives on html scroll-padding-top (Nav shell height).
-   Per-target scroll-margin removed: the two used to stack. */
+/* Anchor offset: sticky-header clearance lives once on html
+   scroll-padding-top (Nav shell height); scroll-margin-top adds small
+   breathing room on targets, it must not stack a second header offset. */
 [id]{scroll-margin-top:0}
+h1,h2,h3,h4,h5,h6{scroll-margin-top:8px}
+h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]{scroll-margin-top:8px}
 .section{
   width:min(var(--container),calc(100% - 2 * var(--gutter)));
   margin:0 auto;
@@ -642,7 +669,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
 }
 .about-visual{
   background:var(--blush);
-  color:#fff;
+  color:var(--on-red-aa);
   border-radius:2px;
   padding:36px 32px;
   min-height:340px;
@@ -710,7 +737,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
   width:min(var(--container),calc(100% - 2 * var(--gutter)));
   margin:clamp(64px,8vw,120px) auto;
   background:#2a2524;
-  color:#fff;
+  color:var(--on-red-aa);
   border-radius:2px;
   padding:44px 44px;
   display:flex;
@@ -758,7 +785,9 @@ footer{
 /* ===== Form / Countdown / Result shells ===== */
 .form-view,.countdown-view,.result-view{
   position:relative;
-  overflow:hidden;
+  /* clip (not hidden) + margin so :focus-visible rings are not clipped */
+  overflow:clip;
+  overflow-clip-margin:8px;
   background:var(--bg);
 }
 .form-view.active,.countdown-view.active,.result-view.active{
@@ -881,7 +910,7 @@ footer{
   background:transparent;
   border:0;
   border-left:3px solid var(--fail);
-  color:#9a2f26;
+  color:var(--fail);
   padding:8px 0 8px 14px;
   border-radius:0;
   font-size:0.875rem;
@@ -901,9 +930,9 @@ footer{
   width:100%;
   min-height:50px;
   padding:12px 16px;
-  border:1px solid #d8d1ce;
+  border:1px solid var(--interactive-border);
   border-radius:2px;
-  background:#fff;
+  background:var(--surface);
   font-size:1rem;
   line-height:1.4;
   color:var(--ink);
@@ -1025,7 +1054,7 @@ footer{
 @keyframes lineShrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* ===== Result ===== */
-.result-view{background:#f6f2f0}
+.result-view{background:var(--bg-soft)}
 .result-view.active{display:block;padding:0}
 .result-page{width:100%}
 .result-container{width:100%}
@@ -1159,7 +1188,7 @@ footer{
   overflow-wrap:break-word;
 }
 
-.result-body{padding:44px 24px 72px;background:#f6f2f0}
+.result-body{padding:44px 24px 72px;background:var(--bg-soft)}
 .result-details{
   width:min(1120px,calc(100% - 32px));
   margin:0 auto;
@@ -1191,12 +1220,12 @@ footer{
   max-width:700px;
 }
 .quote-pass{
-  color:#246a5a;
-  border-left-color:#6aa792;
+  color:var(--accepted);
+  border-left-color:var(--accepted);
 }
 .quote-fail{
-  color:#a13f36;
-  border-left-color:#d08a84;
+  color:var(--rejected);
+  border-left-color:var(--rejected);
 }
 
 .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
@@ -1212,16 +1241,16 @@ footer{
 }
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
-.wa{background:#2f7a6a;color:#fff}
-.wa:hover{background:#286956}
-.primary-action{background:var(--red);color:#fff}
+.wa{background:var(--accepted);color:var(--on-red-aa)}
+.wa:hover{background:var(--accepted-strong)}
+.primary-action{background:var(--red);color:var(--on-red-aa)}
 .primary-action:hover{background:var(--red-dark)}
 .again{background:#eae5e3;color:var(--ink)}
 .again:hover{background:#e0d9d7}
 .home-link{
   background:transparent;
   color:var(--ink-muted);
-  border-color:#d8d1ce;
+  border-color:var(--interactive-border);
 }
 .home-link:hover{color:var(--ink);border-color:#bfb5b2;background:#faf8f7}
 
@@ -1315,7 +1344,12 @@ footer{
 .info-card[data-reveal]:nth-child(4){transition-delay:calc(var(--stagger) * 3)}
 
 .view.active > * {
-  animation:viewEnter var(--t-ui-2) var(--ease-out) both;
+  animation:viewEnter var(--t-ui-2) var(--ease-out);
+  /* Not `both`/`forwards`: a retained end-state `transform:translateY(0)`
+     would make every child a containing block for `position:fixed`
+     descendants. With `backwards`, the end state is not retained, so
+     `.modal-backdrop`/`.toast` and own transforms keep working. */
+  animation-fill-mode:backwards;
 }
 @keyframes viewEnter{
   from{opacity:0;transform:translateY(10px)}
@@ -1353,7 +1387,7 @@ footer{
   }
   .nav-links a{padding:12px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
   .nav-links a::after{display:none}
-  .nav-links a:hover{background:#f7f3f2}
+  .nav-links a:hover{background:var(--interactive-bg-hover)}
   .mobile-menu{display:inline-grid;place-items:center}
   /* Primary CTA stays in the mobile bar as a compact pill, never hidden. */
   .nav-btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px}
@@ -1693,9 +1727,9 @@ footer{
   width:100%;
   min-height:48px;
   padding:12px 14px;
-  border:1px solid #d8d1ce;
+  border:1px solid var(--interactive-border);
   border-radius:2px;
-  background:#fff;
+  background:var(--surface);
   font:inherit;
   color:var(--ink);
 }
@@ -1706,11 +1740,11 @@ footer{
 .form-row-inline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .admin-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .btn-secondary{
-  background:#efe9e7;color:var(--ink);border:1px solid #ddd5d2;
+  background:var(--line-soft);color:var(--ink);border:1px solid #ddd5d2;
 }
 .btn-secondary:hover{background:#e6dfdc}
 .btn-danger{
-  background:#fbefed;color:#a13f36;border:1px solid #efcfcb;
+  background:var(--red-soft);color:var(--rejected);border:1px solid #efcfcb;
 }
 .btn-danger:hover{background:#f7e5e3}
 .admin-status{
@@ -1723,7 +1757,7 @@ footer{
 .admin-status.ok{color:var(--accepted)}
 .admin-status.err{color:var(--rejected)}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:6px}
-.admin-table{width:100%;border-collapse:collapse;min-width:620px;background:#fff}
+.admin-table{width:100%;border-collapse:collapse;min-width:620px;background:var(--surface)}
 .admin-table th,.admin-table td{
   padding:12px 14px;
   border-bottom:1px solid var(--line-soft);
@@ -1910,7 +1944,7 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   font-size:var(--type-microcopy);
   line-height:var(--type-microcopy-line-height);
 }
-.field-error{color:#8a322a}
+.field-error{color:var(--fail)}
 .field-success{color:var(--accepted)}
 /* State never by color alone: glyph chip + text. The [hidden] guard wins
    over the flex display above so hidden messages stay hidden. */
@@ -1942,7 +1976,12 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   position:fixed;inset:0;z-index:80;
   background:rgba(31,29,27,.62);
   display:grid;place-items:center;
-  padding:var(--gutter);
+  /* Keep dialog clear of notches/home-indicator while preserving gutter. */
+  padding:
+    max(var(--gutter), env(safe-area-inset-top,0px))
+    max(var(--gutter), env(safe-area-inset-right,0px))
+    max(var(--gutter), env(safe-area-inset-bottom,0px))
+    max(var(--gutter), env(safe-area-inset-left,0px));
   overscroll-behavior:contain;
 }
 .modal{
@@ -1977,8 +2016,11 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   z-index:90;
   transform:translateX(-50%);
   display:flex;align-items:center;gap:10px;
-  max-width:min(440px,calc(100vw - 2 * var(--gutter)));
-  padding:12px 16px;
+  max-width:min(
+    440px,
+    calc(100vw - 2 * var(--gutter) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))
+  );
+  padding:12px max(16px, env(safe-area-inset-right,0px)) 12px max(16px, env(safe-area-inset-left,0px));
   border-radius:6px;
   border:1px solid var(--line);
   background:var(--surface);
@@ -2266,7 +2308,7 @@ input[aria-invalid="false"]:not(:placeholder-shown){
    measure; use .full-bleed below when a section should break out to the
    viewport edge, span asymmetrically (.ed-grid spans), or overshoot
    decoratively inside an overflow-hidden parent. Keep breakouts inside
-   the viewport at 320px — body overflow-x:hidden is a guard, not a layout. */
+   the viewport at 320px — body overflow-x:clip is a guard, not a layout. */
 
 /* Baloo 2 accent role: hero highlight words, big numbers, sticker labels. */
 .font-accent{
@@ -2324,8 +2366,8 @@ input[aria-invalid="false"]:not(:placeholder-shown){
    section edge-to-edge (full-width background, oversized type, edge
    imagery). No-op when the parent is already full width. */
 .full-bleed{
-  width:100vw;
-  max-width:100vw;
+  width:min(100%,100vw);
+  max-width:min(100%,100vw);
   margin-left:calc(50% - 50vw);
   margin-right:calc(50% - 50vw);
 }
@@ -2518,7 +2560,7 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   line-height:var(--type-microcopy-line-height);
   font-weight:600;
 }
-.ed-field-error{color:#8a322a}
+.ed-field-error{color:var(--fail)}
 .ed-field-success{color:var(--accepted-strong)}
 .ed-field-error[hidden],.ed-field-success[hidden]{display:none !important}
 .ed-field-error::before,.ed-field-success::before{
@@ -2562,3 +2604,8 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   .ed-input,.ed-input--underline{transition:none}
 }
 
+
+/* ===== Breadcrumb base (global; pages may add local styling) ===== */
+.ux-breadcrumb{list-style:none}
+.ux-breadcrumb ol,.ux-breadcrumb ul{list-style:none;margin:0;padding:0;display:flex;gap:.5rem;flex-wrap:wrap}
+.ux-breadcrumb a:focus-visible{outline:2px solid var(--red);outline-offset:3px;box-shadow:var(--focus);border-radius:2px}

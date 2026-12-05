@@ -239,26 +239,15 @@ function init(): void {
   }
 
   function renderParticipants(): void {
-    const q = ((document.getElementById('pSearch') as HTMLInputElement | null)?.value || '').trim().toLowerCase();
-    const filter = ((document.getElementById('admStatusFilter') as HTMLSelectElement | null)?.value || 'semua').trim();
-    const rows = participantsToRows(config.participants).filter((r) => {
-      const status = normalizeStatus(r.status);
-      if (filter !== 'semua' && status !== filter) return false;
-      if (!q) return true;
-      return (r.nama + ' ' + r.kelas + ' ' + r.status).toLowerCase().includes(q);
-    });
+    // Full row rebuild only on data changes; filtering toggles `hidden` on existing rows (applyParticipantFilter).
+    const rows = participantsToRows(config.participants);
     const body = document.getElementById('participantsBody') as HTMLElement | null;
     if (!body) return;
-    if (!rows.length) {
-      body.innerHTML = '<tr><td colspan="4">Tidak ada data.</td></tr>';
-      updateSummary();
-      return;
-    }
     body.innerHTML = rows.map((r) => {
       const key = makeParticipantKey(r.nama, r.kelas);
       const status = normalizeStatus(r.status) || r.status;
       const statusClass = status === 'Lolos' ? 'status-pass' : status === 'Tidak Lolos' ? 'status-fail' : '';
-      return '<tr>' +
+      return '<tr data-nama="' + esc(r.nama) + '" data-kelas="' + esc(r.kelas) + '" data-status="' + esc(status) + '">' +
         '<td>' + esc(r.nama) + '</td>' +
         '<td>' + esc(r.kelas) + '</td>' +
         '<td><span class="' + statusClass + '">' + esc(status) + '</span></td>' +
@@ -267,7 +256,7 @@ function init(): void {
           '<button type="button" class="btn btn-danger small-btn" data-del="' + esc(key) + '">Hapus</button>' +
         '</div></td>' +
       '</tr>';
-    }).join('');
+    }).join('') + '<tr class="adm-empty-row" hidden><td colspan="4">Tidak ada data.</td></tr>';
 
     body.querySelectorAll<HTMLButtonElement>('[data-edit]').forEach((btnEl) => {
       btnEl.addEventListener('click', () => {
@@ -304,7 +293,45 @@ function init(): void {
         toast('Peserta dihapus.', 'ok');
       });
     });
+    applyParticipantFilter();
     updateSummary();
+  }
+
+  // Filter existing DOM rows instead of rebuilding the table; static thead/caption untouched.
+  function applyParticipantFilter(): void {
+    const q = ((document.getElementById('pSearch') as HTMLInputElement | null)?.value || '').trim().toLowerCase();
+    const filter = ((document.getElementById('admStatusFilter') as HTMLSelectElement | null)?.value || 'semua').trim();
+    const body = document.getElementById('participantsBody');
+    if (!body) return;
+    let visible = 0;
+    body.querySelectorAll<HTMLTableRowElement>('tr[data-nama]').forEach((tr) => {
+      const nama = tr.getAttribute('data-nama') || '';
+      const kelas = tr.getAttribute('data-kelas') || '';
+      const status = tr.getAttribute('data-status') || '';
+      const statusNorm = normalizeStatus(status);
+      let show = true;
+      if (filter !== 'semua' && statusNorm !== filter) show = false;
+      if (show && q && !(nama + ' ' + kelas + ' ' + status).toLowerCase().includes(q)) show = false;
+      tr.hidden = !show;
+      if (show) visible += 1;
+    });
+    const empty = body.querySelector<HTMLTableRowElement>('.adm-empty-row');
+    if (empty) empty.hidden = visible > 0;
+  }
+
+  // Sync sidebar aria-current/is-active with location.hash on init + hashchange.
+  function syncAriaCurrent(): void {
+    const nav = document.querySelector('.adm-sidebar-nav');
+    if (!nav) return;
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
+    if (!links.length) return;
+    const hash = window.location.hash || links[0].getAttribute('href') || '';
+    links.forEach((a) => {
+      const active = a.getAttribute('href') === hash;
+      a.classList.toggle('is-active', active);
+      if (active) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
   }
 
   function fillForm(): void {
@@ -515,8 +542,9 @@ function init(): void {
       setMsg('participantStatusMsg', 'Form dibersihkan.', '');
     });
 
-    document.getElementById('pSearch')?.addEventListener('input', renderParticipants);
-    document.getElementById('admStatusFilter')?.addEventListener('change', renderParticipants);
+    // per-keystroke filtering toggles row visibility; no table rebuild, no updateSummary per keystroke
+    document.getElementById('pSearch')?.addEventListener('input', applyParticipantFilter);
+    document.getElementById('admStatusFilter')?.addEventListener('change', applyParticipantFilter);
 
     document.getElementById('csvInput')?.addEventListener('change', async (e) => {
       const input = e.target as HTMLInputElement;
@@ -717,6 +745,8 @@ function init(): void {
     }
     fillForm();
     bindEvents();
+    syncAriaCurrent();
+    window.addEventListener('hashchange', syncAriaCurrent);
   })();
 }
 

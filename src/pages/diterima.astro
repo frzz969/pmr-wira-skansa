@@ -92,6 +92,9 @@ const link = (p: string) => `${base}${p}`;
         </div>
         <div class="acc-progress-track" id="progressTrack" role="progressbar" aria-label="Progres persiapan" data-i18n-aria-label="acc.progressAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
         <ul class="acc-checklist" id="uxChecklist" aria-label="Daftar persiapan yang bisa dicentang" data-i18n-aria-label="acc.checklistAria"></ul>
+        <noscript>
+          <p class="notice notice-info acc-noscript">Checklist interaktif dan progres membutuhkan JavaScript. Tanpa JavaScript, progres tidak bisa disimpan; periksa perlengkapanmu sendiri memakai daftar sumber "Yang dipakai" dan "Yang dibawa" di samping. Progres hanya tersimpan di perangkat ini, tidak dikirim ke mana pun.</p>
+        </noscript>
       </div>
 
       <div class="acc-prep-side ed-span-6">
@@ -251,7 +254,7 @@ const link = (p: string) => `${base}${p}`;
         const safe = esc(label);
         const key = String(i);
         const checked = saved[key] ?? saved[label];
-        return '<li><label class="ux-check-row"><input type="checkbox" data-ux-item="' + key + '"' + (checked ? ' checked' : '') + ' aria-label="' + safe + '" /><span class="ux-check-text">' + safe + '</span></label></li>';
+        return '<li><label class="ux-check-row"><input type="checkbox" name="checklist" data-ux-item="' + key + '"' + (checked ? ' checked' : '') + ' aria-label="' + safe + '" /><span class="ux-check-text">' + safe + '</span></label></li>';
       }).join('');
       checklist.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((input) => {
         input.addEventListener('change', () => {
@@ -438,6 +441,9 @@ const link = (p: string) => `${base}${p}`;
     transition: width var(--t-ui-2) var(--ease-out);
   }
   .acc-checklist { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line-soft); margin: 0; padding: 0; }
+  .acc-noscript { margin-top: 14px; }
+  /* No-JS: checklist cannot be filled; do not show fake progress. */
+  :global(.no-js) #progressTrack, :global(.no-js) #progressCount { display: none; }
   .acc-checklist :global(li) { border-bottom: 1px solid var(--line-soft); }
   .acc-checklist :global(.ux-check-row) {
     display: grid;

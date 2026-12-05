@@ -221,7 +221,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
         </div>
       </article>
 
-      <article class="act act-4 ux-act" data-reveal>
+      <div class="act act-4 ux-act" data-reveal>
         <div class="ux-act-media ux-act-media--4">
           <svg class="act-motif" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M17 24c0-6 4-9 7-9s7 3 7 9c0 5-7 11-7 11s-7-6-7-11Z" />
@@ -231,7 +231,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
             <path d="M28 35c6 1 10 1 12 1" stroke-dasharray="3.5 4" />
           </svg>
         </div>
-      </article>
+      </div>
     </div>
   </section>
 
@@ -241,26 +241,26 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
       <div class="why-copy">
         <h2 class="section-title why-title" id="whyTitle" data-reveal data-i18n="home.whyTitle">Alasan PMR terasa berbeda.</h2>
         <p data-i18n="home.whyIntro">Tiga alasan utama bergabung dengan kami.</p>
-      </div>
 
-      <div class="why-points">
-        <article class="why-point" data-reveal data-reveal-delay="80">
-          <span class="why-num" aria-hidden="true">01</span>
-          <h3 data-i18n="home.why1Title">Terlatih untuk situasi nyata</h3>
-          <p data-i18n="home.why1Copy">Pertolongan pertama, evakuasi, dan kesiapan darurat dilatih berulang, bukan hanya dibaca.</p>
-        </article>
+        <div class="why-list">
+          <article class="ux-why-item" data-reveal data-reveal-delay="80">
+            <span class="ux-why-num" aria-hidden="true">01</span>
+            <h3 data-i18n="home.why1Title">Terlatih untuk situasi nyata</h3>
+            <p data-i18n="home.why1Copy">Pertolongan pertama, evakuasi, dan kesiapan darurat dilatih berulang, bukan hanya dibaca.</p>
+          </article>
 
-        <article class="why-point" data-reveal data-reveal-delay="100">
-          <span class="why-num" aria-hidden="true">02</span>
-          <h3 data-i18n="home.why2Title">Bertumbuh bersama tim</h3>
-          <p data-i18n="home.why2Copy">Belajar memimpin, berbagi tugas, dan menjaga kepercayaan antaranggota.</p>
-        </article>
+          <article class="ux-why-item" data-reveal data-reveal-delay="100">
+            <span class="ux-why-num" aria-hidden="true">02</span>
+            <h3 data-i18n="home.why2Title">Bertumbuh bersama tim</h3>
+            <p data-i18n="home.why2Copy">Belajar memimpin, berbagi tugas, dan menjaga kepercayaan antaranggota.</p>
+          </article>
 
-        <article class="why-point" data-reveal data-reveal-delay="120">
-          <span class="why-num" aria-hidden="true">03</span>
-          <h3 data-i18n="home.why3Title">Manfaat yang terasa</h3>
-          <p data-i18n="home.why3Copy">Kegiatan sekolah dan aksi sosial menyentuh orang di sekitar, bukan hanya di dalam kelas.</p>
-        </article>
+          <article class="ux-why-item" data-reveal data-reveal-delay="120">
+            <span class="ux-why-num" aria-hidden="true">03</span>
+            <h3 data-i18n="home.why3Title">Manfaat yang terasa</h3>
+            <p data-i18n="home.why3Copy">Kegiatan sekolah dan aksi sosial menyentuh orang di sekitar, bukan hanya di dalam kelas.</p>
+          </article>
+        </div>
       </div>
 
       <aside class="why-statement" data-reveal data-reveal-delay="140" aria-label="Ajakan bergabung" data-i18n-aria-label="home.whyPanelAria">
@@ -466,12 +466,15 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   }
   .ux-plate-motto {
     margin: auto 0 0;
-    font-family: var(--font-accent, var(--font-display), sans-serif);
+    font-family: var(--font-display, var(--font-accent), sans-serif);
     font-size: clamp(2.1rem, 4.2vw, 3.6rem);
     font-weight: 800;
-    line-height: 1.04;
+    line-height: 1.15;
     letter-spacing: -0.01em;
     color: var(--ink);
+    /* Expressive stacked motto: each word separated with generous spacing,
+       no rigid box — line-height > 1 creates vertical rhythm without
+       a fixed container height or grid-like alignment. */
   }
   .ux-plate-rule {
     display: block;
@@ -586,14 +589,6 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   /* ===== ABOUT ===== */
   .about-ed { overflow: clip; padding-bottom: clamp(48px, 7vw, 96px); }
   .about-ed-grid { align-items: start; position: relative; z-index: 1; }
-  .about-field {
-    grid-column: 1 / 6;
-    position: relative;
-    margin-top: clamp(20px, 3vw, 44px);
-    padding: clamp(22px, 2.6vw, 34px) 0 0;
-    border-top: 3px solid var(--red);
-    color: var(--ink);
-  }
   .about-field-kicker {
     margin-bottom: 14px;
     font-size: 0.72rem;
@@ -602,86 +597,12 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     text-transform: uppercase;
     color: var(--red-dark);
   }
-  .about-field h3 {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 3.4vw, 3.1rem);
-    line-height: 1.06;
-    letter-spacing: -0.03em;
-    margin-bottom: 16px;
-    text-wrap: balance;
-  }
   .about-field-desc {
     max-width: 38ch;
     font-size: 0.98rem;
     line-height: 1.75;
     color: var(--ink-muted);
   }
-  .about-ed-copy {
-    grid-column: 7 / -1;
-    padding-top: clamp(44px, 7vw, 96px);
-  }
-  .about-text {
-    margin-top: 18px;
-    max-width: 58ch;
-    font-size: var(--type-support);
-    line-height: var(--type-support-line-height, 1.8);
-    color: var(--ink-muted);
-  }
-  /* Motto quote: closing statement line, offset into whitespace */
-  .ux-about-quote {
-    margin-top: clamp(48px, 7vw, 88px);
-    margin-left: clamp(0px, 22vw, 300px);
-    padding-top: clamp(20px, 2.6vw, 30px);
-    border-top: 2px solid var(--ink);
-    font-family: var(--font-accent, var(--font-display), sans-serif);
-    font-size: clamp(1.7rem, 3.2vw, 2.7rem);
-    font-weight: 800;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    max-width: 26ch;
-    text-wrap: balance;
-  }
-
-  /* Skills: numbered editorial rows, label and value on separate measures */
-  .skills { margin-top: clamp(64px, 9vw, 120px); position: relative; z-index: 1; }
-  .skills-head { max-width: 720px; margin-bottom: clamp(26px, 4vw, 44px); display: grid; gap: 10px; }
-  .skills-head .section-kicker { margin-bottom: 0; }
-  .skills-title { font-size: clamp(1.9rem, 3.6vw, 3.2rem); }
-  .ux-skill-list { border-top: 2px solid var(--ink); }
-  .ux-skill-row {
-    display: grid;
-    grid-template-columns: clamp(3.4rem, 6vw, 5.2rem) minmax(0, 1.05fr) minmax(0, 1fr);
-    align-items: baseline;
-    gap: clamp(14px, 2.6vw, 36px);
-    padding: clamp(18px, 2.4vw, 26px) 0;
-    border-bottom: 1px solid var(--line);
-    min-width: 0;
-  }
-  .ux-skill-num {
-    font-family: var(--font-accent, var(--font-display), sans-serif);
-    font-size: clamp(1.4rem, 2vw, 1.9rem);
-    font-weight: 800;
-    line-height: 1;
-    color: var(--red);
-    font-variant-numeric: tabular-nums;
-  }
-  .ux-skill-row:nth-child(even) .ux-skill-num { color: var(--ink); }
-  .skill-label {
-    font-family: var(--font-display);
-    font-size: clamp(1.25rem, 1.9vw, 1.7rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.22;
-    min-width: 0;
-    overflow-wrap: break-word;
-  }
-  .skill-value { font-size: 0.95rem; line-height: 1.7; color: var(--ink-muted); max-width: 42ch; min-width: 0; }
-  @media (min-width: 981px) {
-    .ux-skill-row:nth-child(2) { padding-left: clamp(24px, 4vw, 56px); }
-    .ux-skill-row:nth-child(4) { padding-left: clamp(48px, 8vw, 112px); }
-  }
-
   /* ===== VALUES: two-part composition ===== */
   .values-ed {
     padding: var(--section-y, 64px) 0;
@@ -881,8 +802,16 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   .act-4 .ux-act-caption p { max-width: 40ch; font-size: 0.94rem; }
   /* --- activities gallery hover: subtle scale + caption fade --- */
   .act:hover .ux-act-media { transform: scale(1.02); transition: transform var(--t-fast, 220ms) var(--ease-out); }
-  .act:hover .ux-act-caption { opacity: 1; transform: translateY(-4px); transition: opacity var(--t-fast, 220ms) var(--ease-out), transform var(--t-fast, 220ms) var(--ease-out); }
+  .act:hover .ux-act-caption,
+  .act:focus-within .ux-act-caption { opacity: 1; transform: translateY(-4px); transition: opacity var(--t-fast, 220ms) var(--ease-out), transform var(--t-fast, 220ms) var(--ease-out); }
   .ux-act-caption { opacity: 0; transform: translateY(4px); transition: opacity var(--t-fast, 220ms) var(--ease-out), transform var(--t-fast, 220ms) var(--ease-out); min-width: 0; }
+
+  /* Caption is never hover-only: reveal without hover (touch, keyboard, no-JS) */
+  @media (hover: none) {
+    .ux-act-caption,
+    .act:hover .ux-act-caption,
+    .act:focus-within .ux-act-caption { opacity: 1; transform: none; }
+  }
 
   /* ===== WHY JOIN ===== */
   .why-ed { overflow: clip; }
@@ -1040,8 +969,6 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   @media (max-width: 980px) {
     .hero-ed-copy,
     .hero-visual,
-    .about-field,
-    .about-ed-copy,
     .activities-head,
     .activities-lead,
     .act-1,
@@ -1056,9 +983,6 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     }
     .hero-visual { margin: 36px 0 0; max-width: 500px; }
     .ux-hero-plate { aspect-ratio: 16 / 11; }
-    .about-field { margin-top: 0; }
-    .about-ed-copy { padding-top: 32px; }
-    .ux-about-quote { margin-left: 0; }
     .ux-values-grid { grid-template-columns: minmax(0, 1fr); }
     .ux-values-part,
     .ux-principles { grid-column: 1 / -1; }
@@ -1109,11 +1033,6 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     .ux-hero-plate { aspect-ratio: auto; min-height: 300px; }
     .ux-plate-motto { font-size: clamp(2rem, 10vw, 2.9rem); }
     .quick-rail-copy { font-size: 0.86rem; }
-    .ux-skill-row {
-      grid-template-columns: clamp(2.8rem, 11vw, 3.6rem) minmax(0, 1fr);
-      gap: 4px 14px;
-    }
-    .skill-value { grid-column: 2 / -1; margin-top: 6px; }
     .tri-row { grid-template-columns: 3.4rem minmax(0, 1fr); }
     .tri-motif { display: none; }
     .tri-num { font-size: clamp(2.1rem, 11vw, 3rem); }
@@ -1143,6 +1062,14 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     .cta-action-arrow {
       transition: none !important;
       transform: none !important;
+    }
+    /* Reduced motion: captions always visible, no movement, no transition */
+    .ux-act-caption,
+    .act:hover .ux-act-caption,
+    .act:focus-within .ux-act-caption {
+      opacity: 1;
+      transform: none;
+      transition: none;
     }
   }
 </style>

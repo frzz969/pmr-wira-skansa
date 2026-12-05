@@ -38,7 +38,7 @@ function init(): void {
       const icon = document.createElement('span');
       icon.className = 'field-error-icon';
       icon.textContent = '!';
-      const text = document.createElement('span');
+      let text = document.createElement('span');
       text.className = 'field-error-text';
       text.textContent = message;
       // Replace existing content with icon + text
@@ -258,7 +258,10 @@ function init(): void {
         ? translate('cek.noticeFailText')
         : (config?.correctionNote || translate('cek.noticeNotFoundText'));
     const actions = lolos
-      ? '<button type="button" class="ann-btn" id="waButton">' + escapeHTML(translate('cek.actionWa')) + '</button>\
+      ? '<span class="ann-wa-group">\
+            <button type="button" class="ann-btn" id="waButton" aria-describedby="waError">' + escapeHTML(translate('cek.actionWa')) + '</button>\
+            <p class="field-error" id="waError" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>\
+          </span>\
             <a class="ann-btn ann-btn-primary" href="' + link('diterima/') + '">' + escapeHTML(translate('cek.actionAcceptedInfo')) + '</a>\
             <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>\
             <button type="button" class="ann-btn" id="checkAgainBtn">' + escapeHTML(translate('cek.actionCheckAgain')) + '</button>'
@@ -334,21 +337,41 @@ function init(): void {
     if (wa) wa.addEventListener('click', gabungWA);
   }
 
+  function showWaError(message: string): void {
+    const el = document.getElementById('waError');
+    if (!el) return;
+    el.textContent = message;
+    el.hidden = false;
+    const wa = document.getElementById('waButton');
+    if (wa) wa.setAttribute('aria-invalid', 'true');
+  }
+
+  function clearWaError(): void {
+    const el = document.getElementById('waError');
+    if (el) {
+      el.textContent = '';
+      el.hidden = true;
+    }
+    const wa = document.getElementById('waButton');
+    if (wa) wa.removeAttribute('aria-invalid');
+  }
+
   function gabungWA(): void {
+    clearWaError();
     const raw = String((getAnnouncement().whatsappGroupUrl) || '').trim();
     if (!raw || raw === 'https://chat.whatsapp.com/') {
-      alert(translate('cek.waMissing'));
+      showWaError(translate('cek.waMissing'));
       return;
     }
     try {
       const url = new URL(raw);
       if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-        alert(translate('cek.waInvalid'));
+        showWaError(translate('cek.waInvalid'));
         return;
       }
       window.open(url.href, '_blank', 'noopener,noreferrer');
     } catch {
-      alert(translate('cek.waInvalid'));
+      showWaError(translate('cek.waInvalid'));
     }
   }
 

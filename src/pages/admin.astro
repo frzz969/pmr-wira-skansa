@@ -25,6 +25,13 @@ const link = (p: string) => `${base}${p}`;
       <span class="adm-grid-bg"></span>
     </div>
 
+    <noscript>
+      <div class="adm-noscript" role="note">
+        <strong>Admin memerlukan JavaScript.</strong>
+        <p>Tanpa JavaScript, halaman ini tidak bisa memuat, mengedit, atau menyimpan perubahan. Semua penyimpanan ada di localStorage browser ini, bukan di server. Data kamu tidak berubah. Konfigurasi publik tetap tersedia di <code>public/data/site-config.json</code>.</p>
+      </div>
+    </noscript>
+
     <div class="adm-gate" id="adminGate" hidden>
       <div class="adm-gate-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" focusable="false">
@@ -121,32 +128,32 @@ const link = (p: string) => `${base}${p}`;
             <p class="muted">Atur status publikasi, jadwal publish, countdown, dan link grup.</p>
             <div class="form-row">
               <label for="announcementStatus">Status publikasi</label>
-              <select id="announcementStatus">
+              <select id="announcementStatus" name="announcementStatus" autocomplete="off" spellcheck="false">
                 <option value="open">Buka (hasil bisa dicek)</option>
                 <option value="closed">Tutup (belum dipublikasikan)</option>
               </select>
             </div>
             <div class="form-row">
               <label for="publishAt">Jadwal publish (opsional)</label>
-              <input type="datetime-local" id="publishAt" />
+              <input type="datetime-local" id="publishAt" name="publishAt" autocomplete="off" spellcheck="false" />
             </div>
             <div class="form-row-inline">
               <div class="form-row">
                 <label for="countdownSeconds">Countdown (detik)</label>
-                <input type="number" id="countdownSeconds" min="0" max="10" step="1" />
+                <input type="number" id="countdownSeconds" name="countdownSeconds" autocomplete="off" spellcheck="false" min="0" max="10" step="1" />
               </div>
               <div class="form-row">
                 <label for="adminPin">PIN admin UI</label>
-                <input type="password" id="adminPin" placeholder="PIN" autocomplete="off" />
+                <input type="password" id="adminPin" name="adminPin" placeholder="PIN" autocomplete="current-password" spellcheck="false" />
               </div>
             </div>
             <div class="form-row">
               <label for="waLink">Link grup WhatsApp (peserta lolos)</label>
-              <input type="url" id="waLink" placeholder="https://chat.whatsapp.com/..." />
+              <input type="url" id="waLink" name="waLink" placeholder="…" autocomplete="off" spellcheck="false" />
             </div>
             <div class="form-row">
               <label for="closedMessage">Pesan saat ditutup / belum publish</label>
-              <textarea id="closedMessage"></textarea>
+              <textarea id="closedMessage" name="closedMessage" autocomplete="off" spellcheck="false"></textarea>
             </div>
             <div class="admin-actions">
               <button type="button" class="btn primary-action" id="saveAnnouncementBtn">Simpan Pengumuman</button>
@@ -159,14 +166,14 @@ const link = (p: string) => `${base}${p}`;
             <div class="adm-card-kicker"><span aria-hidden="true">02</span><span>Jadwal & Kontak</span></div>
             <h2 id="admScheduleHeading">Jadwal & Kontak</h2>
             <p class="muted">Info untuk peserta lolos dan kontak koreksi data.</p>
-            <div class="form-row"><label for="orientDate">Tanggal orientasi</label><input type="text" id="orientDate" /></div>
-            <div class="form-row"><label for="orientTime">Waktu orientasi</label><input type="text" id="orientTime" /></div>
-            <div class="form-row"><label for="orientLocation">Lokasi orientasi</label><input type="text" id="orientLocation" /></div>
-            <div class="form-row"><label for="picName">Nama PIC</label><input type="text" id="picName" /></div>
-            <div class="form-row"><label for="picContact">Kontak PIC</label><input type="text" id="picContact" /></div>
-            <div class="form-row"><label for="contactInstagram">Instagram</label><input type="text" id="contactInstagram" /></div>
-            <div class="form-row"><label for="contactTiktok">TikTok</label><input type="text" id="contactTiktok" /></div>
-            <div class="form-row"><label for="correctionNote">Catatan koreksi data</label><textarea id="correctionNote"></textarea></div>
+            <div class="form-row"><label for="orientDate">Tanggal orientasi</label><input type="date" id="orientDate" name="orientDate" autocomplete="off" spellcheck="false" /></div>
+            <div class="form-row"><label for="orientTime">Waktu orientasi</label><input type="time" id="orientTime" name="orientTime" autocomplete="off" spellcheck="false" /></div>
+            <div class="form-row"><label for="orientLocation">Lokasi orientasi</label><input type="text" id="orientLocation" name="orientLocation" autocomplete="off" spellcheck="false" /></div>
+            <div class="form-row"><label for="picName">Nama PIC</label><input type="text" id="picName" name="picName" autocomplete="off" spellcheck="false" /></div>
+            <div class="form-row"><label for="picContact">Kontak PIC</label><input type="text" id="picContact" name="picContact" autocomplete="off" spellcheck="false" /></div>
+            <div class="form-row"><label for="contactInstagram">Instagram</label><input type="text" id="contactInstagram" name="contactInstagram" autocomplete="off" spellcheck="false" /></div>
+            <div class="form-row"><label for="contactTiktok">TikTok</label><input type="text" id="contactTiktok" name="contactTiktok" autocomplete="off" spellcheck="false" /></div>
+            <div class="form-row"><label for="correctionNote">Catatan koreksi data</label><textarea id="correctionNote" name="correctionNote" autocomplete="off" spellcheck="false"></textarea></div>
             <div class="admin-actions">
               <button type="button" class="btn primary-action" id="saveScheduleBtn">Simpan Jadwal/Kontak</button>
             </div>
@@ -183,11 +190,11 @@ const link = (p: string) => `${base}${p}`;
               <div class="adm-table-filters">
                 <div class="form-row">
                   <label for="pSearch">Cari peserta</label>
-                  <input type="search" id="pSearch" placeholder="Cari nama/kelas" />
+                  <input type="search" id="pSearch" name="pSearch" placeholder="Cari nama/kelas" autocomplete="off" spellcheck="false" />
                 </div>
                 <div class="form-row">
                   <label for="admStatusFilter">Filter status</label>
-                  <select id="admStatusFilter">
+                  <select id="admStatusFilter" name="admStatusFilter" autocomplete="off" spellcheck="false">
                     <option value="semua">Semua status</option>
                     <option value="Lolos">Lolos</option>
                     <option value="Tidak Lolos">Tidak Lolos</option>
@@ -196,13 +203,13 @@ const link = (p: string) => `${base}${p}`;
               </div>
             </div>
             <div class="form-row-inline">
-              <div class="form-row"><label for="pName">Nama lengkap</label><input type="text" id="pName" placeholder="Nama peserta" /></div>
-              <div class="form-row"><label for="pClass">Kelas</label><input type="text" id="pClass" placeholder="Contoh: X PM 1" /></div>
+              <div class="form-row"><label for="pName">Nama lengkap</label><input type="text" id="pName" name="pName" placeholder="Nama peserta" autocomplete="off" spellcheck="false" /></div>
+              <div class="form-row"><label for="pClass">Kelas</label><input type="text" id="pClass" name="pClass" placeholder="Contoh: X PM 1" autocomplete="off" spellcheck="false" /></div>
             </div>
             <div class="form-row-inline">
               <div class="form-row">
                 <label for="pStatus">Status</label>
-                <select id="pStatus">
+                <select id="pStatus" name="pStatus" autocomplete="off" spellcheck="false">
                   <option value="Lolos">Lolos</option>
                   <option value="Tidak Lolos">Tidak Lolos</option>
                 </select>
@@ -213,7 +220,7 @@ const link = (p: string) => `${base}${p}`;
               <button type="button" class="btn btn-secondary" id="clearParticipantBtn">Bersihkan Form</button>
               <label class="btn btn-secondary adm-file-label">
                 Import CSV
-                <input type="file" id="csvInput" accept=".csv,text/csv" class="adm-visually-hidden" />
+                <input type="file" id="csvInput" name="csvInput" accept=".csv,text/csv" class="adm-visually-hidden" autocomplete="off" spellcheck="false" />
               </label>
             </div>
             <p class="admin-status" id="participantStatusMsg" role="status" aria-live="polite"></p>
@@ -250,7 +257,7 @@ const link = (p: string) => `${base}${p}`;
               <button type="button" class="btn primary-action" id="exportBtn">Export JSON</button>
               <label class="btn btn-secondary adm-file-label">
                 Import JSON
-                <input type="file" id="importInput" accept=".json,application/json" class="adm-visually-hidden" />
+                <input type="file" id="importInput" name="importInput" accept=".json,application/json" class="adm-visually-hidden" autocomplete="off" spellcheck="false" />
               </label>
               <button type="button" class="btn btn-secondary" id="restoreSnapshotBtn">Pulihkan Snapshot Terakhir</button>
               <button type="button" class="btn btn-danger" id="resetBtn">Reset ke Default</button>
@@ -483,6 +490,11 @@ const link = (p: string) => `${base}${p}`;
     outline: 2px solid var(--red);
     outline-offset: 2px;
   }
+  /* keep keyboard focus visible under sticky chrome */
+  .adm-main :focus-visible {
+    scroll-margin-top: 12px;
+    scroll-margin-bottom: 12px;
+  }
   .adm-sidebar-note {
     margin-top: 16px;
     padding-top: 14px;
@@ -634,7 +646,8 @@ const link = (p: string) => `${base}${p}`;
     gap: 20px;
   }
   .adm-grid .admin-card {
-    scroll-margin-top: 120px;
+    /* scroll-padding-top on html (global) is the single scroll source; keep margin small to avoid double offset */
+    scroll-margin-top: 8px;
     position: relative;
     border-color: #e7dddb;
     border-radius: calc(var(--radius) + 2px);
@@ -689,6 +702,12 @@ const link = (p: string) => `${base}${p}`;
   }
   .adm-table-wrap table { min-width: 520px; }
   .adm-table-wrap tr[hidden] { display: none; }
+  /* keep rendering cost low on long tables; no layout break */
+  .adm-table-wrap tbody tr {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 48px;
+    contain: layout paint style;
+  }
 
   .adm-file-label {
     min-height: 44px;
@@ -699,9 +718,16 @@ const link = (p: string) => `${base}${p}`;
   .adm-confirm {
     width: min(440px, calc(100% - 32px));
     max-width: calc(100% - 32px);
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overflow: auto;
+    overscroll-behavior: contain;
     border: 1px solid #e7dddb;
     border-radius: calc(var(--radius) + 2px);
-    padding: 26px;
+    padding:
+      max(26px, calc(26px + env(safe-area-inset-top, 0px)))
+      max(26px, calc(26px + env(safe-area-inset-right, 0px)))
+      max(26px, calc(26px + env(safe-area-inset-bottom, 0px)))
+      max(26px, calc(26px + env(safe-area-inset-left, 0px)));
     color: var(--ink);
     background: linear-gradient(180deg, #fff, #fcf9f8);
     box-shadow: 0 18px 48px rgba(35, 18, 16, 0.18);
@@ -720,11 +746,15 @@ const link = (p: string) => `${base}${p}`;
   }
   .adm-toast {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
+    right: max(20px, env(safe-area-inset-right, 0px));
+    bottom: max(20px, env(safe-area-inset-bottom, 0px));
     z-index: 80;
-    max-width: min(360px, calc(100% - 40px));
-    padding: 12px 16px;
+    max-width: min(360px, calc(100vw - 40px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    padding:
+      max(12px, calc(12px + env(safe-area-inset-top, 0px)))
+      max(16px, calc(16px + env(safe-area-inset-right, 0px)))
+      max(12px, calc(12px + env(safe-area-inset-bottom, 0px)))
+      max(16px, calc(16px + env(safe-area-inset-left, 0px)));
     border-radius: 12px;
     border: 1px solid #e3d9d7;
     background: rgba(255,255,255,0.96);
@@ -749,6 +779,20 @@ const link = (p: string) => `${base}${p}`;
     border: 0;
   }
   [hidden] { display: none !important; }
+  .adm-noscript {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    margin: clamp(24px, 6vw, 72px) auto;
+    padding: clamp(20px, 4vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 2px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,250,249,0.97));
+    color: var(--ink);
+    line-height: 1.75;
+  }
+  .adm-noscript p { margin-top: 8px; color: var(--ink-muted); }
+  .adm-noscript code { overflow-wrap: anywhere; }
   .adm-subheading {
     font-family: var(--font-display);
     font-size: 1rem;
