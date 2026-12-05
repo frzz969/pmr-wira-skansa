@@ -337,7 +337,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
 .brand{display:inline-flex;align-items:center;gap:12px;flex:0 0 auto;min-height:44px}
 .brand-mark{
   width:42px;height:42px;border-radius:6px;
-  background:var(--red);color:#fff;
+  background:var(--blush);color:#fff;
   display:grid;place-items:center;
   font-size:22px;font-weight:700;line-height:1;
 }
@@ -641,7 +641,7 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
   align-items:start;
 }
 .about-visual{
-  background:var(--red);
+  background:var(--blush);
   color:#fff;
   border-radius:2px;
   padding:36px 32px;
