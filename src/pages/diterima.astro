@@ -457,6 +457,7 @@ const link = (p: string) => `${base}${p}`;
     gap: 14px;
     align-items: start;
     padding: 14px 0;
+    min-height: 52px;
     cursor: pointer;
   }
   .ux-checklist :global(.ux-check-row input[type="checkbox"]) {
@@ -490,9 +491,9 @@ const link = (p: string) => `${base}${p}`;
     background: #faf7f6;
   }
   .ux-checklist :global(.ux-check-row input[type="checkbox"]:checked ~ .ux-check-state) {
-    color: var(--accepted-strong);
-    border-color: #cfe0ea;
-    background: #eef5fa;
+    color: var(--ink-muted);
+    border-color: #d8d1ce;
+    background: #f5f1f0;
   }
   .ux-checklist :global(.ux-check-row input[type="checkbox"]:focus-visible) {
     outline: 2px solid var(--red);
@@ -538,6 +539,13 @@ const link = (p: string) => `${base}${p}`;
       gap: 4px;
     }
     .ux-progress-head { flex-direction: column; align-items: flex-start; }
+    .acc-welcome-note { max-width: none; }
+  }
+
+  @media (max-width: 420px) {
+    .acc-hero-aside { max-width: none; }
+    .acc-status-badge { font-size: 0.8125rem; }
+    .ux-checklist :global(.ux-check-row) { gap: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .ux-progress-track span { transition: none !important; }

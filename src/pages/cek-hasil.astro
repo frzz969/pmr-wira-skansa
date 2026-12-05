@@ -214,7 +214,7 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     pointer-events: none;
     opacity: 0;
   }
-  /* Accepted: subtle blue light sweep across card */
+  /* Accepted: subtle blue light sweep across card (semantic blue, one-time) */
   .cek-hasil-main :global(.result-hero.pass .result-sheen) {
     opacity: 1;
     background: linear-gradient(110deg,
@@ -235,24 +235,23 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
       radial-gradient(ellipse 60% 70% at 85% 20%, rgba(120, 210, 235, 0.18), transparent 70%),
       linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.06));
   }
-  /* Rejected: warm red-to-neutral transition, respectful */
+  /* Rejected: red semantic, calm and respectful. No warm red-to-neutral transition. */
   .cek-hasil-main :global(.result-hero.fail .result-tone) {
     opacity: 1;
-    background: linear-gradient(135deg,
-      rgba(186, 96, 72, 0.32) 0%,
-      rgba(140, 74, 64, 0.18) 38%,
-      rgba(74, 66, 64, 0.28) 100%);
-    animation: failToneSettle 1800ms ease-out 1 both;
-    will-change: opacity;
+    background:
+      radial-gradient(ellipse 55% 60% at 18% 18%, rgba(164, 68, 58, 0.12), transparent 72%),
+      linear-gradient(180deg, rgba(164, 68, 58, 0.10) 0%, rgba(164, 68, 58, 0.05) 100%);
   }
   .cek-hasil-main :global(.result-hero.fail .result-sheen) {
-    opacity: 1;
-    background: radial-gradient(ellipse 55% 60% at 20% 15%, rgba(255, 214, 204, 0.14), transparent 72%);
+    opacity: 0;
   }
   /* Neutral: calm, no dramatic motion */
   .cek-hasil-main :global(.result-hero.neutral .result-tone) {
     opacity: 1;
-    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.08));
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.05));
+  }
+  .cek-hasil-main :global(.result-hero.neutral .result-sheen) {
+    opacity: 0;
   }
   .cek-hasil-main :global(.result-quote.quote-neutral) {
     color: var(--ink-muted);
@@ -285,10 +284,6 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     0% { transform: translateX(-130%); opacity: 0; }
     10% { opacity: 1; }
     100% { transform: translateX(130%); opacity: 0.92; }
-  }
-  @keyframes failToneSettle {
-    0% { opacity: 0.2; transform: translateY(0); }
-    100% { opacity: 1; transform: translateY(0); }
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -255,9 +255,12 @@ const link = (p: string) => `${base}${p}`;
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    width: fit-content;
+    max-width: 100%;
   }
   .ux-overview-link svg {
     transition: transform var(--t-micro-2) var(--ease-out);
+    flex: 0 0 auto;
   }
   .ux-overview-link:hover svg,
   .ux-overview-link:focus-visible svg {
@@ -462,12 +465,20 @@ const link = (p: string) => `${base}${p}`;
     }
     .rek-overview-steps li { padding: 14px 0; }
     .rek-group { padding: 22px 18px; }
+    .rek-stages .step-card::before { top: 20px; }
+    .rek-stages .step-num { padding-top: 28px; }
     .rek-timeline .timeline-item {
       grid-template-columns: 1fr;
       gap: 6px;
       padding: 18px 0;
     }
     .rek-timeline .timeline-name { padding-left: 14px; }
+    .rek-note-foot { max-width: none; }
+  }
+
+  @media (max-width: 420px) {
+    .rek-overview-steps li { grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
+    .rek-hero-note { max-width: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {

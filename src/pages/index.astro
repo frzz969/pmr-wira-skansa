@@ -14,29 +14,48 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   mainClass="home-main"
 >
   <section class="hero hero--editorial" aria-labelledby="homeTitle">
-    <div class="hero-focal" aria-hidden="true">
-      <span class="hero-focal-mark">+</span>
-    </div>
-    <div class="hero-copy">
-      <p class="eyebrow" data-reveal>
-        <span class="eyebrow-line" aria-hidden="true"></span>
-        <span>Pengumuman Resmi PMR Wira</span>
-      </p>
-      <h1 class="hero-title" id="homeTitle" data-reveal data-reveal-delay="60">
-        <span class="hero-title-line"><span>Pengumuman Hasil</span></span><br />
-        <span class="hero-title-line"><span class="hero-title-accent">Seleksi PMR Wira.</span></span>
-      </h1>
-      <p class="hero-desc" data-reveal data-reveal-delay="120">
-        Temukan hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo dengan mudah.
-        Masukkan data sesuai pendaftaran dan lihat hasilmu melalui portal pengumuman ini.
-      </p>
-      <div class="hero-buttons" data-reveal data-reveal-delay="180">
-        <a class="primary-btn" href={link('cek-hasil/')}>Cek Hasil Seleksi</a>
-        <a class="secondary-btn" href="#info">Informasi seleksi</a>
+    <div class="hero-stage" aria-hidden="true">
+      <p class="hero-index">01</p>
+      <div class="hero-focal">
+        <span class="hero-focal-frame"></span>
+        <span class="hero-focal-block">
+          <span class="hero-focal-mark">+</span>
+          <span class="hero-focal-label">Hasil Resmi</span>
+        </span>
       </div>
-      <p class="hero-note" data-reveal data-reveal-delay="220">
-        Pastikan nama dan kelas yang dimasukkan sesuai dengan data pendaftaran.
+      <p class="hero-rail"><span>PMR Wira</span><span class="hero-rail-dot"></span><span>SMK Negeri 1 Sukoharjo</span></p>
+    </div>
+
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow" data-reveal>
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span class="hero-eyebrow-text">Pengumuman Resmi PMR Wira</span>
       </p>
+      <p class="hero-kicker" data-reveal data-reveal-delay="40">Portal pengumuman seleksi</p>
+      <h1 class="hero-title" id="homeTitle">
+        <span class="hero-title-line" data-reveal data-reveal-delay="80"><span class="hero-title-word">Pengumuman</span></span>
+        <span class="hero-title-line" data-reveal data-reveal-delay="140"><span class="hero-title-word">Hasil <em class="hero-title-em">Seleksi</em></span></span>
+        <span class="hero-title-line hero-title-line--accent" data-reveal data-reveal-delay="200"><span class="hero-title-word hero-title-accent">PMR Wira.</span></span>
+      </h1>
+      <div class="hero-body" data-reveal data-reveal-delay="280">
+        <p class="hero-desc">
+          Temukan hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo dengan mudah.
+          Masukkan data sesuai pendaftaran dan lihat hasilmu melalui portal pengumuman ini.
+        </p>
+        <div class="hero-buttons">
+          <a class="primary-btn hero-cta" href={link('cek-hasil/')}>
+            <span class="hero-cta-label">Cek Hasil Seleksi</span>
+            <svg class="hero-cta-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="secondary-btn hero-secondary" href="#info">
+            <span>Informasi seleksi</span>
+          </a>
+        </div>
+        <p class="hero-note">
+          <span class="hero-note-mark" aria-hidden="true"></span>
+          Pastikan nama dan kelas yang dimasukkan sesuai dengan data pendaftaran.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -100,68 +119,406 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
 
   <section class="cta" id="cta" aria-labelledby="ctaTitle" data-reveal>
     <div class="cta-copy">
+      <p class="section-kicker cta-kicker">Langkah berikutnya</p>
       <h2 id="ctaTitle">Siap mengetahui hasil seleksimu?</h2>
       <p class="cta-desc">Masukkan nama lengkap dan kelas sesuai data pendaftaran.</p>
     </div>
-    <a class="primary-btn" href={link('cek-hasil/')}>Periksa Hasil Seleksi</a>
+    <a class="primary-btn cta-action" href={link('cek-hasil/')}>
+      <span>Periksa Hasil Seleksi</span>
+      <svg class="cta-action-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
   </section>
 </BaseLayout>
 
 <style>
   .hero--editorial {
     position: relative;
-    overflow: hidden;
+    overflow: clip;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    min-height: auto;
+    min-height: clamp(560px, 72svh, 820px);
+    padding-top: clamp(28px, 4vw, 52px);
+    padding-bottom: clamp(24px, 4vw, 40px);
     background:
-      radial-gradient(circle at 85% 12%, var(--red-veil) 0, transparent 42%),
-      radial-gradient(circle at 12% 88%, var(--blush) 0, transparent 46%),
-      var(--bg);
+      radial-gradient(ellipse 46% 52% at 88% 18%, rgba(184, 58, 45, 0.11) 0%, transparent 72%),
+      radial-gradient(ellipse 34% 40% at 10% 86%, rgba(248, 233, 230, 0.95) 0%, transparent 72%),
+      linear-gradient(180deg, var(--bg) 0%, #fbf7f5 100%);
   }
-  .hero--editorial .hero-copy {
-    position: relative;
-    z-index: 2;
-    max-width: 760px;
-    padding-bottom: 28px;
+  /* Spatial depth: faint editorial grid line */
+  .hero--editorial::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: clamp(20px, 6vw, 84px);
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
+    opacity: 0.75;
+    pointer-events: none;
+  }
+  .hero--editorial::after {
+    content: "";
+    position: absolute;
+    left: clamp(20px, 6vw, 84px);
+    right: clamp(20px, 6vw, 84px);
+    bottom: 0;
+    height: 1px;
+    background: var(--line);
+    pointer-events: none;
+  }
+
+  .hero-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero-index {
+    position: absolute;
+    top: clamp(8px, 2vw, 24px);
+    right: clamp(18px, 5vw, 72px);
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(7rem, 18vw, 18rem);
+    line-height: 0.82;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(184, 58, 45, 0.16);
+    text-stroke: 1px rgba(184, 58, 45, 0.16);
+    user-select: none;
   }
   .hero-focal {
     position: absolute;
-    right: clamp(0px, 4vw, 56px);
-    bottom: clamp(24px, 8vw, 80px);
-    width: min(280px, 62%);
-    aspect-ratio: 1;
+    right: clamp(18px, 5vw, 72px);
+    bottom: clamp(34px, 6vw, 72px);
+    width: min(320px, 38vw);
+    aspect-ratio: 0.92;
+  }
+  .hero-focal-frame {
+    position: absolute;
+    inset: 18px -18px -18px 18px;
+    border: 1px solid rgba(184, 58, 45, 0.28);
+    border-radius: 30px;
+    background: transparent;
+  }
+  .hero-focal-block {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: clamp(22px, 3vw, 34px);
     background: var(--red);
-    border-radius: 32px;
-    display: grid;
-    place-items: center;
     color: var(--on-red-aa);
+    border-radius: 30px;
+    box-shadow: 0 24px 60px rgba(184, 58, 45, 0.18);
   }
   .hero-focal-mark {
     font-family: var(--font-display);
-    font-size: clamp(72px, 10vw, 112px);
-    line-height: 1;
-    font-weight: var(--font-weight-display);
+    font-size: clamp(84px, 9vw, 132px);
+    line-height: 0.85;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    margin-top: -6px;
+  }
+  .hero-focal-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.86);
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+    width: 100%;
+  }
+  .hero-rail {
+    position: absolute;
+    left: clamp(20px, 6vw, 84px);
+    bottom: clamp(20px, 3vw, 34px);
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint-aa);
+  }
+  .hero-rail-dot {
+    width: 18px;
+    height: 1px;
+    background: var(--red);
+    flex: 0 0 auto;
+  }
+
+  .hero--editorial .hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: min(860px, 62vw);
+    padding-bottom: clamp(40px, 6vw, 72px);
+  }
+  .hero-eyebrow {
+    margin-bottom: 18px;
+  }
+  .hero-eyebrow-text {
+    display: inline-block;
+  }
+  .hero-kicker {
+    margin: 0 0 20px;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .hero-title {
+    margin: 0 0 28px;
+    max-width: 980px;
   }
   .hero-title-line {
     display: block;
     overflow: hidden;
+    padding-bottom: 0.06em;
   }
-  .hero-title-line > span {
+  .hero-title-word {
     display: block;
-    transform: translateY(110%);
-    animation: heroTitleLine 900ms var(--ease-out) forwards;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7.4vw, 6.6rem);
+    line-height: 0.96;
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    color: var(--ink);
+    transform: translateY(115%);
+    animation: heroTitleRise 920ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform;
   }
-  .hero-title-line:first-of-type > span {
-    animation-delay: 0ms;
+  .hero-title-line[data-reveal-delay="80"] .hero-title-word { animation-delay: 80ms; }
+  .hero-title-line[data-reveal-delay="140"] .hero-title-word { animation-delay: 200ms; }
+  .hero-title-line[data-reveal-delay="200"] .hero-title-word { animation-delay: 320ms; }
+  .hero-title-em {
+    font-style: normal;
+    color: var(--ink);
+    position: relative;
   }
-  .hero-title-line:last-of-type > span {
-    animation-delay: 140ms;
+  .hero-title-accent {
+    color: var(--red);
   }
-  @keyframes heroTitleLine {
-    to {
-      transform: translateY(0);
+  .hero-title-line--accent .hero-title-word {
+    font-size: clamp(3.2rem, 7.8vw, 7rem);
+  }
+
+  .hero-body {
+    max-width: 560px;
+    margin-left: clamp(0px, 5vw, 72px);
+  }
+  .hero--editorial .hero-desc {
+    margin-bottom: 30px;
+    max-width: 34rem;
+    font-size: clamp(1rem, 1.35vw, 1.1rem);
+    line-height: 1.85;
+  }
+  .hero--editorial .hero-buttons {
+    align-items: center;
+    gap: 18px 28px;
+  }
+  .hero-cta {
+    gap: 14px;
+    padding-inline: 28px;
+    min-height: 52px;
+    box-shadow: 0 10px 28px rgba(184, 58, 45, 0.14);
+  }
+  .hero-cta-arrow {
+    flex: 0 0 auto;
+    transition: transform 260ms var(--ease-out);
+  }
+  .hero-cta:hover .hero-cta-arrow,
+  .hero-cta:focus-visible .hero-cta-arrow {
+    transform: translateX(6px);
+  }
+  .hero-cta:active .hero-cta-arrow {
+    transform: translateX(2px);
+  }
+  .hero-secondary {
+    position: relative;
+    padding-bottom: 6px;
+  }
+  .hero-secondary::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0.35);
+    transform-origin: left;
+    opacity: 0.55;
+    transition: transform 320ms var(--ease-out), opacity 220ms var(--ease-out);
+  }
+  .hero-secondary:hover::after,
+  .hero-secondary:focus-visible::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  .hero--editorial .hero-note {
+    margin-top: 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 34rem;
+  }
+  .hero-note-mark {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 1px;
+    margin-top: 0.7em;
+    background: rgba(184, 58, 45, 0.55);
+  }
+
+  @keyframes heroTitleRise {
+    from { transform: translateY(115%); }
+    to { transform: translateY(0); }
+  }
+
+  @media (max-width: 1120px) {
+    .hero--editorial .hero-copy {
+      max-width: min(700px, 68vw);
+    }
+    .hero-focal {
+      width: min(280px, 34vw);
+      right: clamp(16px, 3vw, 36px);
+    }
+  }
+  @media (max-width: 900px) {
+    .hero--editorial {
+      min-height: auto;
+      padding-bottom: 20px;
+    }
+    .hero--editorial::before { display: none; }
+    .hero-stage {
+      position: relative;
+      inset: auto;
+      min-height: 220px;
+      margin: 8px 0 0;
+      order: 2;
+    }
+    .hero--editorial .hero-copy {
+      max-width: none;
+      padding-bottom: 0;
+      order: 1;
+    }
+    .hero-body {
+      margin-left: 0;
+      max-width: 40rem;
+    }
+    .hero-index {
+      top: -10px;
+      right: 0;
+      font-size: clamp(6rem, 28vw, 11rem);
+    }
+    .hero-focal {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      width: min(260px, 72vw);
+      margin: 18px 0 0 auto;
+    }
+    .hero-rail {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      margin-top: 18px;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero--editorial {
+      padding-top: 20px;
+    }
+    .hero-title-word {
+      font-size: clamp(2.7rem, 12.5vw, 4.2rem);
+      line-height: 0.98;
+    }
+    .hero-title-line--accent .hero-title-word {
+      font-size: clamp(2.9rem, 13.2vw, 4.5rem);
+    }
+    .hero-body {
+      max-width: none;
+    }
+    .hero--editorial .hero-buttons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .hero-cta,
+    .hero-secondary {
+      width: 100%;
+      justify-content: center;
+    }
+    .hero-secondary {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 20px;
+      text-decoration: none;
+    }
+    .hero-secondary::after { display: none; }
+    .hero-focal {
+      width: min(220px, 78vw);
+      margin-right: 8px;
+    }
+    .hero-focal-frame {
+      inset: 12px -12px -12px 12px;
+    }
+    .hero-rail {
+      font-size: 0.68rem;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  }
+
+  /* Bottom CTA: purposeful micro-interaction, keeps red identity */
+  .cta-kicker {
+    margin: 0 0 10px;
+    color: var(--ink-muted);
+  }
+  .cta-action {
+    gap: 14px;
+    min-height: 52px;
+    padding-inline: 28px;
+  }
+  .cta-action-arrow {
+    flex: 0 0 auto;
+    transition: transform 260ms var(--ease-out);
+  }
+  .cta-action:hover .cta-action-arrow,
+  .cta-action:focus-visible .cta-action-arrow {
+    transform: translateX(6px);
+  }
+  .cta-action:active .cta-action-arrow {
+    transform: translateX(2px);
+  }
+  @media (max-width: 640px) {
+    .cta-action {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-title-word {
+      animation: none !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .hero-cta-arrow,
+    .hero-secondary::after,
+    .cta-action-arrow {
+      transition: none !important;
     }
   }
 </style>
