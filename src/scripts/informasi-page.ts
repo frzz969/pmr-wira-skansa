@@ -1,5 +1,6 @@
 import type { SiteConfig } from './main';
 import { syncReveal } from './main';
+import { translate } from './i18n';
 
 export type FaqItem = { q: string; a: string };
 export type FaqCategory = 'semua' | 'hasil' | 'data' | 'lolos' | 'privasi';
@@ -153,8 +154,8 @@ async function init(): Promise<void> {
     if (count) {
       const hasFilter = normalizeFaqQuery(state.query).length > 0 || state.category !== 'semua';
       count.textContent = hasFilter
-        ? `Menampilkan ${visible} dari ${state.data.length} pertanyaan.`
-        : 'Menampilkan seluruh pertanyaan.';
+        ? translate('info.countFiltered', { visible, total: state.data.length })
+        : translate('info.countAll');
     }
     if (empty) empty.hidden = visible !== 0;
     syncAccordion(list);
@@ -210,6 +211,8 @@ async function init(): Promise<void> {
 
   // Initial derived render from fallback DOM + URL state.
   apply(true);
+
+  document.addEventListener('pmr:languagechange', () => apply(false));
 
   try {
     const config = await window.PMR.getConfig() as SiteConfig;

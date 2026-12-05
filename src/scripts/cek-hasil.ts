@@ -1,4 +1,5 @@
 import type { SiteConfig } from './main';
+import { getLang, translate } from './i18n';
 import { isPublished as isPublishedNow, lookupParticipant, normalizeCountdown } from '../lib/participants';
 
 type Result = { nama: string; kelas: string; hasil?: string };
@@ -12,6 +13,7 @@ function init(): void {
   let config: SiteConfig | null = null;
   let currentResult: Result | null = null;
   let countdownTimer: number | null = null;
+  let lastErrorKey: string | null = null;
   const base = window.PMR?.base || document.body.dataset.base || '/';
   const link = (p: string) => `${base}${p}`;
 
@@ -55,7 +57,7 @@ function init(): void {
     if (!value) return '';
     const d = new Date(value);
     if (Number.isNaN(d.getTime())) return value;
-    return d.toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
+    return d.toLocaleString(getLang() === 'en' ? 'en-GB' : 'id-ID', { dateStyle: 'long', timeStyle: 'short' });
   }
 
   function showPublishState(): void {
@@ -64,13 +66,13 @@ function init(): void {
     const a = getAnnouncement();
     if (a.status === 'closed') {
       box.className = 'notice notice-warn';
-      box.innerHTML = '<strong>Pengumuman belum dibuka.</strong><p>' + escapeHTML(a.closedMessage || 'Hasil seleksi belum dipublikasikan. Pantau informasi dari pengurus PMR Wira.') + '</p>';
+      box.innerHTML = '<strong>' + escapeHTML(translate('cek.noticeClosedTitle')) + '</strong><p>' + escapeHTML(a.closedMessage || translate('cek.noticeClosedDefault')) + '</p>';
       box.hidden = false;
       return;
     }
     if (a.publishAt && !isPublished()) {
       box.className = 'notice notice-info';
-      box.innerHTML = '<strong>Hasil belum dipublikasikan.</strong><p>Pengumuman dijadwalkan pada <strong>' + escapeHTML(formatDateTime(a.publishAt)) + '</strong>.</p>';
+      box.innerHTML = '<strong>' + escapeHTML(translate('cek.noticeScheduledTitle')) + '</strong><p>' + translate('cek.noticeScheduledBody', { date: '<strong>' + escapeHTML(formatDateTime(a.publishAt)) + '</strong>' }) + '</p>';
       box.hidden = false;
       return;
     }
@@ -85,7 +87,8 @@ function init(): void {
     } catch (err) {
       const box = document.getElementById('errorBox');
       if (box) {
-        box.textContent = 'Data tidak bisa dimuat. Pastikan halaman dibuka lewat server/GitHub Pages.';
+        lastErrorKey = 'cek.loadError';
+        box.textContent = translate('cek.loadError');
         box.classList.add('show');
       }
       console.error(err);
@@ -101,18 +104,21 @@ function init(): void {
     if (!errorBox) return;
 
     if (!nama || !kelas) {
-      errorBox.textContent = 'Nama dan kelas harus diisi terlebih dahulu.';
+      lastErrorKey = 'cek.errorRequired';
+      errorBox.textContent = translate('cek.errorRequired');
       errorBox.classList.add('show');
       focusTarget((!nama ? namaInput : kelasInput) as HTMLElement | null);
       return;
     }
     if (!isPublished()) {
-      errorBox.textContent = 'Hasil seleksi belum dipublikasikan. Coba lagi sesuai jadwal pengumuman.';
+      lastErrorKey = 'cek.errorNotPublished';
+      errorBox.textContent = translate('cek.errorNotPublished');
       errorBox.classList.add('show');
       showPublishState();
       focusTarget(errorBox);
       return;
     }
+    lastErrorKey = null;
     errorBox.classList.remove('show');
 
     const lookup = lookupParticipant(config?.participants, nama, kelas);
@@ -135,7 +141,7 @@ function init(): void {
     }
     showView('countdownView');
     const live = document.getElementById('resultLive');
-    if (live) live.textContent = 'Hasil seleksi sedang disiapkan.';
+    if (live) live.textContent = translate('cek.livePreparing');
 
     let countdown = count;
     const total = count;
@@ -179,41 +185,48 @@ function init(): void {
     const namaAman = escapeHTML(nama);
     const kelasAman = escapeHTML(kelas);
 
-    const statusWord = lolos ? 'Lolos seleksi' : found ? 'Belum lolos' : 'Data tidak ditemukan';
     const headerTitle = lolos
-      ? 'Selamat! Anda dinyatakan lulus seleksi PMR Wira'
+      ? translate('cek.headerPass')
       : found
-        ? 'Anda dinyatakan tidak lulus seleksi PMR Wira'
-        : 'Data peserta tidak ditemukan';
-    const headerKicker = 'Pengumuman hasil seleksi PMR Wira' + (config?.site?.year ? ' ' + config.site.year : '');
-    const statusValue = lolos ? 'Lolos seleksi' : found ? 'Tidak lolos seleksi' : 'Tidak ditemukan';
+        ? translate('cek.headerFail')
+        : translate('cek.headerNotFound');
+    const headerKicker = translate('cek.headerKicker') + (config?.site?.year ? ' ' + config.site.year : '');
+    const statusValue = lolos
+      ? translate('cek.statusValuePass')
+      : found
+        ? translate('cek.statusValueFail')
+        : translate('cek.statusValueNotFound');
     const statusClass = lolos ? 'is-pass' : found ? 'is-fail' : 'is-neutral';
     const school = config?.site?.school || 'SMK Negeri 1 Sukoharjo';
     const year = config?.site?.year || '';
-    const noticeTitle = lolos ? 'Informasi selanjutnya' : found ? 'Tetap melangkah' : 'Periksa kembali data';
+    const noticeTitle = lolos
+      ? translate('cek.noticePassTitle')
+      : found
+        ? translate('cek.noticeFailTitle')
+        : translate('cek.noticeNotFoundTitle');
     const noticeText = lolos
-      ? 'Silakan mengikuti informasi lanjutan dari panitia PMR Wira melalui kanal informasi resmi.'
+      ? translate('cek.noticePassText')
       : found
-        ? 'Terima kasih sudah mengikuti proses seleksi. Tetap semangat belajar, jaga kepedulian, dan terus ikut kegiatan positif di sekolah.'
-        : (config?.correctionNote || 'Pastikan ejaan nama lengkap, spasi, dan penulisan kelas sama seperti saat mendaftar. Jika masih belum ditemukan, hubungi pengurus PMR Wira melalui halaman Informasi.');
+        ? translate('cek.noticeFailText')
+        : (config?.correctionNote || translate('cek.noticeNotFoundText'));
     const actions = lolos
-      ? '<button type="button" class="ann-btn" id="waButton">Gabung grup WhatsApp</button>\
-            <a class="ann-btn ann-btn-primary" href="' + link('diterima/') + '">Info peserta lolos</a>\
-            <a class="ann-btn" href="' + link('informasi/') + '">Informasi</a>\
-            <button type="button" class="ann-btn" id="checkAgainBtn">Cek nama lain</button>'
+      ? '<button type="button" class="ann-btn" id="waButton">' + escapeHTML(translate('cek.actionWa')) + '</button>\
+            <a class="ann-btn ann-btn-primary" href="' + link('diterima/') + '">' + escapeHTML(translate('cek.actionAcceptedInfo')) + '</a>\
+            <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>\
+            <button type="button" class="ann-btn" id="checkAgainBtn">' + escapeHTML(translate('cek.actionCheckAgain')) + '</button>'
       : found
-        ? '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">Cek nama lain</button>\
-            <a class="ann-btn" href="' + link('informasi/') + '">Informasi</a>\
-            <a class="ann-btn" href="' + link('') + '">Beranda</a>'
-        : '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">Periksa lagi</button>\
-            <a class="ann-btn" href="' + link('informasi/') + '">Lapor koreksi data</a>\
-            <a class="ann-btn" href="' + link('') + '">Beranda</a>';
+        ? '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">' + escapeHTML(translate('cek.actionCheckAgain')) + '</button>\
+            <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>\
+            <a class="ann-btn" href="' + link('') + '">' + escapeHTML(translate('cek.actionHome')) + '</a>'
+        : '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">' + escapeHTML(translate('cek.actionCheckAgainShort')) + '</button>\
+            <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionReport')) + '</a>\
+            <a class="ann-btn" href="' + link('') + '">' + escapeHTML(translate('cek.actionHome')) + '</a>';
 
     const dataItems = [
-      '<div class="ann-data-item"><dt>Kelas</dt><dd>' + kelasAman + '</dd></div>',
-      '<div class="ann-data-item"><dt>Sekolah</dt><dd>' + escapeHTML(school) + '</dd></div>',
-      year ? '<div class="ann-data-item"><dt>Tahun seleksi</dt><dd>' + escapeHTML(year) + '</dd></div>' : '',
-      '<div class="ann-data-item"><dt>Status</dt><dd class="ann-status ' + statusClass + '">' + statusValue + '</dd></div>',
+      '<div class="ann-data-item"><dt>' + escapeHTML(translate('cek.labelClass')) + '</dt><dd>' + kelasAman + '</dd></div>',
+      '<div class="ann-data-item"><dt>' + escapeHTML(translate('cek.labelSchool')) + '</dt><dd>' + escapeHTML(school) + '</dd></div>',
+      year ? '<div class="ann-data-item"><dt>' + escapeHTML(translate('cek.labelYear')) + '</dt><dd>' + escapeHTML(year) + '</dd></div>' : '',
+      '<div class="ann-data-item"><dt>' + escapeHTML(translate('cek.labelStatus')) + '</dt><dd class="ann-status ' + statusClass + '">' + escapeHTML(statusValue) + '</dd></div>',
     ].filter(Boolean).join('');
 
     page.innerHTML = '\
@@ -222,7 +235,7 @@ function init(): void {
         <div class="ann-head-inner">\
           <div class="ann-head-copy">\
             <p class="ann-kicker">' + escapeHTML(headerKicker) + '</p>\
-            <h1 class="ann-title">' + headerTitle + '</h1>\
+            <h1 class="ann-title">' + escapeHTML(headerTitle) + '</h1>\
           </div>\
           <div class="ann-brand" aria-hidden="true">\
             <span class="ann-brand-mark">+</span>\
@@ -233,17 +246,17 @@ function init(): void {
       <div class="ann-body">\
         <div class="ann-sheet">\
           <div class="ann-identity">\
-            <p class="ann-label">Nama peserta</p>\
+            <p class="ann-label">' + escapeHTML(translate('cek.labelName')) + '</p>\
             <h2 class="ann-name">' + namaAman + '</h2>\
-            <p class="ann-designation">Calon anggota PMR Wira</p>\
+            <p class="ann-designation">' + escapeHTML(translate('cek.designation')) + '</p>\
             <p class="ann-school">' + escapeHTML(school) + '</p>\
           </div>\
           <dl class="ann-data">' + dataItems + '</dl>\
           <div class="ann-notice">\
-            <h3>' + noticeTitle + '</h3>\
+            <h3>' + escapeHTML(noticeTitle) + '</h3>\
             <p>' + escapeHTML(noticeText) + '</p>\
           </div>\
-          <p class="ann-footnote">Pengumuman hasil seleksi calon anggota PMR Wira SMK Negeri 1 Sukoharjo.</p>\
+          <p class="ann-footnote">' + escapeHTML(translate('cek.footnote')) + '</p>\
           <div class="ann-actions">\
             ' + actions + '\
           </div>\
@@ -252,7 +265,10 @@ function init(): void {
     </div>';
 
     const live = document.getElementById('resultLive');
-    if (live) live.textContent = 'Hasil seleksi: ' + statusValue + '. ' + (found ? ('Nama ' + nama + ', kelas ' + kelas + '.') : 'Data tidak ditemukan.');
+    if (live) {
+      live.textContent = translate('cek.liveResult', { status: statusValue }) + ' '
+        + (found ? translate('cek.liveName', { name: nama, class: kelas }) : translate('cek.liveNotFound'));
+    }
     bindResultActions();
   }
 
@@ -269,18 +285,18 @@ function init(): void {
   function gabungWA(): void {
     const raw = String((getAnnouncement().whatsappGroupUrl) || '').trim();
     if (!raw || raw === 'https://chat.whatsapp.com/') {
-      alert('Link grup WhatsApp belum ditambahkan.');
+      alert(translate('cek.waMissing'));
       return;
     }
     try {
       const url = new URL(raw);
       if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-        alert('Link grup WhatsApp tidak valid.');
+        alert(translate('cek.waInvalid'));
         return;
       }
       window.open(url.href, '_blank', 'noopener,noreferrer');
     } catch {
-      alert('Link grup WhatsApp tidak valid.');
+      alert(translate('cek.waInvalid'));
     }
   }
 
@@ -293,6 +309,13 @@ function init(): void {
   } else {
     document.getElementById('checkButton')?.addEventListener('click', lihatHasil);
   }
+
+  document.addEventListener('pmr:languagechange', () => {
+    showPublishState();
+    const errorBox = document.getElementById('errorBox');
+    if (lastErrorKey && errorBox?.classList.contains('show')) errorBox.textContent = translate(lastErrorKey);
+    if (resultView.classList.contains('active') && currentResult) renderResult();
+  });
 
   void loadData();
 }

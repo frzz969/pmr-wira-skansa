@@ -52,7 +52,7 @@ Portal statis PMR Wira SMK Negeri 1 Sukoharjo. Astro, output statis, **tanpa bac
 
 ## Data peserta
 
-- 48 entri ada di `public/data/site-config.json` pada field `participants`.
+- 47 entri ada di `public/data/site-config.json` pada field `participants`.
 - Kunci lookup tetap `Nama|Kelas`. Nilai status: `Lolos` atau `Tidak Lolos`.
 - Data peserta tidak diubah dari versi sebelumnya.
 

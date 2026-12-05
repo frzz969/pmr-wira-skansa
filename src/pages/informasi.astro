@@ -12,6 +12,7 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
   current="informasi"
   ctaHref={link('cek-hasil/')}
   ctaLabel="Lihat Hasil"
+  ctaKey="nav.ctaView"
   mainClass="page-main"
   footerLinks={[
     { href: link(''), label: 'Beranda' },
@@ -20,62 +21,62 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
   ]}
 >
   <section class="page-hero info-hero" aria-labelledby="infoTitle">
-    <div class="page-hero-inner info-hero-inner">
-      <div class="info-hero-copy">
-        <p class="eyebrow" data-reveal><span class="eyebrow-line" aria-hidden="true"></span><span>Pusat Informasi</span></p>
-        <h1 class="page-title ux-headline" id="infoTitle" data-reveal data-reveal-delay="60">Pertanyaan, kontak, <span class="hero-title-accent">koreksi data.</span></h1>
-        <p class="page-lead" data-reveal data-reveal-delay="140">Temukan jawaban umum seputar rekrutmen dan pengumuman PMR Wira. Jika ada masalah data, gunakan kontak resmi di bawah.</p>
+    <div class="page-hero-inner info-hero-inner ed-grid">
+      <div class="info-hero-copy ed-span-8" data-reveal>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="info.eyebrow">Pusat Informasi</span></p>
+        <h1 class="page-title info-title" id="infoTitle">
+          <span data-i18n="info.title1">Pertanyaan, kontak, </span><span class="info-title-accent" data-i18n="info.titleAccent">koreksi data.</span>
+        </h1>
+        <p class="page-lead info-lead" data-i18n="info.lead">Temukan jawaban umum seputar rekrutmen dan pengumuman PMR Wira. Jika ada masalah data, gunakan kontak resmi di bawah.</p>
       </div>
-      <aside class="info-hero-aside" data-reveal data-reveal-delay="200" aria-label="Catatan layanan informasi">
+      <aside class="info-hero-aside ed-span-4" aria-label="Catatan layanan informasi" data-i18n-aria-label="info.asideAria">
         <svg class="info-aside-glyph" viewBox="0 0 56 56" fill="none" role="img" aria-labelledby="infoGlyphTitle">
-          <title id="infoGlyphTitle">Tanda bantuan: pertanyaan, penjelasan, dan kontak pengurus</title>
+          <title id="infoGlyphTitle" data-i18n="info.glyphTitle">Tanda bantuan: pertanyaan, penjelasan, dan kontak pengurus</title>
           <rect x="1" y="1" width="54" height="54" rx="14" stroke="currentColor" stroke-opacity=".35"/>
           <path d="M1 44h54M14 14h28M14 24h28M14 34h16" stroke="currentColor" stroke-opacity=".55" stroke-linecap="round"/>
           <circle cx="38" cy="37" r="9" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
           <path d="M35 34.5a3 3 0 1 1 4.7 2.5c-1.2.9-1.7 1.5-1.7 2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           <circle cx="38" cy="42.3" r="1" fill="currentColor"/>
         </svg>
-        <p class="info-aside-label">Bantuan resmi</p>
-        <p class="info-aside-text">Jawaban di sini untuk pertanyaan umum. Urusan data pribadi tetap lewat pengurus PMR Wira.</p>
+        <p class="info-aside-label" data-i18n="info.asideLabel">Bantuan resmi</p>
+        <p class="info-aside-text" data-i18n="info.asideText">Jawaban di sini untuk pertanyaan umum. Urusan data pribadi tetap lewat pengurus PMR Wira.</p>
       </aside>
     </div>
   </section>
 
   <section class="section page-section section-soft" aria-labelledby="faqTitle">
-    <div class="info-faq-layout">
-      <div class="info-faq-rail" data-reveal>
-        <div class="section-head info-faq-head">
-          <div>
-            <p class="section-kicker info-kicker">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.1 6.2a2 2 0 1 1 3.2 1.6c-.9.7-1.3 1.1-1.3 2.1"/><circle cx="8" cy="12.2" r=".8" fill="currentColor" stroke="none"/></svg>
-              FAQ
-            </p>
-            <h2 class="section-title" id="faqTitle">Pertanyaan <span class="info-title-soft">umum.</span></h2>
-          </div>
-          <p class="section-lead info-faq-lead">Pilih kategori atau cari kata kunci yang paling dekat dengan masalahmu.</p>
+    <div class="ed-grid info-faq-layout">
+      <div class="info-faq-rail ed-span-4" data-reveal>
+        <div class="info-faq-head">
+          <p class="section-kicker info-kicker">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.1 6.2a2 2 0 1 1 3.2 1.6c-.9.7-1.3 1.1-1.3 2.1"/><circle cx="8" cy="12.2" r=".8" fill="currentColor" stroke="none"/></svg>
+            FAQ
+          </p>
+          <h2 class="section-title" id="faqTitle"><span data-i18n="info.faqTitle1">Pertanyaan </span><span class="info-title-soft" data-i18n="info.faqTitleSoft">umum.</span></h2>
+          <p class="section-lead info-faq-lead" data-i18n="info.faqLead">Pilih kategori atau cari kata kunci yang paling dekat dengan masalahmu.</p>
         </div>
 
         <div class="ux-faq-controls">
           <div class="ux-search-wrap">
-            <label class="field-label" for="faqSearch">Cari jawaban</label>
+            <label class="field-label" for="faqSearch" data-i18n="info.searchLabel">Cari jawaban</label>
             <div class="ux-search-input">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
-              <input type="search" id="faqSearch" placeholder="Contoh: nama tidak ditemukan" aria-controls="faqList" aria-describedby="faqCount" autocomplete="off" />
+              <input type="search" id="faqSearch" placeholder="Contoh: nama tidak ditemukan" data-i18n-placeholder="info.searchPlaceholder" aria-controls="faqList" aria-describedby="faqCount" autocomplete="off" />
             </div>
           </div>
-          <div class="ux-chips" role="group" aria-label="Filter kategori FAQ">
-            <button type="button" class="ux-chip is-active" data-ux-category="semua" aria-pressed="true">Semua</button>
-            <button type="button" class="ux-chip" data-ux-category="hasil" aria-pressed="false">Hasil seleksi</button>
-            <button type="button" class="ux-chip" data-ux-category="data" aria-pressed="false">Data &amp; koreksi</button>
-            <button type="button" class="ux-chip" data-ux-category="lolos" aria-pressed="false">Peserta lolos</button>
-            <button type="button" class="ux-chip" data-ux-category="privasi" aria-pressed="false">Privasi</button>
+          <div class="ux-chips" role="group" aria-label="Filter kategori FAQ" data-i18n-aria-label="info.chipsAria">
+            <button type="button" class="ux-chip is-active" data-ux-category="semua" aria-pressed="true" data-i18n="info.chipAll">Semua</button>
+            <button type="button" class="ux-chip" data-ux-category="hasil" aria-pressed="false" data-i18n="info.chipResult">Hasil seleksi</button>
+            <button type="button" class="ux-chip" data-ux-category="data" aria-pressed="false" data-i18n="info.chipData">Data &amp; koreksi</button>
+            <button type="button" class="ux-chip" data-ux-category="lolos" aria-pressed="false" data-i18n="info.chipPassed">Peserta lolos</button>
+            <button type="button" class="ux-chip" data-ux-category="privasi" aria-pressed="false" data-i18n="info.chipPrivacy">Privasi</button>
           </div>
-          <p class="section-lead info-faq-count" id="faqCount" role="status" aria-live="polite">Menampilkan seluruh pertanyaan.</p>
+          <p class="section-lead info-faq-count" id="faqCount" role="status" aria-live="polite" data-i18n="info.countAll">Menampilkan seluruh pertanyaan.</p>
         </div>
       </div>
 
-      <div class="info-faq-main" data-reveal data-reveal-delay="80">
-        <div class="faq-list ux-faq-list" id="faqList" aria-label="Daftar pertanyaan umum">
+      <div class="info-faq-main ed-span-8">
+        <div class="faq-list ux-faq-list" id="faqList" aria-label="Daftar pertanyaan umum" data-i18n-aria-label="info.listAria">
           {fallbackFaq.map((item) => (
             <details class="faq-item">
               <summary>{item.q}</summary>
@@ -85,11 +86,11 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
         </div>
 
         <div class="notice notice-info ux-faq-empty" id="faqEmpty" hidden>
-          <strong>Tidak ada pertanyaan yang cocok.</strong>
-          <p>Coba kata kunci lain atau pilih kategori berbeda. Jika pertanyaan Anda belum tercantum, hubungi pengurus melalui kontak di bawah.</p>
+          <strong data-i18n="info.emptyTitle">Tidak ada pertanyaan yang cocok.</strong>
+          <p data-i18n="info.emptyText">Coba kata kunci lain atau pilih kategori berbeda. Jika pertanyaan Anda belum tercantum, hubungi pengurus melalui kontak di bawah.</p>
           <div class="actions">
-            <button type="button" class="btn btn-secondary" id="faqReset">Hapus filter</button>
-            <a class="btn home-link" href="#kontak">Lihat kontak</a>
+            <button type="button" class="btn btn-secondary" id="faqReset" data-i18n="info.emptyReset">Hapus filter</button>
+            <a class="btn home-link" href="#kontak" data-i18n="info.emptyContact">Lihat kontak</a>
           </div>
         </div>
       </div>
@@ -97,46 +98,50 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
   </section>
 
   <section class="section page-section" aria-labelledby="kontakTitle">
-    <div class="info-contact-layout">
-      <div class="content-card contact-card info-contact-card" id="kontak" data-reveal>
+    <div class="ed-grid info-contact-layout">
+      <div class="info-contact-card ed-span-6" id="kontak" data-reveal>
         <p class="section-kicker info-kicker">
           <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M2 4l6 4.5L14 4"/></svg>
-          Kontak
+          <span data-i18n="info.contactKicker">Kontak</span>
         </p>
-        <h2 class="content-title" id="kontakTitle">Butuh bantuan?</h2>
+        <h2 class="content-title" id="kontakTitle" data-i18n="info.contactTitle">Butuh bantuan?</h2>
         <p class="info-contact-lead" id="correctionNote">Jika data tidak ditemukan atau ada kesalahan penulisan, hubungi pengurus PMR Wira dengan membawa bukti pendaftaran.</p>
         <dl class="info-contact-list">
           <div class="info-contact-row">
-            <dt>Sekolah</dt>
+            <dt data-i18n="info.contactSchool">Sekolah</dt>
             <dd><span id="contactSchool">SMK Negeri 1 Sukoharjo</span></dd>
           </div>
           <div class="info-contact-row">
-            <dt>Instagram</dt>
+            <dt data-i18n="info.contactInstagram">Instagram</dt>
             <dd><a id="contactInstagram" href="https://instagram.com/pmrwira.sknsa" target="_blank" rel="noopener noreferrer">@pmrwira.sknsa</a></dd>
           </div>
           <div class="info-contact-row">
-            <dt>Email</dt>
-            <dd><span id="contactEmail">-</span></dd>
+            <dt data-i18n="info.contactEmail">Email</dt>
+            <dd>
+              <span id="contactEmail" hidden>-</span>
+              <span class="info-contact-unverified" data-i18n="info.contactEmailUnverified">Belum ada alamat email resmi. Hubungi lewat Instagram.</span>
+            </dd>
           </div>
           <div class="info-contact-row">
-            <dt>Alamat</dt>
+            <dt data-i18n="info.contactAddress">Alamat</dt>
             <dd><span id="contactAddress">SMK Negeri 1 Sukoharjo</span></dd>
           </div>
         </dl>
         <div class="notice notice-info ux-contact-note">
-          <strong>Catatan koreksi data</strong>
-          <p>Sertakan nama lengkap, kelas, dan bukti pendaftaran saat menghubungi pengurus.</p>
+          <strong data-i18n="info.contactNoteTitle">Catatan koreksi data</strong>
+          <p data-i18n="info.contactNoteText">Sertakan nama lengkap, kelas, dan bukti pendaftaran saat menghubungi pengurus.</p>
         </div>
       </div>
-      <aside class="content-card ux-contact-aside info-contact-aside" aria-label="Langkah koreksi data" data-reveal data-reveal-delay="100">
-        <p class="section-kicker">Langkah koreksi</p>
-        <h3 class="content-title info-aside-title">Tiga langkah singkat.</h3>
-        <ol class="ux-overview-steps info-steps">
-          <li><span class="info-num"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7"/><path d="M1 20h26"/></svg><span>01</span></span><span>Cek ejaan nama dan kelas</span></li>
-          <li><span class="info-num"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7"/><path d="M1 20h26"/></svg><span>02</span></span><span>Siapkan bukti pendaftaran</span></li>
-          <li><span class="info-num"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7"/><path d="M1 20h26"/></svg><span>03</span></span><span>Hubungi pengurus resmi PMR Wira</span></li>
+
+      <aside class="info-contact-aside ed-span-6" aria-label="Langkah koreksi data" data-i18n-aria-label="info.stepsAria">
+        <p class="section-kicker" data-i18n="info.stepsKicker">Langkah koreksi</p>
+        <h3 class="content-title info-aside-title" data-i18n="info.stepsTitle">Tiga langkah singkat.</h3>
+        <ol class="info-steps">
+          <li><span class="info-num" aria-hidden="true">01</span><span data-i18n="info.step1">Cek ejaan nama dan kelas</span></li>
+          <li><span class="info-num" aria-hidden="true">02</span><span data-i18n="info.step2">Siapkan bukti pendaftaran</span></li>
+          <li><span class="info-num" aria-hidden="true">03</span><span data-i18n="info.step3">Hubungi pengurus resmi PMR Wira</span></li>
         </ol>
-        <a class="secondary-btn ux-contact-link" href={link('cek-hasil/')}>Kembali ke Cek Hasil</a>
+        <a class="secondary-btn ux-contact-link" href={link('cek-hasil/')} data-i18n="info.backToResults">Kembali ke Cek Hasil</a>
       </aside>
     </div>
   </section>
@@ -147,56 +152,19 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
 </BaseLayout>
 
 <style>
-  .ux-headline { margin-bottom: 18px; }
+  .info-title-accent { color: var(--red); }
   .info-title-soft { color: var(--ink-muted); }
 
-  /* One icon system: 16px outlined glyph, red, aligned to metadata baseline */
-  .info-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .info-kicker svg {
-    width: 15px;
-    height: 15px;
-    flex: 0 0 auto;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  /* Subtle cross-grid pattern, integrated into the FAQ surface */
-  .info-faq-layout {
-    position: relative;
-  }
-  .info-faq-layout::before {
-    content: "";
-    position: absolute;
-    inset: -12px 0 auto auto;
-    width: min(160px, 26%);
-    height: 96px;
-    pointer-events: none;
-    opacity: 0.5;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 0v24M0 12h24' stroke='%23ead7d4' stroke-width='1'/%3E%3C/svg%3E");
-    mask-image: linear-gradient(120deg, transparent, #000 70%);
-    -webkit-mask-image: linear-gradient(120deg, transparent, #000 70%);
-    transform: translateY(0);
-  }
-
-  /* Hero */
-  .info-hero-inner {
-    max-width: 100%;
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
-    gap: clamp(28px, 4vw, 64px);
-    align-items: end;
-  }
+  .info-hero { padding-top: clamp(24px, 3vw, 44px); padding-bottom: 0; }
+  .info-hero-inner { align-items: end; }
+  .info-title { font-size: var(--type-page); margin-bottom: 16px; }
+  .info-lead { max-width: 52ch; }
   .info-hero-aside {
-    padding: 0 0 0 24px;
+    padding: 0 0 6px 24px;
     border-left: 1px solid var(--line);
     max-width: 34ch;
     justify-self: end;
+    min-width: 0;
   }
   .info-aside-glyph {
     display: block;
@@ -205,10 +173,6 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     margin-bottom: 18px;
     color: var(--red);
     transition: transform var(--t-ui-2) var(--ease-out);
-  }
-  .reveal-ready .info-hero-aside:not(.is-visible) .info-aside-glyph {
-    transform: rotate(-10deg) scale(0.9);
-    opacity: 0.5;
   }
   .info-hero-aside:hover .info-aside-glyph { transform: rotate(6deg); }
   .info-aside-label {
@@ -219,39 +183,28 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     color: var(--red);
     margin-bottom: 14px;
   }
-  .info-aside-text {
-    color: var(--ink-muted);
-    line-height: 1.85;
-    font-size: 0.9375rem;
+  .info-aside-text { color: var(--ink-muted); line-height: 1.85; font-size: 0.9375rem; }
+
+  /* One icon system: 15px outlined glyph aligned to the metadata baseline. */
+  .info-kicker { display: inline-flex; align-items: center; gap: 8px; }
+  .info-kicker svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  /* FAQ layout */
-  .info-faq-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-    gap: clamp(28px, 4vw, 64px);
-    align-items: start;
-  }
-  .info-faq-head {
-    display: block;
-    margin-bottom: 24px;
-  }
+  /* FAQ: reference index. The rail stays put while the list is read. */
+  .info-faq-layout { align-items: start; }
+  .info-faq-head { margin-bottom: 24px; }
+  .info-faq-head .section-title { margin-bottom: 0; }
   .info-faq-lead { margin-top: 16px; max-width: 30ch; }
-  .info-faq-count {
-    margin-top: 4px;
-    font-size: 0.875rem;
-    max-width: none;
-  }
-
-  .ux-faq-controls {
-    display: grid;
-    gap: 20px;
-  }
-  .ux-search-input {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
+  .ux-faq-controls { display: grid; gap: 20px; }
+  .ux-search-input { position: relative; display: flex; align-items: center; }
   .ux-search-input svg {
     position: absolute;
     left: 14px;
@@ -260,31 +213,20 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     z-index: 1;
     transition: color var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
   }
-  .ux-search-input:focus-within svg {
-    color: var(--red);
-    transform: scale(1.08);
-  }
+  .ux-search-input:focus-within svg { color: var(--red); transform: scale(1.08); }
   .ux-search-input input {
     width: 100%;
     min-height: 50px;
     padding: 12px 16px 12px 42px;
-    border: 1px solid #d8d1ce;
-    border-radius: 12px;
+    border: 1px solid var(--interactive-border);
+    border-radius: 10px;
     background: var(--surface);
     font-size: 0.9375rem;
     transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
   }
   .ux-search-input input::placeholder { color: var(--ink-faint); }
-  .ux-search-input input:focus {
-    outline: none;
-    border-color: #cf8a82;
-    box-shadow: var(--focus);
-  }
-  .ux-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+  .ux-search-input input:focus { outline: none; border-color: var(--interactive-border-hover); box-shadow: var(--focus); }
+  .ux-chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .ux-chip {
     min-height: 44px;
     padding: 10px 14px;
@@ -294,47 +236,37 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     color: var(--ink-muted);
     font-size: 0.8125rem;
     font-weight: 600;
-    transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t-fast) ease;
+    transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease;
   }
-  .ux-chip:hover {
-    border-color: #cfc6c3;
-    color: var(--ink);
-    transform: translateY(-1px);
-  }
-  .ux-chip:focus-visible {
-    outline: none;
-    box-shadow: var(--focus);
-  }
-  .ux-chip.is-active {
-    background: var(--red);
-    border-color: var(--red);
-    color: #fff;
-  }
-  .ux-chip.is-active:hover {
-    color: #fff;
-    border-color: var(--red-dark);
-    background: var(--red-dark);
-  }
+  .ux-chip:hover { border-color: #cfc6c3; color: var(--ink); }
+  .ux-chip:focus-visible { outline: none; box-shadow: var(--focus); }
+  .ux-chip.is-active { background: var(--red); border-color: var(--red); color: #fff; }
+  .ux-chip.is-active:hover { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }
+  .info-faq-count { margin-top: 0; font-size: 0.875rem; max-width: none; }
 
-  /* FAQ list */
+  /* FAQ list: numbered editorial entries, no cards. */
   .info-faq-main { min-width: 0; }
   .ux-faq-list {
+    counter-reset: faq;
     display: grid;
     gap: 0;
-    border-top: 1px solid var(--line);
+    border-top: 2px solid var(--ink);
   }
   .ux-faq-list :global(.faq-item) {
-    border-bottom: 1px solid var(--line-soft);
+    counter-increment: faq;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
     background: transparent;
+    overflow: visible;
   }
   .ux-faq-list :global(.faq-item[hidden]) { display: none !important; }
   .ux-faq-list :global(.faq-item summary) {
+    position: relative;
+    display: block;
     list-style: none;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 22px 0;
+    padding: 22px 48px 22px 48px;
+    min-height: 52px;
     cursor: pointer;
     font-weight: 600;
     color: var(--ink);
@@ -343,9 +275,23 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     transition: color var(--t-fast) ease;
   }
   .ux-faq-list :global(.faq-item summary::-webkit-details-marker) { display: none; }
-  .ux-faq-list :global(.faq-item summary::after) {
+  .ux-faq-list :global(.faq-item summary)::before {
+    content: counter(faq, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 24px;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--red);
+    font-variant-numeric: tabular-nums;
+  }
+  .ux-faq-list :global(.faq-item summary)::after {
     content: "+";
-    flex: 0 0 auto;
+    position: absolute;
+    right: 0;
+    top: 20px;
     width: 28px;
     height: 28px;
     display: inline-flex;
@@ -356,50 +302,35 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     color: var(--red);
     font-size: 1rem;
     line-height: 1;
-    margin-top: 2px;
     transition: transform var(--t-micro-2) var(--ease-out), background-color var(--t-fast) ease, border-color var(--t-fast) ease;
   }
-  .ux-faq-list :global(.faq-item[open] summary::after) {
+  .ux-faq-list :global(.faq-item[open] summary)::after {
     transform: rotate(45deg);
     background: var(--red-soft);
     border-color: #ebd2ce;
   }
   .ux-faq-list :global(.faq-item summary:hover) { color: var(--red-dark); }
-  .ux-faq-list :global(.faq-item summary:focus-visible) {
-    outline: 2px solid var(--red);
-    outline-offset: 4px;
-    border-radius: 6px;
-  }
+  .ux-faq-list :global(.faq-item summary:focus-visible) { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 6px; }
   .ux-faq-list :global(.faq-answer) {
-    padding: 0 44px 24px 0;
+    padding: 0 48px 24px 48px;
     color: var(--ink-muted);
     line-height: 1.85;
     font-size: 0.9375rem;
     max-width: 68ch;
   }
-
   .ux-faq-empty { margin-top: 20px; }
-  .ux-faq-empty .actions { margin-top: 16px; }
+  .ux-faq-empty .actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
 
-  /* Contact */
-  .info-contact-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 24px;
-    align-items: stretch;
+  /* Contact: specimen sheet plus correction steps. */
+  .info-contact-layout { align-items: stretch; }
+  .info-contact-card {
+    border-top: 2px solid var(--ink);
+    padding-top: 22px;
+    min-width: 0;
   }
-  .info-contact-card { min-width: 0; }
-  .info-contact-lead {
-    color: var(--ink-muted);
-    line-height: 1.85;
-    margin-bottom: 24px;
-    max-width: 58ch;
-  }
-  .info-contact-list {
-    display: grid;
-    gap: 0;
-    border-top: 1px solid var(--line-soft);
-  }
+  .info-contact-card .content-title { margin-bottom: 14px; }
+  .info-contact-lead { color: var(--ink-muted); line-height: 1.85; margin-bottom: 24px; max-width: 58ch; }
+  .info-contact-list { display: grid; gap: 0; border-top: 1px solid var(--line-soft); margin: 0; }
   .info-contact-row {
     display: grid;
     grid-template-columns: 110px minmax(0, 1fr);
@@ -407,6 +338,7 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     padding: 14px 0;
     border-bottom: 1px solid var(--line-soft);
     align-items: baseline;
+    min-width: 0;
   }
   .info-contact-row dt {
     font-size: 0.8125rem;
@@ -415,7 +347,7 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     text-transform: uppercase;
     letter-spacing: 0.06em;
   }
-  .info-contact-row dd { color: var(--ink); line-height: 1.7; min-width: 0; overflow-wrap: break-word; }
+  .info-contact-row dd { color: var(--ink); line-height: 1.7; min-width: 0; overflow-wrap: break-word; margin: 0; }
   .info-contact-row a {
     color: var(--red);
     text-decoration-thickness: 1px;
@@ -424,18 +356,21 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     align-items: center;
     min-height: 44px;
   }
-  .ux-contact-note { margin-top: 22px; }
-  .info-contact-aside { background: #f6f2f0; min-width: 0; }
-  .info-aside-title { font-size: 1.35rem; margin-bottom: 8px; }
-  .info-steps {
-    list-style: none;
-    border-top: 1px solid var(--line);
-    padding-top: 12px;
-    margin: 0;
+  .info-contact-unverified { display: inline-block; color: var(--ink-muted); line-height: 1.7; }
+  .ux-contact-note { margin-top: 22px; margin-bottom: 0; }
+
+  .info-contact-aside {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--red);
+    padding: 22px;
+    min-width: 0;
   }
+  .info-aside-title { font-size: 1.35rem; margin-bottom: 8px; }
+  .info-steps { list-style: none; border-top: 1px solid var(--line); padding-top: 12px; margin: 0; }
   .info-steps li {
     display: grid;
-    grid-template-columns: 28px minmax(0, 1fr);
+    grid-template-columns: 32px minmax(0, 1fr);
     align-items: baseline;
     gap: 14px;
     padding: 14px 0;
@@ -444,85 +379,44 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     line-height: 1.7;
   }
   .info-num {
-    position: relative;
-    display: inline-grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    color: var(--red);
-    font-size: 0.6875rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
     font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--red);
     font-variant-numeric: tabular-nums;
-    align-self: start;
   }
-  .info-num svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1;
-    opacity: 0.45;
-  }
-  .info-num svg path { opacity: 0.55; }
-  .info-num > span { position: relative; z-index: 1; }
-  .reveal-ready .info-contact-aside:not(.is-visible) .info-num {
-    transform: translateY(4px);
-    opacity: 0.5;
-  }
-  .info-num { transition: transform var(--t-ui-2) var(--ease-out), opacity var(--t-ui-2) var(--ease-out); }
-  .ux-contact-link { margin-top: 24px; width: fit-content; max-width: 100%; }
+  .ux-contact-link { margin-top: 22px; width: fit-content; max-width: 100%; }
 
   @media (max-width: 980px) {
-    .info-hero-inner,
-    .info-faq-layout,
-    .info-contact-layout {
-      grid-template-columns: 1fr;
-    }
-    .info-hero-aside {
-      justify-self: start;
-      max-width: 60ch;
-      padding-left: 18px;
-    }
+    .info-hero-aside { justify-self: start; max-width: 60ch; padding-left: 18px; }
     .info-faq-lead { max-width: 60ch; }
   }
   @media (max-width: 640px) {
+    .info-hero { padding-top: 24px; }
     .info-hero-aside { padding-left: 14px; }
-    .info-contact-row {
-      grid-template-columns: 1fr;
-      gap: 4px;
-    }
+    .info-contact-row { grid-template-columns: 1fr; gap: 4px; }
     .ux-search-input input { font-size: 1rem; }
-    .ux-faq-list :global(.faq-item summary),
-    .ux-faq-list .faq-item summary { padding: 18px 0; gap: 14px; min-height: 52px; }
-    .ux-faq-list :global(.faq-answer),
-    .ux-faq-list .faq-answer { padding-right: 0; }
+    .ux-faq-list :global(.faq-item summary) { padding: 18px 44px 18px 40px; }
+    .ux-faq-list :global(.faq-item summary)::before { top: 20px; }
+    .ux-faq-list :global(.faq-answer) { padding: 0 0 20px 40px; }
   }
-
   @media (max-width: 420px) {
     .ux-chip { width: calc(50% - 4px); justify-content: center; }
     .ux-contact-link { width: 100%; }
+    .ux-faq-list :global(.faq-item summary) { padding-left: 36px; }
+    .ux-faq-list :global(.faq-answer) { padding-left: 36px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .ux-chip,
     .ux-search-input input,
     .ux-search-input svg,
     .info-aside-glyph,
-    .info-num,
     .ux-faq-list :global(.faq-item summary),
-    .ux-faq-list .faq-item summary,
-    .ux-faq-list :global(.faq-item summary::after),
-    .ux-faq-list .faq-item summary::after {
-      transition: none !important;
-    }
+    .ux-faq-list :global(.faq-item summary)::after { transition: none !important; }
     .ux-chip:hover,
     .info-hero-aside:hover .info-aside-glyph,
     .ux-search-input:focus-within svg { transform: none !important; }
-    .reveal-ready .info-hero-aside:not(.is-visible) .info-aside-glyph,
-    .reveal-ready .info-contact-aside:not(.is-visible) .info-num {
-      transform: none !important;
-      opacity: 1 !important;
-    }
+    .ux-faq-list :global(.faq-item[open] summary)::after { transform: none !important; }
   }
 </style>

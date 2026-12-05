@@ -1,4 +1,5 @@
 import './main';
+import { translate } from './i18n';
 
 async function init() {
   try {
@@ -39,8 +40,11 @@ function addChecklistNote(): void {
   const p = document.createElement('p');
   p.id = 'checklistNote';
   p.className = 'note-text';
-  p.textContent = 'Centang daftar persiapan hanya tersimpan di browser ini. Tidak dikirim ke pengurus.';
+  p.textContent = translate('acc.checklistNote');
   target.parentElement?.appendChild(p);
+  document.addEventListener('pmr:languagechange', () => {
+    p.textContent = translate('acc.checklistNote');
+  });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { void init(); });
 else void init();

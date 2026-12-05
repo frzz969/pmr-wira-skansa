@@ -9,6 +9,7 @@ interface Props {
   current?: 'home' | 'rekrutmen' | 'cek-hasil' | 'informasi' | 'diterima' | 'admin';
   ctaHref?: string;
   ctaLabel?: string;
+  ctaKey?: string;
   brandSub?: string;
   footerLinks?: Array<{ href: string; label: string }>;
   noindex?: boolean;
@@ -21,11 +22,13 @@ const {
   current = 'home',
   ctaHref,
   ctaLabel,
+  ctaKey,
   brandSub,
   footerLinks,
   noindex = false,
   mainClass,
 } = Astro.props;
+const isPublic = current !== 'admin';
 const base = import.meta.env.BASE_URL;
 const site = Astro.site ?? new URL(base, 'https://frzz969.github.io');
 const canonical = new URL(Astro.url.pathname, site).href;
@@ -36,6 +39,7 @@ const siteName = 'PMR Wira SMK Negeri 1 Sukoharjo';
 <html lang="id" class="no-js">
 <head>
   <script is:inline>document.documentElement.classList.remove('no-js');</script>
+  <script is:inline>try{if(!/\/(admin|login)\//.test(location.pathname)&&localStorage.getItem('pmr_lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
@@ -64,15 +68,19 @@ const siteName = 'PMR Wira SMK Negeri 1 Sukoharjo';
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
+  <style>
+    html { scroll-padding-top: 6.5rem; }
+  </style>
 </head>
-<body data-base={base}>
-  <Nav current={current} ctaHref={ctaHref} ctaLabel={ctaLabel} brandSub={brandSub} />
-  <main class={mainClass} id="mainContent">
+<body data-base={base} data-translate={isPublic ? 'on' : 'off'}>
+  <Nav current={current} ctaHref={ctaHref} ctaLabel={ctaLabel} ctaKey={ctaKey} brandSub={brandSub} />
+  <main class={mainClass} id="mainContent" tabindex="-1">
     <slot />
   </main>
   <Footer links={footerLinks} />
   <script>
     import '../scripts/main.ts';
+    import '../scripts/i18n.ts';
   </script>
   <slot name="scripts" />
 </body>

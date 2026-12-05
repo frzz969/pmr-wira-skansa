@@ -10,6 +10,7 @@ const link = (p: string) => `${base}${p}`;
   current="diterima"
   ctaHref={link('cek-hasil/')}
   ctaLabel="Cek Hasil"
+  ctaKey="nav.ctaResults"
   mainClass="page-main"
   footerLinks={[
     { href: link(''), label: 'Beranda' },
@@ -17,64 +18,69 @@ const link = (p: string) => `${base}${p}`;
     { href: link('cek-hasil/'), label: 'Cek Hasil' },
   ]}
 >
-  <section class="page-hero ux-welcome-hero acc-hero" aria-labelledby="welcomeTitle">
-    <div class="page-hero-inner acc-hero-inner">
-      <div class="acc-hero-copy">
-        <p class="eyebrow" data-reveal><span class="eyebrow-line" aria-hidden="true"></span><span>PMR Wira SKANSA</span></p>
-        <p class="acc-status-badge" data-reveal data-reveal-delay="40">
+  <section class="page-hero acc-hero" aria-labelledby="welcomeTitle">
+    <div class="page-hero-inner acc-hero-inner ed-grid">
+      <div class="acc-hero-copy ed-span-8" data-reveal>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>PMR Wira SKANSA</span></p>
+        <p class="acc-status-badge">
           <svg class="acc-status-mark" viewBox="0 0 24 24" role="img" aria-labelledby="accStatusTitle">
-            <title id="accStatusTitle">Status diterima</title>
+            <title id="accStatusTitle" data-i18n="acc.statusTitle">Status diterima</title>
             <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="1.2"/>
             <path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>Status: Diterima</span>
+          <span data-i18n="acc.statusBadge">Status: Diterima</span>
         </p>
-        <h1 class="page-title ux-headline" id="welcomeTitle" data-reveal data-reveal-delay="80">Selamat datang di <span class="hero-title-accent">PMR Wira.</span></h1>
-        <p class="page-lead" id="welcomeLead" data-reveal data-reveal-delay="140">Selamat untuk peserta yang lolos seleksi PMR Wira SMK Negeri 1 Sukoharjo. Simpan informasi berikut dan pantau update dari pengurus.</p>
-        <p class="ux-welcome-seal" data-reveal data-reveal-delay="220"><span aria-hidden="true">+</span> Siamo Tutti Fratelli</p>
+        <h1 class="page-title acc-title" id="welcomeTitle">
+          <span data-i18n="acc.title1">Selamat datang di </span><span class="acc-title-accent" data-i18n="acc.titleAccent">PMR Wira.</span>
+        </h1>
+        <p class="page-lead acc-lead" id="welcomeLead">Selamat untuk peserta yang lolos seleksi PMR Wira SMK Negeri 1 Sukoharjo. Simpan informasi berikut dan pantau update dari pengurus.</p>
+        <p class="acc-seal"><span aria-hidden="true">+</span> Siamo Tutti Fratelli</p>
       </div>
-      <aside class="acc-hero-aside" data-reveal data-reveal-delay="200" aria-label="Pesan pengurus">
-        <p class="acc-aside-label">Langkah berikutnya</p>
-        <p class="acc-aside-text">Baca info orientasi, siapkan perlengkapan, lalu datang tepat waktu. Kalau ada kendala, hubungi pengurus lebih awal.</p>
+      <aside class="acc-hero-aside ed-span-4" aria-label="Pesan pengurus" data-i18n-aria-label="acc.asideAria">
+        <p class="acc-aside-label" data-i18n="acc.asideLabel">Langkah berikutnya</p>
+        <p class="acc-aside-text" data-i18n="acc.asideText">Baca info orientasi, siapkan perlengkapan, lalu datang tepat waktu. Kalau ada kendala, hubungi pengurus lebih awal.</p>
         <div class="acc-aside-rule" aria-hidden="true"></div>
       </aside>
     </div>
   </section>
 
   <section class="section page-section section-soft" aria-labelledby="acceptTitle">
-    <div class="content-grid ux-accept-grid acc-accept-grid">
-      <article class="content-card ux-accept-note acc-welcome-card" data-reveal>
+    <div class="ed-grid acc-record-grid" data-reveal>
+      <article class="acc-welcome-card ed-span-6">
         <div class="acc-card-head">
-          <p class="section-kicker">Status penerimaan</p>
+          <p class="section-kicker" data-i18n="acc.acceptKicker">Status penerimaan</p>
           <svg class="acc-dimension-mark" viewBox="0 0 88 64" fill="none" role="img" aria-labelledby="accDimTitle">
-            <title id="accDimTitle">Tiga lapisan bertumpuk, melambangkan langkah awal yang bertahap</title>
+            <title id="accDimTitle" data-i18n="acc.dimTitle">Tiga lapisan bertumpuk, melambangkan langkah awal yang bertahap</title>
             <path d="M44 4 82 18 44 32 6 18 44 4Z" fill="var(--red)" fill-opacity=".1" stroke="var(--red)" stroke-opacity=".45"/>
             <path d="M6 28 44 42 82 28" stroke="var(--red)" stroke-opacity=".55" stroke-linejoin="round"/>
             <path d="M6 38 44 52 82 38" stroke="var(--red)" stroke-opacity=".35" stroke-linejoin="round"/>
             <path d="M44 32v20" stroke="var(--red)" stroke-opacity=".45" stroke-dasharray="2 3"/>
           </svg>
         </div>
-        <div class="acc-status-line">
-          <span class="acc-status-pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3 3 7-7"/></svg>Diterima</span>
-        </div>
-        <h2 class="content-title" id="acceptTitle">Kamu bagian dari PMR Wira.</h2>
-        <p class="note-text">Selamat bergabung. Ikuti seluruh arahan pengurus dan gunakan informasi di halaman ini sebagai panduan awal.</p>
-        <p class="acc-welcome-note">Perjalananmu di kepalangmerahan baru dimulai. Datang dengan niat baik, sikap siap belajar, dan kepedulian.</p>
+        <p class="acc-status-line"><span class="acc-status-pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3 3 7-7"/></svg><span data-i18n="acc.pill">Diterima</span></span></p>
+        <h2 class="content-title" id="acceptTitle" data-i18n="acc.acceptTitle">Kamu bagian dari PMR Wira.</h2>
+        <p class="acc-body" data-i18n="acc.acceptText">Selamat bergabung. Ikuti seluruh arahan pengurus dan gunakan informasi di halaman ini sebagai panduan awal.</p>
+        <p class="acc-welcome-note" data-i18n="acc.acceptNote">Perjalananmu di kepalangmerahan baru dimulai. Datang dengan niat baik, sikap siap belajar, dan kepedulian.</p>
       </article>
-      <article class="content-card acc-meeting-card" data-reveal data-reveal-delay="100">
-        <p class="section-kicker">Orientasi</p>
-        <h2 class="content-title" id="orientationTitle">Orientasi / Pertemuan Awal</h2>
+
+      <article class="acc-meeting-card ed-span-6">
+        <div class="acc-meeting-head">
+          <p class="section-kicker" data-i18n="acc.orientKicker">Orientasi</p>
+          <p class="ed-stamp acc-pending-stamp" data-i18n="acc.pendingStamp">Jadwal belum diumumkan</p>
+        </div>
+        <h2 class="content-title" id="orientationTitle" data-i18n="acc.orientTitle">Orientasi / Pertemuan Awal</h2>
         <div class="timeline ux-meeting-timeline acc-meeting-timeline">
-          <div class="timeline-item"><p class="timeline-name">Tanggal</p><p class="timeline-date" id="orientDate">Akan diinformasikan pengurus</p></div>
-          <div class="timeline-item"><p class="timeline-name">Waktu</p><p class="timeline-date" id="orientTime">Akan diinformasikan pengurus</p></div>
-          <div class="timeline-item"><p class="timeline-name">Lokasi</p><p class="timeline-date" id="orientLocation">SMK Negeri 1 Sukoharjo</p></div>
+          <div class="timeline-item"><p class="timeline-name" data-i18n="acc.date">Tanggal</p><p class="timeline-date" id="orientDate">Akan diinformasikan pengurus</p></div>
+          <div class="timeline-item"><p class="timeline-name" data-i18n="acc.time">Waktu</p><p class="timeline-date" id="orientTime">Akan diinformasikan pengurus</p></div>
+          <div class="timeline-item"><p class="timeline-name" data-i18n="acc.location">Lokasi</p><p class="timeline-date" id="orientLocation">SMK Negeri 1 Sukoharjo (ruang menyesuaikan pengumuman)</p></div>
         </div>
-        <p class="note-text ux-meeting-note" id="orientNote">Datang tepat waktu dan ikuti arahan pengurus.</p>
+        <p class="acc-schedule-note" data-i18n="acc.scheduleNote">Tanggal dan waktu menunggu pengumuman pengurus. Ruang menyesuaikan pengumuman. Datang hanya setelah jadwal resmi dibagikan.</p>
+        <p class="note-text ux-meeting-note" id="orientNote" data-i18n="acc.orientNote">Datang tepat waktu dan ikuti arahan pengurus.</p>
         <div class="actions ux-meeting-actions">
-          <a class="btn btn-secondary" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=SMK+Negeri+1+Sukoharjo" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi orientasi di Google Maps">Buka Maps</a>
-          <button type="button" class="btn primary-action" id="calendarBtn" aria-describedby="calendarHint">Tambah ke Kalender</button>
+          <a class="btn btn-secondary" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=SMK+Negeri+1+Sukoharjo" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi orientasi di Google Maps" data-i18n-aria-label="acc.mapsAria" data-i18n="acc.maps">Buka Maps</a>
+          <button type="button" class="btn primary-action" id="calendarBtn" aria-describedby="calendarHint" data-i18n="acc.calendar">Tambah ke Kalender</button>
         </div>
-        <p class="note ux-calendar-hint" id="calendarHint" role="status" aria-live="polite">Kalender aktif setelah tanggal pertemuan diumumkan.</p>
+        <p class="note ux-calendar-hint" id="calendarHint" role="status" aria-live="polite" data-i18n="acc.calendarHint">Kalender aktif setelah tanggal pertemuan diumumkan.</p>
       </article>
     </div>
   </section>
@@ -82,40 +88,40 @@ const link = (p: string) => `${base}${p}`;
   <section class="section page-section" aria-labelledby="persiapanTitle">
     <div class="section-head" data-reveal>
       <div>
-        <p class="section-kicker">Persiapan</p>
-        <h2 class="section-title" id="persiapanTitle">Sebelum pertemuan <span class="acc-title-soft">awal.</span></h2>
+        <p class="section-kicker" data-i18n="acc.prepKicker">Persiapan</p>
+        <h2 class="section-title" id="persiapanTitle"><span data-i18n="acc.prepTitle1">Sebelum pertemuan </span><span class="acc-title-soft" data-i18n="acc.prepTitleSoft">awal.</span></h2>
       </div>
-      <p class="section-lead">Centang perlengkapan yang sudah siap. Progres disimpan hanya di perangkat ini.</p>
+      <p class="section-lead" data-i18n="acc.prepLead">Centang perlengkapan yang sudah siap. Progres disimpan hanya di perangkat ini.</p>
     </div>
 
-    <div class="acc-prep-layout">
-      <div class="content-card ux-checklist-card acc-checklist-card" data-reveal>
-        <div class="ux-progress-head">
+    <div class="ed-grid acc-prep-layout">
+      <div class="acc-checklist-card ed-span-6">
+        <div class="acc-progress-head">
           <div>
-            <p class="section-kicker">Checklist pribadi</p>
-            <h3 class="content-title">Progres persiapan</h3>
+            <p class="section-kicker" data-i18n="acc.checkKicker">Checklist pribadi</p>
+            <h3 class="content-title" data-i18n="acc.checkTitle">Progres persiapan</h3>
           </div>
-          <p class="ux-progress-count" id="progressCount" role="status" aria-live="polite">0 dari 0 siap</p>
+          <p class="acc-progress-count" id="progressCount" role="status" aria-live="polite">0 dari 0 siap</p>
         </div>
-        <div class="ux-progress-track" id="progressTrack" role="progressbar" aria-label="Progres persiapan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
-        <ul class="ux-checklist" id="uxChecklist" aria-label="Daftar persiapan yang bisa dicentang"></ul>
+        <div class="acc-progress-track" id="progressTrack" role="progressbar" aria-label="Progres persiapan" data-i18n-aria-label="acc.progressAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
+        <ul class="acc-checklist" id="uxChecklist" aria-label="Daftar persiapan yang bisa dicentang" data-i18n-aria-label="acc.checklistAria"></ul>
       </div>
 
-      <div class="acc-prep-side">
-        <div class="content-card acc-prep-card" data-reveal data-reveal-delay="80">
-          <p class="section-kicker">Dress code</p>
-          <h2 class="content-title">Yang dipakai</h2>
-          <ul class="check-list ux-source-list" id="dressList">
-            <li>Seragam/atribut sesuai instruksi pengurus.</li>
-            <li>Berpenampilan rapi dan sopan.</li>
+      <div class="acc-prep-side ed-span-6">
+        <div class="acc-prep-card">
+          <p class="section-kicker" data-i18n="acc.dressKicker">Dress code</p>
+          <h2 class="content-title" data-i18n="acc.dressTitle">Yang dipakai</h2>
+          <ul class="check-list acc-source-list" id="dressList">
+            <li data-i18n="acc.dress1">Seragam/atribut sesuai instruksi pengurus.</li>
+            <li data-i18n="acc.dress2">Berpenampilan rapi dan sopan.</li>
           </ul>
         </div>
-        <div class="content-card acc-prep-card acc-prep-card--muted" data-reveal data-reveal-delay="140">
-          <p class="section-kicker">Perlengkapan</p>
-          <h2 class="content-title">Yang dibawa</h2>
-          <ul class="check-list ux-source-list" id="itemsList">
-            <li>Alat tulis.</li>
-            <li>Botol minum.</li>
+        <div class="acc-prep-card acc-prep-card--muted">
+          <p class="section-kicker" data-i18n="acc.itemsKicker">Perlengkapan</p>
+          <h2 class="content-title" data-i18n="acc.itemsTitle">Yang dibawa</h2>
+          <ul class="check-list acc-source-list" id="itemsList">
+            <li data-i18n="acc.items1">Alat tulis.</li>
+            <li data-i18n="acc.items2">Botol minum.</li>
           </ul>
         </div>
       </div>
@@ -123,23 +129,23 @@ const link = (p: string) => `${base}${p}`;
   </section>
 
   <section class="section page-section section-soft" aria-labelledby="picTitle">
-    <div class="content-grid acc-bottom-grid">
-      <div class="content-card" data-reveal>
-        <p class="section-kicker">Kontak PIC</p>
-        <h2 class="content-title" id="picTitle">Butuh konfirmasi?</h2>
-        <p class="note-text ux-pic-name" style="margin-bottom:10px;"><strong id="picName">Pengurus PMR Wira SKANSA</strong></p>
-        <p class="note-text" id="picContact">Hubungi melalui Instagram resmi atau kontak yang diumumkan pengurus.</p>
-        <div class="notice notice-info ux-pic-note">
-          <strong>Catatan</strong>
-          <p>Jika berhalangan hadir, konfirmasi ke pengurus lebih awal.</p>
+    <div class="ed-grid acc-bottom-grid" data-reveal>
+      <div class="acc-pic-card ed-span-6">
+        <p class="section-kicker" data-i18n="acc.picKicker">Kontak PIC</p>
+        <h2 class="content-title" id="picTitle" data-i18n="acc.picTitle">Butuh konfirmasi?</h2>
+        <p class="acc-pic-name"><strong id="picName">Pengurus PMR Wira SKANSA</strong></p>
+        <p class="acc-pic-contact" id="picContact" data-i18n="acc.picContact">Hubungi melalui Instagram resmi atau kontak yang diumumkan pengurus.</p>
+        <div class="notice notice-info acc-pic-note">
+          <strong data-i18n="acc.picNoteTitle">Catatan</strong>
+          <p data-i18n="acc.picNoteText">Jika berhalangan hadir, konfirmasi ke pengurus lebih awal.</p>
         </div>
       </div>
-      <aside class="content-card ux-reminder acc-reminder" aria-label="Pengingat akhir" data-reveal data-reveal-delay="100">
-        <p class="section-kicker">Pengingat akhir</p>
-        <h2 class="content-title">Datang siap dan tepat waktu.</h2>
+      <aside class="acc-reminder ed-span-6" aria-label="Pengingat akhir" data-i18n-aria-label="acc.reminderAria">
+        <p class="section-kicker" data-i18n="acc.reminderKicker">Pengingat akhir</p>
+        <h2 class="content-title" data-i18n="acc.reminderTitle">Datang siap dan tepat waktu.</h2>
         <ul class="check-list" id="notesList">
-          <li>Jadwal dapat berubah sesuai kondisi sekolah.</li>
-          <li>Informasi terbaru akan disampaikan melalui kanal resmi PMR Wira.</li>
+          <li data-i18n="acc.reminder1">Jadwal dapat berubah sesuai kondisi sekolah.</li>
+          <li data-i18n="acc.reminder2">Informasi terbaru akan disampaikan melalui kanal resmi PMR Wira.</li>
         </ul>
         <p class="acc-reminder-seal"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M1 10h18"/><rect x="6.5" y="6.5" width="7" height="7"/></svg><span>Siamo Tutti Fratelli</span></p>
       </aside>
@@ -151,6 +157,7 @@ const link = (p: string) => `${base}${p}`;
   </script>
 
   <script>
+    import { translate } from '../scripts/i18n';
     const storeKey = 'pmr_welcome_checklist_v1';
     const checklist = document.getElementById('uxChecklist');
     const dressList = document.getElementById('dressList');
@@ -221,13 +228,13 @@ const link = (p: string) => `${base}${p}`;
       if (!d) {
         calendarBtn.disabled = true;
         calendarBtn.setAttribute('aria-disabled', 'true');
-        if (calendarHint) calendarHint.textContent = 'Kalender aktif setelah tanggal pertemuan diumumkan.';
+        if (calendarHint) calendarHint.textContent = translate('acc.calendarHint');
         calendarBtn.onclick = null;
         return;
       }
       calendarBtn.disabled = false;
       calendarBtn.removeAttribute('aria-disabled');
-      if (calendarHint) calendarHint.textContent = 'Kalender siap diunduh dengan tanggal dan lokasi terbaru.';
+      if (calendarHint) calendarHint.textContent = translate('acc.calendarReady');
       const end = new Date(d.getTime() + 90 * 60000);
       calendarBtn.onclick = () => {
         const blob = new Blob([formatICS(d, end)], { type: 'text/calendar;charset=utf-8' });
@@ -255,7 +262,9 @@ const link = (p: string) => `${base}${p}`;
         .replace(/'/g, '&#39;');
       checklist.innerHTML = labels.map((label, i) => {
         const safe = esc(label);
-        return '<li><label class="ux-check-row"><input type="checkbox" data-ux-item="' + safe + '"' + (saved[label] ? ' checked' : '') + ' aria-label="' + safe + '" /><span class="ux-check-text">' + safe + '</span><span class="ux-check-state" aria-hidden="true">' + (i + 1) + '</span></label></li>';
+        const key = String(i);
+        const checked = saved[key] ?? saved[label];
+        return '<li><label class="ux-check-row"><input type="checkbox" data-ux-item="' + key + '"' + (checked ? ' checked' : '') + ' aria-label="' + safe + '" /><span class="ux-check-text">' + safe + '</span><span class="ux-check-state" aria-hidden="true">' + (i + 1) + '</span></label></li>';
       }).join('');
       checklist.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((input) => {
         input.addEventListener('change', () => {
@@ -272,10 +281,10 @@ const link = (p: string) => `${base}${p}`;
       const inputs = checklist ? Array.from(checklist.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')) : [];
       const done = inputs.filter((input) => input.checked).length;
       const percent = inputs.length ? Math.round((done / inputs.length) * 100) : 0;
-      if (countEl) countEl.textContent = done + ' dari ' + inputs.length + ' siap';
+      if (countEl) countEl.textContent = translate('acc.progress', { done, total: inputs.length });
       if (track) {
         track.setAttribute('aria-valuenow', String(percent));
-        track.setAttribute('aria-valuetext', done + ' dari ' + inputs.length + ' item siap');
+        track.setAttribute('aria-valuetext', translate('acc.progressText', { done, total: inputs.length }));
       }
       if (bar) bar.style.width = percent + '%';
       checklist?.querySelectorAll<HTMLElement>('.ux-check-state').forEach((el, i) => {
@@ -297,28 +306,30 @@ const link = (p: string) => `${base}${p}`;
       if (!el) return;
       new MutationObserver(() => { syncMeeting(); }).observe(el, { childList: true, subtree: true, characterData: true });
     });
+
+    document.addEventListener('pmr:languagechange', () => {
+      buildChecklist();
+      updateProgress();
+      syncMeeting();
+    });
   </script>
 </BaseLayout>
 
 <style>
-  .ux-headline { margin-bottom: 18px; }
+  .acc-title-accent { color: var(--red); }
   .acc-title-soft { color: var(--ink-muted); }
 
-  /* Hero */
-  .acc-hero-inner {
-    max-width: 100%;
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
-    gap: clamp(28px, 4vw, 64px);
-    align-items: end;
-  }
+  /* Header: welcome masthead, short and direct. */
+  .acc-hero { padding-top: clamp(24px, 3vw, 44px); padding-bottom: 0; }
+  .acc-hero-inner { align-items: end; }
+  .acc-title { font-size: var(--type-page); margin-bottom: 16px; }
+  .acc-lead { max-width: 54ch; }
   .acc-status-badge {
-    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 10px;
     width: fit-content;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     padding: 7px 14px 7px 10px;
     border-radius: 999px;
     background: #eef5fa;
@@ -327,41 +338,10 @@ const link = (p: string) => `${base}${p}`;
     font-size: 0.8125rem;
     font-weight: 700;
     letter-spacing: 0.01em;
-    overflow: hidden;
   }
-  /* Blue light sweep: one pass on reveal only, never a loop */
-  .acc-status-badge::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.85) 50%, transparent 65%);
-    transform: translateX(-110%);
-    opacity: 0;
-  }
-  .reveal-ready .acc-status-badge.is-visible::after {
-    animation: acc-sweep 900ms var(--ease-out) 1 both;
-    animation-delay: 220ms;
-  }
-  @keyframes acc-sweep {
-    0% { transform: translateX(-110%); opacity: 0; }
-    25% { opacity: 1; }
-    100% { transform: translateX(110%); opacity: 0; }
-  }
-  .acc-status-mark {
-    position: relative;
-    z-index: 1;
-    width: 22px;
-    height: 22px;
-    flex: 0 0 auto;
-  }
-  .reveal-ready .acc-status-badge:not(.is-visible) .acc-status-mark {
-    transform: scale(0.6);
-    opacity: 0.35;
-  }
-  .acc-status-mark { transition: transform var(--t-ui-2) var(--ease-out), opacity var(--t-ui-2) var(--ease-out); }
-  .ux-welcome-seal {
-    margin-top: 28px;
+  .acc-status-mark { width: 22px; height: 22px; flex: 0 0 auto; }
+  .acc-seal {
+    margin-top: 24px;
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -369,16 +349,13 @@ const link = (p: string) => `${base}${p}`;
     font-size: 0.875rem;
     font-weight: 500;
   }
-  .ux-welcome-seal span[aria-hidden="true"] {
-    color: var(--red);
-    font-size: 1rem;
-    line-height: 1;
-  }
+  .acc-seal span[aria-hidden="true"] { color: var(--red); font-size: 1rem; line-height: 1; }
   .acc-hero-aside {
-    padding: 0 0 0 24px;
+    padding: 0 0 6px 24px;
     border-left: 1px solid var(--line);
     max-width: 34ch;
     justify-self: end;
+    min-width: 0;
   }
   .acc-aside-label {
     font-size: var(--type-metadata);
@@ -388,48 +365,22 @@ const link = (p: string) => `${base}${p}`;
     color: var(--red);
     margin-bottom: 14px;
   }
-  .acc-aside-text {
-    color: var(--ink-muted);
-    line-height: 1.85;
-    font-size: 0.9375rem;
-  }
-  .acc-aside-rule {
-    width: 40px;
-    height: 2px;
-    background: var(--red);
-    margin-top: 20px;
-  }
+  .acc-aside-text { color: var(--ink-muted); line-height: 1.85; font-size: 0.9375rem; }
+  .acc-aside-rule { width: 40px; height: 2px; background: var(--red); margin-top: 20px; }
 
-  /* Accept / meeting */
-  .acc-accept-grid {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: stretch;
+  /* Record: acceptance plus orientation ledger. */
+  .acc-record-grid { align-items: stretch; }
+  .acc-welcome-card,
+  .acc-meeting-card {
+    min-width: 0;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: clamp(20px, 3vw, 28px);
   }
-  .acc-welcome-card {
-    position: relative;
-    background: linear-gradient(180deg, #fff 0%, #fcf8f7 100%);
-    overflow: hidden;
-  }
-  .acc-card-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .acc-dimension-mark {
-    width: clamp(64px, 9vw, 88px);
-    height: auto;
-    flex: 0 0 auto;
-    margin: -6px -6px 0 0;
-    overflow: visible;
-    transform-origin: center;
-    transition: transform var(--t-ui-2) var(--ease-out), opacity var(--t-ui-2) var(--ease-out);
-  }
-  .reveal-ready .acc-welcome-card:not(.is-visible) .acc-dimension-mark {
-    transform: translateY(10px) rotate(-4deg);
-    opacity: 0.4;
-  }
-  .acc-welcome-card:hover .acc-dimension-mark { transform: translateY(-2px) rotate(3deg); }
+  .acc-welcome-card { border-top: 2px solid var(--ink); }
+  .acc-meeting-card { border-top: 2px solid var(--red); }
+  .acc-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .acc-dimension-mark { width: clamp(64px, 9vw, 88px); height: auto; flex: 0 0 auto; margin: -6px -6px 0 0; overflow: visible; }
   .acc-status-line { margin-bottom: 16px; }
   .acc-status-pill {
     display: inline-flex;
@@ -446,42 +397,53 @@ const link = (p: string) => `${base}${p}`;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
-  .acc-status-pill svg {
-    width: 13px;
-    height: 13px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+  .acc-status-pill svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .acc-welcome-card .content-title { margin-bottom: 12px; }
+  .acc-body { color: var(--ink-muted); line-height: 1.85; }
   .acc-welcome-note {
     margin-top: 20px;
     padding-top: 18px;
     border-top: 1px solid var(--line-soft);
     color: var(--ink-muted);
     line-height: 1.8;
-    max-width: 34ch;
+    max-width: 40ch;
   }
-  .acc-meeting-timeline { margin-top: 8px; }
+  .acc-meeting-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .acc-pending-stamp { margin-bottom: 10px; }
+  .acc-meeting-card .content-title { margin-bottom: 10px; }
+  .acc-meeting-timeline { margin-top: 8px; border-top: 1px solid var(--line); }
   .acc-meeting-timeline .timeline-item {
     grid-template-columns: 110px minmax(0, 1fr);
     gap: 16px;
     padding: 16px 0;
   }
-  .ux-meeting-note { margin-top: 18px; }
-  .ux-meeting-actions { margin-top: 20px; }
+  .acc-meeting-timeline .timeline-name { color: var(--ink-muted); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .acc-schedule-note {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--ink-muted);
+    font-size: var(--type-microcopy);
+    line-height: 1.7;
+  }
+  .ux-meeting-note { margin-top: 18px; color: var(--ink-muted); line-height: 1.75; }
+  .ux-meeting-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
   .ux-calendar-hint { margin-top: 12px; }
 
-  /* Prep layout */
-  .acc-prep-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 24px;
-    align-items: start;
+  /* Preparation */
+  .acc-prep-layout { align-items: start; }
+  .acc-checklist-card,
+  .acc-prep-card {
+    min-width: 0;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: clamp(20px, 3vw, 28px);
   }
-  .acc-checklist-card { min-width: 0; }
-  .ux-progress-head {
+  .acc-checklist-card { border-top: 2px solid var(--ink); }
+  .acc-prep-card { border-top: 1px solid var(--line); }
+  .acc-prep-card--muted { background: var(--bg-soft); }
+  .acc-progress-head {
     display: flex;
     justify-content: space-between;
     gap: 20px;
@@ -489,40 +451,27 @@ const link = (p: string) => `${base}${p}`;
     margin-bottom: 18px;
     flex-wrap: wrap;
   }
-  .ux-progress-count {
-    color: var(--ink-muted);
-    font-size: 0.875rem;
-    font-weight: 600;
-    padding-top: 6px;
-  }
-  .ux-progress-track {
+  .acc-progress-head .content-title { margin-bottom: 0; }
+  .acc-progress-count { color: var(--ink-muted); font-size: 0.875rem; font-weight: 600; padding-top: 6px; }
+  .acc-progress-track {
     width: 100%;
     height: 8px;
-    background: #ece6e4;
+    background: var(--line-soft);
     border-radius: 999px;
     overflow: hidden;
     margin-bottom: 20px;
   }
-  .ux-progress-track span {
+  .acc-progress-track span {
     display: block;
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--red) 0%, #cc5a4f 100%);
+    background: var(--red);
     border-radius: 999px;
     transition: width var(--t-ui-2) var(--ease-out);
   }
-  .ux-checklist {
-    list-style: none;
-    display: grid;
-    gap: 0;
-    border-top: 1px solid var(--line-soft);
-    margin: 0;
-    padding: 0;
-  }
-  .ux-checklist :global(li) {
-    border-bottom: 1px solid var(--line-soft);
-  }
-  .ux-checklist :global(.ux-check-row) {
+  .acc-checklist { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line-soft); margin: 0; padding: 0; }
+  .acc-checklist :global(li) { border-bottom: 1px solid var(--line-soft); }
+  .acc-checklist :global(.ux-check-row) {
     display: grid;
     grid-template-columns: 20px minmax(0, 1fr) auto;
     gap: 14px;
@@ -531,22 +480,10 @@ const link = (p: string) => `${base}${p}`;
     min-height: 52px;
     cursor: pointer;
   }
-  .ux-checklist :global(.ux-check-row input[type="checkbox"]) {
-    width: 20px;
-    height: 20px;
-    margin: 2px 0 0;
-    accent-color: var(--red);
-    cursor: pointer;
-  }
-  .ux-checklist :global(.ux-check-text) {
-    color: var(--ink);
-    line-height: 1.75;
-    font-size: 0.9375rem;
-  }
-  .ux-checklist :global(.ux-check-row input[type="checkbox"]:checked + .ux-check-text) {
-    color: var(--ink-muted);
-  }
-  .ux-checklist :global(.ux-check-state) {
+  .acc-checklist :global(.ux-check-row input[type="checkbox"]) { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--red); cursor: pointer; }
+  .acc-checklist :global(.ux-check-text) { color: var(--ink); line-height: 1.75; font-size: 0.9375rem; }
+  .acc-checklist :global(.ux-check-row input[type="checkbox"]:checked + .ux-check-text) { color: var(--ink-muted); }
+  .acc-checklist :global(.ux-check-state) {
     min-width: 28px;
     min-height: 28px;
     padding: 0 6px;
@@ -559,28 +496,28 @@ const link = (p: string) => `${base}${p}`;
     align-items: center;
     justify-content: center;
     line-height: 1;
-    background: #faf7f6;
+    background: var(--bg-soft);
   }
-  .ux-checklist :global(.ux-check-row input[type="checkbox"]:checked ~ .ux-check-state) {
-    color: var(--ink-muted);
-    border-color: #d8d1ce;
-    background: #f5f1f0;
-  }
-  .ux-checklist :global(.ux-check-row input[type="checkbox"]:focus-visible) {
-    outline: 2px solid var(--red);
-    outline-offset: 3px;
-  }
+  .acc-checklist :global(.ux-check-row input[type="checkbox"]:checked ~ .ux-check-state) { color: var(--ink-muted); border-color: var(--interactive-border); background: var(--bg-soft); }
+  .acc-checklist :global(.ux-check-row input[type="checkbox"]:focus-visible) { outline: 2px solid var(--red); outline-offset: 3px; }
+  .acc-prep-side { display: grid; gap: 20px; }
+  .acc-prep-card .content-title { font-size: 1.35rem; margin-bottom: 14px; }
+  .acc-source-list { margin: 0; }
 
-  .acc-prep-side { display: grid; gap: 24px; }
-  .acc-prep-card { min-width: 0; }
-  .acc-prep-card--muted { background: #fcf8f7; }
-
-  /* Bottom */
-  .acc-bottom-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: stretch;
+  /* PIC and reminder */
+  .acc-bottom-grid { align-items: stretch; }
+  .acc-pic-card,
+  .acc-reminder {
+    min-width: 0;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: clamp(20px, 3vw, 28px);
   }
-  .acc-reminder { background: #fcf8f7; }
+  .acc-pic-card { border-top: 2px solid var(--ink); }
+  .acc-reminder { border-top: 2px solid var(--red); background: var(--bg-soft); }
+  .acc-pic-name { color: var(--ink); margin-bottom: 8px; }
+  .acc-pic-contact { color: var(--ink-muted); line-height: 1.75; }
+  .acc-pic-note { margin-top: 18px; margin-bottom: 0; }
   .acc-reminder-seal {
     margin-top: 24px;
     padding-top: 16px;
@@ -592,54 +529,24 @@ const link = (p: string) => `${base}${p}`;
     align-items: center;
     gap: 9px;
   }
-  .acc-reminder-seal svg {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 auto;
-    fill: none;
-    stroke: var(--red);
-    stroke-width: 1.4;
-    opacity: 0.8;
-  }
+  .acc-reminder-seal svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: var(--red); stroke-width: 1.4; opacity: 0.8; }
 
   @media (max-width: 980px) {
-    .acc-hero-inner,
-    .acc-accept-grid,
-    .acc-prep-layout,
-    .acc-bottom-grid {
-      grid-template-columns: 1fr;
-    }
-    .acc-hero-aside {
-      justify-self: start;
-      max-width: 60ch;
-      padding-left: 18px;
-    }
+    .acc-hero-aside { justify-self: start; max-width: 60ch; padding-left: 18px; }
   }
   @media (max-width: 640px) {
+    .acc-hero { padding-top: 24px; }
     .acc-hero-aside { padding-left: 14px; }
-    .acc-meeting-timeline .timeline-item {
-      grid-template-columns: 1fr;
-      gap: 4px;
-    }
-    .ux-progress-head { flex-direction: column; align-items: flex-start; }
+    .acc-meeting-timeline .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+    .acc-progress-head { flex-direction: column; align-items: flex-start; }
     .acc-welcome-note { max-width: none; }
+    .ux-meeting-actions .btn { width: 100%; }
   }
-
   @media (max-width: 420px) {
     .acc-hero-aside { max-width: none; }
-    .acc-status-badge { font-size: 0.8125rem; }
-    .ux-checklist :global(.ux-check-row) { gap: 12px; }
+    .acc-checklist :global(.ux-check-row) { gap: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .ux-progress-track span,
-    .acc-status-mark,
-    .acc-dimension-mark { transition: none !important; }
-    .acc-status-badge::after { animation: none !important; transform: none !important; opacity: 0 !important; }
-    .acc-welcome-card:hover .acc-dimension-mark { transform: none !important; }
-    .reveal-ready .acc-status-badge:not(.is-visible) .acc-status-mark,
-    .reveal-ready .acc-welcome-card:not(.is-visible) .acc-dimension-mark {
-      transform: none !important;
-      opacity: 1 !important;
-    }
+    .acc-progress-track span { transition: none !important; }
   }
 </style>

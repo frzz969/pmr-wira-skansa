@@ -35,7 +35,7 @@ Load the matching skill before acting. If a listed skill is unavailable, state i
 
 - Keep Astro `output: 'static'`. Keep GitHub Pages deploy working. Keep `package.json` scripts (`dev`, `build`, `preview`, `test`).
 - No React, Next.js, Supabase, server, or new dependency without explicit user approval. GSAP only if a complex timeline truly needs it.
-- Keep all 49 participant entries in `public/data/site-config.json` unchanged. Lookup key stays `Nama|Kelas`. Status values stay `Lolos` and `Tidak Lolos`.
+- Keep all 47 participant entries in `public/data/site-config.json` unchanged. Lookup key stays `Nama|Kelas`. Status values stay `Lolos` and `Tidak Lolos`.
 - Existing colors are the single source of truth. Reuse tokens. Derive variants only for state or WCAG contrast. No new palette, logo, or brand identity.
 - Admin stays client-side: `localStorage`, export/import JSON, preview. Say plainly that it is per-browser and not server security. No hardcoded client-side PIN claimed as real auth.
 - Route `/login/` is a local PIN gate. Session state lives in `localStorage`; logout clears it. Do not describe it as server authentication or access control. Do not store participant data in auth state.

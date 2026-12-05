@@ -10,19 +10,22 @@ const link = (p: string) => `${base}${p}`;
   current="rekrutmen"
   ctaHref={link('cek-hasil/')}
   ctaLabel="Lihat Hasil"
+  ctaKey="nav.ctaView"
   mainClass="page-main"
 >
   <section class="page-hero rek-hero" aria-labelledby="rekrutmenTitle">
-    <div class="page-hero-inner rek-hero-inner">
-      <div class="rek-hero-copy">
-        <p class="eyebrow" data-reveal><span class="eyebrow-line" aria-hidden="true"></span><span>Rekrutmen</span></p>
-        <h1 class="page-title ux-headline" id="rekrutmenTitle" data-reveal data-reveal-delay="60">Bergabung dengan <span class="hero-title-accent">PMR Wira.</span></h1>
-        <p class="page-lead" id="recruitIntro" data-reveal data-reveal-delay="140">Informasi persyaratan, tahapan, timeline, dan ketentuan rekrutmen PMR Wira SMK Negeri 1 Sukoharjo.</p>
+    <div class="page-hero-inner rek-hero-inner ed-grid">
+      <div class="rek-hero-main ed-span-8" data-reveal>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="rek.eyebrow">Rekrutmen</span></p>
+        <h1 class="page-title rek-title" id="rekrutmenTitle">
+          <span data-i18n="rek.title1">Bergabung dengan </span><span class="rek-title-accent" data-i18n="rek.titleAccent">PMR Wira.</span>
+        </h1>
+        <p class="page-lead rek-lead" id="recruitIntro" data-i18n="rek.lead">Informasi persyaratan, tahapan, timeline, dan ketentuan rekrutmen PMR Wira SMK Negeri 1 Sukoharjo.</p>
       </div>
-      <aside class="rek-hero-note" data-reveal data-reveal-delay="200" aria-label="Catatan rekrutmen">
+      <aside class="rek-hero-note ed-span-4" aria-label="Catatan rekrutmen" data-i18n-aria-label="rek.noteAria">
         <svg class="rek-volunteer-mark" viewBox="0 0 120 96" fill="none" role="img" aria-labelledby="rekVolunteerTitle">
-          <title id="rekVolunteerTitle">Ilustrasi skematis empat anggota PMR Wira dalam formasi saling menguatkan</title>
-          <g stroke="currentColor" stroke-width="1" opacity=".42">
+          <title id="rekVolunteerTitle" data-i18n="rek.volunteerTitle">Ilustrasi skematis empat anggota PMR Wira dalam formasi saling menguatkan</title>
+          <g stroke="currentColor" stroke-width="1" opacity=".34">
             <path d="M8 48h104M60 4v88M24 16l72 64M96 16L24 80"/>
           </g>
           <g fill="var(--surface)" stroke="currentColor" stroke-width="1.5">
@@ -36,119 +39,116 @@ const link = (p: string) => `${base}${p}`;
           </g>
           <path d="M60 44h0" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>
         </svg>
-        <p class="rek-hero-note-label">PMR Wira SKANSA</p>
-        <p class="rek-hero-note-text">Satu proses yang jelas. Dari pendaftaran sampai orientasi, setiap langkah diumumkan lewat kanal resmi.</p>
-        <span class="rek-hero-rule" aria-hidden="true"></span>
+        <p class="ed-stamp rek-hero-stamp">PMR Wira SKANSA</p>
+        <p class="rek-hero-note-text" data-i18n="rek.noteText">Satu proses yang jelas. Dari pendaftaran sampai orientasi, setiap langkah diumumkan lewat kanal resmi.</p>
+        <span class="ed-rule ed-rule--red rek-hero-rule" aria-hidden="true"></span>
       </aside>
     </div>
   </section>
 
   <section class="section page-section section-soft" aria-labelledby="overviewTitle">
-    <div class="ux-overview rek-overview" data-reveal>
-      <div class="ux-overview-lead">
-        <p class="section-kicker">Ringkasan</p>
-        <h2 class="section-title" id="overviewTitle">Satu jalur, <span class="rek-title-soft">empat tahap.</span></h2>
-        <p class="section-lead">Proses rekrutmen dijalankan pengurus PMR Wira. Persiapkan data diri, ikuti seleksi, pantau pengumuman, lalu hadiri orientasi jika lolos.</p>
-        <a class="secondary-btn ux-overview-link" href={link('cek-hasil/')}>
-          <span>Cek hasil seleksi</span>
+    <div class="ed-grid rek-overview">
+      <div class="ed-span-4 rek-overview-lead" data-reveal>
+        <p class="section-kicker" data-i18n="rek.overviewKicker">Ringkasan</p>
+        <h2 class="section-title" id="overviewTitle"><span data-i18n="rek.overviewTitle1">Satu jalur, </span><span class="rek-title-soft" data-i18n="rek.overviewTitleSoft">empat tahap.</span></h2>
+        <p class="section-lead" data-i18n="rek.overviewLead">Proses rekrutmen dijalankan pengurus PMR Wira. Persiapkan data diri, ikuti seleksi, pantau pengumuman, lalu hadiri orientasi jika lolos.</p>
+        <a class="secondary-btn rek-inline-link" href={link('cek-hasil/')}>
+          <span data-i18n="rek.overviewLink">Cek hasil seleksi</span>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
-      <ol class="ux-overview-steps rek-overview-steps" aria-label="Ringkasan alur rekrutmen">
-        <li><span class="rek-num"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9"/><path d="M1 23h32"/></svg><span >01</span></span><span class="rek-step-text">Daftar sesuai periode</span></li>
-        <li><span class="rek-num"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9"/><path d="M1 23h32"/></svg><span >02</span></span><span class="rek-step-text">Ikuti proses seleksi</span></li>
-        <li><span class="rek-num"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9"/><path d="M1 23h32"/></svg><span >03</span></span><span class="rek-step-text">Pantau hasil di portal</span></li>
-        <li><span class="rek-num"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9"/><path d="M1 23h32"/></svg><span >04</span></span><span class="rek-step-text">Hadiri orientasi anggota baru</span></li>
+      <ol class="rek-ledger ed-span-8" aria-label="Ringkasan alur rekrutmen" data-i18n-aria-label="rek.stepsAria">
+        <li><span class="rek-ledger-num" aria-hidden="true">01</span><span class="rek-ledger-text" data-i18n="rek.step1">Daftar sesuai periode</span></li>
+        <li><span class="rek-ledger-num" aria-hidden="true">02</span><span class="rek-ledger-text" data-i18n="rek.step2">Ikuti proses seleksi</span></li>
+        <li><span class="rek-ledger-num" aria-hidden="true">03</span><span class="rek-ledger-text" data-i18n="rek.step3">Pantau hasil di portal</span></li>
+        <li><span class="rek-ledger-num" aria-hidden="true">04</span><span class="rek-ledger-text" data-i18n="rek.step4">Hadiri orientasi anggota baru</span></li>
       </ol>
     </div>
   </section>
 
-  <section class="section page-section" aria-label="Persyaratan dan ketentuan rekrutmen">
-    <div class="rek-require-wrap">
-      <div class="rek-require-head" data-reveal>
-        <p class="section-kicker">Sebelum daftar</p>
-        <h2 class="section-title rek-require-title">Siap ikut dengan <span class="rek-title-soft">tanggung jawab.</span></h2>
+  <section class="section page-section" aria-labelledby="requirementsTitle">
+    <div class="ed-grid rek-req-grid">
+      <div class="ed-span-12 rek-req-intro" data-reveal>
+        <p class="section-kicker" data-i18n="rek.requireKicker">Sebelum daftar</p>
+        <h2 class="section-title rek-req-title" id="requirementsTitle"><span data-i18n="rek.requireTitle1">Siap ikut dengan </span><span class="rek-title-soft" data-i18n="rek.requireTitleSoft">tanggung jawab.</span></h2>
       </div>
-      <div class="rek-groups">
-        <article class="content-card rek-group rek-group--primary" data-reveal>
-          <div class="rek-group-top">
-            <p class="section-kicker">Persyaratan · 01</p>
-            <p class="rek-group-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><path d="M22 3v38M3 22h38"/></svg><span>01</span></p>
-          </div>
-          <h2 class="content-title">Siapa yang bisa mendaftar</h2>
-          <ul class="check-list" id="requirementsList">
-            <li>Siswa aktif SMK Negeri 1 Sukoharjo.</li>
-            <li>Memiliki minat pada kegiatan kepalangmerahan.</li>
-            <li>Bersedia mengikuti seleksi dan pembinaan.</li>
-          </ul>
-        </article>
 
-        <article class="content-card rek-group rek-group--note" data-reveal data-reveal-delay="100">
-          <div class="rek-group-top">
-            <p class="section-kicker">Ketentuan · 02</p>
-            <p class="rek-group-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><path d="M22 3v38M3 22h38"/></svg><span>02</span></p>
-          </div>
-          <h2 class="content-title">Yang perlu diperhatikan</h2>
-          <ul class="check-list" id="notesList">
-            <li>Informasi resmi mengikuti pengumuman pengurus PMR Wira.</li>
-            <li>Data pendaftaran harus diisi dengan benar.</li>
-          </ul>
-          <p class="rek-note-foot">Saat ragu, cek kanal resmi PMR Wira sebelum bertindak.</p>
-        </article>
-      </div>
+      <article class="ed-span-6 rek-group rek-group--primary">
+        <div class="rek-group-top">
+          <p class="section-kicker" data-i18n="rek.reqGroup1Kicker">Persyaratan · 01</p>
+          <p class="rek-group-mark" aria-hidden="true">01</p>
+        </div>
+        <h3 class="content-title" data-i18n="rek.reqGroup1Title">Siapa yang bisa mendaftar</h3>
+        <ul class="check-list" id="requirementsList">
+          <li data-i18n="rek.req1">Siswa aktif SMK Negeri 1 Sukoharjo.</li>
+          <li data-i18n="rek.req2">Memiliki minat pada kegiatan kepalangmerahan.</li>
+          <li data-i18n="rek.req3">Bersedia mengikuti seleksi dan pembinaan.</li>
+        </ul>
+      </article>
+
+      <article class="ed-span-6 rek-group rek-group--note">
+        <div class="rek-group-top">
+          <p class="section-kicker" data-i18n="rek.reqGroup2Kicker">Ketentuan · 02</p>
+          <p class="rek-group-mark" aria-hidden="true">02</p>
+        </div>
+        <h3 class="content-title" data-i18n="rek.reqGroup2Title">Yang perlu diperhatikan</h3>
+        <ul class="check-list" id="notesList">
+          <li data-i18n="rek.note1">Informasi resmi mengikuti pengumuman pengurus PMR Wira.</li>
+          <li data-i18n="rek.note2">Data pendaftaran harus diisi dengan benar.</li>
+        </ul>
+        <p class="rek-note-foot" data-i18n="rek.noteFoot">Saat ragu, cek kanal resmi PMR Wira sebelum bertindak.</p>
+      </article>
     </div>
   </section>
 
   <section class="section page-section section-soft" aria-labelledby="stagesTitle">
-    <div class="section-head rek-stages-head" data-reveal>
+    <div class="section-head rek-section-head" data-reveal>
       <div>
-        <p class="section-kicker">Tahapan</p>
-        <h2 class="section-title" id="stagesTitle">Alur rekrutmen.</h2>
+        <p class="section-kicker" data-i18n="rek.stagesKicker">Tahapan</p>
+        <h2 class="section-title" id="stagesTitle" data-i18n="rek.stagesTitle">Alur rekrutmen.</h2>
       </div>
-      <p class="section-lead">Tahapan dapat menyesuaikan kebijakan dan jadwal pengurus PMR Wira.</p>
+      <p class="section-lead" data-i18n="rek.stagesLead">Tahapan dapat menyesuaikan kebijakan dan jadwal pengurus PMR Wira.</p>
     </div>
-    <p class="ux-sr-only" id="stageStatusHelp">Status tahapan: Pendaftaran dibuka, Seleksi berjalan, Hasil diumumkan, Orientasi dilaksanakan.</p>
-    <div class="steps-grid ux-stages rek-stages" id="stagesList" role="list" aria-label="Tahapan seleksi" aria-describedby="stageStatusHelp">
-      <div class="step-card" role="listitem" data-reveal>
+    <p class="ux-sr-only" id="stageStatusHelp" data-i18n="rek.stageStatusHelp">Status tahapan: Pendaftaran dibuka, Seleksi berjalan, Hasil diumumkan, Orientasi dilaksanakan.</p>
+    <div class="rek-stages" id="stagesList" role="list" aria-label="Tahapan seleksi" data-i18n-aria-label="rek.stagesListAria" aria-describedby="stageStatusHelp">
+      <div class="step-card" role="listitem">
         <p class="step-num">01</p>
-        <h3>Pendaftaran</h3>
-        <p>Calon anggota mengisi formulir pendaftaran.</p>
+        <h3 data-i18n="rek.stage1Title">Pendaftaran</h3>
+        <p data-i18n="rek.stage1Copy">Calon anggota mengisi formulir pendaftaran.</p>
       </div>
-      <div class="step-card" role="listitem" data-reveal data-reveal-delay="80">
+      <div class="step-card" role="listitem">
         <p class="step-num">02</p>
-        <h3>Seleksi</h3>
-        <p>Proses seleksi sesuai ketentuan panitia.</p>
+        <h3 data-i18n="rek.stage2Title">Seleksi</h3>
+        <p data-i18n="rek.stage2Copy">Proses seleksi sesuai ketentuan panitia.</p>
       </div>
-      <div class="step-card" role="listitem" data-reveal data-reveal-delay="160">
+      <div class="step-card" role="listitem">
         <p class="step-num">03</p>
-        <h3>Pengumuman</h3>
-        <p>Hasil diumumkan melalui portal cek hasil.</p>
+        <h3 data-i18n="rek.stage3Title">Pengumuman</h3>
+        <p data-i18n="rek.stage3Copy">Hasil diumumkan melalui portal cek hasil.</p>
       </div>
-      <div class="step-card" role="listitem" data-reveal data-reveal-delay="240">
+      <div class="step-card" role="listitem">
         <p class="step-num">04</p>
-        <h3>Orientasi</h3>
-        <p>Peserta lolos mengikuti pembinaan awal.</p>
+        <h3 data-i18n="rek.stage4Title">Orientasi</h3>
+        <p data-i18n="rek.stage4Copy">Peserta lolos mengikuti pembinaan awal.</p>
       </div>
     </div>
   </section>
 
   <section class="section page-section" aria-labelledby="timelineTitle">
-    <div class="rek-timeline-layout">
-      <div class="section-head rek-timeline-head" data-reveal>
-        <div>
-          <p class="section-kicker">Timeline</p>
-          <h2 class="section-title" id="timelineTitle">Perkiraan <span class="rek-title-soft">jadwal.</span></h2>
-        </div>
-        <p class="section-lead">Tanggal detail diumumkan oleh pengurus. Cek halaman ini atau kanal resmi PMR Wira.</p>
+    <div class="ed-grid rek-timeline-layout">
+      <div class="ed-span-4 rek-timeline-head" data-reveal>
+        <p class="section-kicker" data-i18n="rek.timelineKicker">Timeline</p>
+        <h2 class="section-title" id="timelineTitle"><span data-i18n="rek.timelineTitle1">Perkiraan </span><span class="rek-title-soft" data-i18n="rek.timelineTitleSoft">jadwal.</span></h2>
+        <p class="section-lead" data-i18n="rek.timelineLead">Tanggal detail diumumkan oleh pengurus. Cek halaman ini atau kanal resmi PMR Wira.</p>
       </div>
-      <div class="timeline ux-timeline rek-timeline" id="timelineList" role="list" aria-label="Perkiraan jadwal rekrutmen">
-        <div class="timeline-item" role="listitem" data-reveal>
-          <p class="timeline-name">Pendaftaran</p>
-          <p class="timeline-date">Menyesuaikan pengumuman pengurus</p>
+      <div class="timeline rek-timeline ed-span-8" id="timelineList" role="list" aria-label="Perkiraan jadwal rekrutmen" data-i18n-aria-label="rek.timelineAria">
+        <div class="timeline-item" role="listitem">
+          <p class="timeline-name" data-i18n="rek.timeline1Name">Pendaftaran</p>
+          <p class="timeline-date" data-i18n="rek.timeline1Date">Menyesuaikan pengumuman pengurus</p>
         </div>
-        <div class="timeline-item" role="listitem" data-reveal data-reveal-delay="80">
-          <p class="timeline-name">Pengumuman hasil</p>
-          <p class="timeline-date">Lihat portal cek hasil</p>
+        <div class="timeline-item" role="listitem">
+          <p class="timeline-name" data-i18n="rek.timeline2Name">Pengumuman hasil</p>
+          <p class="timeline-date" data-i18n="rek.timeline2Date">Lihat portal cek hasil</p>
         </div>
       </div>
     </div>
@@ -157,44 +157,182 @@ const link = (p: string) => `${base}${p}`;
   <section class="section page-section section-soft" aria-labelledby="siapkanTitle">
     <div class="section-head" data-reveal>
       <div>
-        <p class="section-kicker">Persiapan</p>
-        <h2 class="section-title" id="siapkanTitle">Sebelum mendaftar.</h2>
+        <p class="section-kicker" data-i18n="rek.prepKicker">Persiapan</p>
+        <h2 class="section-title" id="siapkanTitle" data-i18n="rek.prepTitle">Sebelum mendaftar.</h2>
       </div>
-      <p class="section-lead">Siapkan hal-hal berikut agar proses pendaftaran dan seleksi berjalan lancar.</p>
+      <p class="section-lead" data-i18n="rek.prepLead">Siapkan hal-hal berikut agar proses pendaftaran dan seleksi berjalan lancar.</p>
     </div>
-    <div class="rek-prep-grid">
-      <div class="content-card rek-prep-card" data-reveal>
-        <p class="rek-prep-label">Data</p>
-        <h3 class="content-title">Data pendaftaran</h3>
+    <div class="ed-grid rek-prep-grid">
+      <div class="ed-span-6 rek-prep-card">
+        <p class="ed-stamp" data-i18n="rek.prepLabelData">Data</p>
+        <h3 class="content-title" data-i18n="rek.prepDataTitle">Data pendaftaran</h3>
         <ul class="check-list">
-          <li>Nama lengkap sesuai data sekolah.</li>
-          <li>Kelas yang diikuti saat pendaftaran.</li>
-          <li>Informasi resmi dari pengurus PMR Wira.</li>
+          <li data-i18n="rek.prepData1">Nama lengkap sesuai data sekolah.</li>
+          <li data-i18n="rek.prepData2">Kelas yang diikuti saat pendaftaran.</li>
+          <li data-i18n="rek.prepData3">Informasi resmi dari pengurus PMR Wira.</li>
         </ul>
       </div>
-      <div class="content-card rek-prep-card rek-prep-card--warm" data-reveal data-reveal-delay="100">
-        <p class="rek-prep-label">Sikap</p>
-        <h3 class="content-title">Sikap dan kesiapan</h3>
+      <div class="ed-span-6 rek-prep-card rek-prep-card--warm">
+        <p class="ed-stamp" data-i18n="rek.prepLabelAttitude">Sikap</p>
+        <h3 class="content-title" data-i18n="rek.prepAttitudeTitle">Sikap dan kesiapan</h3>
         <ul class="check-list">
-          <li>Minat pada kegiatan kepalangmerahan.</li>
-          <li>Bersedia mengikuti seleksi dan pembinaan.</li>
-          <li>Siap bekerja sama dalam tim.</li>
+          <li data-i18n="rek.prepAttitude1">Minat pada kegiatan kepalangmerahan.</li>
+          <li data-i18n="rek.prepAttitude2">Bersedia mengikuti seleksi dan pembinaan.</li>
+          <li data-i18n="rek.prepAttitude3">Siap bekerja sama dalam tim.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="section page-section" aria-labelledby="kesiapanTitle" id="kesiapan">
+    <div class="ed-grid rek-form-layout">
+      <div class="ed-span-4 rek-form-intro" data-reveal>
+        <p class="section-kicker" data-i18n="rek.readyKicker">Cek kesiapan</p>
+        <h2 class="section-title" id="kesiapanTitle" data-i18n="rek.readyTitle">Sebelum lanjut.</h2>
+        <p class="ed-note" data-i18n="rek.readyNote">Pemeriksaan ini hanya mengecek kesiapan di perangkatmu. Tidak ada data yang dikirim dan ini bukan pendaftaran resmi. Pendaftaran mengikuti pengumuman pengurus.</p>
+      </div>
+
+      <form class="rek-form ed-span-8" id="readinessForm" action="#kesiapan" method="get" novalidate>
+        <div class="rek-form-error" id="readinessError" role="alert" tabindex="-1" hidden></div>
+
+        <fieldset class="rek-fieldset">
+          <legend class="rek-legend"><span data-i18n="rek.prepLabelData">Data</span></legend>
+          <div class="rek-field-grid">
+            <div class="rek-field">
+              <label class="field-label" for="readyName" data-i18n="cek.nameLabel">Nama Lengkap</label>
+              <input id="readyName" type="text" autocomplete="name" placeholder="Masukkan nama lengkap" data-i18n-placeholder="cek.namePlaceholder" aria-describedby="readyNameHelp readyNameError" required />
+              <p class="ed-caption" id="readyNameHelp" data-i18n="rek.readyNameHelp">Tulis nama sesuai data sekolah.</p>
+              <p class="rek-field-error" id="readyNameError" hidden></p>
+            </div>
+            <div class="rek-field">
+              <label class="field-label" for="readyClass" data-i18n="cek.classLabel">Kelas</label>
+              <input id="readyClass" type="text" autocomplete="off" placeholder="Contoh: XI TJKT 2" data-i18n-placeholder="cek.classPlaceholder" aria-describedby="readyClassHelp readyClassError" required />
+              <p class="ed-caption" id="readyClassHelp" data-i18n="rek.readyClassHelp">Tulis kelas saat mendaftar.</p>
+              <p class="rek-field-error" id="readyClassError" hidden></p>
+            </div>
+          </div>
+          <p class="note rek-form-note" data-i18n="cek.note">Pastikan nama dan kelas sesuai data saat pendaftaran.</p>
+        </fieldset>
+
+        <fieldset class="rek-fieldset">
+          <legend class="rek-legend"><span data-i18n="rek.prepLabelAttitude">Sikap</span></legend>
+          <div class="rek-checks">
+            <label class="rek-check">
+              <input type="checkbox" id="readyInterest" aria-describedby="readyChecksError" />
+              <span data-i18n="rek.req2">Memiliki minat pada kegiatan kepalangmerahan.</span>
+            </label>
+            <label class="rek-check">
+              <input type="checkbox" id="readyCommit" aria-describedby="readyChecksError" />
+              <span data-i18n="rek.req3">Bersedia mengikuti seleksi dan pembinaan.</span>
+            </label>
+          </div>
+          <p class="rek-field-error" id="readyChecksError" hidden></p>
+        </fieldset>
+
+        <div class="rek-form-actions">
+          <button class="primary-btn rek-submit" id="readinessSubmit" type="submit" data-i18n="rek.readySubmit">Periksa kesiapan</button>
+          <p class="ed-caption" data-i18n="rek.readyLocal">Data tetap di perangkat ini.</p>
+        </div>
+
+        <div class="rek-form-status" id="readinessStatus" role="status" aria-live="polite"></div>
+
+        <div class="rek-form-success" id="readinessSuccess" hidden>
+          <p><strong data-i18n="rek.readySuccessTitle">Kesiapan lengkap.</strong> <span data-i18n="rek.readySuccessText">Data tidak dikirim ke mana pun. Lanjutkan lewat portal hasil atau tanyakan ke pengurus.</span></p>
+          <div class="actions rek-form-links">
+            <a class="btn home-link" href={link('cek-hasil/')} data-i18n="rek.ctaButton">Buka Cek Hasil</a>
+            <a class="btn btn-secondary" href="https://instagram.com/pmrwira.sknsa" target="_blank" rel="noopener noreferrer">Instagram @pmrwira.sknsa</a>
+          </div>
+        </div>
+
+        <noscript>
+          <p class="notice notice-info rek-noscript" data-i18n="rek.readyNoscript">Pemeriksaan kesiapan membutuhkan JavaScript. Persyaratan dan informasi di atas tetap bisa dibaca tanpa JavaScript.</p>
+        </noscript>
+      </form>
     </div>
   </section>
 
   <section class="cta rek-cta" aria-labelledby="rekrutmenCtaTitle" data-reveal>
     <div class="cta-copy">
-      <p class="section-kicker section-kicker--light">Sudah mendaftar?</p>
-      <h2 id="rekrutmenCtaTitle">Cek hasil seleksimu.</h2>
-      <p class="cta-desc">Hasil seleksi diumumkan melalui portal ini. Siapkan nama lengkap dan kelas sesuai pendaftaran.</p>
+      <p class="section-kicker section-kicker--light" data-i18n="rek.ctaKicker">Sudah mendaftar?</p>
+      <h2 id="rekrutmenCtaTitle" data-i18n="rek.ctaTitle">Cek hasil seleksimu.</h2>
+      <p class="cta-desc" data-i18n="rek.ctaDesc">Hasil seleksi diumumkan melalui portal ini. Siapkan nama lengkap dan kelas sesuai pendaftaran.</p>
     </div>
-    <a class="primary-btn primary-btn--light" href={link('cek-hasil/')}>Buka Cek Hasil</a>
+    <a class="primary-btn primary-btn--light" href={link('cek-hasil/')} data-i18n="rek.ctaButton">Buka Cek Hasil</a>
   </section>
 
   <script>
     import '../scripts/rekrutmen-page.ts';
+  </script>
+
+  <script>
+    import { translate } from '../scripts/i18n';
+    const form = document.getElementById('readinessForm') as HTMLFormElement | null;
+    const nameInput = document.getElementById('readyName') as HTMLInputElement | null;
+    const classInput = document.getElementById('readyClass') as HTMLInputElement | null;
+    const interest = document.getElementById('readyInterest') as HTMLInputElement | null;
+    const commit = document.getElementById('readyCommit') as HTMLInputElement | null;
+    const submit = document.getElementById('readinessSubmit') as HTMLButtonElement | null;
+    const status = document.getElementById('readinessStatus');
+    const success = document.getElementById('readinessSuccess');
+    const summary = document.getElementById('readinessError');
+    const nameError = document.getElementById('readyNameError');
+    const classError = document.getElementById('readyClassError');
+    const checksError = document.getElementById('readyChecksError');
+
+    function setError(field: HTMLInputElement | null, box: HTMLElement | null, message: string | null): void {
+      if (!field || !box) return;
+      if (message) {
+        field.setAttribute('aria-invalid', 'true');
+        box.textContent = message;
+        box.hidden = false;
+      } else {
+        field.removeAttribute('aria-invalid');
+        box.textContent = '';
+        box.hidden = true;
+      }
+    }
+
+    function resetState(): void {
+      setError(nameInput, nameError, null);
+      setError(classInput, classError, null);
+      setError(interest, checksError, null);
+      if (summary) { summary.hidden = true; summary.textContent = ''; }
+      if (status) { status.textContent = ''; status.removeAttribute('data-state'); }
+      if (success) success.hidden = true;
+    }
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      resetState();
+      const errors: string[] = [];
+      if (!nameInput || nameInput.value.trim().length < 3) {
+        errors.push(translate('rek.readyErrSummaryName'));
+        setError(nameInput, nameError, translate('rek.readyErrName'));
+      }
+      if (!classInput || classInput.value.trim().length < 1) {
+        errors.push(translate('rek.readyErrSummaryClass'));
+        setError(classInput, classError, translate('rek.readyErrClass'));
+      }
+      if (!interest?.checked || !commit?.checked) {
+        errors.push(translate('rek.readyErrSummaryChecks'));
+        setError(interest, checksError, translate('rek.readyErrChecks'));
+      }
+      if (errors.length) {
+        if (summary) {
+          summary.textContent = errors.join(' ');
+          summary.hidden = false;
+          summary.focus();
+        }
+        return;
+      }
+      if (submit) { submit.disabled = true; submit.classList.add('is-loading'); }
+      if (status) { status.dataset.state = 'loading'; status.textContent = translate('rek.readyChecking'); }
+      window.setTimeout(() => {
+        if (submit) { submit.disabled = false; submit.classList.remove('is-loading'); }
+        if (status) { status.dataset.state = 'success'; status.textContent = translate('rek.readyDone'); }
+        if (success) success.hidden = false;
+      }, 600);
+    });
   </script>
 </BaseLayout>
 
@@ -210,80 +348,43 @@ const link = (p: string) => `${base}${p}`;
     white-space: nowrap;
     border: 0;
   }
-  .ux-headline { margin-bottom: 18px; }
+
+  .rek-title-accent { color: var(--red); }
   .rek-title-soft { color: var(--ink-muted); }
 
-  /* Volunteer motif: schematic, not stock */
-  .rek-volunteer-mark {
-    display: block;
-    width: clamp(84px, 12vw, 116px);
-    height: auto;
-    margin-bottom: 18px;
-    color: var(--red);
-    overflow: visible;
-    transform-origin: center top;
-    transition: transform var(--t-ui-2) var(--ease-out), opacity var(--t-ui-2) var(--ease-out);
-  }
-  .reveal-ready .rek-hero-note:not(.is-visible) .rek-volunteer-mark {
-    transform: translateY(8px) scale(0.94);
-    opacity: 0.4;
-  }
-  .rek-hero-note:hover .rek-volunteer-mark { transform: translateY(-2px); }
-
-  /* Hero */
-  .rek-hero-inner {
-    max-width: 100%;
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
-    gap: clamp(28px, 4vw, 64px);
-    align-items: end;
-  }
+  /* Header: compact editorial masthead, not a full-height hero. */
+  .rek-hero { padding-top: clamp(24px, 3vw, 44px); padding-bottom: 0; }
+  .rek-hero-inner { align-items: end; }
+  .rek-hero-main { min-width: 0; }
+  .rek-title { font-size: var(--type-page); margin-bottom: 16px; }
+  .rek-lead { max-width: 52ch; }
   .rek-hero-note {
     position: relative;
-    padding: 0 0 0 24px;
+    padding: 0 0 6px 24px;
     border-left: 1px solid var(--line);
     max-width: 34ch;
     justify-self: end;
+    min-width: 0;
   }
-  .rek-hero-note-label {
-    font-size: var(--type-metadata);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 14px;
-  }
-  .rek-hero-note-text {
-    color: var(--ink-muted);
-    line-height: 1.85;
-    font-size: 0.9375rem;
-  }
-  .rek-hero-rule {
+  .rek-hero-stamp { margin-bottom: 14px; }
+  .rek-volunteer-mark {
     display: block;
-    width: 40px;
-    height: 2px;
-    background: var(--red);
-    margin-top: 20px;
-    transform-origin: left;
-    transition: transform var(--t-ui-2) var(--ease-out), opacity var(--t-ui-2) var(--ease-out);
+    width: clamp(64px, 9vw, 90px);
+    height: auto;
+    margin-bottom: 16px;
+    color: var(--red);
+    overflow: visible;
+    transition: transform var(--t-ui-2) var(--ease-out);
   }
-  .reveal-ready .rek-hero-note:not(.is-visible) .rek-hero-rule {
-    transform: scaleX(0.3);
-    opacity: 0.4;
-  }
-  .reveal-ready .rek-hero-note.is-visible .rek-hero-rule {
-    transform: scaleX(1);
-    opacity: 1;
-  }
+  .rek-hero-note:hover .rek-volunteer-mark { transform: translateY(-2px); }
+  .rek-hero-note-text { color: var(--ink-muted); line-height: 1.85; font-size: 0.9375rem; }
+  .rek-hero-rule { margin-top: 20px; transform-origin: left; transition: transform var(--t-ui-2) var(--ease-out); }
+  .reveal-ready .rek-hero-note:not(.is-visible) .rek-hero-rule { transform: scaleX(0.35); }
 
-  /* Overview */
-  .rek-overview {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: clamp(32px, 5vw, 72px);
-    align-items: start;
-  }
-  .ux-overview-link {
+  /* Overview: numbered ledger. */
+  .rek-overview { align-items: start; }
+  .rek-overview-lead .section-title { margin-bottom: 18px; }
+  .rek-inline-link {
     margin-top: 24px;
     display: inline-flex;
     align-items: center;
@@ -291,128 +392,57 @@ const link = (p: string) => `${base}${p}`;
     width: fit-content;
     max-width: 100%;
   }
-  .ux-overview-link svg {
-    transition: transform var(--t-micro-2) var(--ease-out);
-    flex: 0 0 auto;
-  }
-  .ux-overview-link:hover svg,
-  .ux-overview-link:focus-visible svg {
-    transform: translateX(4px);
-  }
-  .rek-overview-steps {
+  .rek-inline-link svg { flex: 0 0 auto; transition: transform var(--t-micro-2) var(--ease-out); }
+  .rek-inline-link:hover svg,
+  .rek-inline-link:focus-visible svg { transform: translateX(4px); }
+  .rek-ledger {
     list-style: none;
-    border-top: 1px solid var(--line);
-    padding-top: 4px;
     margin: 0;
+    border-top: 2px solid var(--ink);
   }
-  .rek-overview-steps li {
+  .rek-ledger li {
     display: grid;
-    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 16px;
     align-items: baseline;
-    gap: 14px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line-soft);
-    color: var(--ink);
-    font-weight: 500;
-    transition: transform var(--t-micro-2) var(--ease-out), color var(--t-micro-2) var(--ease-out);
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
   }
-  .rek-overview-steps li:hover {
-    transform: translateX(3px);
-  }
-  /* Numbered graphic: frame + baseline, repeats as one system */
-  .rek-num {
-    position: relative;
-    display: inline-grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    color: var(--red);
-    font-size: 0.75rem;
+  .rek-ledger-num {
+    font-family: var(--font-display);
+    font-size: 1rem;
     font-weight: 700;
+    letter-spacing: 0.04em;
     font-variant-numeric: tabular-nums;
+    color: var(--red);
   }
-  .rek-num svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1;
-    opacity: 0.42;
-  }
-  .rek-num svg path { opacity: 0.6; }
-  .rek-num > span { position: relative; z-index: 1; }
-  .rek-step-text { min-width: 0; }
+  .rek-ledger-text { color: var(--ink); font-weight: 500; line-height: 1.6; }
 
-  /* Requirements */
-  .rek-require-wrap { display: grid; gap: 28px; }
-  .rek-require-head { max-width: 680px; }
-  .rek-require-title { max-width: 18ch; }
-  .rek-groups {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 24px;
-    align-items: stretch;
-  }
+  /* Requirements: two ledger blocks. */
+  .rek-req-intro { max-width: 720px; }
+  .rek-req-title { max-width: 18ch; }
   .rek-group {
-    position: relative;
-    display: flex;
-    flex-direction: column;
+    border-top: 2px solid var(--ink);
+    padding-top: 20px;
     min-width: 0;
-    transition: transform var(--t-micro-2) var(--ease-out), box-shadow var(--t-micro-2) var(--ease-out), border-color var(--t-micro-2) var(--ease-out);
   }
-  .rek-group:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow);
-    border-color: #dccfcc;
-  }
+  .rek-group--note { border-top-color: var(--red); }
   .rek-group-top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 4px;
   }
   .rek-group-mark {
-    position: relative;
-    width: 44px;
-    height: 44px;
-    flex: 0 0 auto;
-    color: #d9a9a3;
     font-family: var(--font-display);
-    font-size: 1.25rem;
-    line-height: 1;
+    font-size: 1rem;
     font-weight: 700;
-    letter-spacing: -0.03em;
-    user-select: none;
-    display: grid;
-    place-items: center;
-    transition: transform var(--t-ui-2) var(--ease-out), opacity var(--t-ui-2) var(--ease-out);
+    color: var(--ink-faint-aa);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
   }
-  .rek-group-mark svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1;
-    opacity: 0.7;
-  }
-  .rek-group-mark span { position: relative; z-index: 1; }
-  .reveal-ready .rek-group:not(.is-visible) .rek-group-mark {
-    transform: rotate(-12deg) scale(0.88);
-    opacity: 0.35;
-  }
-  .rek-group:hover .rek-group-mark { transform: rotate(6deg); }
-  .rek-group--primary { background: var(--surface); }
-  .rek-group--note {
-    background: #fcf8f7;
-  }
-  .rek-group--note .check-list li::before {
-    background: #b86a61;
-  }
+  .rek-group--note .rek-group-mark { color: var(--red); }
+  .rek-group .content-title { margin-bottom: 18px; }
   .rek-note-foot {
     margin-top: 22px;
     padding-top: 16px;
@@ -423,190 +453,201 @@ const link = (p: string) => `${base}${p}`;
     max-width: 34ch;
   }
 
-  /* Stages */
-  .rek-stages {
-    position: relative;
-  }
+  /* Stages: numbered timeline, works with script-rendered .step-card. */
+  .rek-section-head { margin-bottom: 24px; }
+  .rek-stages { display: grid; border-top: 1px solid var(--line); }
   .rek-stages .step-card {
-    position: relative;
-    min-width: 0;
-    transition: transform var(--t-micro-2) var(--ease-out);
-  }
-  .rek-stages .step-card:hover {
-    transform: translateY(-2px);
-  }
-  .rek-stages .step-card::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 10px;
-    width: 12px;
-    height: 12px;
-    border: 2px solid var(--red);
-    border-radius: 3px;
-    background: var(--bg-soft);
-    box-shadow: 0 0 0 5px #f6f2f0;
-    transform: rotate(45deg);
-  }
-  .rek-stages .step-card::after {
-    content: "";
-    position: absolute;
-    left: 16px;
-    top: 15px;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, #d8b8b4 0%, var(--line) 100%);
-  }
-  .rek-stages .step-card:last-child::after { display: none; }
-  .rek-stages .step-num {
-    position: relative;
-    width: fit-content;
-    min-width: 44px;
-    margin-bottom: 18px;
-    padding: 6px 10px 6px 22px;
-    border: 1px solid #e2d0cd;
-    border-radius: 6px;
-    background: linear-gradient(120deg, var(--red-soft), var(--surface) 78%);
-    color: var(--red-dark);
-    overflow: hidden;
-  }
-  /* SVG-like cross-hatch, lives on pseudo so script re-render cannot remove it */
-  .rek-stages .step-num::before,
-  .rek-stages .step-num::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: #e9d6d3;
-  }
-  .rek-stages .step-num::before { left: 12px; }
-  .rek-stages .step-num::after { left: 17px; opacity: 0.6; }
-  .reveal-ready .rek-stages .step-card:not(.is-visible) .step-num {
-    transform: translateY(6px);
-    opacity: 0.45;
-  }
-  .rek-stages .step-card h3 { letter-spacing: -0.01em; }
-
-  /* Timeline */
-  .rek-timeline-layout {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: clamp(28px, 4vw, 72px);
-    align-items: start;
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 20px;
+    padding: 22px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-soft);
+    min-width: 0;
   }
-  .rek-timeline-head { margin-bottom: 0; display: block; }
+  .rek-stages .step-card:last-child { border-bottom: 0; }
+  .rek-stages .step-num {
+    grid-row: 1 / span 2;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    min-width: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--red);
+    background: none;
+    border: 0;
+    overflow: visible;
+  }
+  .rek-stages .step-card h3 {
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+    margin-bottom: 6px;
+  }
+  .rek-stages .step-card p:not(.step-num) {
+    color: var(--ink-muted);
+    line-height: 1.75;
+    font-size: 0.9375rem;
+    max-width: 62ch;
+  }
+
+  /* Timeline: ledger rows, works with script-rendered .timeline-item. */
+  .rek-timeline-layout { align-items: start; }
   .rek-timeline-head .section-lead { margin-top: 18px; max-width: 34ch; }
-  .rek-timeline {
-    margin-top: 8px;
-  }
+  .rek-timeline { border-top: 2px solid var(--ink); }
   .rek-timeline .timeline-item {
     grid-template-columns: minmax(120px, 220px) minmax(0, 1fr);
-    gap: 16px 28px;
-    padding: 22px 0;
-    align-items: start;
+    gap: 8px 28px;
+    padding: 20px 0;
+    align-items: baseline;
   }
   .rek-timeline .timeline-name {
-    position: relative;
-    padding-left: 16px;
+    font-family: var(--font-display);
+    font-size: var(--type-ledger);
+    letter-spacing: -0.01em;
   }
-  .rek-timeline .timeline-name::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.55em;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--red);
-  }
+  .rek-timeline .timeline-date { font-size: 0.9375rem; }
 
-  /* Prep */
-  .rek-prep-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: 24px;
-    align-items: stretch;
+  /* Preparation: grouped fields with stamps. */
+  .rek-prep-grid { align-items: stretch; }
+  .rek-prep-card {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    min-width: 0;
   }
-  .rek-prep-card { min-width: 0; }
-  .rek-prep-card--warm { background: #fcf8f7; }
-  .rek-prep-label {
-    font-size: var(--type-metadata);
+  .rek-prep-card .ed-stamp { margin-bottom: 16px; }
+  .rek-prep-card .content-title { font-size: 1.35rem; margin-bottom: 16px; }
+  .rek-prep-card--warm { background: var(--bg-soft); }
+
+  /* Readiness form */
+  .rek-form-layout { align-items: start; }
+  .rek-form-intro .section-title { margin-bottom: 18px; }
+  .rek-form {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: clamp(20px, 3vw, 32px);
+    min-width: 0;
+  }
+  .rek-form-error {
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border: 1px solid #f0d6d3;
+    border-radius: 8px;
+    background: #fbefed;
+    color: #9a2f26;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  .rek-form-error:focus { outline: 2px solid var(--red); outline-offset: 2px; }
+  .rek-fieldset {
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding: 20px 0 8px;
+    margin: 0;
+  }
+  .rek-fieldset:first-of-type { border-top: 0; padding-top: 0; }
+  .rek-legend {
+    padding: 0 0 14px;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint-aa);
-    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
   }
-  .rek-prep-card .content-title { margin-bottom: 16px; font-size: 1.35rem; }
+  .rek-field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .rek-field { min-width: 0; }
+  .rek-field input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--interactive-border);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 1rem;
+    color: var(--ink);
+    transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+  }
+  .rek-field input::placeholder { color: #a8a2a0; }
+  .rek-field input:hover { border-color: #bfb5b2; }
+  .rek-field input:focus { outline: none; border-color: var(--interactive-border-hover); box-shadow: var(--focus); }
+  .rek-field input[aria-invalid="true"] { border-color: var(--rejected); box-shadow: 0 0 0 3px var(--rejected-soft); }
+  .rek-field .ed-caption { margin-top: 6px; }
+  .rek-field-error { margin-top: 6px; color: #9a2f26; font-size: 0.8125rem; line-height: 1.6; }
+  .rek-form-note { margin: 14px 0 0; }
+  .rek-checks { display: grid; gap: 10px; }
+  .rek-check {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    min-height: 44px;
+    padding: 10px 0;
+    color: var(--ink-muted);
+    line-height: 1.7;
+    cursor: pointer;
+  }
+  .rek-check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--red); }
+  .rek-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    margin-top: 20px;
+  }
+  .rek-submit { width: auto; min-width: 180px; }
+  .rek-form-status { margin-top: 14px; color: var(--ink-muted); font-size: 0.875rem; line-height: 1.6; min-height: 1.6em; }
+  .rek-form-status[data-state="success"] { color: var(--accepted-strong); }
+  .rek-form-success {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    border-radius: 10px;
+    color: var(--ink-muted);
+    line-height: 1.75;
+  }
+  .rek-form-success strong { color: var(--ink); }
+  .rek-form-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .rek-noscript { margin: 18px 0 0; }
 
   /* CTA */
   .rek-cta { overflow: clip; }
 
   @media (max-width: 980px) {
-    .rek-hero-inner,
-    .rek-overview,
-    .rek-groups,
-    .rek-timeline-layout,
-    .rek-prep-grid {
-      grid-template-columns: 1fr;
-    }
-    .rek-hero-note {
-      justify-self: start;
-      max-width: 60ch;
-      padding-left: 18px;
-    }
+    .rek-hero-note { justify-self: start; max-width: 60ch; padding-left: 18px; }
+    .rek-overview-lead .section-lead,
     .rek-timeline-head .section-lead { max-width: 60ch; }
-    .rek-stages .step-card::after { display: none; }
+    .rek-field-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
-    .rek-hero-note {
-      padding-left: 14px;
-    }
-    .rek-overview-steps li { padding: 14px 0; }
-    .rek-group { padding: 22px 18px; }
-    .rek-stages .step-card::before { top: 20px; }
-    .rek-stages .step-num { padding-top: 28px; }
-    .rek-timeline .timeline-item {
-      grid-template-columns: 1fr;
-      gap: 6px;
-      padding: 18px 0;
-    }
-    .rek-timeline .timeline-name { padding-left: 14px; }
+    .rek-hero { padding-top: 24px; }
+    .rek-hero-note { padding-left: 14px; }
+    .rek-ledger li { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 15px 0; }
+    .rek-stages .step-card { grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; padding: 18px 0; }
+    .rek-timeline .timeline-item { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
     .rek-note-foot { max-width: none; }
+    .rek-form { padding: 20px 16px; }
+    .rek-submit { width: 100%; }
+    .rek-form-links .btn { width: 100%; }
   }
-
   @media (max-width: 420px) {
-    .rek-overview-steps li { grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
-    .rek-hero-note { max-width: none; }
+    .rek-ledger li { grid-template-columns: 36px minmax(0, 1fr); }
+    .rek-check { gap: 10px; }
   }
-
   @media (prefers-reduced-motion: reduce) {
-    .rek-overview-steps li,
-    .rek-group,
-    .rek-group-mark,
+    .rek-inline-link svg,
     .rek-volunteer-mark,
-    .rek-stages .step-card,
-    .rek-stages .step-num,
-    .ux-overview-link svg,
-    .rek-hero-rule {
-      transition: none !important;
-    }
-    .rek-overview-steps li:hover,
-    .rek-group:hover,
-    .rek-group:hover .rek-group-mark,
-    .rek-hero-note:hover .rek-volunteer-mark,
-    .rek-stages .step-card:hover,
-    .ux-overview-link:hover svg,
-    .ux-overview-link:focus-visible svg {
-      transform: none !important;
-    }
-    .reveal-ready .rek-hero-note:not(.is-visible) .rek-volunteer-mark,
-    .reveal-ready .rek-hero-note:not(.is-visible) .rek-hero-rule,
-    .reveal-ready .rek-group:not(.is-visible) .rek-group-mark,
-    .reveal-ready .rek-stages .step-card:not(.is-visible) .step-num {
-      transform: none !important;
-      opacity: 1 !important;
-    }
+    .rek-hero-rule { transition: none !important; }
+    .rek-inline-link:hover svg,
+    .rek-inline-link:focus-visible svg,
+    .rek-hero-note:hover .rek-volunteer-mark { transform: none !important; }
+    .reveal-ready .rek-hero-note:not(.is-visible) .rek-hero-rule { transform: none !important; }
   }
 </style>

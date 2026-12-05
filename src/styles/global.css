@@ -151,6 +151,16 @@
   --motif-grid:rgba(184,58,45,.035);
   --motif-grid-size:32px;
   --motif-cross:rgba(184,58,45,.045);
+
+  /* Editorial aliases: semantic names over the identity palette. No new hue. */
+  --field-red:var(--red);
+  --field-warm:var(--blush);
+  --rule-strong:var(--ink);
+  --caption:var(--ink-faint-aa);
+  --type-index:clamp(4rem,9vw,8rem);
+  --type-ledger:clamp(1.15rem,1.6vw,1.45rem);
+  --measure-note:34ch;
+  --radius-editorial:2px;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1980,5 +1990,171 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   stroke-dashoffset:0;
   animation:none;
   transition:none;
+}
+
+/* ===== Editorial utilities =====
+   Shared by page lanes. Content-driven: no fixed widths, no page-specific hacks. */
+
+/* 12-column editorial grid. Spans collapse in two stages: 12 -> 6 -> 1. */
+.ed-grid{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:clamp(16px,2vw,28px);
+  min-width:0;
+}
+.ed-grid > *{min-width:0}
+.ed-span-3{grid-column:span 3}
+.ed-span-4{grid-column:span 4}
+.ed-span-6{grid-column:span 6}
+.ed-span-8{grid-column:span 8}
+.ed-span-12,.ed-span-full{grid-column:1/-1}
+
+/* Horizontal rule with editorial weight variants. */
+.ed-rule{
+  width:100%;
+  height:1px;
+  border:0;
+  margin:0;
+  background:var(--line);
+}
+.ed-rule--strong{height:2px;background:var(--rule-strong)}
+.ed-rule--red{height:2px;background:var(--field-red)}
+
+/* Oversized index numeral: tabular, tight, never wider than its container. */
+.ed-index{
+  display:block;
+  max-width:100%;
+  font-family:var(--font-display);
+  font-size:var(--type-index);
+  font-weight:var(--font-weight-display);
+  line-height:.82;
+  letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+  overflow-wrap:break-word;
+}
+
+/* Caption and margin note. Caption is metadata; note is a narrow reading measure. */
+.ed-caption{
+  display:block;
+  font-family:var(--font-body);
+  font-size:var(--type-microcopy);
+  line-height:var(--type-microcopy-line-height);
+  color:var(--caption);
+}
+.ed-note{
+  max-width:var(--measure-note);
+  font-size:var(--type-microcopy);
+  line-height:1.7;
+  color:var(--ink-muted);
+}
+.ed-note p + p{margin-top:.75em}
+
+/* Image plate: warm field, square corners, intrinsic media size. */
+.ed-plate{
+  position:relative;
+  display:block;
+  margin:0;
+  border:1px solid var(--line);
+  border-radius:var(--radius-editorial);
+  background:var(--field-warm);
+  overflow:hidden;
+  min-width:0;
+}
+.ed-plate img,.ed-plate picture img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+/* Stamp: small uppercase ledger mark, bordered, no glow. */
+.ed-stamp{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  max-width:100%;
+  padding:6px 10px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-editorial);
+  background:transparent;
+  font-family:var(--font-body);
+  font-size:var(--type-metadata);
+  font-weight:var(--font-weight-metadata);
+  line-height:var(--type-metadata-line-height);
+  letter-spacing:var(--type-metadata-tracking);
+  text-transform:uppercase;
+  color:var(--ink-muted);
+}
+
+/* Documentary figure: media plus caption, stacked, content-sized. */
+.doc-figure{
+  display:grid;
+  gap:10px;
+  margin:0;
+  min-width:0;
+}
+.doc-figure img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.doc-caption{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 10px;
+  font-size:var(--type-microcopy);
+  line-height:1.6;
+  color:var(--caption);
+}
+.doc-caption .doc-caption-index{
+  font-variant-numeric:tabular-nums;
+  font-weight:var(--font-weight-metadata);
+  color:var(--red);
+}
+
+/* Motion: rule draws, index unmasks, plate rises. Pair with data-reveal/observer. */
+.reveal-rule,
+.reveal-index,
+.reveal-plate{
+  transition:
+    transform var(--t-reveal-1) var(--ease-out),
+    opacity var(--t-reveal-1) var(--ease-out),
+    clip-path var(--t-reveal-2) var(--ease-out);
+}
+.reveal-rule{transform-origin:left center}
+.reveal-ready .reveal-rule{transform:scaleX(0)}
+.reveal-ready .reveal-rule.is-visible{transform:scaleX(1)}
+.reveal-ready .reveal-index{clip-path:inset(0 100% 0 0)}
+.reveal-ready .reveal-index.is-visible{clip-path:inset(0 0 0 0)}
+.reveal-ready .reveal-plate{opacity:0;transform:translateY(16px)}
+.reveal-ready .reveal-plate.is-visible{opacity:1;transform:none}
+
+/* Keep editorial reveal content visible without JS. */
+.no-js .reveal-rule,
+.no-js .reveal-index,
+.no-js .reveal-plate{
+  opacity:1;
+  transform:none;
+  clip-path:none;
+  transition:none;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .reveal-rule,.reveal-index,.reveal-plate{transition:none}
+  .reveal-ready .reveal-rule{transform:none}
+  .reveal-ready .reveal-index{clip-path:none}
+  .reveal-ready .reveal-plate{opacity:1;transform:none}
+}
+
+@media (max-width:980px){
+  .ed-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ed-span-3,.ed-span-4{grid-column:span 3}
+  .ed-span-6,.ed-span-8,.ed-span-12{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .ed-grid{grid-template-columns:minmax(0,1fr)}
+  .ed-span-3,.ed-span-4,.ed-span-6,.ed-span-8,.ed-span-12,.ed-span-full{grid-column:1/-1}
+  .ed-note{max-width:100%}
 }
 

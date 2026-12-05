@@ -339,8 +339,9 @@ if (typeof window !== 'undefined' && !window.__pmrMainLoaded) {
 
   function setMenuLabel(isOpen: boolean): void {
     if (!btn) return;
+    const english = document.documentElement.lang === 'en';
     btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    btn.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
+    btn.setAttribute('aria-label', english ? (isOpen ? 'Close menu' : 'Open menu') : (isOpen ? 'Tutup menu' : 'Buka menu'));
   }
 
   function closeMenu(): void {

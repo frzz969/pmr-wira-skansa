@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
   links?: Array<{ href: string; label: string }>;
 }
@@ -10,27 +12,46 @@ const { links = [
   { href: link('cek-hasil/'), label: 'Cek Hasil' },
 ] } = Astro.props;
 const year = new Date().getFullYear();
+const linkKey = (href: string) => {
+  if (/cek-hasil/.test(href)) return 'nav.results';
+  if (/rekrutmen/.test(href)) return 'nav.recruitment';
+  if (/informasi/.test(href)) return 'nav.info';
+  if (/\/$/.test(href) && !/rekrutmen|informasi|cek-hasil|admin|login/.test(href)) return 'nav.home';
+  return '';
+};
 ---
 
-<footer class="site-footer" aria-label="Footer situs PMR Wira">
+<footer class="site-footer" aria-label="Footer situs PMR Wira" data-i18n-aria-label="footer.siteAria">
   <div class="footer-inner">
     <div class="footer-brand">
-      <div class="footer-brand-mark" aria-hidden="true">
-        <span class="footer-brand-cross">+</span>
-      </div>
-      <div class="footer-brand-copy">
-        <p class="footer-kicker">Palang Merah Remaja</p>
-        <p class="footer-title"><strong>PMR WIRA</strong><span class="footer-school">SMK Negeri 1 Sukoharjo</span></p>
-        <p class="footer-motto"><span class="footer-motto-line" aria-hidden="true"></span><span>Siamo Tutti Fratelli</span></p>
-      </div>
+      <p class="footer-kicker">
+        <span class="footer-kicker-mark" aria-hidden="true">+</span>
+        <span data-i18n="footer.kicker">Palang Merah Remaja</span>
+      </p>
+      <p class="footer-title"><strong>PMR Wira</strong></p>
+      <p class="footer-school">SMK Negeri 1 Sukoharjo</p>
+      <p class="footer-motto">
+        <span class="footer-motto-line" aria-hidden="true"></span>
+        <span>Siamo Tutti Fratelli</span>
+      </p>
     </div>
 
     <div class="footer-side">
-      <p class="footer-nav-label">Navigasi</p>
-      <nav class="footer-links" aria-label="Tautan footer">
-        {links.map((l) => <a href={l.href}>{l.label}</a>)}
-      </nav>
-      <p class="footer-meta">© {year} PMR Wira SKANSA · Informasi resmi untuk anggota dan calon anggota.</p>
+      <div class="footer-nav">
+        <p class="footer-nav-label" data-i18n="footer.navLabel">Navigasi</p>
+        <nav class="footer-links" aria-label="Tautan footer" data-i18n-aria-label="footer.navAria">
+          {links.map((l) => (
+            <a href={l.href}>
+              <span data-i18n={linkKey(l.href) || undefined}>{l.label}</span>
+              <Icon name="arrow-up-right" size={16} class="footer-link-arrow" />
+            </a>
+          ))}
+        </nav>
+      </div>
+      <div class="footer-meta">
+        <p class="footer-meta-line">© {year} PMR Wira SKANSA</p>
+        <p class="footer-meta-note" data-i18n="footer.note">Informasi resmi untuk anggota dan calon anggota.</p>
+      </div>
     </div>
   </div>
 </footer>
@@ -38,172 +59,172 @@ const year = new Date().getFullYear();
 <style>
   .site-footer {
     border-top: 1px solid var(--line);
-    background:
-      linear-gradient(180deg, rgba(251, 239, 237, 0.45) 0%, rgba(250, 247, 245, 0) 36%),
-      var(--bg);
+    background: var(--bg);
+    color: var(--ink-muted);
+    padding: 0;
   }
   .footer-inner {
     width: min(var(--container), calc(100% - 2 * var(--gutter)));
     margin: 0 auto;
-    padding: 28px 0 calc(30px + env(safe-area-inset-bottom, 0px));
+    padding: clamp(36px, 5vw, 56px) 0 calc(32px + env(safe-area-inset-bottom, 0px));
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: 28px 40px;
-    align-items: end;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
   }
-  .footer-brand {
+  .footer-brand { min-width: 0; }
+  .footer-kicker {
     display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    min-width: 0;
-  }
-  .footer-brand-mark {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
-    background: var(--red-soft);
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 clamp(18px, 3vw, 26px);
     color: var(--red);
-    border: 1px solid rgba(184, 58, 45, 0.14);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .footer-kicker-mark {
+    width: 20px;
+    height: 20px;
     display: grid;
     place-items: center;
     flex: 0 0 auto;
-    box-shadow: 0 8px 18px rgba(184, 58, 45, 0.06);
-  }
-  .footer-brand-cross {
-    font-size: 22px;
+    background: var(--red);
+    color: var(--surface);
+    font-size: 14px;
     font-weight: 700;
     line-height: 1;
-    transform: translateY(-1px);
   }
-  .footer-brand-copy { min-width: 0; }
-  .footer-kicker {
-    margin: 0 0 8px;
+  .footer-title { margin: 0; }
+  .footer-title strong {
+    display: block;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    font-weight: var(--font-weight-display);
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+  .footer-school {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0 0;
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .footer-school::before {
+    content: "";
+    width: 26px;
+    height: 1px;
+    flex: 0 0 auto;
+    background: var(--red);
+  }
+  .footer-motto {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 30ch;
+    margin: clamp(22px, 4vw, 36px) 0 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+  .footer-motto-line {
+    width: 34px;
+    height: 2px;
+    flex: 0 0 auto;
+    background: var(--red);
+  }
+
+  .footer-side {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    min-width: 0;
+  }
+  .footer-nav-label {
+    margin: 0 0 4px;
+    color: var(--ink-faint-aa);
     font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--red);
-  }
-  .footer-title {
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 8px 12px;
-    color: var(--ink);
-  }
-  .footer-title strong {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-  .footer-school {
-    color: var(--ink-muted);
-    font-size: 0.9375rem;
-  }
-  .footer-motto {
-    margin: 14px 0 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--ink-muted);
-    font-size: 0.875rem;
-    line-height: 1.6;
-  }
-  .footer-motto-line {
-    width: 22px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--red);
-    flex: 0 0 auto;
-  }
-
-  .footer-side {
-    justify-self: end;
-    text-align: right;
-    min-width: 0;
-  }
-  .footer-nav-label {
-    margin: 0 0 10px;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-faint-aa);
   }
   .footer-links {
     display: flex;
-    gap: 8px 18px;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
+    flex-direction: column;
+    align-items: stretch;
   }
   .footer-links a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     min-height: 44px;
-    color: var(--ink-muted);
+    padding: 10px 2px;
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--ink);
     font-size: 0.9375rem;
-    position: relative;
-    transition: color var(--t-fast) ease;
+    text-decoration: none;
+    transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
   }
-  .footer-links a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 8px;
-    width: 100%;
-    height: 1.5px;
-    background: var(--red);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--t-med) var(--ease-out);
+  .footer-links a:first-child { border-top: 1px solid var(--line-soft); }
+  .footer-links a:hover {
+    color: var(--red);
+    border-color: var(--red-veil);
   }
-  .footer-links a:hover { color: var(--red); }
-  .footer-links a:hover::after { transform: scaleX(1); }
+  .footer-link-arrow {
+    color: var(--ink-faint-aa);
+    transition: color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  }
+  .footer-links a:hover .footer-link-arrow {
+    color: var(--red);
+    transform: translate(2px, -2px);
+  }
   .footer-links a:focus-visible {
     outline: 2px solid var(--red);
     outline-offset: 3px;
-    box-shadow: var(--focus);
   }
   .footer-meta {
-    margin: 14px 0 0;
+    display: grid;
+    gap: 4px;
     color: var(--ink-faint-aa);
     font-size: 0.8125rem;
-    line-height: 1.75;
-    max-width: 38ch;
-    margin-left: auto;
+    line-height: 1.6;
   }
+  .footer-meta-line {
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .footer-meta-note { max-width: 34ch; }
 
   @media (max-width: 760px) {
     .footer-inner {
       grid-template-columns: 1fr;
-      gap: 22px;
-      align-items: start;
+      gap: 0;
     }
     .footer-side {
-      justify-self: start;
-      text-align: left;
-      padding-top: 18px;
-      border-top: 1px solid var(--line-soft);
-      width: 100%;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
     }
-    .footer-links { justify-content: flex-start; gap: 4px 18px; }
-    .footer-meta { margin-left: 0; max-width: none; }
+    .footer-motto { max-width: none; }
+    .footer-meta-note { max-width: none; }
   }
 
   @media (max-width: 420px) {
-    .footer-inner { padding-top: 24px; }
-    .footer-brand { gap: 12px; }
-    .footer-brand-mark { width: 40px; height: 40px; border-radius: 12px; }
-    .footer-title strong { font-size: 1.1rem; }
+    .footer-title strong { font-size: clamp(2.1rem, 10vw, 2.8rem); }
+    .footer-kicker-mark { width: 18px; height: 18px; font-size: 13px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .footer-links a,
-    .footer-links a::after {
+    .footer-link-arrow {
       transition: none !important;
     }
   }

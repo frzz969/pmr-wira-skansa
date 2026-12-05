@@ -10,56 +10,67 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   current="cek-hasil"
   ctaHref={link('informasi/')}
   ctaLabel="Informasi"
+  ctaKey="nav.ctaInfo"
   mainClass="cek-hasil-main"
 >
-  <p class="ux-sr-only" id="resultLive" role="status" aria-live="polite" aria-atomic="true">Formulir cek hasil siap diisi.</p>
+  <p class="ux-sr-only" id="resultLive" role="status" aria-live="polite" aria-atomic="true" data-i18n="cek.liveReady">Formulir cek hasil siap diisi.</p>
 
   <section id="formView" class="view form-view active" aria-labelledby="cekHasilTitle">
     <div class="form-shell">
       <div class="form-intro">
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Pengumuman Resmi PMR Wira</p>
-        <h1 id="cekHasilTitle" class="form-title">Selangkah lagi,<br /><span class="form-title-accent">temukan hasilmu.</span></h1>
-        <p class="form-lead">Masukkan nama lengkap dan kelas sesuai data pendaftaran. Pastikan penulisannya sama agar hasil seleksi bisa ditemukan.</p>
-        <div class="form-points" aria-label="Petunjuk singkat">
-          <p class="form-point"><span class="form-point-num">01</span><span>Data sesuai pendaftaran</span></p>
-          <p class="form-point"><span class="form-point-num">02</span><span>Hasil resmi PMR Wira</span></p>
-          <p class="form-point"><span class="form-point-num">03</span><span>Cek dengan tenang dan teliti</span></p>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="cek.eyebrow">Pengumuman Resmi PMR Wira</span></p>
+        <h1 id="cekHasilTitle" class="form-title"><span data-i18n="cek.title1">Selangkah lagi,</span><br /><span class="form-title-accent" data-i18n="cek.titleAccent">temukan hasilmu.</span></h1>
+        <p class="form-lead" data-i18n="cek.lead">Masukkan nama lengkap dan kelas sesuai data pendaftaran. Pastikan penulisannya sama agar hasil seleksi bisa ditemukan.</p>
+        <div class="form-points" aria-label="Petunjuk singkat" data-i18n-aria-label="cek.pointsAria">
+          <p class="form-point"><span class="form-point-num">01</span><span data-i18n="cek.point1">Data sesuai pendaftaran</span></p>
+          <p class="form-point"><span class="form-point-num">02</span><span data-i18n="cek.point2">Hasil resmi PMR Wira</span></p>
+          <p class="form-point"><span class="form-point-num">03</span><span data-i18n="cek.point3">Cek dengan tenang dan teliti</span></p>
         </div>
       </div>
 
       <div class="input-card">
-        <p class="card-kicker">PMR Wira SKANSA</p>
-        <h2 class="card-title">Cek Hasil Seleksi</h2>
-        <p class="card-copy">Apa pun hasilnya, usaha yang sudah dijalani tetap berarti. Tetap semangat dan terus bertumbuh.</p>
+        <div class="card-head">
+          <p class="card-kicker">PMR Wira SKANSA</p>
+          <span class="card-stamp" aria-hidden="true">+</span>
+        </div>
+        <h2 class="card-title" data-i18n="cek.cardTitle">Cek Hasil Seleksi</h2>
+        <p class="card-copy" data-i18n="cek.cardCopy">Apa pun hasilnya, usaha yang sudah dijalani tetap berarti. Tetap semangat dan terus bertumbuh.</p>
 
         <div id="publishState" class="notice" hidden aria-live="polite"></div>
         <div id="errorBox" class="error" role="alert" aria-live="assertive" aria-atomic="true"></div>
 
         <form id="resultForm" class="result-form" novalidate>
-          <label class="field-label" for="inputNama">Nama Lengkap</label>
-          <div class="input-wrap">
-            <input type="text" id="inputNama" name="nama" autocomplete="name" placeholder="Masukkan nama lengkap" required />
+          <div class="field">
+            <label class="field-label" for="inputNama" data-i18n="cek.nameLabel">Nama Lengkap</label>
+            <div class="input-wrap">
+              <input type="text" id="inputNama" name="nama" autocomplete="name" placeholder="Masukkan nama lengkap" data-i18n-placeholder="cek.namePlaceholder" required />
+            </div>
           </div>
 
-          <label class="field-label" for="inputKelas">Kelas</label>
-          <div class="input-wrap">
-            <input type="text" id="inputKelas" name="kelas" autocomplete="off" placeholder="Contoh: XI TJKT 2" required />
+          <div class="field">
+            <label class="field-label" for="inputKelas" data-i18n="cek.classLabel">Kelas</label>
+            <div class="input-wrap">
+              <input type="text" id="inputKelas" name="kelas" autocomplete="off" placeholder="Contoh: XI TJKT 2" data-i18n-placeholder="cek.classPlaceholder" required />
+            </div>
           </div>
 
-          <p class="note">Pastikan nama dan kelas sesuai data saat pendaftaran.</p>
-          <button class="main-btn" id="checkButton" type="submit">Lihat Hasil Seleksi</button>
+          <p class="note" data-i18n="cek.note">Pastikan nama dan kelas sesuai data saat pendaftaran.</p>
+          <button class="main-btn" id="checkButton" type="submit" data-i18n="cek.submit">Lihat Hasil Seleksi</button>
         </form>
 
-        <p class="tagline">Siamo Tutti Fratelli, kita semua bersaudara.</p>
+        <p class="tagline" data-i18n="cek.tagline">Siamo Tutti Fratelli, kita semua bersaudara.</p>
       </div>
     </div>
   </section>
 
-  <section id="countdownView" class="view countdown-view" aria-label="Menyiapkan hasil seleksi">
+  <section id="countdownView" class="view countdown-view" aria-label="Menyiapkan hasil seleksi" data-i18n-aria-label="cek.countdownAria">
     <div class="count-card" role="status" aria-live="polite" aria-atomic="true">
-      <p class="card-kicker count-kicker">PMR Wira SKANSA</p>
-      <p class="count-title" id="countTitle">Hasil seleksi sedang disiapkan</p>
-      <p class="mini">Tenang, hasilmu akan ditampilkan sebentar lagi.</p>
+      <div class="card-head count-head">
+        <p class="card-kicker count-kicker">PMR Wira SKANSA</p>
+        <span class="card-stamp count-stamp" aria-hidden="true">+</span>
+      </div>
+      <p class="count-title" id="countTitle" data-i18n="cek.countTitle">Hasil seleksi sedang disiapkan</p>
+      <p class="mini" data-i18n="cek.countMini">Tenang, hasilmu akan ditampilkan sebentar lagi.</p>
       <div class="count-orbit" aria-hidden="true">
         <svg class="count-draw" viewBox="0 0 160 160" fill="none" focusable="false">
           <circle class="count-draw-ring" cx="80" cy="80" r="62" stroke="currentColor" stroke-width="1.4" />
@@ -71,7 +82,7 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     </div>
   </section>
 
-  <section id="resultView" class="view result-view" aria-label="Hasil seleksi">
+  <section id="resultView" class="view result-view" aria-label="Hasil seleksi" data-i18n-aria-label="cek.resultAria">
     <div id="resultPage" class="result-page" tabindex="-1"></div>
   </section>
 
@@ -89,9 +100,9 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     position: relative;
     padding: clamp(28px, 4vw, 56px) 0;
     background:
-      radial-gradient(circle at 8% 18%, rgba(184, 58, 45, 0.08), transparent 26%),
-      radial-gradient(circle at 92% 78%, rgba(184, 58, 45, 0.06), transparent 28%),
-      linear-gradient(180deg, #faf7f5 0%, #fbf5f3 100%);
+      radial-gradient(circle at 6% 12%, rgba(184, 58, 45, 0.07), transparent 30%),
+      radial-gradient(circle at 94% 88%, rgba(184, 58, 45, 0.05), transparent 30%),
+      var(--bg);
   }
   .form-view.active,
   .countdown-view.active {
@@ -102,99 +113,299 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     width: min(var(--container), calc(100% - 2 * var(--gutter)));
     margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     align-items: start;
-    gap: clamp(28px, 5vw, 72px);
+    gap: clamp(28px, 5vw, 80px);
   }
   .form-intro {
-    padding-top: clamp(8px, 2vw, 28px);
+    min-width: 0;
+    padding-top: clamp(8px, 2vw, 26px);
   }
   .form-title {
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    line-height: 1.04;
-    letter-spacing: -0.04em;
+    font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 700;
     color: var(--ink);
-    margin: 0 0 20px;
+    margin: 0 0 24px;
     max-width: 760px;
     text-wrap: balance;
   }
   .form-title-accent {
+    display: inline-block;
     color: var(--red);
   }
+  .form-title-accent::after {
+    content: "";
+    display: block;
+    width: 2.2em;
+    max-width: 100%;
+    height: 5px;
+    margin-top: 10px;
+    border-radius: 2px;
+    background: var(--red);
+  }
   .form-lead {
-    max-width: 560px;
+    max-width: 54ch;
     color: var(--ink-muted);
     font-size: 1rem;
     line-height: 1.85;
     margin: 0;
+    text-wrap: pretty;
   }
   .form-points {
     display: grid;
-    gap: 12px;
-    margin-top: 28px;
-    max-width: 420px;
+    gap: 0;
+    margin-top: 32px;
+    max-width: 440px;
+    border-top: 1px solid var(--line);
   }
   .form-point {
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
+    align-items: baseline;
+    gap: 14px;
     margin: 0;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
     color: var(--ink-muted);
     font-size: 0.9375rem;
-    line-height: 1.7;
+    line-height: 1.6;
   }
   .form-point-num {
     font-family: var(--font-mono);
-    font-size: var(--type-eyebrow);
+    font-size: var(--type-metadata);
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     color: var(--red);
-    min-width: 2.2em;
-    padding-top: 0.25em;
+    min-width: 2.4em;
+    flex: 0 0 auto;
   }
   .input-card {
+    position: relative;
     width: 100%;
-    max-width: 560px;
+    max-width: 540px;
+    min-width: 0;
     justify-self: end;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 24px;
-    padding: clamp(24px, 3vw, 36px);
-    box-shadow: var(--shadow);
+    border-top: 3px solid var(--ink);
+    border-radius: 4px 4px 20px 20px;
+    padding: clamp(24px, 3vw, 38px);
+    box-shadow: 0 18px 50px rgba(40, 20, 18, 0.07);
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
   }
   .card-kicker {
-    margin: 0 0 12px;
+    margin: 0;
     font-family: var(--font-mono);
-    font-size: var(--type-eyebrow);
+    font-size: var(--type-metadata);
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--red);
   }
+  .card-stamp {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    border: 1px solid var(--red);
+    border-radius: 2px;
+    color: var(--red);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1;
+    transform: rotate(-5deg);
+  }
   .card-title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
-    line-height: 1.12;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
     color: var(--ink);
+    text-wrap: balance;
   }
   .card-copy {
     margin: 14px 0 24px;
     color: var(--ink-muted);
     font-size: 0.9375rem;
     line-height: 1.8;
-    max-width: 420px;
+    max-width: 42ch;
   }
   .result-form {
     margin-top: 4px;
   }
+  .field {
+    margin-bottom: 18px;
+  }
+  .field-label {
+    display: block;
+    margin: 0 0 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .input-wrap {
+    margin-bottom: 0;
+  }
+  .input-wrap input {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 16px;
+    border: 1px solid var(--interactive-border);
+    border-radius: 10px;
+    background: var(--surface);
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--ink);
+    transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), background-color 180ms var(--ease-out);
+  }
+  .input-wrap input::placeholder {
+    color: var(--ink-faint);
+  }
+  .input-wrap input:hover {
+    border-color: #bfb5b2;
+  }
+  .input-wrap input:focus {
+    outline: none;
+    border-color: var(--red-dark);
+    background: var(--surface);
+    box-shadow: var(--focus-strong);
+  }
+  .input-wrap input:user-invalid {
+    border-color: var(--fail);
+    background: var(--rejected-soft);
+  }
+  .input-wrap input:user-invalid:focus {
+    box-shadow: 0 0 0 3px var(--rejected-soft);
+  }
+  .note {
+    margin: 2px 0 20px;
+    color: var(--ink-faint-aa);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+  .main-btn {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 10px;
+    background: var(--red);
+    color: var(--on-red-aa);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .main-btn:hover:not(:disabled) {
+    background: var(--red-dark);
+  }
+  .main-btn:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: none;
+  }
+  .tagline {
+    margin: 22px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--line-soft);
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+  .error {
+    border-left: 3px solid var(--fail);
+    border-radius: 8px;
+  }
+  .error.show {
+    animation: alertIn 240ms var(--ease-out) both;
+  }
+  @keyframes alertIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
   .countdown-view .count-card {
-    width: min(520px, calc(100% - 2 * var(--gutter)));
+    width: min(560px, calc(100% - 2 * var(--gutter)));
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--ink);
+    border-radius: 4px 4px 20px 20px;
+    padding: clamp(28px, 4vw, 44px);
+    box-shadow: 0 18px 50px rgba(40, 20, 18, 0.07);
+  }
+  .count-head {
+    align-items: center;
+    margin-bottom: 18px;
   }
   .count-kicker {
-    margin-bottom: 14px;
+    margin-bottom: 0;
+  }
+  .count-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    text-wrap: balance;
+  }
+  .countdown-view .mini {
+    margin: 0 0 28px;
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    max-width: 44ch;
+  }
+  .countdown-view .count-orbit {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 26px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .countdown-view :global(.count-orbit)::before {
+    animation: none;
+    border-color: var(--line);
+    border-top-color: var(--red);
+  }
+  .countdown-view .count-number {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 7vw, 4.6rem);
+    line-height: 1;
+    color: var(--red);
+    font-weight: 700;
+  }
+  .countdown-view .count-line {
+    width: 100%;
+    max-width: 220px;
+    height: 4px;
+    margin: 0 auto;
+    background: var(--line-soft);
+  }
+  .countdown-view .count-line span {
+    background: var(--red);
+  }
+  .form-view.active > .form-shell {
+    animation: none;
+  }
+  .form-view.active .form-intro,
+  .form-view.active .input-card,
+  .countdown-view.active .count-card {
+    animation: formRise 520ms var(--ease-out) both;
+  }
+  .form-view.active .input-card {
+    animation-delay: 90ms;
+  }
+  @keyframes formRise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
   }
   #resultPage:focus-visible {
     outline: 2px solid var(--red);
@@ -230,15 +441,27 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
       stroke-dashoffset: 0 !important;
       opacity: 1 !important;
     }
+    .form-view.active .form-intro,
+    .form-view.active .input-card,
+    .countdown-view.active .count-card,
+    .error.show {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
   @media (max-width: 980px) {
     .form-shell {
-      grid-template-columns: 1fr;
-      gap: 28px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+    .form-intro {
+      padding-top: 0;
     }
     .input-card {
-      max-width: none;
+      max-width: 560px;
       justify-self: stretch;
+      margin-left: 0;
     }
   }
   @media (max-width: 640px) {
@@ -247,11 +470,33 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
       padding: 20px 0 28px;
     }
     .form-title {
-      font-size: clamp(2rem, 9vw, 3rem);
+      font-size: clamp(2rem, 9.5vw, 3rem);
+      margin-bottom: 20px;
+    }
+    .form-points {
+      margin-top: 26px;
     }
     .input-card {
-      padding: 22px 18px;
-      border-radius: 20px;
+      padding: 24px 18px;
+      border-radius: 4px 4px 16px 16px;
+    }
+    .countdown-view .count-card {
+      padding: 26px 18px;
+      border-radius: 4px 4px 16px 16px;
+    }
+    .countdown-view .count-orbit {
+      width: 140px;
+      height: 140px;
+    }
+  }
+  @media (max-width: 360px) {
+    .input-card,
+    .countdown-view .count-card {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    .form-title {
+      font-size: clamp(1.85rem, 9.5vw, 2.4rem);
     }
   }
 
