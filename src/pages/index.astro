@@ -7,11 +7,11 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
 ---
 
 <BaseLayout
-  title="Pengumuman Hasil Seleksi PMR Wira | SMK Negeri 1 Sukoharjo"
-  description="Pengumuman resmi hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo. Cek status kelulusan dengan nama dan kelas."
+  title="PMR Wira SKANSA | Palang Merah Remaja SMK Negeri 1 Sukoharjo"
+  description="PMR Wira SMK Negeri 1 Sukoharjo. Organisasi kepalangmerahan remaja untuk belajar pertolongan pertama, kepemimpinan, kerja sama, dan kepedulian sosial. Cek hasil seleksi di sini."
   current="home"
   ctaHref={link('cek-hasil/')}
-  ctaLabel="Lihat Hasil"
+  ctaLabel="Cek Hasil"
   mainClass="home-main"
 >
   <section class="hero hero--editorial" aria-labelledby="homeTitle">
@@ -32,7 +32,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
             <path class="emblem-heartbeat" d="M18 100h26l10-18 12 36 14-54 16 72 12-36h28l8-12 8 12h48" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             <circle class="emblem-node" cx="100" cy="100" r="4" fill="currentColor" />
           </svg>
-          <span class="hero-focal-label">Hasil Resmi</span>
+          <span class="hero-focal-label">PMR Wira SKANSA</span>
           <span class="hero-float hero-float--heart"><Icon name="heart" size={22} strokeWidth={1.75} /></span>
           <span class="hero-float hero-float--kit"><Icon name="kit" size={22} strokeWidth={1.75} /></span>
           <span class="hero-float hero-float--shield"><Icon name="shield" size={22} strokeWidth={1.75} /></span>
@@ -44,32 +44,60 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     <div class="hero-copy">
       <p class="eyebrow hero-eyebrow" data-reveal>
         <span class="eyebrow-line" aria-hidden="true"></span>
-        <span class="hero-eyebrow-text">Pengumuman Resmi PMR Wira</span>
+        <span class="hero-eyebrow-text">Palang Merah Remaja · Wira</span>
       </p>
-      <p class="hero-kicker" data-reveal data-reveal-delay="40">Portal pengumuman seleksi</p>
+      <p class="hero-kicker" data-reveal data-reveal-delay="40">PMR Wira SMK Negeri 1 Sukoharjo</p>
       <h1 class="hero-title" id="homeTitle">
-        <span class="hero-title-line" data-reveal data-reveal-delay="80"><span class="hero-title-word">Pengumuman</span></span>
-        <span class="hero-title-line" data-reveal data-reveal-delay="140"><span class="hero-title-word">Hasil <em class="hero-title-em">Seleksi</em></span></span>
-        <span class="hero-title-line hero-title-line--accent" data-reveal data-reveal-delay="200"><span class="hero-title-word hero-title-accent">PMR Wira.</span></span>
+        <span class="hero-title-line" data-reveal data-reveal-delay="80"><span class="hero-title-word">Bukan sekadar</span></span>
+        <span class="hero-title-line" data-reveal data-reveal-delay="140"><span class="hero-title-word">organisasi. Ini <em class="hero-title-em">kepedulian.</em></span></span>
       </h1>
       <div class="hero-body" data-reveal data-reveal-delay="280">
         <p class="hero-desc">
-          Temukan hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo dengan mudah.
-          Masukkan data sesuai pendaftaran dan lihat hasilmu melalui portal pengumuman ini.
+          PMR Wira adalah tempat belajar pertolongan pertama, kepemimpinan, dan kerja sama.
+          Tumbuh bersama relawan lain, lalu bawa manfaat itu kembali ke sekolah dan masyarakat.
         </p>
         <div class="hero-buttons">
-          <a class="primary-btn hero-cta" href={link('cek-hasil/')}>
-            <span class="hero-cta-label">Cek Hasil Seleksi</span>
+          <a class="primary-btn hero-cta" href="#tentang">
+            <span class="hero-cta-label">Kenali PMR Wira</span>
             <svg class="hero-cta-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
-          <a class="secondary-btn hero-secondary" href="#info">
-            <span>Informasi seleksi</span>
+          <a class="secondary-btn hero-secondary" href={link('rekrutmen/')}>
+            <span>Mulai Pendaftaran</span>
           </a>
         </div>
         <p class="hero-note">
           <span class="hero-note-mark" aria-hidden="true"></span>
-          Pastikan nama dan kelas yang dimasukkan sesuai dengan data pendaftaran.
+          Sudah mendaftar? Cek hasil seleksi melalui menu Cek Hasil.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick-access" aria-labelledby="quickTitle">
+    <div class="quick-access-inner">
+      <div class="quick-head">
+        <p class="section-kicker">Akses cepat</p>
+        <h2 class="quick-title" id="quickTitle">Mulai dari sini.</h2>
+      </div>
+      <div class="quick-grid">
+        <a class="quick-card" href={link('rekrutmen/')} data-reveal>
+          <span class="quick-icon"><Icon name="spark" size={22} strokeWidth={1.6} /></span>
+          <span class="quick-label">Rekrutmen</span>
+          <span class="quick-copy">Persyaratan, tahapan, dan alur pendaftaran anggota baru.</span>
+          <span class="quick-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="quick-card" href={link('informasi/')} data-reveal data-reveal-delay="60">
+          <span class="quick-icon"><Icon name="map-pin" size={22} strokeWidth={1.6} /></span>
+          <span class="quick-label">Informasi</span>
+          <span class="quick-copy">Pengumuman, pertanyaan umum, dan kontak pengurus.</span>
+          <span class="quick-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="quick-card" href={link('cek-hasil/')} data-reveal data-reveal-delay="120">
+          <span class="quick-icon"><Icon name="check" size={22} strokeWidth={1.6} /></span>
+          <span class="quick-label">Cek Hasil</span>
+          <span class="quick-copy">Lihat status seleksi dengan nama lengkap dan kelas.</span>
+          <span class="quick-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
@@ -77,10 +105,10 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   <section class="section" id="info" aria-labelledby="infoTitle">
     <div class="section-head" data-reveal>
       <div>
-        <p class="section-kicker">Informasi</p>
-        <h2 class="section-title" id="infoTitle">Informasi pengumuman.</h2>
+        <p class="section-kicker">Yang kamu dapat</p>
+        <h2 class="section-title" id="infoTitle">Keterampilan yang berguna seumur hidup.</h2>
       </div>
-      <p class="section-lead">Hal-hal penting yang perlu diketahui sebelum memeriksa hasil seleksi.</p>
+      <p class="section-lead">Empat hal yang tumbuh bersama anggota PMR Wira.</p>
     </div>
 
     <div class="info-grid">
@@ -90,8 +118,8 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
           <circle class="info-mark-node" cx="28" cy="18" r="7" stroke="currentColor" stroke-width="1.5" />
           <text class="info-mark-num" x="28" y="21" text-anchor="middle">01</text>
         </svg>
-        <p class="info-label">Pengumuman</p>
-        <p class="info-value">Hasil Seleksi PMR Wira</p>
+        <p class="info-label">Pertolongan pertama</p>
+        <p class="info-value">Belajar menangani luka, evakuasi, dan bantuan dasar dengan tenang.</p>
       </article>
       <article class="info-card" data-reveal>
         <svg class="info-mark" viewBox="0 0 56 36" fill="none" aria-hidden="true">
@@ -99,8 +127,8 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
           <rect class="info-mark-node" x="21" y="11" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5" />
           <text class="info-mark-num" x="28" y="21" text-anchor="middle">02</text>
         </svg>
-        <p class="info-label">Status</p>
-        <p class="info-value">Hasil dapat diperiksa</p>
+        <p class="info-label">Kepemimpinan</p>
+        <p class="info-value">Berlatih mengambil keputusan dan memimpin tim kecil.</p>
       </article>
       <article class="info-card" data-reveal>
         <svg class="info-mark" viewBox="0 0 56 36" fill="none" aria-hidden="true">
@@ -108,8 +136,8 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
           <path class="info-mark-node" d="M28 9l7 9-7 9-7-9 7-9Z" stroke="currentColor" stroke-width="1.5" />
           <text class="info-mark-num" x="28" y="21" text-anchor="middle">03</text>
         </svg>
-        <p class="info-label">Data peserta</p>
-        <p class="info-value">Nama dan kelas sesuai pendaftaran</p>
+        <p class="info-label">Kerja sama tim</p>
+        <p class="info-value">Bekerja bersama dalam kegiatan sekolah dan aksi sosial.</p>
       </article>
       <article class="info-card" data-reveal>
         <svg class="info-mark" viewBox="0 0 56 36" fill="none" aria-hidden="true">
@@ -117,13 +145,13 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
           <path class="info-mark-node" d="M28 9.5 35 12v5.5c0 4.2-2.8 7-7 8.5-4.2-1.5-7-4.3-7-8.5V12l7-2.5Z" stroke="currentColor" stroke-width="1.5" />
           <text class="info-mark-num" x="28" y="21" text-anchor="middle">04</text>
         </svg>
-        <p class="info-label">Tahap selanjutnya</p>
-        <p class="info-value">Ikuti informasi dari PMR Wira</p>
+        <p class="info-label">Kepedulian sosial</p>
+        <p class="info-value">Menjaga empati dan kesiapan membantu sesama.</p>
       </article>
     </div>
   </section>
 
-  <section class="about" id="about" aria-labelledby="aboutTitle">
+  <section class="about" id="tentang" aria-labelledby="aboutTitle">
     <div class="about-inner">
       <div class="about-visual" data-reveal>
         <svg class="about-visual-mark" viewBox="0 0 72 72" fill="none" aria-hidden="true">
@@ -131,37 +159,73 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
           <path class="about-mark-cross" d="M30 18h12v12h12v12H42v12H30V42H18V30h12V18Z" fill="currentColor" />
           <path class="about-mark-line" d="M4 36h10m44 0h10M36 4v10m0 44v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
         </svg>
-        <p class="about-visual-kicker">PMR Wira SKANSA</p>
-        <h3>Langkah awal menjadi bagian dari PMR Wira.</h3>
+        <p class="about-visual-kicker">Sejak awal, untuk sesama</p>
+        <h3>Bertumbuh lewat kepedulian.</h3>
         <p class="about-visual-desc">
-          Seleksi menjadi proses untuk menemukan anggota yang siap belajar, peduli, dan berkontribusi bersama.
+          Anggota PMR Wira belajar, berlatih, dan bergerak bersama. Bukan untuk sekadar aktif di sekolah,
+          tetapi untuk siap membantu ketika dibutuhkan.
         </p>
       </div>
 
       <div class="about-copy" data-reveal data-reveal-delay="100">
-        <p class="section-kicker">Tentang Seleksi</p>
-        <h2 class="section-title" id="aboutTitle">Bukan hanya tentang hasil.</h2>
+        <p class="section-kicker">Tentang PMR Wira</p>
+        <h2 class="section-title" id="aboutTitle">Lebih dari ekstrakurikuler.</h2>
         <p class="about-text">
-          Proses seleksi PMR Wira merupakan langkah awal untuk mengenal dan membangun semangat kebersamaan,
-          kepedulian, serta kesiapan untuk mengikuti kegiatan PMR di sekolah.
+          PMR Wira adalah wadah bagi pelajar untuk belajar kepalangmerahan, membangun karakter,
+          dan menumbuhkan kepedulian terhadap sesama. Kegiatan berjalan sepanjang tahun,
+          dari pelatihan rutin sampai aksi sosial di sekolah.
         </p>
         <p class="quote-box">
-          Apa pun hasilnya, tetap semangat dan terus bertumbuh. Jangan berkecil hati.
+          Siamo Tutti Fratelli. Kita semua bersaudara.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="values" id="nilai" aria-labelledby="valuesTitle">
+    <div class="values-inner">
+      <div class="values-head" data-reveal>
+        <p class="section-kicker">Nilai yang dijaga</p>
+        <h2 class="section-title" id="valuesTitle">Tiga bakti, tujuh prinsip.</h2>
+      </div>
+      <div class="values-grid">
+        <div class="values-block" data-reveal>
+          <h3 class="values-subtitle">Tri Bakti PMR</h3>
+          <ol class="values-list">
+            <li><span class="values-num">01</span>Meningkatkan keterampilan hidup sehat.</li>
+            <li><span class="values-num">02</span>Berkarya dan berdedikasi bagi masyarakat.</li>
+            <li><span class="values-num">03</span>Mempererat persahabatan nasional dan internasional.</li>
+          </ol>
+        </div>
+        <div class="values-block" data-reveal data-reveal-delay="80">
+          <h3 class="values-subtitle">Tujuh prinsip dasar</h3>
+          <ul class="values-chips">
+            <li>Kemanusiaan</li>
+            <li>Kesamaan</li>
+            <li>Kenetralan</li>
+            <li>Kemandirian</li>
+            <li>Kesukarelaan</li>
+            <li>Kesatuan</li>
+            <li>Kesemestaan</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="cta" id="cta" aria-labelledby="ctaTitle" data-reveal>
     <div class="cta-copy">
-      <p class="section-kicker cta-kicker">Langkah berikutnya</p>
-      <h2 id="ctaTitle">Siap mengetahui hasil seleksimu?</h2>
-      <p class="cta-desc">Masukkan nama lengkap dan kelas sesuai data pendaftaran.</p>
+      <p class="section-kicker cta-kicker">Rekrutmen</p>
+      <h2 id="ctaTitle">Perjalananmu dimulai di sini.</h2>
+      <p class="cta-desc">Kenali alur pendaftaran, siapkan diri, lalu bergabung bersama PMR Wira.</p>
     </div>
-    <a class="primary-btn cta-action" href={link('cek-hasil/')}>
-      <span>Periksa Hasil Seleksi</span>
-      <svg class="cta-action-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-    </a>
+    <div class="cta-actions">
+      <a class="primary-btn cta-action" href={link('rekrutmen/')}>
+        <span>Gabung Bersama Kami</span>
+        <svg class="cta-action-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a class="cta-secondary" href={link('cek-hasil/')}>Sudah mendaftar? Cek hasil</a>
+    </div>
   </section>
 </BaseLayout>
 
@@ -172,7 +236,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    min-height: clamp(560px, 72svh, 820px);
+    min-height: clamp(480px, 62svh, 700px);
     padding-top: clamp(28px, 4vw, 52px);
     padding-bottom: clamp(24px, 4vw, 40px);
     background:
@@ -215,13 +279,13 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     right: clamp(18px, 5vw, 72px);
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(7rem, 18vw, 18rem);
+    font-size: clamp(5rem, 12vw, 12rem);
     line-height: 0.82;
     font-weight: 700;
     letter-spacing: -0.06em;
     color: transparent;
-    -webkit-text-stroke: 1px rgba(184, 58, 45, 0.16);
-    text-stroke: 1px rgba(184, 58, 45, 0.16);
+    -webkit-text-stroke: 1px rgba(184, 58, 45, 0.1);
+    text-stroke: 1px rgba(184, 58, 45, 0.1);
     user-select: none;
   }
   .hero-focal {
@@ -258,11 +322,6 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     margin: auto 0;
     color: rgba(255, 255, 255, 0.9);
     overflow: visible;
-    clip-path: inset(0 0 100% 0);
-  }
-  .hero-focal.is-visible .hero-emblem {
-    clip-path: inset(0 0 0 0);
-    transition: clip-path var(--t-large-1) var(--ease-out);
   }
   .emblem-grid { color: rgba(255, 255, 255, 0.9); }
   .emblem-plane { color: rgba(255, 255, 255, 0.9); }
@@ -270,11 +329,17 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   .emblem-heartbeat { color: var(--on-red-aa); }
   .emblem-node { color: var(--on-red-aa); }
   .emblem-heartbeat {
-    stroke-dasharray: 320;
-    stroke-dashoffset: 320;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
   }
-  .hero-focal.is-visible .emblem-heartbeat {
-    animation: emblemDraw 900ms var(--ease-out) 220ms forwards;
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.reveal-ready:not(.no-js)) .emblem-heartbeat {
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+    }
+    :global(html.reveal-ready:not(.no-js)) .hero-focal.is-visible .emblem-heartbeat {
+      animation: emblemDraw 900ms var(--ease-out) 220ms forwards;
+    }
   }
   @keyframes emblemDraw {
     to { stroke-dashoffset: 0; }
@@ -289,22 +354,10 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     border: 1px solid rgba(255, 255, 255, 0.42);
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.08);
-    opacity: 0;
-    transform: translateY(8px);
   }
   .hero-float--heart { top: 14%; right: -10%; }
   .hero-float--kit { top: 48%; left: -12%; }
   .hero-float--shield { bottom: 22%; right: -8%; }
-  .hero-focal.is-visible .hero-float {
-    opacity: 1;
-    transform: translateY(0);
-    transition:
-      opacity var(--t-reveal-1) var(--ease-out),
-      transform var(--t-reveal-1) var(--ease-out);
-  }
-  .hero-focal.is-visible .hero-float--heart { transition-delay: 380ms; }
-  .hero-focal.is-visible .hero-float--kit { transition-delay: 460ms; }
-  .hero-focal.is-visible .hero-float--shield { transition-delay: 540ms; }
   .hero-focal-label {
     font-family: var(--font-body);
     font-size: 0.75rem;
@@ -365,7 +418,6 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   }
   .hero-title-line {
     display: block;
-    overflow: hidden;
     padding-bottom: 0.06em;
   }
   .hero-title-word {
@@ -376,13 +428,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     font-weight: 700;
     letter-spacing: -0.055em;
     color: var(--ink);
-    transform: translateY(115%);
-    animation: heroTitleRise 920ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    will-change: transform;
   }
-  .hero-title-line[data-reveal-delay="80"] .hero-title-word { animation-delay: 80ms; }
-  .hero-title-line[data-reveal-delay="140"] .hero-title-word { animation-delay: 200ms; }
-  .hero-title-line[data-reveal-delay="200"] .hero-title-word { animation-delay: 320ms; }
   .hero-title-em {
     font-style: normal;
     color: var(--ink);
@@ -390,9 +436,6 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   }
   .hero-title-accent {
     color: var(--red);
-  }
-  .hero-title-line--accent .hero-title-word {
-    font-size: clamp(3.2rem, 7.8vw, 7rem);
   }
 
   .hero-body {
@@ -468,6 +511,19 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     to { transform: translateY(0); }
   }
 
+  /* Progressive enhancement: full text first, motion only with JS + motion allowed. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.reveal-ready:not(.no-js)) .hero--editorial .hero-title-line {
+      overflow: hidden;
+    }
+    :global(html.reveal-ready:not(.no-js)) .hero--editorial .hero-title-word {
+      animation: heroTitleRise 920ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      will-change: transform;
+    }
+    :global(html.reveal-ready:not(.no-js)) .hero--editorial .hero-title-line[data-reveal-delay="80"] .hero-title-word { animation-delay: 80ms; }
+    :global(html.reveal-ready:not(.no-js)) .hero--editorial .hero-title-line[data-reveal-delay="140"] .hero-title-word { animation-delay: 200ms; }
+  }
+
   /* Numbered metadata marks: one draw per section reveal. */
   .info-mark {
     display: block;
@@ -478,15 +534,11 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   }
   .info-mark-line {
     stroke-dasharray: 56;
-    stroke-dashoffset: 56;
   }
   .info-mark-node {
     stroke-dasharray: 64;
-    stroke-dashoffset: 64;
     transform-box: fill-box;
     transform-origin: center;
-    transform: scale(0.8);
-    opacity: 0;
   }
   .info-mark-num {
     font-family: var(--font-body);
@@ -494,11 +546,19 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     font-weight: 700;
     letter-spacing: -0.02em;
     fill: currentColor;
-    opacity: 0;
   }
-  .info-card.is-visible .info-mark-line { animation: markDraw 620ms var(--ease-out) forwards; }
-  .info-card.is-visible .info-mark-node { animation: markNode 520ms var(--ease-out) 160ms forwards; }
-  .info-card.is-visible .info-mark-num { animation: markFade 320ms var(--ease-out) 300ms forwards; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.reveal-ready:not(.no-js)) .info-mark-line { stroke-dashoffset: 56; }
+    :global(html.reveal-ready:not(.no-js)) .info-mark-node {
+      stroke-dashoffset: 64;
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    :global(html.reveal-ready:not(.no-js)) .info-mark-num { opacity: 0; }
+    :global(html.reveal-ready:not(.no-js)) .info-card.is-visible .info-mark-line { animation: markDraw 620ms var(--ease-out) forwards; }
+    :global(html.reveal-ready:not(.no-js)) .info-card.is-visible .info-mark-node { animation: markNode 520ms var(--ease-out) 160ms forwards; }
+    :global(html.reveal-ready:not(.no-js)) .info-card.is-visible .info-mark-num { animation: markFade 320ms var(--ease-out) 300ms forwards; }
+  }
   @keyframes markDraw { to { stroke-dashoffset: 0; } }
   @keyframes markNode {
     to { stroke-dashoffset: 0; transform: scale(1); opacity: 1; }
@@ -514,20 +574,24 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
   .about-mark-cross {
     transform-box: fill-box;
     transform-origin: center;
-    transform: scale(0.7);
-    opacity: 0;
   }
   .about-mark-frame {
     stroke-dasharray: 208;
-    stroke-dashoffset: 208;
   }
   .about-mark-line {
     stroke-dasharray: 24;
-    stroke-dashoffset: 24;
   }
-  .about-visual.is-visible .about-mark-frame { animation: markDraw 700ms var(--ease-out) 120ms forwards; }
-  .about-visual.is-visible .about-mark-cross { animation: markNode 620ms var(--ease-out) 260ms forwards; }
-  .about-visual.is-visible .about-mark-line { animation: markDraw 560ms var(--ease-out) 380ms forwards; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.reveal-ready:not(.no-js)) .about-mark-cross {
+      transform: scale(0.7);
+      opacity: 0;
+    }
+    :global(html.reveal-ready:not(.no-js)) .about-mark-frame { stroke-dashoffset: 208; }
+    :global(html.reveal-ready:not(.no-js)) .about-mark-line { stroke-dashoffset: 24; }
+    :global(html.reveal-ready:not(.no-js)) .about-visual.is-visible .about-mark-frame { animation: markDraw 700ms var(--ease-out) 120ms forwards; }
+    :global(html.reveal-ready:not(.no-js)) .about-visual.is-visible .about-mark-cross { animation: markNode 620ms var(--ease-out) 260ms forwards; }
+    :global(html.reveal-ready:not(.no-js)) .about-visual.is-visible .about-mark-line { animation: markDraw 560ms var(--ease-out) 380ms forwards; }
+  }
 
   @media (max-width: 1120px) {
     .hero--editorial .hero-copy {
@@ -586,9 +650,6 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
     .hero-title-word {
       font-size: clamp(2.7rem, 12.5vw, 4.2rem);
       line-height: 0.98;
-    }
-    .hero-title-line--accent .hero-title-word {
-      font-size: clamp(2.9rem, 13.2vw, 4.5rem);
     }
     .hero-body {
       max-width: none;
@@ -649,6 +710,198 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
       width: 100%;
       justify-content: center;
     }
+  }
+
+  /* Quick access panel */
+  .quick-access {
+    padding: 0 0 clamp(40px, 6vw, 72px);
+  }
+  .quick-access-inner {
+    width: min(var(--container), calc(100% - 2 * var(--gutter)));
+    margin: clamp(-36px, -3vw, -20px) auto 0;
+    position: relative;
+    z-index: 3;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: clamp(20px, 3vw, 32px);
+  }
+  .quick-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .quick-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .quick-card {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    padding: 20px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fcfaf9;
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+  }
+  .quick-card:hover,
+  .quick-card:focus-visible {
+    border-color: rgba(184, 58, 45, 0.4);
+    background: #fff;
+    transform: translateY(-2px);
+  }
+  .quick-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(184, 58, 45, 0.08);
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+  .quick-label {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .quick-copy {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+    max-width: 30ch;
+  }
+  .quick-arrow {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    color: var(--ink-faint-aa);
+    transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  .quick-card:hover .quick-arrow,
+  .quick-card:focus-visible .quick-arrow {
+    transform: translateX(3px);
+    color: var(--red);
+  }
+
+  /* Values */
+  .values {
+    padding: clamp(48px, 7vw, 88px) 0;
+    background: var(--bg-soft, #fbf7f5);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .values-inner {
+    width: min(var(--container), calc(100% - 2 * var(--gutter)));
+    margin: 0 auto;
+  }
+  .values-head {
+    max-width: 620px;
+    margin-bottom: clamp(24px, 4vw, 40px);
+  }
+  .values-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+  }
+  .values-subtitle {
+    margin: 0 0 16px;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .values-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .values-list li {
+    display: grid;
+    grid-template-columns: 2.4em minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    font-size: 0.9875rem;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  .values-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--red);
+    padding-top: 0.3em;
+  }
+  .values-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .values-chips li {
+    padding: 7px 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .cta-secondary {
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .cta-secondary:hover,
+  .cta-secondary:focus-visible {
+    color: var(--ink);
+  }
+  @media (max-width: 900px) {
+    .quick-grid { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .quick-access-inner {
+      width: calc(100% - 2 * var(--gutter));
+      margin-top: -16px;
+      border-radius: 16px;
+    }
+    .quick-card { padding: 16px; }
+    .cta-actions { width: 100%; }
+    .cta-secondary { align-self: center; }
   }
 
   @media (prefers-reduced-motion: reduce) {

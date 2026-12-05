@@ -50,7 +50,7 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
           <button class="main-btn" id="checkButton" type="submit">Lihat Hasil Seleksi</button>
         </form>
 
-        <p class="tagline">Siamo Tutti Fratelli — kita semua bersaudara.</p>
+        <p class="tagline">Siamo Tutti Fratelli, kita semua bersaudara.</p>
       </div>
     </div>
   </section>
@@ -75,7 +75,7 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     <div id="resultPage" class="result-page" tabindex="-1"></div>
   </section>
 
-  <script slot="scripts">
+  <script>
     import '../scripts/cek-hasil.ts';
   </script>
 </BaseLayout>
@@ -448,6 +448,171 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     .input-card {
       padding: 22px 18px;
       border-radius: 20px;
+    }
+  }
+
+  /* SNBP-style result announcement panel */
+  .cek-hasil-main .result-view {
+    background:
+      radial-gradient(ellipse 70% 60% at 28% 18%, #4b4e51 0%, transparent 62%),
+      radial-gradient(ellipse 60% 55% at 76% 72%, #383b3e 0%, transparent 66%),
+      linear-gradient(180deg, #26282a 0%, #1e2022 100%);
+  }
+  .cek-hasil-main :global(.result-snbp) {
+    width: min(920px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 56px) 0;
+  }
+  .cek-hasil-main :global(.rp-panel) {
+    background: #303234;
+    color: #fff;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  }
+  .cek-hasil-main :global(.rp-header) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 30px;
+    min-height: 102px;
+  }
+  .cek-hasil-main :global(.rp-header.pass) { background: #0876b9; }
+  .cek-hasil-main :global(.rp-header.fail) { background: #c62828; }
+  .cek-hasil-main :global(.rp-header.neutral) { background: #4a4d50; }
+  .cek-hasil-main :global(.rp-header-copy) { min-width: 0; }
+  .cek-hasil-main :global(.rp-header-kicker) {
+    margin: 0 0 6px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.82;
+  }
+  .cek-hasil-main :global(.rp-header-title) {
+    margin: 0;
+    font-family: Arial, Roboto, sans-serif;
+    font-size: clamp(17px, 2.2vw, 22px);
+    line-height: 1.3;
+    font-weight: 700;
+    text-transform: uppercase;
+    max-width: 70ch;
+  }
+  .cek-hasil-main :global(.rp-header-brand) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    font-family: Arial, Roboto, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .cek-hasil-main :global(.rp-header-brand svg) {
+    width: 30px;
+    height: 30px;
+  }
+  .cek-hasil-main :global(.rp-body) {
+    padding: 30px;
+    font-family: Arial, Roboto, sans-serif;
+  }
+  .cek-hasil-main :global(.rp-label) {
+    margin: 0 0 6px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #aeb6bc;
+  }
+  .cek-hasil-main :global(.rp-name) {
+    margin: 0 0 6px;
+    font-family: Arial, Roboto, sans-serif;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.15;
+    font-weight: 700;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  .cek-hasil-main :global(.rp-designation) {
+    margin: 0 0 2px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .cek-hasil-main :global(.rp-school) {
+    margin: 0;
+    font-size: 14px;
+    color: #aeb6bc;
+  }
+  .cek-hasil-main :global(.rp-data) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 28px;
+    margin: 26px 0 0;
+    padding: 22px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .cek-hasil-main :global(.rp-data-item dt) {
+    margin: 0 0 4px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #aeb6bc;
+  }
+  .cek-hasil-main :global(.rp-data-item dd) {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .cek-hasil-main :global(.rp-status.is-pass) { color: #7ec8f0; }
+  .cek-hasil-main :global(.rp-status.is-fail) { color: #f0a09a; }
+  .cek-hasil-main :global(.rp-status.is-neutral) { color: #c8ccd0; }
+  .cek-hasil-main :global(.rp-notice) {
+    margin-top: 26px;
+    padding: 16px 18px;
+    border-radius: 3px;
+    background: #fff;
+    color: #34383b;
+  }
+  .cek-hasil-main :global(.rp-notice h4) {
+    margin: 0 0 6px;
+    font-family: Arial, Roboto, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .cek-hasil-main :global(.rp-notice p) {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .cek-hasil-main :global(.rp-footnote) {
+    margin: 16px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #aeb6bc;
+  }
+  .cek-hasil-main :global(.rp-actions) { margin-top: 24px; }
+  @media (max-width: 600px) {
+    .cek-hasil-main :global(.result-snbp) {
+      width: calc(100% - 24px);
+      padding: 16px 0;
+    }
+    .cek-hasil-main :global(.rp-header) {
+      padding: 18px;
+      min-height: 90px;
+      gap: 12px;
+    }
+    .cek-hasil-main :global(.rp-header-brand span) { display: none; }
+    .cek-hasil-main :global(.rp-header-brand svg) { width: 24px; height: 24px; }
+    .cek-hasil-main :global(.rp-body) { padding: 18px; }
+    .cek-hasil-main :global(.rp-name) { font-size: 21px; }
+    .cek-hasil-main :global(.rp-data) {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 20px;
+      padding: 18px 0;
     }
   }
 </style>

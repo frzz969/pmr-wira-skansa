@@ -212,14 +212,25 @@ p,h1,h2,h3,h4,li,dd,dt,summary,a,span{overflow-wrap:break-word}
     scroll-behavior:auto !important;
   }
   .result-reveal,
-  .reveal-ready [data-reveal],
-  .reveal-ready .reveal-fade,
-  .reveal-ready .reveal-mask,
-  .reveal-ready .reveal-image,
-  .reveal-ready .reveal-stagger > *{
+  [data-reveal],
+  .reveal-fade,
+  .reveal-mask,
+  .reveal-image,
+  .reveal-stagger > *,
+  .hero-title-word,
+  .hero-emblem,
+  .hero-float,
+  .emblem-heartbeat,
+  .info-mark-line,
+  .info-mark-node,
+  .info-mark-num,
+  .about-mark-cross,
+  .about-mark-frame,
+  .about-mark-line{
     opacity:1 !important;
     transform:none !important;
     clip-path:none !important;
+    stroke-dashoffset:0 !important;
     animation:none !important;
   }
   .count-orbit::before,
@@ -1952,5 +1963,22 @@ input[aria-invalid="false"]:not(:placeholder-shown){
 
 /* Keep reveal content visible without JS motion. */
 .no-js .reveal-fade,.no-js .reveal-mask,.no-js .reveal-image,.no-js .reveal-stagger > *,
-.no-js [data-reveal]{opacity:1;transform:none;clip-path:none}
+.no-js [data-reveal],
+.no-js .hero-title-word,
+.no-js .hero-emblem,
+.no-js .hero-float,
+.no-js .emblem-heartbeat,
+.no-js .info-mark-line,
+.no-js .info-mark-node,
+.no-js .info-mark-num,
+.no-js .about-mark-cross,
+.no-js .about-mark-frame,
+.no-js .about-mark-line{
+  opacity:1;
+  transform:none;
+  clip-path:none;
+  stroke-dashoffset:0;
+  animation:none;
+  transition:none;
+}
 
