@@ -22,7 +22,7 @@ const linkKey = (href: string) => {
 ---
 
 <footer class="site-footer" aria-label="Footer situs PMR Wira" data-i18n-aria-label="footer.siteAria">
-  <div class="footer-inner">
+  <div class="footer-inner" data-choreo-group>
     <div class="footer-brand">
       <p class="footer-kicker">
         <span class="footer-kicker-mark" aria-hidden="true">+</span>
@@ -39,12 +39,12 @@ const linkKey = (href: string) => {
       <ul class="footer-socials">
         <li>
           <a class="footer-social" href="https://www.instagram.com/pmrwira_smkn1skh/" target="_blank" rel="noopener noreferrer" aria-label="Instagram PMR Wira SKANSA (buka di tab baru)">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
+            <Icon name="instagram" size={20} />
           </a>
         </li>
         <li>
           <a class="footer-social" href="https://www.tiktok.com/@pmrwiraskansaa" target="_blank" rel="noopener noreferrer" aria-label="TikTok PMR Wira SKANSA (buka di tab baru)">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.7 2c-.2 2.5-1.6 4-4 4.1v2.6c1.5.1 2.9-.4 4-1.2v5.6c0 4.3-3.1 7.3-7.3 7.3-3.7 0-6.6-2.8-6.6-6.4 0-3.7 3-6.4 6.7-6.4.4 0 .8 0 1.2.1v2.8c-.4-.1-.8-.2-1.2-.2-2.1 0-3.7 1.6-3.7 3.7s1.6 3.7 3.7 3.7c2.2 0 3.8-1.7 3.8-4V2h3.4z" /></svg>
+            <Icon name="tiktok" size={20} />
           </a>
         </li>
       </ul>
@@ -201,9 +201,15 @@ const linkKey = (href: string) => {
     color: rgba(255, 255, 255, 0.55);
     transition: color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
   }
-  .footer-links a:hover .footer-link-arrow {
-    color: #f0c9c4;
-    transform: translate(2px, -2px);
+  /* Hover motion only where a real pointer hovers. */
+  @media (hover: hover) {
+    .footer-links a:hover .footer-link-arrow {
+      color: #f0c9c4;
+      transform: translate(2px, -2px);
+    }
+  }
+  @media not (hover: hover) {
+    .footer-links a:hover .footer-link-arrow { color: #f0c9c4; }
   }
   .footer-links a:focus-visible {
     outline: 2px solid var(--blush);

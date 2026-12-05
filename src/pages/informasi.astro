@@ -168,252 +168,140 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
 </BaseLayout>
 
 <style>
-  .info-title-accent {
-    color: var(--red);
-    font-family: var(--font-accent, var(--font-display));
-    letter-spacing: -0.01em;
-  }
+  /* ============================================================
+     Informasi — Playful Editorial × Institutional.
+     Scoped composition only; tokens owned by global.css.
+     Full-bleed bands, asymmetric split, no left-squeeze.
+     ============================================================ */
+
+  /* Breadcrumb tap targets. */
+  .ux-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ux-breadcrumb li:last-child span { display: inline-flex; align-items: center; min-height: 44px; }
+
+  .info-title-accent { color: var(--red); font-family: var(--font-accent, var(--font-display)); letter-spacing: -0.01em; }
   .info-title-soft { color: var(--ink-muted); }
 
-  .info-hero { padding-top: clamp(24px, 3vw, 44px); padding-bottom: 0; }
+  /* ---- Hero: full container, asymmetric, no empty right side. ---- */
+  .info-hero { padding-top: clamp(24px, 3vw, 44px); padding-bottom: clamp(28px, 4vw, 48px); }
+  .info-hero .page-hero-inner { max-width: none; width: 100%; }
+  .info-hero::after { content: none; }
   .info-hero-inner { align-items: end; }
-  .info-title { font-size: var(--type-page); margin-bottom: 16px; }
-  .info-lead { max-width: 52ch; }
+  .info-hero-copy { min-width: 0; grid-column: 1 / 9; }
+  .info-title { font-size: clamp(2.4rem, 5.2vw, 4.5rem); margin-bottom: 16px; letter-spacing: -0.035em; }
+  .info-lead { max-width: 46ch; }
   .info-hero-aside {
-    padding: 0 0 6px 24px;
-    border-left: 1px solid var(--line);
-    max-width: 34ch;
-    justify-self: end;
-    min-width: 0;
+    grid-column: 10 / -1;
+    padding: clamp(20px, 2.4vw, 30px) 0 8px clamp(20px, 2.4vw, 30px);
+    border-left: 1px solid var(--line); border-top: 2px solid var(--red);
+    max-width: 38ch; justify-self: end; min-width: 0; margin-top: clamp(20px, 3vw, 36px);
   }
-  /* Non-interactive aside: no hover affordance. Static glyph, editorial label does the work. */
-  .info-aside-glyph {
-    display: block;
-    width: 52px;
-    height: 52px;
-    margin-bottom: 18px;
-    color: var(--red);
-  }
-  .info-aside-label {
-    font-size: var(--type-metadata);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 14px;
-  }
-  .info-aside-text { color: var(--ink-muted); line-height: 1.85; font-size: 0.9375rem; }
+  /* Non-interactive aside: no hover affordance. */
+  .info-aside-glyph { display: block; width: clamp(56px, 6vw, 68px); height: auto; margin-bottom: 18px; color: var(--red); }
+  .info-aside-label { font-size: var(--type-metadata); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; }
+  .info-aside-text { color: var(--ink-muted); line-height: 1.8; font-size: 0.9375rem; }
 
-  /* One icon system: 15px outlined glyph aligned to the metadata baseline. */
+  /* One icon system: 15px outlined glyph aligned to metadata baseline. */
   .info-kicker { display: inline-flex; align-items: center; gap: 8px; }
-  .info-kicker svg {
-    width: 15px;
-    height: 15px;
-    flex: 0 0 auto;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+  .info-kicker svg { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* FAQ: reference index. The rail stays put while the list is read. */
+  /* ---- FAQ: reference index. Rail stays put while list is read. ---- */
   .info-faq-layout { align-items: start; }
+  .info-faq-rail { grid-column: 1 / 5; position: sticky; top: calc(108px + env(safe-area-inset-top, 0px)); }
   .info-faq-head { margin-bottom: 24px; }
-  .info-faq-head .section-title { margin-bottom: 0; }
+  .info-faq-head .section-title { margin-bottom: 0; font-size: clamp(1.8rem, 3vw, 2.7rem); }
   .info-faq-lead { margin-top: 16px; max-width: 30ch; }
   .ux-faq-controls { display: grid; gap: 20px; }
   .ux-search-input { position: relative; display: flex; align-items: center; }
-  .ux-search-input svg {
-    position: absolute;
-    left: 14px;
-    color: var(--ink-faint);
-    pointer-events: none;
-    z-index: 1;
-    transition: color var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
-  }
+  .ux-search-input svg { position: absolute; left: 14px; color: var(--ink-faint); pointer-events: none; z-index: 1; transition: color var(--t-fast) ease, transform var(--t-fast) var(--ease-out); }
   .ux-search-input:focus-within svg { color: var(--red); transform: scale(1.08); }
   .ux-search-input input {
-    width: 100%;
-    min-height: 50px;
-    padding: 12px 16px 12px 42px;
-    border: 1px solid var(--interactive-border);
-    border-radius: 6px;
-    background: var(--surface);
-    font-size: 0.9375rem;
-    transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
+    width: 100%; min-height: 50px; padding: 12px 16px 12px 42px; border: 1px solid var(--interactive-border); border-radius: 6px;
+    background: var(--surface); font-size: 0.9375rem; transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
   }
   .ux-search-input input::placeholder { color: var(--ink-faint); }
   .ux-search-input input:focus-visible { outline: none; border-color: var(--interactive-border-hover); box-shadow: var(--focus); }
   .ux-chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .ux-chip {
-    min-height: 44px;
-    padding: 10px 14px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--ink-muted);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease;
+    min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    color: var(--ink-muted); font-size: 0.8125rem; font-weight: 600; transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease;
   }
-  .ux-chip:hover { border-color: #cfc6c3; color: var(--ink); }
+  .ux-chip:hover { border-color: var(--interactive-border-hover); color: var(--ink); }
   .ux-chip:focus-visible { outline: none; box-shadow: var(--focus); }
   .ux-chip.is-active { background: var(--red); border-color: var(--red); color: #fff; }
   .ux-chip.is-active:hover { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }
   .info-faq-count { margin-top: 0; font-size: 0.875rem; max-width: none; }
 
   /* FAQ list: numbered editorial entries, no cards. */
-  .info-faq-main { min-width: 0; }
-  .ux-faq-list {
-    counter-reset: faq;
-    display: grid;
-    gap: 0;
-    border-top: 2px solid var(--ink);
-  }
-  .ux-faq-list :global(.faq-item) {
-    counter-increment: faq;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    background: transparent;
-    overflow: visible;
-  }
+  .info-faq-main { min-width: 0; grid-column: 6 / -1; }
+  .ux-faq-list { counter-reset: faq; display: grid; gap: 0; border-top: 2px solid var(--ink); }
+  .ux-faq-list :global(.faq-item) { counter-increment: faq; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; overflow: visible; }
   .ux-faq-list :global(.faq-item[hidden]) { display: none !important; }
   .ux-faq-list :global(.faq-item summary) {
-    position: relative;
-    display: block;
-    list-style: none;
-    padding: 22px 48px 22px 56px;
-    min-height: 52px;
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.6;
-    font-size: 1rem;
-    transition: color var(--t-fast) ease;
+    position: relative; display: block; list-style: none; padding: 22px 48px 22px 56px; min-height: 52px; cursor: pointer;
+    font-weight: 600; color: var(--ink); line-height: 1.6; font-size: 1rem; transition: color var(--t-fast) ease;
   }
   .ux-faq-list :global(.faq-item summary::-webkit-details-marker) { display: none; }
   .ux-faq-list :global(.faq-item summary)::before {
-    content: counter(faq, decimal-leading-zero);
-    position: absolute;
-    left: 0;
-    top: 19px;
-    font-family: var(--font-accent, var(--font-display));
-    font-size: 1.3rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--red);
-    font-variant-numeric: tabular-nums;
+    content: counter(faq, decimal-leading-zero); position: absolute; left: 0; top: 19px;
+    font-family: var(--font-accent, var(--font-display)); font-size: 1.3rem; font-weight: 700; letter-spacing: 0.04em; color: var(--red); font-variant-numeric: tabular-nums;
   }
   .ux-faq-list :global(.faq-item summary)::after {
-    content: "+";
-    position: absolute;
-    right: 0;
-    top: 20px;
-    width: 28px;
-    height: 28px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    border: 1px solid var(--line);
-    color: var(--red);
-    font-size: 1rem;
-    line-height: 1;
+    content: "+"; position: absolute; right: 0; top: 20px; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; border: 1px solid var(--line); color: var(--red); font-size: 1rem; line-height: 1;
     transition: transform var(--t-micro-2) var(--ease-out), background-color var(--t-fast) ease, border-color var(--t-fast) ease;
   }
-  .ux-faq-list :global(.faq-item[open] summary)::after {
-    transform: rotate(45deg);
-    background: var(--red-soft);
-    border-color: #ebd2ce;
-  }
+  .ux-faq-list :global(.faq-item[open] summary)::after { transform: rotate(45deg); background: var(--red-soft); border-color: var(--interactive-border-hover); }
   .ux-faq-list :global(.faq-item summary:hover) { color: var(--red-dark); }
   .ux-faq-list :global(.faq-item summary:focus-visible) { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 6px; }
-  .ux-faq-list :global(.faq-answer) {
-    padding: 0 48px 24px 56px;
-    color: var(--ink-muted);
-    line-height: 1.85;
-    font-size: 0.9375rem;
-    max-width: 68ch;
-  }
+  .ux-faq-list :global(.faq-answer) { padding: 0 48px 24px 56px; color: var(--ink-muted); line-height: 1.85; font-size: 0.9375rem; max-width: 68ch; }
   .ux-faq-empty { margin-top: 20px; }
   .ux-faq-empty .actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
 
-  /* Contact: specimen sheet plus correction steps. */
-  .info-contact-layout { align-items: stretch; }
-  .info-contact-card {
-    border-top: 2px solid var(--ink);
-    padding-top: 22px;
-    min-width: 0;
-  }
+  /* ---- Contact: ruled specimen sheet + correction steps, asymmetric. ---- */
+  .info-contact-layout { align-items: start; }
+  .info-contact-card { border-top: 2px solid var(--ink); padding-top: clamp(20px, 2.4vw, 26px); min-width: 0; grid-column: 1 / 8; }
   .info-contact-card .content-title { margin-bottom: 14px; }
   .info-contact-lead { color: var(--ink-muted); line-height: 1.85; margin-bottom: 24px; max-width: 58ch; }
   .info-contact-list { display: grid; gap: 0; border-top: 1px solid var(--line-soft); margin: 0; }
-  .info-contact-row {
-    display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
-    gap: 16px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line-soft);
-    align-items: baseline;
-    min-width: 0;
-  }
-  .info-contact-row dt {
-    font-size: 0.8125rem;
-    font-weight: 700;
-    color: var(--ink-faint-aa);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
+  .info-contact-row { display: grid; grid-template-columns: clamp(90px, 9vw, 130px) minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); align-items: baseline; min-width: 0; }
+  .info-contact-row dt { font-size: 0.8125rem; font-weight: 700; color: var(--ink-faint-aa); text-transform: uppercase; letter-spacing: 0.06em; }
   .info-contact-row dd { color: var(--ink); line-height: 1.7; min-width: 0; overflow-wrap: break-word; margin: 0; }
-  .info-contact-row a {
-    color: var(--red);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-  }
+  .info-contact-row a { color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
   .info-contact-row a svg { width: 16px; height: 16px; flex: none; }
   .info-contact-unverified { display: inline-block; color: var(--ink-muted); line-height: 1.7; }
   .ux-contact-note { margin-top: 22px; margin-bottom: 0; }
 
-  /* Open ruled column, not a boxed aside: steps read as a numbered list under a red rule. */
-  .info-contact-aside {
-    background: transparent;
-    border: 0;
-    border-top: 2px solid var(--red);
-    padding: 22px 0 0;
-    min-width: 0;
-  }
-  .info-aside-title { font-size: 1.35rem; margin-bottom: 8px; }
+  /* Open ruled column, not a boxed aside. */
+  .info-contact-aside { background: transparent; border: 0; border-top: 2px solid var(--red); padding: clamp(20px, 2.4vw, 28px) 0 0; min-width: 0; grid-column: 9 / -1; }
+  .info-aside-title { font-size: clamp(1.2rem, 1.6vw, 1.45rem); margin-bottom: 8px; }
   .info-steps { list-style: none; border-top: 1px solid var(--line); padding-top: 12px; margin: 0; }
-  .info-steps li {
-    display: grid;
-    grid-template-columns: 32px minmax(0, 1fr);
-    align-items: baseline;
-    gap: 14px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line-soft);
-    color: var(--ink);
-    line-height: 1.7;
-  }
-  .info-num {
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--red);
-    font-variant-numeric: tabular-nums;
-  }
+  .info-steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); color: var(--ink); line-height: 1.7; }
+  .info-num { font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; color: var(--red); font-variant-numeric: tabular-nums; }
   .ux-contact-link { margin-top: 22px; width: fit-content; max-width: 100%; }
 
-  @media (max-width: 980px) {
-    .info-hero-aside { justify-self: start; max-width: 60ch; padding-left: 18px; }
-    .info-faq-lead { max-width: 60ch; }
+  /* ================= Responsive ================= */
+  @media (max-width: 1080px) {
+    .info-hero-copy { grid-column: 1 / 8; }
+    .info-hero-aside { grid-column: 8 / -1; }
+    .info-faq-rail { grid-column: 1 / 5; }
+    .info-faq-main { grid-column: 5 / -1; }
+    .info-contact-card { grid-column: 1 / 7; }
+    .info-contact-aside { grid-column: 7 / -1; }
   }
+
+  @media (max-width: 980px) {
+    .info-hero-aside { justify-self: start; max-width: 60ch; padding-left: 18px; grid-column: 1 / -1; }
+    .info-hero-copy { grid-column: 1 / -1; }
+    .info-faq-lead { max-width: 60ch; }
+    /* FAQ: full-width filters band on top, list below. Nothing squeezed. */
+    .info-faq-layout { grid-template-columns: minmax(0, 1fr); }
+    .info-faq-rail { grid-column: 1 / -1; position: static; margin-bottom: clamp(24px, 4vw, 40px); }
+    .info-faq-rail .ux-faq-controls { max-width: 640px; }
+    .info-faq-main { grid-column: 1 / -1; }
+    .info-contact-card, .info-contact-aside { grid-column: 1 / -1; }
+    .info-contact-aside { margin-top: clamp(28px, 4vw, 44px); }
+  }
+
   @media (max-width: 640px) {
     .info-hero { padding-top: 24px; }
     .info-hero-aside { padding-left: 14px; }
@@ -423,20 +311,18 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     .ux-faq-list :global(.faq-item summary)::before { top: 17px; font-size: 1.15rem; }
     .ux-faq-list :global(.faq-answer) { padding: 0 0 20px 40px; }
   }
+
   @media (max-width: 420px) {
-    .ux-chip { width: calc(50% - 4px); justify-content: center; }
+    .ux-chip { flex: 1 1 calc(50% - 4px); justify-content: center; }
     .ux-contact-link { width: 100%; }
     .ux-faq-list :global(.faq-item summary) { padding-left: 36px; }
     .ux-faq-list :global(.faq-answer) { padding-left: 36px; }
   }
+
   @media (prefers-reduced-motion: reduce) {
-    .ux-chip,
-    .ux-search-input input,
-    .ux-search-input svg,
-    .ux-faq-list :global(.faq-item summary),
-    .ux-faq-list :global(.faq-item summary)::after { transition: none !important; }
-    .ux-chip:hover,
-    .ux-search-input:focus-within svg { transform: none !important; }
+    .ux-chip, .ux-search-input input, .ux-search-input svg,
+    .ux-faq-list :global(.faq-item summary), .ux-faq-list :global(.faq-item summary)::after { transition: none !important; }
+    .ux-chip:hover, .ux-search-input:focus-within svg { transform: none !important; }
     .ux-faq-list :global(.faq-item[open] summary)::after { transform: none !important; }
   }
 </style>

@@ -37,6 +37,7 @@ function init(): void {
       // Build: <span class="field-error-icon"><i>!</i></span><span class="field-error-text">message</span>
       const icon = document.createElement('span');
       icon.className = 'field-error-icon';
+      icon.setAttribute('aria-hidden', 'true');
       icon.textContent = '!';
       let text = document.createElement('span');
       text.className = 'field-error-text';
@@ -66,11 +67,16 @@ function init(): void {
     if (!btn) return;
     btn.disabled = on;
     btn.classList.toggle('is-loading', on);
-    btn.textContent = on ? translate('cek.checking') : translate('cek.submit');
+    btn.setAttribute('aria-busy', on ? 'true' : 'false');
+    // Swap only the label; keep the spinner element.
+    const label = btn.querySelector<HTMLElement>('.cek-submit-label');
+    const text = on ? translate('cek.checking') : translate('cek.submit');
+    if (label) label.textContent = text;
+    else btn.textContent = text;
   }
 
   function showView(id: string): void {
-    [formView, countdownView, resultView].forEach((v) => v.classList.remove('active'));
+    [formView, countdownView, resultView].forEach((v) => v?.classList.remove('active'));
     const target = document.getElementById(id);
     if (target) target.classList.add('active');
     document.body.classList.toggle('is-result', id === 'resultView');
@@ -107,13 +113,13 @@ function init(): void {
     if (!box) return;
     const a = getAnnouncement();
     if (a.status === 'closed') {
-      box.className = 'notice notice-warn';
+      box.className = 'notice notice-warn cek-notice';
       box.innerHTML = '<strong>' + escapeHTML(translate('cek.noticeClosedTitle')) + '</strong><p>' + escapeHTML(a.closedMessage || translate('cek.noticeClosedDefault')) + '</p>';
       box.hidden = false;
       return;
     }
     if (a.publishAt && !isPublished()) {
-      box.className = 'notice notice-info';
+      box.className = 'notice notice-info cek-notice';
       box.innerHTML = '<strong>' + escapeHTML(translate('cek.noticeScheduledTitle')) + '</strong><p>' + translate('cek.noticeScheduledBody', { date: '<strong>' + escapeHTML(formatDateTime(a.publishAt)) + '</strong>' }) + '</p>';
       box.hidden = false;
       return;
@@ -220,6 +226,8 @@ function init(): void {
     }, 1000);
   }
 
+  // Shared official announcement renderer: success + rejected + not-found share
+  // one structure, scale and rhythm. Editorial participant profile, NOT an HTML table.
   function renderResult(): void {
     const r = currentResult || { nama: '', kelas: '', hasil: undefined };
     const nama = r.nama || '';
@@ -229,22 +237,18 @@ function init(): void {
     const lolos = hasil === 'Lolos';
     const found = hasil === 'Lolos' || hasil === 'Tidak Lolos';
     const variant: 'accepted' | 'rejected' | 'neutral' = lolos ? 'accepted' : found ? 'rejected' : 'neutral';
-    const heroClass = lolos ? 'pass' : found ? 'fail' : 'neutral';
     const namaAman = escapeHTML(nama);
     const kelasAman = escapeHTML(kelas);
 
-    const headerTitle = lolos
-      ? translate('cek.headerPass')
-      : found
-        ? translate('cek.headerFail')
-        : translate('cek.headerNotFound');
-    const headerKicker = translate('cek.headerKicker') + (config?.site?.year ? ' ' + config.site.year : '');
+    // Huge announcement typography. Official wording; data statuses stay Lolos / Tidak Lolos.
+    const statusWord = lolos ? 'LOLOS SELEKSI' : found ? 'TIDAK DITERIMA' : translate('cek.headerNotFound');
     const statusValue = lolos
       ? translate('cek.statusValuePass')
       : found
         ? translate('cek.statusValueFail')
         : translate('cek.statusValueNotFound');
-    const statusClass = lolos ? 'is-pass' : found ? 'is-fail' : 'is-neutral';
+    const rawStatus = lolos ? 'Lolos' : found ? 'Tidak Lolos' : translate('cek.statusValueNotFound');
+    const kicker = translate('cek.headerKicker') + (config?.site?.year ? ' ' + config.site.year : '');
     const school = config?.site?.school || 'SMK Negeri 1 Sukoharjo';
     const year = config?.site?.year || '';
     const noticeTitle = lolos
@@ -257,6 +261,7 @@ function init(): void {
       : found
         ? translate('cek.noticeFailText')
         : (config?.correctionNote || translate('cek.noticeNotFoundText'));
+    // Keep every action. Navigation stays links; in-page actions stay buttons.
     const actions = lolos
       ? '<span class="ann-wa-group">\
             <button type="button" class="ann-btn" id="waButton" aria-describedby="waError">' + escapeHTML(translate('cek.actionWa')) + '</button>\
@@ -273,50 +278,42 @@ function init(): void {
             <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionReport')) + '</a>\
             <a class="ann-btn" href="' + link('') + '">' + escapeHTML(translate('cek.actionHome')) + '</a>';
 
-    const dataItems = [
-      '<div class="ann-data-item"><dt>' + escapeHTML(translate('cek.labelClass')) + '</dt><dd>' + kelasAman + '</dd></div>',
-      '<div class="ann-data-item"><dt>' + escapeHTML(translate('cek.labelSchool')) + '</dt><dd>' + escapeHTML(school) + '</dd></div>',
-      year ? '<div class="ann-data-item"><dt>' + escapeHTML(translate('cek.labelYear')) + '</dt><dd>' + escapeHTML(year) + '</dd></div>' : '',
+    // Participant profile fields: status + name + kelas + school + school year.
+    const facts = [
+      '<li class="ann-fact" data-ann-fact="kelas"><span class="ann-fact-label">' + escapeHTML(translate('cek.labelClass')) + '</span><span class="ann-fact-value">' + kelasAman + '</span></li>',
+      '<li class="ann-fact" data-ann-fact="school"><span class="ann-fact-label">' + escapeHTML(translate('cek.labelSchool')) + '</span><span class="ann-fact-value">' + escapeHTML(school) + '</span></li>',
+      year ? '<li class="ann-fact" data-ann-fact="year"><span class="ann-fact-label">' + escapeHTML(translate('cek.labelYear')) + '</span><span class="ann-fact-value">' + escapeHTML(year) + '</span></li>' : '',
+      '<li class="ann-fact" data-ann-fact="status"><span class="ann-fact-label">' + escapeHTML(translate('cek.labelStatus')) + '</span><span class="ann-fact-value">' + escapeHTML(rawStatus) + '</span></li>',
     ].filter(Boolean).join('');
 
     page.innerHTML = '\
-    <div class="ann" data-result="' + variant + '">\
-      <header class="ann-head ' + heroClass + '">\
-        <div class="ann-head-inner">\
-          <div class="ann-head-copy">\
-            <p class="ann-kicker">' + escapeHTML(headerKicker) + '</p>\
-            <h1 class="ann-title">' + escapeHTML(headerTitle) + '</h1>\
-          </div>\
-          <div class="ann-brand" aria-hidden="true">\
-            <span class="ann-brand-mark">+</span>\
-            <span class="ann-brand-text">PMR Wira</span>\
-          </div>\
+    <article class="ann" data-result="' + variant + '" aria-labelledby="annStatusWord">\
+      <header class="ann-banner">\
+        <div class="ann-banner-inner">\
+          <p class="ann-kicker">' + escapeHTML(kicker) + '</p>\
+          <h1 class="ann-status-word" id="annStatusWord">' + escapeHTML(statusWord) + '</h1>\
         </div>\
       </header>\
       <div class="ann-body">\
-        <div class="ann-sheet">\
-          <div class="ann-identity">\
-            <p class="ann-label">' + escapeHTML(translate('cek.labelName')) + '</p>\
+        <div class="ann-inner">\
+          <section class="ann-profile" aria-label="' + escapeHTML(translate('cek.labelName')) + '">\
+            <p class="ann-profile-label">' + escapeHTML(translate('cek.labelName')) + '</p>\
             <h2 class="ann-name">' + namaAman + '</h2>\
             <p class="ann-designation">' + escapeHTML(translate('cek.designation')) + '</p>\
             <p class="ann-school">' + escapeHTML(school) + '</p>\
-          </div>\
-          <div class="ann-status-hero ' + statusClass + '">\
-            <p class="ann-status-label">' + escapeHTML(translate('cek.labelStatus')) + '</p>\
-            <p class="ann-status-word"><span class="ann-status-dot" aria-hidden="true"></span><span class="ann-status-accent">' + escapeHTML(statusValue) + '</span></p>\
-          </div>\
-          <dl class="ann-data">' + dataItems + '</dl>\
-          <div class="ann-notice">\
-            <h3>' + escapeHTML(noticeTitle) + '</h3>\
+            <ul class="ann-facts">' + facts + '</ul>\
+          </section>\
+          <section class="ann-notice">\
+            <h3 class="ann-notice-title">' + escapeHTML(noticeTitle) + '</h3>\
             <p>' + escapeHTML(noticeText) + '</p>\
-          </div>\
+          </section>\
           <p class="ann-footnote">' + escapeHTML(translate('cek.footnote')) + '</p>\
-          <div class="ann-actions">\
+          <nav class="ann-actions" aria-label="' + escapeHTML(translate('cek.resultAria')) + '">\
             ' + actions + '\
-          </div>\
+          </nav>\
         </div>\
       </div>\
-    </div>';
+    </article>';
 
     const live = document.getElementById('resultLive');
     if (live) {
@@ -406,7 +403,11 @@ function init(): void {
     }
     queueMicrotask(() => {
       const btn = document.getElementById('checkButton') as HTMLButtonElement | null;
-      if (btn?.classList.contains('is-loading')) btn.textContent = translate('cek.checking');
+      if (btn?.classList.contains('is-loading')) {
+        const label = btn.querySelector<HTMLElement>('.cek-submit-label');
+        if (label) label.textContent = translate('cek.checking');
+        else btn.textContent = translate('cek.checking');
+      }
     });
     if (resultView.classList.contains('active') && currentResult) renderResult();
   });

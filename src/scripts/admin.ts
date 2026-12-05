@@ -248,10 +248,10 @@ function init(): void {
       const status = normalizeStatus(r.status) || r.status;
       const statusClass = status === 'Lolos' ? 'status-pass' : status === 'Tidak Lolos' ? 'status-fail' : '';
       return '<tr data-nama="' + esc(r.nama) + '" data-kelas="' + esc(r.kelas) + '" data-status="' + esc(status) + '">' +
-        '<td>' + esc(r.nama) + '</td>' +
-        '<td>' + esc(r.kelas) + '</td>' +
-        '<td><span class="' + statusClass + '">' + esc(status) + '</span></td>' +
-        '<td><div class="table-actions">' +
+        '<td data-label="Nama">' + esc(r.nama) + '</td>' +
+        '<td data-label="Kelas">' + esc(r.kelas) + '</td>' +
+        '<td data-label="Status"><span class="' + statusClass + '">' + esc(status) + '</span></td>' +
+        '<td data-label="Aksi"><div class="table-actions">' +
           '<button type="button" class="btn btn-secondary small-btn" data-edit="' + esc(key) + '">Edit</button>' +
           '<button type="button" class="btn btn-danger small-btn" data-del="' + esc(key) + '">Hapus</button>' +
         '</div></td>' +
@@ -331,6 +331,38 @@ function init(): void {
       a.classList.toggle('is-active', active);
       if (active) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
+    });
+    // Mobile nav: jumping to a section closes the open menu.
+    closeMobileNav();
+  }
+
+  // Mobile nav open/close (labelled trigger; no hover-only access).
+  function closeMobileNav(): void {
+    const toggle = document.getElementById('admNavToggle');
+    const nav = document.querySelector('.adm-sidebar-nav');
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Buka menu admin');
+    }
+    nav?.classList.remove('is-open');
+  }
+
+  function bindMobileNav(): void {
+    const toggle = document.getElementById('admNavToggle');
+    const nav = document.querySelector('.adm-sidebar-nav');
+    if (!toggle || !nav) return;
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      toggle.setAttribute('aria-label', open ? 'Buka menu admin' : 'Tutup menu admin');
+      nav.classList.toggle('is-open', !open);
+    });
+    // Escape closes the mobile menu and returns focus to the trigger.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        closeMobileNav();
+        toggle.focus();
+      }
     });
   }
 
@@ -745,6 +777,7 @@ function init(): void {
     }
     fillForm();
     bindEvents();
+    bindMobileNav();
     syncAriaCurrent();
     window.addEventListener('hashchange', syncAriaCurrent);
   })();

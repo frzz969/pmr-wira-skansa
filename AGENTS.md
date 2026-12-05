@@ -13,7 +13,7 @@ When sources conflict, use this order:
 3. Master visual/motion spec and responsive spec supplied by user.
 4. Existing code and rendered identity.
 
-Current user decision: stay static. No Supabase, no server, no backend. Admin is client-side with honest limits. The master spec's backend/auth sections are direction only, not active scope. Fonts/direction decided 2026-12-05 per user: Playful Editorial, anti-boxy — expressive type and organic composition, no uniform card grids.
+Current user decision: stay static. No Supabase, no server, no backend. Admin is client-side with honest limits. The master spec's backend/auth sections are direction only, not active scope. Full latest task and creative direction: `todo.md`; raw verbatim source: `todo.original.md`. Creative direction: Expressive Editorial × Cinematic Announcement × Playful Swiss Design; admin: Modern Editorial Administration × Functional Swiss Design. Anti-boxy expressive type and organic composition; no uniform card grids.
 
 ## First move
 
@@ -45,7 +45,7 @@ Load the matching skill before acting. If a listed skill is unavailable, state i
 
 ## Design contract
 
-Direction: Playful Editorial x Institutional. Expressive typography, asymmetric organic composition with full-bleed sections where content calls for it, controlled whitespace, documentary photography, restrained purposeful motion. Avoid generic aligned SaaS card grids, glassmorphism, glow, fake illustrations, and decorative loops.
+Direction: Expressive Editorial × Cinematic Announcement × Playful Swiss Design. Strong hierarchy, true desktop composition, asymmetric organic composition with full-bleed sections where content calls for it, intentional negative space, documentary photography, restrained purposeful motion. Keep roughly 70% editorial / 20% playful details / 10% cinematic motion. Announcement success/rejected share one system with distinct emotional art direction. Admin stays calm, efficient, premium; no extra playfulness. Avoid generic aligned SaaS card grids, dashboard slop, glassmorphism, glow, random gradients, fake illustrations, and decorative loops.
 
 Type: Bricolage Grotesque for display/headings/nav, Baloo 2 for accents and big numbers only, Plus Jakarta Sans for body/UI and metadata (uppercase + letter-spacing). Use fluid `clamp()` with independently tuned mobile scale.
 
@@ -71,6 +71,8 @@ Responsive contract: audit and fix layout, not just add media queries. Test all 
 - `tests/*.ts` — Vitest checks.
 - `public/data/site-config.json` — published participants/config.
 - `README.md` — commands and static/client-side limitations.
+- `todo.md` — structured working checklist + complete original request verbatim.
+- `todo.original.md` — raw verbatim backup of the complete original request.
 
 ## Parallel work rules
 

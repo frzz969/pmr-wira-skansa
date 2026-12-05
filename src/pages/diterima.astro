@@ -18,29 +18,39 @@ const link = (p: string) => `${base}${p}`;
     { href: link('cek-hasil/'), label: 'Cek Hasil' },
   ]}
 >
-  <section class="page-hero acc-hero" aria-labelledby="welcomeTitle">
-    <div class="page-hero-inner acc-hero-inner ed-grid">
-      <div class="acc-hero-copy ed-span-8" data-reveal>
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>PMR Wira SKANSA</span></p>
-        <p class="acc-status-badge">
-          <svg class="acc-status-mark" viewBox="0 0 24 24" role="img" aria-labelledby="accStatusTitle">
-            <title id="accStatusTitle" data-i18n="acc.statusTitle">Status diterima</title>
-            <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span data-i18n="acc.statusBadge">Status: Diterima</span>
-        </p>
-        <h1 class="page-title acc-title" id="welcomeTitle">
-          <span data-i18n="acc.title1">Selamat datang di </span><span class="acc-title-accent" data-i18n="acc.titleAccent">PMR Wira.</span>
-        </h1>
-        <p class="page-lead acc-lead" id="welcomeLead">Selamat untuk peserta yang lolos seleksi PMR Wira SMK Negeri 1 Sukoharjo. Simpan informasi berikut dan pantau update dari pengurus.</p>
-        <p class="acc-seal"><span aria-hidden="true">+</span> Siamo Tutti Fratelli</p>
+  <!-- Shared official announcement system: accepted variant. -->
+  <section class="ann acc-hero" data-result="accepted" aria-labelledby="annStatusWord">
+    <header class="ann-banner">
+      <div class="ann-banner-inner">
+        <p class="ann-kicker"><span data-i18n="cek.eyebrow">Pengumuman Resmi PMR Wira</span></p>
+        <h1 class="ann-status-word" id="annStatusWord">LOLOS SELEKSI</h1>
       </div>
-      <aside class="acc-hero-aside ed-span-4" aria-label="Pesan pengurus" data-i18n-aria-label="acc.asideAria">
-        <p class="acc-aside-label" data-i18n="acc.asideLabel">Langkah berikutnya</p>
-        <p class="acc-aside-text" data-i18n="acc.asideText">Baca info orientasi, siapkan perlengkapan, lalu datang tepat waktu. Kalau ada kendala, hubungi pengurus lebih awal.</p>
-        <div class="acc-aside-rule" aria-hidden="true"></div>
-      </aside>
+    </header>
+
+    <div class="ann-body acc-hero-body">
+      <div class="page-hero-inner acc-hero-inner ed-grid">
+        <div class="acc-hero-copy ed-span-8" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>PMR Wira SKANSA</span></p>
+          <p class="acc-status-badge">
+            <svg class="acc-status-mark" viewBox="0 0 24 24" role="img" aria-labelledby="accStatusTitle">
+              <title id="accStatusTitle" data-i18n="acc.statusTitle">Status diterima</title>
+              <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="acc.statusBadge">Status: Diterima</span>
+          </p>
+          <h2 class="page-title acc-title" id="welcomeTitle">
+            <span data-i18n="acc.title1">Selamat datang di </span><span class="acc-title-accent" data-i18n="acc.titleAccent">PMR Wira.</span>
+          </h2>
+          <p class="page-lead acc-lead" id="welcomeLead">Selamat untuk peserta yang lolos seleksi PMR Wira SMK Negeri 1 Sukoharjo. Simpan informasi berikut dan pantau update dari pengurus.</p>
+          <p class="acc-seal"><span aria-hidden="true">+</span> Siamo Tutti Fratelli</p>
+        </div>
+        <aside class="acc-hero-aside ed-span-4" aria-label="Pesan pengurus" data-i18n-aria-label="acc.asideAria">
+          <p class="acc-aside-label" data-i18n="acc.asideLabel">Langkah berikutnya</p>
+          <p class="acc-aside-text" data-i18n="acc.asideText">Baca info orientasi, siapkan perlengkapan, lalu datang tepat waktu. Kalau ada kendala, hubungi pengurus lebih awal.</p>
+          <div class="acc-aside-rule" aria-hidden="true"></div>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -63,7 +73,7 @@ const link = (p: string) => `${base}${p}`;
         </div>
         <p class="acc-schedule-note" data-i18n="acc.scheduleNote">Tanggal dan waktu menunggu pengumuman pengurus. Ruang menyesuaikan pengumuman. Datang hanya setelah jadwal resmi dibagikan.</p>
         <p class="note-text ux-meeting-note" id="orientNote" data-i18n="acc.orientNote">Datang tepat waktu dan ikuti arahan pengurus.</p>
-        <div class="actions ux-meeting-actions">
+        <div class="actions ux-meeting-actions no-print">
           <a class="btn btn-secondary" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=SMK+Negeri+1+Sukoharjo" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi orientasi di Google Maps" data-i18n-aria-label="acc.mapsAria" data-i18n="acc.maps">Buka Maps</a>
           <button type="button" class="btn primary-action" id="calendarBtn" aria-describedby="calendarHint" data-i18n="acc.calendar">Tambah ke Kalender</button>
         </div>
@@ -90,7 +100,7 @@ const link = (p: string) => `${base}${p}`;
           </div>
           <p class="acc-progress-count" id="progressCount" role="status" aria-live="polite">0 dari 0 siap</p>
         </div>
-        <div class="acc-progress-track" id="progressTrack" role="progressbar" aria-label="Progres persiapan" data-i18n-aria-label="acc.progressAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
+        <div class="acc-progress-track no-print" id="progressTrack" role="progressbar" aria-label="Progres persiapan" data-i18n-aria-label="acc.progressAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
         <ul class="acc-checklist" id="uxChecklist" aria-label="Daftar persiapan yang bisa dicentang" data-i18n-aria-label="acc.checklistAria"></ul>
         <noscript>
           <p class="notice notice-info acc-noscript">Checklist interaktif dan progres membutuhkan JavaScript. Tanpa JavaScript, progres tidak bisa disimpan; periksa perlengkapanmu sendiri memakai daftar sumber "Yang dipakai" dan "Yang dibawa" di samping. Progres hanya tersimpan di perangkat ini, tidak dikirim ke mana pun.</p>
@@ -310,8 +320,9 @@ const link = (p: string) => `${base}${p}`;
   }
   .acc-title-soft { color: var(--ink-muted); }
 
-  /* Header: welcome masthead, short and direct. */
-  .acc-hero { padding-top: clamp(24px, 3vw, 44px); padding-bottom: 0; }
+  /* Hero restyled on shared announcement banner. */
+  .acc-hero { padding-top: 0; padding-bottom: 0; }
+  .acc-hero-body { padding-top: clamp(24px, 3vw, 44px); }
   .acc-hero-inner { align-items: end; }
   .acc-title { font-size: var(--type-page); margin-bottom: 16px; }
   .acc-lead { max-width: 54ch; }
@@ -493,7 +504,7 @@ const link = (p: string) => `${base}${p}`;
     .acc-hero-aside { justify-self: start; max-width: 60ch; padding-left: 18px; }
   }
   @media (max-width: 640px) {
-    .acc-hero { padding-top: 24px; }
+    .acc-hero-body { padding-top: 24px; }
     .acc-hero-aside { padding-left: 14px; }
     .acc-meeting-timeline .timeline-item { grid-template-columns: 1fr; gap: 4px; }
     .acc-progress-head { flex-direction: column; align-items: flex-start; }
@@ -506,5 +517,79 @@ const link = (p: string) => `${base}${p}`;
   }
   @media (prefers-reduced-motion: reduce) {
     .acc-progress-track span { transition: none !important; }
+  }
+
+  @media print {
+    .ux-meeting-actions, .no-print, .acc-progress-track { display: none !important; }
+    .acc-checklist :global(input[type="checkbox"]) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+
+<style is:global>
+  /* =====================================================================
+     SHARED OFFICIAL ANNOUNCEMENT SYSTEM (.ann), accepted variant.
+     Mirrors cek-hasil: one structure, scale and rhythm for success/rejected.
+     Tokens only; no new palette. Print-safe.
+     ===================================================================== */
+  .ann {
+    --ann-accent: var(--accepted);
+    --ann-accent-strong: var(--accepted-strong);
+    --ann-accent-soft: var(--accepted-soft);
+    width: 100%;
+    max-width: 100%;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+  .ann[data-result="accepted"] { --ann-accent: var(--accepted); --ann-accent-strong: var(--accepted-strong); --ann-accent-soft: var(--accepted-soft); }
+  .ann[data-result="rejected"] { --ann-accent: var(--rejected); --ann-accent-strong: var(--rejected-strong); --ann-accent-soft: var(--rejected-soft); }
+  .ann[data-result="neutral"] { --ann-accent: var(--neutral); --ann-accent-strong: var(--neutral); --ann-accent-soft: var(--neutral-soft); }
+
+  /* Huge full-width announcement banner. */
+  .ann-banner {
+    width: 100%;
+    background: var(--ann-accent);
+    color: var(--surface);
+    padding: clamp(34px, 6vw, 84px) clamp(20px, 5vw, 72px);
+    border-bottom: 1px solid var(--ann-accent-strong);
+  }
+  .ann-banner-inner { width: min(1180px, 100%); margin: 0 auto; }
+  .ann-kicker {
+    margin: 0 0 clamp(12px, 1.6vw, 18px);
+    font-size: clamp(11px, 1vw, 13px); line-height: 1.4; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--surface); opacity: 0.92;
+  }
+  .ann-status-word {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 12vw, 8.5rem);
+    line-height: 0.92; font-weight: 700; letter-spacing: -0.03em; text-transform: uppercase;
+    color: var(--surface); overflow-wrap: anywhere; text-wrap: balance;
+  }
+
+  /* Single restrained entrance; content visible if JS or motion is off. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ann { animation: annIn 420ms var(--ease-out) both; }
+    .ann-banner { animation: annBannerIn 320ms var(--ease-out) both; }
+  }
+  @keyframes annIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes annBannerIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ann, .ann-banner { animation: none !important; }
+  }
+
+  /* Print friendly */
+  @media print {
+    @page { margin: 14mm; }
+    :root { color-scheme: light; }
+    html, body { background: var(--surface) !important; color: var(--ink) !important; }
+    .ux-site-header, .site-footer, nav.ux-breadcrumb, .no-print, .ann-actions, .ux-meeting-actions { display: none !important; }
+    .ann, .ann-banner, .ann-body { background: transparent !important; color: var(--ink) !important; box-shadow: none !important; border-color: var(--line) !important; }
+    .ann-kicker, .ann-status-word { color: var(--ink) !important; opacity: 1 !important; }
+    .ann-status-word { font-size: clamp(1.8rem, 8vw, 3rem) !important; }
+    .ann-banner { border-bottom: 2px solid var(--ink) !important; padding: 12pt 0 !important; }
+    .ann, .ann-banner { animation: none !important; }
+    a { color: var(--ink) !important; text-decoration: underline; }
   }
 </style>

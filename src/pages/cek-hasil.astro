@@ -14,7 +14,7 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   mainClass="cek-hasil-main"
 >
   <!-- Breadcrumb -->
-  <nav aria-label="Breadcrumb navigasi" class="ux-breadcrumb">
+  <nav aria-label="Breadcrumb navigasi" class="ux-breadcrumb no-print">
     <ol>
       <li><a href={link('')} data-nav>Beranda</a></li>
       <li><span aria-current="page">Cek Hasil</span></li>
@@ -23,82 +23,80 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
 
   <p class="ux-sr-only" id="resultLive" role="status" aria-live="polite" aria-atomic="true" data-i18n="cek.liveReady">Formulir cek hasil siap diisi.</p>
 
+  <!-- Official announcement campaign: intake view, not an admin form. -->
   <section id="formView" class="view form-view active" aria-labelledby="cekHasilTitle">
-    <div class="form-shell">
-      <div class="form-intro">
+    <div class="cek-stage">
+      <header class="cek-masthead">
         <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="cek.eyebrow">Pengumuman Resmi PMR Wira</span></p>
-        <h1 id="cekHasilTitle" class="form-title"><span data-i18n="cek.title1">Hasil seleksi PMR Wira,</span><br /><span class="form-title-accent" data-i18n="cek.titleAccent">langsung di sini.</span></h1>
-        <p class="form-lead" data-i18n="cek.lead">Masukkan nama lengkap dan kelas sesuai data pendaftaran. Pastikan penulisannya sama agar hasil seleksi bisa ditemukan.</p>
-        <div class="form-format" aria-label="Contoh format pengisian" data-i18n-aria-label="cek.formatAria">
-          <ol class="form-format-list">
-            <li class="form-format-row">
-              <span class="form-format-num" aria-hidden="true">01</span>
-              <div class="form-format-body">
-                <p class="form-format-name" data-i18n="cek.nameLabel">Nama Lengkap</p>
-                <p class="form-format-desc" data-i18n="cek.formatNameExample">Nama sesuai bukti pendaftaran</p>
+        <h1 id="cekHasilTitle" class="cek-masthead-title"><span data-i18n="cek.title1">Hasil seleksi PMR Wira,</span><br /><span class="cek-masthead-accent" data-i18n="cek.titleAccent">langsung di sini.</span></h1>
+        <p class="cek-masthead-lead" data-i18n="cek.lead">Masukkan nama lengkap dan kelas sesuai data pendaftaran. Pastikan penulisannya sama agar hasil seleksi bisa ditemukan.</p>
+
+        <div class="cek-format" aria-label="Contoh format pengisian" data-i18n-aria-label="cek.formatAria">
+          <ol class="cek-format-list">
+            <li class="cek-format-row">
+              <span class="cek-format-num" aria-hidden="true">01</span>
+              <div class="cek-format-body">
+                <p class="cek-format-name" data-i18n="cek.nameLabel">Nama Lengkap</p>
+                <p class="cek-format-desc" data-i18n="cek.formatNameExample">Nama sesuai bukti pendaftaran</p>
               </div>
             </li>
-            <li class="form-format-row">
-              <span class="form-format-num" aria-hidden="true">02</span>
-              <div class="form-format-body">
-                <p class="form-format-name" data-i18n="cek.classLabel">Kelas</p>
-                <p class="form-format-desc" data-i18n="cek.formatClassExample">Contoh: XI TJKT 2</p>
+            <li class="cek-format-row">
+              <span class="cek-format-num" aria-hidden="true">02</span>
+              <div class="cek-format-body">
+                <p class="cek-format-name" data-i18n="cek.classLabel">Kelas</p>
+                <p class="cek-format-desc" data-i18n="cek.formatClassExample">Contoh: XI TJKT 2</p>
               </div>
             </li>
-            <li class="form-format-row">
-              <span class="form-format-num" aria-hidden="true">03</span>
-              <div class="form-format-body">
-                <p class="form-format-name" data-i18n="cek.formatTitle">Tulis persis seperti saat mendaftar</p>
-                <p class="form-format-desc" data-i18n="cek.formatExactDesc">Ejaan nama, spasi, dan penulisan kelas harus sama.</p>
+            <li class="cek-format-row">
+              <span class="cek-format-num" aria-hidden="true">03</span>
+              <div class="cek-format-body">
+                <p class="cek-format-name" data-i18n="cek.formatTitle">Tulis persis seperti saat mendaftar</p>
+                <p class="cek-format-desc" data-i18n="cek.formatExactDesc">Ejaan nama, spasi, dan penulisan kelas harus sama.</p>
               </div>
             </li>
           </ol>
         </div>
-      </div>
+      </header>
 
-      <div class="input-card">
-        <h2 class="card-title" data-i18n="cek.cardTitle">Cek Hasil Seleksi</h2>
-        <p class="card-copy" data-i18n="cek.cardCopy">Apa pun hasilnya, usaha yang sudah dijalani tetap berarti. Tetap semangat dan terus bertumbuh.</p>
+      <div class="cek-panel">
+        <h2 class="cek-panel-title" data-i18n="cek.cardTitle">Cek Hasil Seleksi</h2>
+        <p class="cek-panel-copy" data-i18n="cek.cardCopy">Apa pun hasilnya, usaha yang sudah dijalani tetap berarti. Tetap semangat dan terus bertumbuh.</p>
 
-        <div id="publishState" class="notice" hidden aria-live="polite"></div>
-        <div id="errorBox" class="error" role="alert" aria-live="assertive" aria-atomic="true"></div>
+        <div id="publishState" class="notice cek-notice" hidden aria-live="polite"></div>
+        <div id="errorBox" class="cek-error" role="alert" aria-live="assertive" aria-atomic="true"></div>
 
-        <form id="resultForm" class="result-form" novalidate>
-          <div class="field">
-            <label class="field-label" for="inputNama"><span data-i18n="cek.nameLabel">Nama Lengkap</span> <span class="req-mark" aria-hidden="true">*</span></label>
-            <div class="input-wrap">
-              <input type="text" id="inputNama" name="nama" autocomplete="name" spellcheck="false" placeholder="…" aria-describedby="cekNameError cekFormNote" required />
-            </div>
+        <form id="resultForm" class="cek-form" novalidate>
+          <div class="cek-field">
+            <label class="cek-label" for="inputNama"><span data-i18n="cek.nameLabel">Nama Lengkap</span> <span class="req-mark" aria-hidden="true">*</span></label>
+            <input type="text" id="inputNama" name="nama" autocomplete="name" spellcheck="false" placeholder="…" aria-describedby="cekNameError cekFormNote" required />
             <p class="cek-field-error" id="cekNameError" hidden></p>
           </div>
 
-          <div class="field">
-            <label class="field-label" for="inputKelas"><span data-i18n="cek.classLabel">Kelas</span> <span class="req-mark" aria-hidden="true">*</span></label>
-            <div class="input-wrap">
-              <input type="text" id="inputKelas" name="kelas" autocomplete="off" spellcheck="false" placeholder="…" aria-describedby="cekClassError cekFormNote" required />
-            </div>
+          <div class="cek-field">
+            <label class="cek-label" for="inputKelas"><span data-i18n="cek.classLabel">Kelas</span> <span class="req-mark" aria-hidden="true">*</span></label>
+            <input type="text" id="inputKelas" name="kelas" autocomplete="off" spellcheck="false" placeholder="…" aria-describedby="cekClassError cekFormNote" required />
             <p class="cek-field-error" id="cekClassError" hidden></p>
           </div>
 
-          <p class="note" id="cekFormNote" data-i18n="cek.note">Pastikan nama dan kelas sesuai data saat pendaftaran.</p>
-          <button class="main-btn" id="checkButton" type="submit" data-i18n="cek.submit">Lihat Hasil Seleksi</button>
+          <p class="cek-note" id="cekFormNote" data-i18n="cek.note">Pastikan nama dan kelas sesuai data saat pendaftaran.</p>
+          <button class="cek-submit" id="checkButton" type="submit" aria-busy="false">
+            <span class="cek-submit-spinner" aria-hidden="true"></span>
+            <span class="cek-submit-label" data-i18n="cek.submit">Lihat Hasil Seleksi</span>
+          </button>
         </form>
 
-        <p class="tagline" data-i18n="cek.tagline">Siamo Tutti Fratelli, kita semua bersaudara.</p>
+        <p class="cek-tagline" data-i18n="cek.tagline">Siamo Tutti Fratelli, kita semua bersaudara.</p>
       </div>
     </div>
   </section>
 
+  <!-- Polished loading: shared announcement rhythm while the result is prepared. -->
   <section id="countdownView" class="view countdown-view" aria-label="Menyiapkan hasil seleksi" data-i18n-aria-label="cek.countdownAria">
     <div class="count-card" role="status" aria-live="polite" aria-atomic="true">
-      <div class="card-head count-head">
-        <p class="card-kicker count-kicker">PMR Wira SKANSA</p>
-      </div>
+      <p class="count-kicker">PMR Wira SKANSA</p>
       <p class="count-title" id="countTitle" data-i18n="cek.countTitle">Hasil seleksi sedang disiapkan</p>
-      <p class="mini" data-i18n="cek.countMini">Tenang, hasilmu akan ditampilkan sebentar lagi.</p>
-      <div class="count-orbit" aria-hidden="true">
-        <div id="countdownBox" class="count-number">3</div>
-      </div>
+      <p class="count-mini" data-i18n="cek.countMini">Tenang, hasilmu akan ditampilkan sebentar lagi.</p>
+      <div class="count-orbit" aria-hidden="true"><span id="countdownBox" class="count-number">3</span></div>
       <div class="count-line" aria-hidden="true"><span id="countLineBar"></span></div>
     </div>
   </section>
@@ -113,833 +111,299 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
 </BaseLayout>
 
 <style>
-  :global(.cek-hasil-main .view) {
-    min-height: calc(100svh - 120px);
-  }
+  /* Campaign intake layout (page-scoped; shared .ann system lives in the global block below). */
   .form-view,
   .countdown-view {
     position: relative;
-    padding: clamp(28px, 4vw, 56px) 0;
+    padding: clamp(28px, 4vw, 64px) 0 clamp(36px, 5vw, 72px);
     background: var(--bg);
   }
-  .form-intro .eyebrow {
-    color: var(--ink-muted);
-    margin-bottom: 20px;
-  }
   .form-view.active,
-  .countdown-view.active {
-    align-items: center;
-    justify-content: center;
-  }
-  .form-shell {
+  .countdown-view.active { align-items: stretch; }
+
+  .cek-stage {
     width: min(var(--container), calc(100% - 2 * var(--gutter)));
     margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     align-items: start;
     gap: clamp(28px, 5vw, 80px);
   }
-  .form-intro {
-    grid-column: auto;
-    min-width: 0;
-    padding-top: clamp(8px, 2vw, 26px);
-  }
-  .form-title {
+  .cek-masthead { min-width: 0; padding-top: clamp(8px, 2vw, 26px); }
+  .cek-masthead .eyebrow { color: var(--ink-muted); margin-bottom: 20px; }
+  .cek-masthead-title {
     font-family: var(--font-display);
-    font-size: clamp(2.4rem, 5.4vw, 4.4rem);
-    line-height: 1.02;
+    font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+    line-height: 1.0;
     letter-spacing: -0.03em;
     font-weight: 700;
     color: var(--ink);
     margin: 0 0 20px;
-    max-width: 760px;
+    max-width: 14ch;
     text-wrap: balance;
   }
-  .form-title-accent {
-    display: inline-block;
-    color: var(--red-dark);
-    font-family: var(--font-display);
-    font-style: normal;
-    letter-spacing: -0.03em;
-  }
-  .form-lead {
-    max-width: 54ch;
+  .cek-masthead-accent { color: var(--red-dark); font-style: normal; letter-spacing: -0.03em; }
+  .cek-masthead-lead {
+    max-width: 52ch;
     color: var(--ink-muted);
-    font-size: 1rem;
-    line-height: 1.85;
+    font-size: 1.0625rem;
+    line-height: 1.8;
     margin: 0;
     text-wrap: pretty;
   }
-  .form-format {
-    margin-top: 36px;
-    max-width: 520px;
-    min-width: 0;
+
+  .cek-format { margin-top: 36px; max-width: 540px; min-width: 0; }
+  .cek-format-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .cek-format-row { min-width: 0; display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .cek-format-num {
+    flex: 0 0 auto; min-width: 2ch; font-size: 0.8125rem; line-height: 1.5; font-weight: 700;
+    font-variant-numeric: tabular-nums; color: var(--red-dark);
   }
-  .form-format-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--line);
+  .cek-format-body { min-width: 0; }
+  .cek-format-name { margin: 0 0 3px; font-size: 11px; line-height: 1.3; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+  .cek-format-desc { margin: 0; font-size: 0.9375rem; line-height: 1.6; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+
+  /* Editorial panel, not a boxed admin card. */
+  .cek-panel { min-width: 0; width: 100%; max-width: 560px; justify-self: end; border-top: 2px solid var(--ink); padding: clamp(20px, 2.4vw, 30px) 0 0; }
+  .cek-panel-title { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+  .cek-panel-copy { margin: 10px 0 24px; color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.7; max-width: 44ch; }
+
+  .cek-notice { margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--ink-muted); border-radius: 4px; background: var(--bg-soft); }
+  .cek-notice.notice-warn { border-left-color: var(--red-dark); background: var(--red-soft); }
+
+  .cek-error {
+    display: none;
+    margin: 0 0 18px; padding: 12px 16px; border: 1px solid var(--line); border-left: 3px solid var(--fail); border-radius: 4px;
+    background: var(--red-soft); color: var(--rejected-strong); font-size: 0.9375rem; line-height: 1.6;
   }
-  .form-format-row {
-    min-width: 0;
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .form-format-num {
-    flex: 0 0 auto;
-    min-width: 2ch;
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--red-dark);
-  }
-  .form-format-body {
-    min-width: 0;
-  }
-  .form-format-name {
-    margin: 0 0 3px;
-    font-size: 11px;
-    line-height: 1.3;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-  }
-  .form-format-desc {
-    margin: 0;
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    font-weight: 600;
-    color: var(--ink);
-    overflow-wrap: anywhere;
-  }
-  .input-card {
-    position: relative;
-    grid-column: auto;
-    width: 100%;
-    max-width: 560px;
-    min-width: 0;
-    justify-self: end;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 4px 0 4px clamp(28px, 3vw, 48px);
-    box-shadow: none;
-  }
-  .card-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 14px;
-  }
-  .card-kicker {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--type-metadata);
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--red);
-  }
-  .card-title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    text-wrap: balance;
-  }
-  .card-copy {
-    margin: 10px 0 24px;
-    color: var(--ink-muted);
-    font-size: 0.9375rem;
-    line-height: 1.7;
-    max-width: 44ch;
-  }
-  .input-card .notice {
-    margin: 0 0 20px;
-    padding: 14px 16px;
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--ink-muted);
-    border-radius: 4px;
-    background: var(--bg-soft);
-  }
-  .input-card .notice-warn {
-    border-left-color: var(--red-dark);
-    background: var(--red-soft);
-  }
-  .result-form {
-    margin-top: 4px;
-  }
-  .field {
-    margin-bottom: 14px;
-  }
-  .field-label {
-    display: block;
-    margin: 0 0 8px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .input-wrap {
-    margin-bottom: 0;
-  }
-  .input-wrap input {
-    width: 100%;
-    min-height: 52px;
-    padding: 13px 16px;
-    border: 1px solid var(--interactive-border);
-    border-radius: 6px;
-    background: var(--surface);
-    font-size: 1rem;
-    line-height: 1.4;
-    color: var(--ink);
+  .cek-error.show { display: block; animation: cekAlertIn 240ms var(--ease-out) both; }
+
+  .cek-form { margin-top: 4px; }
+  .cek-field { margin-bottom: 16px; min-width: 0; }
+  .cek-label { display: block; margin: 0 0 8px; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+  .cek-field input {
+    width: 100%; min-height: 54px; padding: 14px 16px; border: 1px solid var(--interactive-border); border-radius: 6px;
+    background: var(--surface); font-size: 1.0625rem; line-height: 1.4; color: var(--ink);
     transition: border-color var(--t-micro-2) var(--ease-out), box-shadow var(--t-micro-2) var(--ease-out), background-color var(--t-micro-2) var(--ease-out);
   }
-  .input-wrap input::placeholder {
-    color: var(--ink-faint-aa);
-  }
-  .input-wrap input:hover {
-    border-color: var(--interactive-border-hover);
-  }
-  .input-wrap input:focus-visible {
-    outline: 2px solid var(--red-dark);
-    outline-offset: 2px;
-    border-color: var(--red-dark);
-    background: var(--surface);
-    box-shadow: none;
-  }
-  .input-wrap input:user-invalid {
-    border-color: var(--fail);
-    background: var(--rejected-soft);
-  }
-  .input-wrap input:user-invalid:focus-visible {
-    outline-color: var(--rejected-strong);
-    box-shadow: none;
-  }
-  .input-wrap input[aria-invalid="true"] {
-    border-color: var(--rejected);
-    background: var(--rejected-soft);
-  }
-  .input-wrap input[aria-invalid="true"]:focus-visible {
-    outline-color: var(--rejected-strong);
-    box-shadow: none;
-  }
+  .cek-field input::placeholder { color: var(--ink-faint-aa); }
+  .cek-field input:hover { border-color: var(--interactive-border-hover); }
+  .cek-field input:focus-visible { outline: 2px solid var(--red-dark); outline-offset: 2px; border-color: var(--red-dark); background: var(--surface); }
+  .cek-field input[aria-invalid="true"] { border-color: var(--rejected); background: var(--rejected-soft); }
+  .cek-field input[aria-invalid="true"]:focus-visible { outline-color: var(--rejected-strong); }
   .req-mark { color: var(--red-dark); font-weight: 700; }
+
   .cek-field-error {
-    margin: 6px 0 0;
-    min-height: 1.5em;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--rejected-strong);
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    font-weight: 600;
+    margin: 7px 0 0; min-height: 1.5em; display: flex; align-items: center; gap: 6px;
+    color: var(--rejected-strong); font-size: 0.8125rem; line-height: 1.5; font-weight: 600;
   }
-  .cek-field-error[hidden] {
-    display: none;
-    visibility: hidden;
+  .cek-field-error[hidden] { display: none; visibility: hidden; }
+  .cek-field-error :global(.field-error-icon) { flex: 0 0 auto; width: 14px; height: 14px; display: grid; place-items: center; color: var(--rejected); font-weight: 700; }
+  .cek-field-error :global(.field-error-text) { font-size: 0.8125rem; line-height: 1.5; }
+
+  .cek-note { margin: 2px 0 22px; color: var(--ink-faint-aa); font-size: 0.8125rem; line-height: 1.7; }
+
+  .cek-submit {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; min-height: 56px; padding: 14px 20px; border: 1px solid var(--red); border-radius: 6px;
+    background: var(--red); color: var(--on-red-aa); font-family: var(--font-body); font-size: 1.0625rem; font-weight: 700; letter-spacing: 0.01em;
+    touch-action: manipulation; cursor: pointer; transition: background-color var(--t-micro-2) var(--ease-out), border-color var(--t-micro-2) var(--ease-out);
   }
-  .cek-field-error .field-error-icon {
-    flex-shrink: 0;
-    width: 14px;
-    height: 14px;
-    flex: 0 0 auto;
-    display: grid;
-    place-items: center;
-    color: var(--rejected);
+  .cek-submit:hover:not(:disabled) { background: var(--red-dark); border-color: var(--red-dark); }
+  .cek-submit:active:not(:disabled) { transform: translateY(1px); }
+  .cek-submit:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .cek-submit:disabled { cursor: not-allowed; }
+  .cek-submit.is-loading { pointer-events: none; }
+
+  .cek-submit-spinner {
+    width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-top-color: transparent;
+    display: none; animation: cekSpin 700ms linear infinite;
   }
-  .cek-field-error .field-error-text {
-    font-size: 0.8125rem;
-    line-height: 1.5;
-  }
-  .note {
-    margin: 2px 0 20px;
-    color: var(--ink-faint-aa);
-    font-size: 0.8125rem;
-    line-height: 1.7;
-  }
-  .main-btn {
-    width: 100%;
-    min-height: 52px;
-    border-radius: 6px;
-    background: var(--red);
-    color: var(--on-red-aa);
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    touch-action: manipulation;
-    transition: background-color var(--t-micro-2) var(--ease-out);
-  }
-  .main-btn:disabled { cursor: not-allowed; opacity: 0.85; }
-  .main-btn.is-loading { opacity: 1; pointer-events: none; }
-  .main-btn.is-loading::after { display: none; }
-  .main-btn:hover:not(:disabled) {
-    background: var(--red-dark);
-    transform: none;
-  }
-  .main-btn:active:not(:disabled) {
-    transform: none;
-  }
-  .main-btn:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 3px;
-    box-shadow: none;
-  }
-  .tagline {
-    margin: 22px 0 0;
-    padding-top: 18px;
-    border-top: 1px solid var(--line-soft);
-    color: var(--ink-muted);
-    font-size: 0.8125rem;
-    line-height: 1.7;
-  }
-  .error {
-    margin-bottom: 16px;
-    padding: 10px 14px;
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--fail);
-    border-radius: 4px;
-    background: var(--red-soft);
-    color: var(--rejected-strong);
-    font-size: 0.875rem;
-    line-height: 1.6;
-  }
-  .error.show {
-    animation: alertIn 240ms var(--ease-out) both;
-  }
-  @keyframes alertIn {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: none; }
-  }
-  .countdown-view .count-card {
-    width: min(560px, calc(100% - 2 * var(--gutter)));
-    text-align: left;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-    box-shadow: none;
-  }
-  .count-head {
-    align-items: center;
-    margin-bottom: 18px;
-  }
-  .count-kicker {
-    margin-bottom: 0;
-  }
-  .count-title {
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 3.4vw, 2.5rem);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 10px;
-    text-wrap: balance;
-  }
-  .countdown-view .mini {
-    margin: 0 0 26px;
-    color: var(--ink-muted);
-    font-size: 0.9375rem;
-    line-height: 1.75;
-    max-width: 44ch;
-  }
-  .countdown-view .count-orbit {
-    width: auto;
-    height: auto;
-    margin: 0;
-    background: none;
-    border: 0;
-    display: block;
-  }
-  .countdown-view :global(.count-orbit)::before {
-    display: none;
-  }
-  .countdown-view .count-number {
-    font-family: var(--font-display);
-    font-size: clamp(3.4rem, 9vw, 5rem);
-    line-height: 1;
-    color: var(--ink);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    animation: none;
-  }
-  .countdown-view .count-line {
-    width: 100%;
-    max-width: 240px;
-    height: 3px;
-    margin: 18px 0 0;
-    background: var(--line-soft);
-  }
-  .countdown-view .count-line span {
-    background: var(--red-dark);
-  }
-  /* No-JS (P1): only the form view renders; countdown/result views need showView. */
+  .cek-submit.is-loading .cek-submit-spinner { display: inline-block; }
+  .cek-submit-label { display: inline-block; }
+  @keyframes cekSpin { to { transform: rotate(360deg); } }
+
+  .cek-tagline { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--line-soft); color: var(--ink-muted); font-size: 0.8125rem; line-height: 1.7; }
+
+  @keyframes cekAlertIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+  /* Countdown: calm, same shared rhythm. */
+  .countdown-view .count-card { width: min(560px, calc(100% - 2 * var(--gutter))); margin: 0 auto; text-align: left; }
+  .count-kicker { margin: 0 0 18px; font-family: var(--font-body); font-size: var(--type-metadata); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
+  .count-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; color: var(--ink); margin: 0 0 10px; text-wrap: balance; }
+  .count-mini { margin: 0 0 26px; color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.75; max-width: 44ch; }
+  .count-orbit { display: block; }
+  .count-number { font-family: var(--font-display); font-size: clamp(3.4rem, 9vw, 5rem); line-height: 1; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .count-line { width: 100%; max-width: 240px; height: 3px; margin: 18px 0 0; background: var(--line-soft); overflow: hidden; }
+  .count-line span { display: block; height: 100%; width: 0; background: var(--red-dark); animation: countLine var(--countdown-duration, 3s) linear forwards; }
+  @keyframes countLine { from { width: 0; } to { width: 100%; } }
+
+  /* No-JS (P1): only the form view renders; countdown/result need JS. */
   :global(.no-js) #countdownView,
   :global(.no-js) #resultView { display: none; }
-  #resultPage:focus-visible {
-    outline: 2px solid var(--red);
-    outline-offset: 6px;
-    border-radius: 4px;
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .main-btn.is-loading::after { animation: none; }
-    .error.show {
-      animation: none !important;
-      opacity: 1 !important;
-      transform: none !important;
-    }
-  }
+  :global(#resultPage):focus-visible { outline: 2px solid var(--red); outline-offset: 6px; border-radius: 4px; }
+
+  :global(body.is-result) { background: var(--surface); }
+  :global(body.is-result) :global(.ux-site-header),
+  :global(body.is-result) :global(.site-footer) { display: none; }
+  :global(body.is-result) :global(.cek-hasil-main) { padding-bottom: 0; }
+  .result-view { background: var(--surface); }
+  .result-view.active { min-height: 100svh; padding: 0; }
+  .result-page { width: 100%; }
+
   @media (max-width: 980px) {
-    .form-shell {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 32px;
-    }
-    .form-intro {
-      padding-top: 0;
-    }
-    .input-card {
-      max-width: 560px;
-      justify-self: stretch;
-      margin-left: 0;
-      border-left: 0;
-      border-top: 1px solid var(--line);
-      padding: 28px 0 0;
-    }
+    .cek-stage { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .cek-masthead { padding-top: 0; }
+    .cek-panel { max-width: none; justify-self: stretch; }
   }
   @media (max-width: 640px) {
     .form-view,
-    .countdown-view {
-      padding: 20px 0 28px;
-    }
-    .form-title {
-      font-size: clamp(2rem, 9.5vw, 3rem);
-      margin-bottom: 20px;
-    }
-    .form-format {
-      margin-top: 26px;
-    }
-    .input-card {
-      padding: 24px 0 0;
-    }
-    .countdown-view .count-card {
-      padding: 0;
-    }
+    .countdown-view { padding: 20px 0 32px; }
+    .cek-masthead-title { font-size: clamp(2rem, 9.5vw, 3rem); margin-bottom: 18px; }
+    .cek-format { margin-top: 26px; }
+    .cek-panel { padding-top: 24px; }
   }
   @media (max-width: 360px) {
-    .form-title {
-      font-size: clamp(1.85rem, 9.5vw, 2.4rem);
-    }
-  }
-
-  /* SNBP-style result announcement */
-  :global(.cek-hasil-main) {
-    --ann-pass: var(--accepted);
-    --ann-fail: var(--rejected);
-    --ann-neutral: var(--neutral);
-    --ann-ink: var(--ink);
-    --ann-muted: var(--ink-muted);
-    --ann-line: var(--line);
-    --ann-line-soft: var(--line-soft);
-    --ann-soft: var(--bg-soft);
-  }
-  :global(body.is-result) {
-    background: var(--surface);
-  }
-  :global(body.is-result .ux-site-header),
-  :global(body.is-result .site-footer) {
-    display: none;
-  }
-  :global(body.is-result .cek-hasil-main) {
-    padding-bottom: 0;
-  }
-  :global(.cek-hasil-main .result-view) {
-    background: var(--surface);
-  }
-  :global(.cek-hasil-main .result-view.active) {
-    min-height: 100svh;
-    padding: 0;
-  }
-  :global(.cek-hasil-main .ann) {
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    color: var(--ann-ink);
-    font-family: var(--font-body);
-    overflow-x: clip;
-  }
-  :global(.cek-hasil-main .ann-head) {
-    width: 100%;
-    color: var(--surface);
-    animation: annHeadIn 320ms var(--ease-out) both;
-  }
-  :global(.cek-hasil-main .ann-head.pass) { background: var(--ann-pass); }
-  :global(.cek-hasil-main .ann-head.fail) { background: var(--ann-fail); }
-  :global(.cek-hasil-main .ann-head.neutral) { background: var(--ann-neutral); }
-  :global(.cek-hasil-main .ann-head-inner) {
-    width: min(1000px, calc(100% - 40px));
-    margin: 0 auto;
-    min-height: 120px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 22px 0;
-  }
-  :global(.cek-hasil-main .ann-head-copy) {
-    min-width: 0;
-  }
-  :global(.cek-hasil-main .ann-kicker) {
-    margin: 0 0 10px;
-    font-size: 11px;
-    line-height: 1.4;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--surface);
-  }
-  :global(.cek-hasil-main .ann-title) {
-    margin: 0;
-    max-width: 64ch;
-    font-family: var(--font-display);
-    font-size: clamp(20px, 2.2vw, 25px);
-    line-height: 1.28;
-    font-weight: 700;
-    letter-spacing: 0.005em;
-    text-transform: uppercase;
-    color: var(--surface);
-    text-wrap: balance;
-  }
-  :global(.cek-hasil-main .ann-brand) {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 12px;
-    line-height: 1;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  :global(.cek-hasil-main .ann-brand-mark) {
-    width: 34px;
-    height: 34px;
-    display: grid;
-    place-items: center;
-    border-radius: 3px;
-    background: var(--surface);
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1;
-  }
-  :global(.cek-hasil-main .ann-head.pass .ann-brand-mark) { color: var(--ann-pass); }
-  :global(.cek-hasil-main .ann-head.fail .ann-brand-mark) { color: var(--ann-fail); }
-  :global(.cek-hasil-main .ann-head.neutral .ann-brand-mark) { color: var(--ann-neutral); }
-  :global(.cek-hasil-main .ann-body) {
-    flex: 1;
-    background: var(--surface);
-    padding: 0 20px 56px;
-  }
-  :global(.cek-hasil-main .ann-sheet) {
-    width: min(1000px, 100%);
-    margin: 0 auto;
-    background: var(--surface);
-    border: 1px solid var(--ann-line);
-    border-top: 0;
-    border-radius: 4px;
-    animation: annFadeIn 360ms var(--ease-out) 60ms both;
-  }
-  :global(.cek-hasil-main .ann-identity) {
-    padding: 30px 32px 24px;
-    border-bottom: 1px solid var(--ann-line);
-  }
-  :global(.cek-hasil-main .ann-label) {
-    margin: 0 0 6px;
-    font-size: 11px;
-    line-height: 1.3;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ann-muted);
-  }
-  :global(.cek-hasil-main .ann-name) {
-    margin: 0 0 8px;
-    font-family: var(--font-display);
-    font-size: clamp(22px, 3vw, 27px);
-    line-height: 1.16;
-    font-weight: 700;
-    letter-spacing: 0;
-    text-transform: uppercase;
-    color: var(--ann-ink);
-    overflow-wrap: anywhere;
-  }
-  :global(.cek-hasil-main .ann-designation) {
-    margin: 0 0 3px;
-    font-size: clamp(15px, 1.5vw, 17px);
-    line-height: 1.4;
-    font-weight: 600;
-    color: var(--ann-ink);
-  }
-  :global(.cek-hasil-main .ann-school) {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--ann-muted);
-  }
-  :global(.cek-hasil-main .ann-data) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin: 0;
-    padding: 0 32px;
-    border-bottom: 1px solid var(--ann-line);
-  }
-  :global(.cek-hasil-main .ann-data-item) {
-    min-width: 0;
-    padding: 16px 24px 16px 0;
-    border-bottom: 1px solid var(--ann-line-soft);
-  }
-  :global(.cek-hasil-main .ann-data-item:nth-child(even)) {
-    padding: 16px 0 16px 24px;
-    border-left: 1px solid var(--ann-line-soft);
-  }
-  :global(.cek-hasil-main .ann-data-item dt) {
-    margin: 0 0 4px;
-    font-size: 11px;
-    line-height: 1.3;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--ann-muted);
-  }
-  :global(.cek-hasil-main .ann-data-item dd) {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.45;
-    font-weight: 600;
-    color: var(--ann-ink);
-    overflow-wrap: anywhere;
-  }
-  /* Status is the announcement's focal point: oversized accent type, dot keeps meaning from color alone. */
-  :global(.cek-hasil-main .ann-status-hero) {
-    position: relative;
-    overflow: hidden;
-    padding: 24px 32px 22px;
-    border-bottom: 1px solid var(--ann-line);
-  }
-  :global(.cek-hasil-main .ann-status-hero.is-pass) { background: var(--accepted-soft); color: var(--accepted-strong); }
-  :global(.cek-hasil-main .ann-status-hero.is-fail) { background: var(--rejected-soft); color: var(--rejected-strong); }
-  :global(.cek-hasil-main .ann-status-hero.is-neutral) { background: var(--ann-soft); color: var(--ink); }
-  :global(.cek-hasil-main .ann-status-label) {
-    margin: 0 0 4px;
-    font-size: 11px;
-    line-height: 1.3;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ann-muted);
-  }
-  :global(.cek-hasil-main .ann-status-word) {
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-family: var(--font-display);
-    font-style: normal;
-    font-size: clamp(2.1rem, 6vw, 3.4rem);
-    line-height: 1.05;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    overflow-wrap: anywhere;
-  }
-  :global(.cek-hasil-main .ann-status-accent) {
-    font-style: normal;
-  }
-  :global(.cek-hasil-main .ann-status-dot) {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 auto;
-    border-radius: 3px;
-    background: currentColor;
-  }
-  :global(.cek-hasil-main .ann-notice) {
-    margin: 24px 32px 0;
-    padding: 16px 18px;
-    background: var(--ann-soft);
-    border: 1px solid var(--ann-line);
-    border-radius: 3px;
-  }
-  :global(.cek-hasil-main .ann-notice h3) {
-    margin: 0 0 6px;
-    font-family: var(--font-display);
-    font-size: 12px;
-    line-height: 1.3;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ann-muted);
-  }
-  :global(.cek-hasil-main .ann-notice p) {
-    margin: 0;
-    max-width: 72ch;
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--ann-ink);
-  }
-  :global(.cek-hasil-main .ann-footnote) {
-    margin: 16px 32px 0;
-    padding-top: 14px;
-    border-top: 1px solid var(--ann-line-soft);
-    font-size: 12.5px;
-    line-height: 1.6;
-    color: var(--ann-muted);
-  }
-  :global(.cek-hasil-main .ann-actions) {
-    margin: 22px 32px 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  :global(.cek-hasil-main .ann-wa-group) {
-    display: inline-flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-  }
-  :global(.cek-hasil-main .ann-wa-group .field-error) {
-    margin-top: 0;
-  }
-  :global(.cek-hasil-main .ann-btn) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 10px 16px;
-    border: 1px solid var(--interactive-border);
-    border-radius: 4px;
-    background: var(--surface);
-    color: var(--ann-ink);
-    font-family: var(--font-body);
-    font-size: 14px;
-    line-height: 1.2;
-    font-weight: 600;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
-  }
-  :global(.cek-hasil-main .ann-btn:hover) {
-    background: var(--ann-soft);
-    border-color: var(--ink-muted);
-  }
-  :global(.cek-hasil-main .ann-btn:active) {
-    background: var(--ann-soft);
-    transform: translateY(1px);
-  }
-  :global(.cek-hasil-main .ann-btn:focus-visible) {
-    outline: 2px solid var(--red);
-    outline-offset: 2px;
-  }
-  :global(.cek-hasil-main .ann-btn-primary) {
-    background: var(--ann-ink);
-    border-color: var(--ann-ink);
-    color: var(--surface);
-  }
-  :global(.cek-hasil-main .ann-btn-primary:hover) {
-    background: var(--red-dark);
-    border-color: var(--red-dark);
-    color: var(--surface);
-  }
-  :global(.cek-hasil-main .ann[data-result="accepted"] .ann-btn-primary) {
-    background: var(--ann-pass);
-    border-color: var(--ann-pass);
-  }
-  :global(.cek-hasil-main .ann[data-result="accepted"] .ann-btn-primary:hover) {
-    background: var(--accepted-strong);
-    border-color: var(--accepted-strong);
-  }
-  :global(.cek-hasil-main .ann[data-result="rejected"] .ann-btn-primary) {
-    background: var(--ann-fail);
-    border-color: var(--ann-fail);
-  }
-  :global(.cek-hasil-main .ann[data-result="rejected"] .ann-btn-primary:hover) {
-    background: var(--rejected-strong);
-    border-color: var(--rejected-strong);
-  }
-
-  @keyframes annHeadIn {
-    from { opacity: 0; transform: translateY(-6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes annFadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (max-width: 600px) {
-    :global(.cek-hasil-main .ann-head-inner) {
-      width: calc(100% - 24px);
-      min-height: 0;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 20px 0;
-    }
-    :global(.cek-hasil-main .ann-kicker) {
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      margin-bottom: 8px;
-    }
-    :global(.cek-hasil-main .ann-title) {
-      font-size: 18px;
-      line-height: 1.3;
-    }
-    :global(.cek-hasil-main .ann-brand-mark) {
-      width: 28px;
-      height: 28px;
-      font-size: 20px;
-    }
-    :global(.cek-hasil-main .ann-brand-text) { display: none; }
-    :global(.cek-hasil-main .ann-body) { padding: 0 12px 32px; }
-    :global(.cek-hasil-main .ann-identity) { padding: 22px 18px 18px; }
-    :global(.cek-hasil-main .ann-name) { font-size: 23px; }
-    :global(.cek-hasil-main .ann-status-hero) { padding: 20px 18px 18px; }
-    :global(.cek-hasil-main .ann-status-word) { font-size: clamp(1.9rem, 9vw, 2.6rem); gap: 10px; }
-    :global(.cek-hasil-main .ann-data) {
-      grid-template-columns: 1fr;
-      padding: 0 18px;
-    }
-    :global(.cek-hasil-main .ann-data-item),
-    :global(.cek-hasil-main .ann-data-item:nth-child(even)) {
-      padding: 14px 0;
-      border-left: 0;
-    }
-    :global(.cek-hasil-main .ann-notice),
-    :global(.cek-hasil-main .ann-footnote),
-    :global(.cek-hasil-main .ann-actions) {
-      margin-left: 18px;
-      margin-right: 18px;
-    }
-    :global(.cek-hasil-main .ann-actions) {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    :global(.cek-hasil-main .ann-btn) { width: 100%; }
+    .cek-masthead-title { font-size: clamp(1.85rem, 9.5vw, 2.4rem); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global(.cek-hasil-main .ann-head),
-    :global(.cek-hasil-main .ann-sheet) {
-      animation: none !important;
-    }
+    .cek-submit-spinner { animation-duration: 1.4s; }
+    .cek-error.show { animation: none; }
+    .count-line span { animation: none; width: 100%; }
+    .cek-submit, .cek-field input { transition: none; }
+  }
+
+  /* Print friendly: intake chrome hidden, readable record. */
+  @media print {
+    .form-view, .countdown-view { display: none !important; }
+    .result-view { min-height: 0 !important; }
   }
 </style>
 
+<style is:global>
+  /* =====================================================================
+     SHARED OFFICIAL ANNOUNCEMENT SYSTEM (.ann)
+     Success + rejected + not-found share one structure, scale and rhythm.
+     State = accent color + explicit text label; never color alone.
+     Reused on cek-hasil (dynamic result) and diterima (accepted info).
+     Tokens only; no new palette. Print-safe.
+     ===================================================================== */
+  .ann {
+    --ann-accent: var(--accepted);
+    --ann-accent-strong: var(--accepted-strong);
+    --ann-accent-soft: var(--accepted-soft);
+    width: 100%;
+    max-width: 100%;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+  .ann[data-result="accepted"] { --ann-accent: var(--accepted); --ann-accent-strong: var(--accepted-strong); --ann-accent-soft: var(--accepted-soft); }
+  .ann[data-result="rejected"] { --ann-accent: var(--rejected); --ann-accent-strong: var(--rejected-strong); --ann-accent-soft: var(--rejected-soft); }
+  .ann[data-result="neutral"] { --ann-accent: var(--neutral); --ann-accent-strong: var(--neutral); --ann-accent-soft: var(--neutral-soft); }
+
+  /* Huge full-width announcement banner. */
+  .ann-banner {
+    width: 100%;
+    background: var(--ann-accent);
+    color: var(--surface);
+    padding: clamp(34px, 6vw, 84px) clamp(20px, 5vw, 72px);
+    border-bottom: 1px solid var(--ann-accent-strong);
+  }
+  .ann-banner-inner { width: min(1180px, 100%); margin: 0 auto; }
+  .ann-kicker {
+    margin: 0 0 clamp(12px, 1.6vw, 18px);
+    font-size: clamp(11px, 1vw, 13px); line-height: 1.4; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--surface); opacity: 0.92;
+  }
+  .ann-status-word {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 12vw, 8.5rem);
+    line-height: 0.92; font-weight: 700; letter-spacing: -0.03em; text-transform: uppercase;
+    color: var(--surface); overflow-wrap: anywhere; text-wrap: balance;
+  }
+  .ann-banner-sub { margin: clamp(14px, 2vw, 22px) 0 0; max-width: 60ch; font-size: clamp(0.95rem, 1.4vw, 1.125rem); line-height: 1.6; color: var(--surface); opacity: 0.94; }
+
+  .ann-body { padding: clamp(28px, 4vw, 56px) clamp(20px, 5vw, 72px) clamp(36px, 5vw, 72px); }
+  .ann-inner { width: min(1000px, 100%); margin: 0 auto; }
+
+  /* Editorial participant profile, NOT an HTML table. */
+  .ann-profile { margin: 0 0 clamp(24px, 3vw, 34px); min-width: 0; }
+  .ann-profile-label { margin: 0 0 8px; font-size: 11px; line-height: 1.3; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+  .ann-name { margin: 0 0 clamp(16px, 2vw, 22px); font-family: var(--font-display); font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); overflow-wrap: anywhere; text-wrap: balance; }
+  .ann-designation { margin: 0 0 4px; font-size: clamp(0.95rem, 1.3vw, 1.0625rem); line-height: 1.4; font-weight: 600; color: var(--ann-accent-strong); }
+  .ann-school { margin: 0 0 clamp(16px, 2vw, 22px); font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
+
+  .ann-facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); display: grid; gap: 0; }
+  .ann-fact { display: grid; grid-template-columns: minmax(96px, 0.42fr) minmax(0, 1fr); gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+  .ann-fact-label { font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); }
+  .ann-fact-value { font-size: 1rem; line-height: 1.45; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+
+  .ann-status-caption { margin: 0 0 clamp(20px, 2.4vw, 28px); display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 700; color: var(--ann-accent-strong); }
+  .ann-status-caption::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--ann-accent); flex: 0 0 auto; }
+
+  /* Empathetic note: shared scale for success and rejected, never error styling. */
+  .ann-notice { margin: 0 0 clamp(22px, 2.6vw, 30px); padding: clamp(16px, 2vw, 22px); background: var(--ann-accent-soft); border: 1px solid var(--line); border-radius: 6px; border-left: 3px solid var(--ann-accent); }
+  .ann-notice-title { margin: 0 0 6px; font-family: var(--font-display); font-size: 0.8125rem; line-height: 1.3; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ann-accent-strong); }
+  .ann-notice p { margin: 0; max-width: 72ch; font-size: 0.9375rem; line-height: 1.65; color: var(--ink); }
+
+  .ann-footnote { margin: 0 0 clamp(20px, 2.4vw, 28px); padding-top: 14px; border-top: 1px solid var(--line-soft); font-size: 0.8125rem; line-height: 1.6; color: var(--ink-muted); }
+
+  .ann-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+  .ann-wa-group { display: inline-flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .ann-wa-group .field-error { margin-top: 0; color: var(--fail); font-size: 0.8125rem; font-weight: 600; }
+  .ann-btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 18px;
+    border: 1px solid var(--interactive-border); border-radius: 6px; background: var(--surface); color: var(--ink);
+    font-family: var(--font-body); font-size: 0.9375rem; line-height: 1.2; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer;
+    transition: background-color var(--t-micro-2) var(--ease-out), border-color var(--t-micro-2) var(--ease-out), color var(--t-micro-2) var(--ease-out);
+  }
+  .ann-btn:hover { background: var(--bg-soft); border-color: var(--ink-muted); }
+  .ann-btn:active { background: var(--bg-soft); transform: translateY(1px); }
+  .ann-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .ann-btn-primary { background: var(--ann-accent); border-color: var(--ann-accent); color: var(--surface); }
+  .ann-btn-primary:hover { background: var(--ann-accent-strong); border-color: var(--ann-accent-strong); color: var(--surface); }
+
+  /* Single restrained entrance; content is visible if JS or motion is off. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ann { animation: annIn 420ms var(--ease-out) both; }
+    .ann-banner { animation: annBannerIn 320ms var(--ease-out) both; }
+  }
+  @keyframes annIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes annBannerIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 600px) {
+    .ann-fact { grid-template-columns: 1fr; gap: 3px; }
+    .ann-actions { flex-direction: column; align-items: stretch; }
+    .ann-btn { width: 100%; }
+    .ann-wa-group { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ann, .ann-banner { animation: none !important; }
+    .ann-btn { transition: none !important; }
+  }
+
+  /* ---- Print friendly ---- */
+  @media print {
+    @page { margin: 14mm; }
+    :root { color-scheme: light; }
+    html, body { background: var(--surface) !important; color: var(--ink) !important; }
+    .ux-site-header, .site-footer, nav.ux-breadcrumb, .no-print,
+    .ann-actions, .cek-panel, .cek-masthead, .countdown-view, .form-view { display: none !important; }
+    .ann, .ann-banner, .ann-body, .ann-notice, .ann-facts, .ann-fact { background: transparent !important; color: var(--ink) !important; box-shadow: none !important; border-color: var(--line) !important; }
+    .ann-kicker, .ann-profile-label, .ann-fact-label, .ann-notice-title, .ann-status-caption, .ann-designation, .ann-school, .ann-banner-sub, .ann-fact-value, .ann-name, .ann-notice p { color: var(--ink) !important; opacity: 1 !important; }
+    .ann-status-word { color: var(--ink) !important; font-size: clamp(1.8rem, 8vw, 3rem) !important; }
+    .ann-banner { border-bottom: 2px solid var(--ink) !important; padding: 12pt 0 !important; }
+    .ann, .ann-banner { animation: none !important; }
+    .ann-notice { border: 1px solid var(--line) !important; border-left: 3px solid var(--ink) !important; }
+    a { color: var(--ink) !important; text-decoration: underline; }
+    .ann-btn { border: 1px solid var(--line) !important; }
+    .result-view { display: block !important; min-height: 0 !important; padding: 0 !important; }
+    .view:not(.active) { display: none !important; }
+  }
+</style>

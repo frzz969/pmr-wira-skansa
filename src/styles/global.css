@@ -26,7 +26,7 @@
   /* Semantic state colors: accepted blue, rejected red, neutral charcoal. */
   --accepted:#2f6f9f;
   --accepted-strong:#245a94;
-  --accepted-soft:rgba(47,111,174,.12);
+  --accepted-soft:rgba(47,111,159,.12);
   --pass:var(--accepted);
   --rejected:#a4443a;
   --rejected-strong:#8f372e;
@@ -2609,3 +2609,129 @@ input[aria-invalid="false"]:not(:placeholder-shown){
 .ux-breadcrumb{list-style:none}
 .ux-breadcrumb ol,.ux-breadcrumb ul{list-style:none;margin:0;padding:0;display:flex;gap:.5rem;flex-wrap:wrap}
 .ux-breadcrumb a:focus-visible{outline:2px solid var(--red);outline-offset:3px;box-shadow:var(--focus);border-radius:2px}
+
+/* ============================================================
+   Expressive Editorial x Cinematic Announcement x Playful Swiss
+   Additive shared layer. Keeps PMR Wira identity, tokens, type
+   roles; no new palette. Public pages only; admin is a separate
+   premium administrative interface (excluded below).
+   ============================================================ */
+
+/* ---- Typographic rhythm: optical balance, no orphan ragging ---- */
+h1,h2,h3,h4,h5,h6{text-wrap:balance}
+p,li,figcaption,blockquote{text-wrap:pretty}
+
+/* ---- Desktop composition: breathing rhythm + asymmetry ----
+   Wider screens get more negative space and an offset section head,
+   not bigger boxes. Admin excluded. */
+@media (min-width:981px){
+  .section-head{align-items:flex-start}
+  .section-head > .section-lead{max-width:46ch}
+}
+@media (min-width:1280px){
+  body:not([data-translate="off"]) .section{padding-block:clamp(72px,6.5vw,128px)}
+  body:not([data-translate="off"]) .page-hero{padding-block:clamp(48px,4.5vw,84px) clamp(32px,3vw,48px)}
+  .section-head{margin-bottom:clamp(40px,3.4vw,56px)}
+  .page-hero-inner{max-width:min(760px,62%)}
+}
+@media (min-width:1600px){
+  /* Swiss grid: inner measure stays readable, field breathes. */
+  .page-hero-inner{max-width:760px}
+}
+
+/* ---- Motion: shared cinematic scroll choreography ----
+   Pairs with scripts/choreography.ts. Hidden initial state ONLY
+   under html.choreo (added by JS when motion is allowed): no JS,
+   reduced motion, or a failed observer => content always visible.
+   Transform + opacity only. One reveal per element; no loops. */
+html.choreo [data-choreo]{
+  opacity:0;
+  transform:translateY(var(--choreo-y,16px));
+  transition:
+    opacity var(--t-section-reveal) var(--ease-out),
+    transform var(--t-section-reveal) var(--ease-out);
+  transition-delay:var(--choreo-delay,0ms);
+}
+html.choreo [data-choreo].is-choreo-visible{
+  opacity:1;
+  transform:none;
+}
+/* Decoration never moves; fade only. */
+html.choreo [data-choreo="fade"]{transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  html.choreo [data-choreo],
+  html.choreo [data-choreo].is-choreo-visible{
+    opacity:1 !important;
+    transform:none !important;
+    transition:none !important;
+    transition-delay:0ms !important;
+  }
+}
+
+/* Choreography hook utilities (reused small set, not decorative). */
+.no-choreo{/* exclusion marker; no styling */}
+html:not(.choreo) [data-choreo]{/* no-JS safe: nothing hidden */}
+
+/* ---- Admin: separate premium administrative interface ----
+   Client-side admin (body[data-translate="off"]: /admin + /login).
+   Excluded from public editorial choreography + field motif;
+   shared print below still applies. */
+body[data-translate="off"]{background-image:none}
+body[data-translate="off"] .bc-breadcrumb,
+body[data-translate="off"] .ux-breadcrumb{font-family:var(--font-body)}
+body[data-translate="off"] .admin-card{
+  border-radius:var(--radius-lg);
+}
+body[data-translate="off"] .admin-table{font-variant-numeric:tabular-nums}
+body[data-translate="off"] .admin-table th{letter-spacing:0.06em}
+
+/* ---- Shared print: public pages + admin ---- */
+@media print{
+  /* Reset screen-only chrome and motion; content first. */
+  html{scroll-behavior:auto !important;background:var(--surface)}
+  body{
+    background:var(--surface) !important;
+    background-image:none !important;
+    color:var(--ink) !important;
+    font-size:11pt;
+  }
+  /* Choreography / reveal states: always printable. */
+  html.choreo [data-choreo],
+  [data-reveal],[data-choreo],
+  .reveal-fade,.reveal-mask,.reveal-image,.reveal-stagger > *,
+  .hero-title-word,.hero-emblem,.hero-float{
+    opacity:1 !important;
+    transform:none !important;
+    clip-path:none !important;
+    transition:none !important;
+    animation:none !important;
+  }
+  *,*::before,*::after{animation:none !important;transition:none !important}
+
+  /* Hide non-content chrome (public + admin). */
+  .ux-skip,.ux-announce,.ux-site-header,.nav,.nav-actions,.nav-links,
+  .mobile-menu,.site-footer,.nav-lang,
+  .adm-ambient,.adm-sidebar,.adm-toolbar-actions,.adm-userbar,.adm-toolbar,
+  .adm-summary,.adm-noscript,.adm-gate,.no-print,[data-print="hide"]{
+    display:none !important;
+  }
+  /* Admin prints its working surface, not the shell chrome. */
+  body[data-translate="off"] .adm-shell{width:100%;padding:0}
+  body[data-translate="off"] .admin-card{break-inside:avoid;border-color:var(--ink-faint)}
+
+  /* Readable measure + rhythm on paper. */
+  main{padding:0 !important}
+  .section{padding-block:1rem !important}
+  .page-hero{padding-block:0 1rem !important}
+  .page-hero::after{display:none}
+  a{text-decoration:underline}
+  /* Keep links readable; don't append URLs inside running text. */
+  a[href]::after{content:none}
+  h1,h2,h3{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  table{break-inside:auto}
+  tr{break-inside:avoid}
+  .admin-table,.adm-table-wrap{overflow:visible !important}
+  img{max-width:100% !important;break-inside:avoid}
+}

@@ -238,7 +238,10 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     display: inline-block;
     transition: transform var(--t-fast) var(--ease-out);
   }
-  .ux-announce-link:hover .ux-announce-arrow { transform: translate(1px, -1px); }
+  /* Playful nudge only on real pointers; color shift stays universal. */
+  @media (hover: hover) {
+    .ux-announce-link:hover .ux-announce-arrow { transform: translate(1px, -1px); }
+  }
 
   /* Identity: compact flat mark, editorial wordmark. */
   .nav {
@@ -256,7 +259,9 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     transition: transform var(--t-fast) var(--ease-out);
   }
   .brand-mark-plus { position: relative; top: -0.5px; }
-  .brand:hover .brand-mark { transform: translateY(-1px); }
+  @media (hover: hover) {
+    .brand:hover .brand-mark { transform: translateY(-1px); }
+  }
   .brand-text { min-width: 0; }
   .brand-text strong,
   .brand-text span { overflow-wrap: anywhere; }
@@ -381,7 +386,9 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     transition: transform var(--t-fast) var(--ease-out);
     flex: 0 0 auto;
   }
-  .nav-btn:hover .nav-btn-icon { transform: translateX(3px); }
+  @media (hover: hover) {
+    .nav-btn:hover .nav-btn-icon { transform: translateX(3px); }
+  }
 
   .mobile-menu {
     position: relative;

@@ -43,6 +43,10 @@ interface Props {
   class?: string;
   strokeWidth?: number;
   label?: string;
+  /** Inline style passthrough (rare; prefer sizing via `size`/CSS). */
+  style?: string;
+  /** Filled variant for non-brand glyphs; default outline stroke. */
+  filled?: boolean;
 }
 
 const {
@@ -51,6 +55,8 @@ const {
   class: className = '',
   strokeWidth = 1.75,
   label,
+  style,
+  filled = false,
 } = Astro.props;
 
 const sizeAttr = typeof size === 'number' ? String(size) : size;
@@ -62,15 +68,17 @@ const informative = typeof label === 'string' && label.length > 0;
   viewBox="0 0 24 24"
   width={sizeAttr}
   height={sizeAttr}
-  fill="none"
   stroke="currentColor"
-  stroke-width={strokeWidth}
+  stroke-width={filled ? 0 : strokeWidth}
   stroke-linecap="round"
   stroke-linejoin="round"
+  fill={filled ? 'currentColor' : 'none'}
   focusable="false"
   aria-hidden={informative ? undefined : 'true'}
   role={informative ? 'img' : undefined}
   data-icon={name}
+  data-filled={filled ? 'true' : undefined}
+  style={style}
 >
   {informative && <title>{label}</title>}
   {name === 'arrow-right' && <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>}

@@ -78,12 +78,15 @@ Alur lokal:
 
 ### Fitur admin lokal
 
-- CRUD peserta lokal
-- Import CSV: validasi baris, pratinjau, laporan baris ditolak
-- Export/import JSON config
-- Pratinjau perubahan pengumuman sebelum simpan
-- Audit log lokal di `localStorage` (kunci `pmr_admin_audit`, maksimal 200 entri)
-- Centang checklist di `/diterima/` hanya tersimpan di browser setempat
+- Atur pengumuman, jadwal, kontak, catatan koreksi, dan link WhatsApp.
+- CRUD peserta lokal; kunci `Nama|Kelas`; filter nama/kelas + status; snapshot sebelum perubahan.
+- Import CSV: validasi baris, pratinjau, laporan baris ditolak.
+- Export/import JSON config.
+- Snapshot lokal, pulihkan snapshot terakhir, reset ke default.
+- Audit log lokal di `localStorage` (kunci `pmr_admin_audit`, maksimal 200 entri).
+- Konfirmasi tindakan destruktif; toast + status form.
+- Preview publik `/cek-hasil/`.
+- Centang checklist di `/diterima/` hanya tersimpan di browser setempat.
 
 ### Publish ke semua pengunjung
 
@@ -124,4 +127,4 @@ Sumber **GitHub Actions**: `.github/workflows/deploy.yml`. Workflow `npm ci`, `n
 
 ## Lainnya
 
-Baca [`AGENTS.md`](AGENTS.md) untuk kontrak agen, aturan hard, dan arah desain (Modern Editorial x Institutional).
+Baca [`AGENTS.md`](AGENTS.md) untuk kontrak agen, aturan hard, dan arah desain. Task redesign lengkap: [`todo.md`](todo.md); backup mentah: [`todo.original.md`](todo.original.md).
