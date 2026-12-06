@@ -240,8 +240,12 @@ function init(): void {
     const namaAman = escapeHTML(nama);
     const kelasAman = escapeHTML(kelas);
 
-    // Huge announcement typography. Official wording; data statuses stay Lolos / Tidak Lolos.
-    const statusWord = lolos ? 'LOLOS SELEKSI' : found ? 'TIDAK DITERIMA' : translate('cek.headerNotFound');
+    // Official announcement wording (PMR Wira SKANSA identity); data statuses stay Lolos / Tidak Lolos.
+    const statusWord = lolos
+      ? 'SELAMAT! ANDA DINYATAKAN DITERIMA SEBAGAI ANGGOTA PMR WIRA SKANSA.'
+      : found
+        ? 'ANDA DINYATAKAN BELUM DITERIMA SEBAGAI ANGGOTA PMR WIRA SKANSA.'
+        : translate('cek.headerNotFound');
     const statusValue = lolos
       ? translate('cek.statusValuePass')
       : found
@@ -290,8 +294,18 @@ function init(): void {
     <article class="ann" data-result="' + variant + '" aria-labelledby="annStatusWord">\
       <header class="ann-banner">\
         <div class="ann-banner-inner">\
-          <p class="ann-kicker">' + escapeHTML(kicker) + '</p>\
-          <h1 class="ann-status-word" id="annStatusWord">' + escapeHTML(statusWord) + '</h1>\
+          <div class="ann-banner-copy">\
+            <p class="ann-kicker">' + escapeHTML(kicker) + '</p>\
+            <h1 class="ann-status-word" id="annStatusWord">' + escapeHTML(statusWord) + '</h1>\
+          </div>\
+          <span class="ann-logo" aria-label="PMR Wira SKANSA">\
+            <svg class="ann-logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">\
+              <rect width="64" height="64" rx="14" fill="#ffffff" fill-opacity=".16"/>\
+              <rect x="27" y="14" width="10" height="36" rx="2" fill="#ffffff"/>\
+              <rect x="14" y="27" width="36" height="10" rx="2" fill="#ffffff"/>\
+            </svg>\
+            <span class="ann-logo-word"><strong>PMR WIRA</strong><span>SKANSA</span></span>\
+          </span>\
         </div>\
       </header>\
       <div class="ann-body">\
