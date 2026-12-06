@@ -83,11 +83,9 @@ const pageUrl = Astro.url ? Astro.url.toString() : siteUrl;
         <slot />
       </main>
     )}
-    {includeMainScript && (
-      <script>
-        import '../scripts/main.ts';
-      </script>
-    )}
+    <script>
+      import '../scripts/main.ts';
+    </script>
   </body>
 </html>
 
