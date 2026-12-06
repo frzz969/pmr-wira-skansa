@@ -244,6 +244,7 @@ function init(): void {
     const lolos = hasil === 'Lolos';
     const found = hasil === 'Lolos' || hasil === 'Tidak Lolos';
     const variant: 'accepted' | 'rejected' | 'neutral' = lolos ? 'accepted' : found ? 'rejected' : 'neutral';
+    const heroClass = lolos ? 'pass' : found ? 'fail' : 'neutral';
     const namaAman = escapeHTML(nama);
     const kelasAman = escapeHTML(kelas);
 
@@ -282,7 +283,8 @@ function init(): void {
       ? '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">&#8592; KEMBALI</button>\
             <button type="button" class="ann-btn" id="waButton">' + escapeHTML(translate('cek.actionWa')) + '</button>\
             <a class="ann-btn" href="' + link('diterima/') + '">INFO DITERIMA</a>\
-            <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>'
+            <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>\
+            <p id="waError" class="px-field-error" hidden role="status" aria-live="polite"></p>'
       : found
         ? '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">&#8592; KEMBALI</button>\
             <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>\
@@ -311,14 +313,6 @@ function init(): void {
             <span class="ann-brand-mark">+</span>\
             <span class="ann-brand-text">' + escapeHTML(headerBadge) + '</span>\
           </div>\
-          <span class="ann-logo" aria-label="PMR Wira SKANSA">\
-            <svg class="ann-logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">\
-              <rect width="64" height="64" rx="14" fill="#ffffff" fill-opacity=".16"/>\
-              <rect x="27" y="14" width="10" height="36" rx="2" fill="#ffffff"/>\
-              <rect x="14" y="27" width="36" height="10" rx="2" fill="#ffffff"/>\
-            </svg>\
-            <span class="ann-logo-word"><strong>PMR WIRA</strong><span>SKANSA</span></span>\
-          </span>\
         </div>\
       </header>\
       <div class="ann-body">\
@@ -337,14 +331,14 @@ function init(): void {
           <div class="ann-notice">\
             <h3>' + escapeHTML(noticeTitle) + '</h3>\
             <p>' + escapeHTML(noticeText) + '</p>\
-          </section>\
+          </div>\
           <p class="ann-footnote">' + escapeHTML(translate('cek.footnote')) + '</p>\
           <nav class="ann-actions" aria-label="' + escapeHTML(translate('cek.resultAria')) + '">\
             ' + actions + '\
           </nav>\
         </div>\
       </div>\
-    </article>';
+    </div>';
 
     const live = document.getElementById('resultLive');
     if (live) {

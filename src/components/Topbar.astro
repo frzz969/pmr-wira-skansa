@@ -13,17 +13,21 @@ const items = [
 ];
 const isActive = (key: string) => current === key;
 ---
-<header class="px-topbar">
+<button
+  type="button"
+  class="px-menu-toggle"
+  id="pxMenuToggle"
+  aria-label="Buka navigasi"
+  aria-controls="pxMobileNav"
+  aria-expanded="false"
+>
+  <span class="px-menu-toggle-box" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </span>
+</button>
+
+<header class="px-topbar" id="siteTopbar" data-topbar>
   <div class="px-topbar-inner">
-    <div class="px-mobile-rail" aria-hidden="true">
-      <span class="px-mobile-mark">
-        <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
-          <rect x="6" y="2" width="4" height="12" fill="#C92F3A"></rect>
-          <rect x="2" y="6" width="12" height="4" fill="#C92F3A"></rect>
-          <rect x="7" y="7" width="2" height="2" fill="#F8F5EF"></rect>
-        </svg>
-      </span>
-    </div>
     <a href={link('')} class="px-brand" aria-label="PMR Wira Skansa Beranda">
       <span class="px-brand-mark" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 12 12" shape-rendering="crispEdges">
@@ -34,7 +38,10 @@ const isActive = (key: string) => current === key;
       <span class="px-brand-name">PMR WIRA SKANSA</span>
     </a>
 
-    <nav aria-label="Navigasi Utama" class="px-nav">
+    <nav aria-label="Navigasi Utama" class="px-nav" id="pxMobileNav">
+      <div class="px-nav-head">
+        <span class="px-nav-head-title">MENU</span>
+      </div>
       {items.map((item) => (
         <a
           href={item.href}
@@ -47,3 +54,83 @@ const isActive = (key: string) => current === key;
     </nav>
   </div>
 </header>
+
+<script is:inline>
+  (() => {
+    const topbar = document.getElementById('siteTopbar');
+    const btn = document.getElementById('pxMenuToggle');
+    const nav = document.getElementById('pxMobileNav');
+    if (!topbar || !btn || !nav) return;
+
+    const mqMobile = window.matchMedia('(max-width: 899px)');
+    const setOpen = (open) => {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Tutup navigasi' : 'Buka navigasi');
+      topbar.classList.toggle('is-menu-open', open);
+      nav.classList.toggle('is-open', open);
+      if (open) topbar.classList.remove('is-hidden');
+    };
+
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      setOpen(!open);
+    });
+
+    nav.addEventListener('click', (e) => {
+      const a = e.target instanceof Element ? e.target.closest('a') : null;
+      if (a && mqMobile.matches) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!mqMobile.matches) return;
+      if (btn.getAttribute('aria-expanded') !== 'true') return;
+      const t = e.target;
+      if (!(t instanceof Node)) return;
+      if (topbar.contains(t) || btn.contains(t)) return;
+      setOpen(false);
+    });
+
+    const syncMq = () => {
+      if (!mqMobile.matches) {
+        setOpen(false);
+        topbar.classList.remove('is-hidden');
+      }
+    };
+    mqMobile.addEventListener?.('change', syncMq);
+    syncMq();
+
+    let lastY = window.scrollY || 0;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        if (!mqMobile.matches) {
+          topbar.classList.remove('is-hidden');
+          lastY = window.scrollY || 0;
+          return;
+        }
+        const y = window.scrollY || 0;
+        const delta = y - lastY;
+        const menuOpen = btn.getAttribute('aria-expanded') === 'true';
+        if (menuOpen || y < 40) {
+          topbar.classList.remove('is-hidden');
+        } else if (delta > 8 && y > 80) {
+          topbar.classList.add('is-hidden');
+        } else if (delta < -6) {
+          topbar.classList.remove('is-hidden');
+        }
+        lastY = y;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+</script>

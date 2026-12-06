@@ -105,9 +105,8 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
         <div class="acc-progress-track" id="progressTrack" role="progressbar" aria-label="Progres persiapan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
         <ul class="acc-checklist" id="uxChecklist" aria-label="Daftar persiapan yang bisa dicentang"></ul>
       </div>
-    </section>
 
-      <div style="display:flex; flex-direction:column; gap:24px;">
+      <div style="display:flex; flex-direction:column; gap:24px; min-width:0;">
         <article class="px-req-card">
           <h3 class="px-h3">YANG DIPAKAI</h3>
           <ul class="px-checklist" id="dressList">
@@ -123,8 +122,8 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
           </ul>
         </article>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
   <section class="px-section" aria-labelledby="picTitle">
     <div class="px-req-grid">
