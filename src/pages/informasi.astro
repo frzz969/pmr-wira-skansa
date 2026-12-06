@@ -36,6 +36,8 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
           <span data-i18n="info.title1">Pertanyaan, kontak, </span><span class="info-title-accent" data-i18n="info.titleAccent">koreksi data.</span>
         </h1>
         <p class="page-lead info-lead" data-i18n="info.lead">Temukan jawaban umum seputar rekrutmen dan pengumuman PMR Wira. Jika ada masalah data, gunakan kontak resmi di bawah.</p>
+        <img class="info-px info-px-hero-star" src={link('assets/pixel/pixel-star.svg')} alt="" aria-hidden="true" width="16" height="16" />
+        <img class="info-px info-px-hero-leaf" src={link('assets/pixel/leaf.svg')} alt="" aria-hidden="true" width="16" height="16" />
       </div>
       <aside class="info-hero-aside ed-span-4" aria-label="Catatan layanan informasi" data-i18n-aria-label="info.asideAria">
         <svg class="info-aside-glyph" viewBox="0 0 56 56" fill="none" role="img" aria-labelledby="infoGlyphTitle">
@@ -48,11 +50,15 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
         </svg>
         <p class="info-aside-label" data-i18n="info.asideLabel">Bantuan resmi</p>
         <p class="info-aside-text" data-i18n="info.asideText">Jawaban di sini untuk pertanyaan umum. Urusan data pribadi tetap lewat pengurus PMR Wira.</p>
+        <img class="info-px info-px-aside-sparkle" src={link('assets/pixel/pixel-sparkle.svg')} alt="" aria-hidden="true" width="16" height="16" />
+        <img class="info-px info-px-aside-flower" src={link('assets/pixel/flower-red.svg')} alt="" aria-hidden="true" width="16" height="16" />
       </aside>
     </div>
   </section>
 
-  <section class="section page-section section-soft" aria-labelledby="faqTitle">
+  <img class="info-px info-px-divider" src={link('assets/pixel/pixel-divider.svg')} alt="" aria-hidden="true" width="32" height="32" />
+
+  <section class="section page-section section-soft info-faq-section" aria-labelledby="faqTitle">
     <div class="ed-grid info-faq-layout">
       <div class="info-faq-rail ed-span-4" data-reveal>
         <div class="info-faq-head">
@@ -64,7 +70,7 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
           <p class="section-lead info-faq-lead" data-i18n="info.faqLead">Pilih kategori atau cari kata kunci yang paling dekat dengan masalahmu.</p>
         </div>
 
-        <div class="ux-faq-controls">
+        <div class="ux-faq-controls info-frame">
           <div class="ux-search-wrap">
             <label class="field-label" for="faqSearch" data-i18n="info.searchLabel">Cari jawaban</label>
             <div class="ux-search-input">
@@ -81,6 +87,9 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
           </div>
           <p class="section-lead info-faq-count" id="faqCount" role="status" aria-live="polite" data-i18n="info.countAll">Menampilkan seluruh pertanyaan.</p>
         </div>
+
+        <img class="info-px info-px-rail-plant" src={link('assets/pixel/potted-plant.svg')} alt="" aria-hidden="true" width="32" height="32" />
+        <img class="info-px info-px-rail-bubble" src={link('assets/pixel/speech-bubble.svg')} alt="" aria-hidden="true" width="16" height="16" />
       </div>
 
       <div class="info-faq-main ed-span-8">
@@ -96,6 +105,7 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
         <div class="notice notice-info ux-faq-empty" id="faqEmpty" hidden>
           <strong data-i18n="info.emptyTitle">Tidak ada pertanyaan yang cocok.</strong>
           <p data-i18n="info.emptyText">Coba kata kunci lain atau pilih kategori berbeda. Jika pertanyaan Anda belum tercantum, hubungi pengurus melalui kontak di bawah.</p>
+          <img class="info-px info-px-empty-plant" src={link('assets/pixel/potted-plant.svg')} alt="" aria-hidden="true" width="32" height="32" />
           <div class="actions">
             <button type="button" class="btn btn-secondary" id="faqReset" data-i18n="info.emptyReset">Hapus filter</button>
             <a class="btn home-link" href="#kontak" data-i18n="info.emptyContact">Lihat kontak</a>
@@ -109,9 +119,11 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     </div>
   </section>
 
+  <img class="info-px info-px-divider" src={link('assets/pixel/pixel-divider.svg')} alt="" aria-hidden="true" width="32" height="32" />
+
   <section class="section page-section" aria-labelledby="kontakTitle">
     <div class="ed-grid info-contact-layout">
-      <div class="info-contact-card ed-span-6" id="kontak" data-reveal>
+      <div class="info-contact-card ed-span-6 info-frame" id="kontak" data-reveal>
         <p class="section-kicker info-kicker">
           <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M2 4l6 4.5L14 4"/></svg>
           <span data-i18n="info.contactKicker">Kontak</span>
@@ -146,10 +158,11 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
         <div class="notice notice-info ux-contact-note">
           <strong data-i18n="info.contactNoteTitle">Catatan koreksi data</strong>
           <p data-i18n="info.contactNoteText">Sertakan nama lengkap, kelas, dan bukti pendaftaran saat menghubungi pengurus.</p>
+          <img class="info-px info-px-note-clip" src={link('assets/pixel/clipboard.svg')} alt="" aria-hidden="true" width="16" height="16" />
         </div>
       </div>
 
-      <aside class="info-contact-aside ed-span-6" aria-label="Langkah koreksi data" data-i18n-aria-label="info.stepsAria">
+      <aside class="info-contact-aside ed-span-6 info-frame" aria-label="Langkah koreksi data" data-i18n-aria-label="info.stepsAria">
         <p class="section-kicker" data-i18n="info.stepsKicker">Langkah koreksi</p>
         <h3 class="content-title info-aside-title" data-i18n="info.stepsTitle">Tiga langkah singkat.</h3>
         <ol class="info-steps">
@@ -158,6 +171,8 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
           <li><span class="info-num" aria-hidden="true">03</span><span data-i18n="info.step3">Hubungi pengurus resmi PMR Wira</span></li>
         </ol>
         <a class="secondary-btn ux-contact-link" href={link('cek-hasil/')} data-i18n="info.backToResults">Kembali ke Cek Hasil</a>
+        <img class="info-px info-px-aside-grass" src={link('assets/pixel/grass.svg')} alt="" aria-hidden="true" width="16" height="16" />
+        <img class="info-px info-px-aside-flower-sm" src={link('assets/pixel/flower-small.svg')} alt="" aria-hidden="true" width="16" height="16" />
       </aside>
     </div>
   </section>
@@ -169,115 +184,230 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
 
 <style>
   /* ============================================================
-     Informasi — Playful Editorial × Institutional.
-     Scoped composition only; tokens owned by global.css.
-     Full-bleed bands, asymmetric split, no left-squeeze.
+     Informasi - PMR Pixel-Art Digital Garden x Retro Computing.
+     TOTAL visual redesign, scoped to this page only.
+     Redesign read (antislop R-37): FAQ + official contact + data
+     correction hub for PMR Wira SKANSA school volunteers, Phase-2
+     token set, retro-window pixel frames, ruled lists, no card grids.
+     Dial ENERGY 2 / RHYTHM 3 / MOTION 1.
+
+     Per-decision reasons (antislop R-31):
+     - Color: existing Phase-2 tokens only (--bg/--bg-soft/--surface/
+       --ink/--ink-muted/--ink-faint-aa/--red/--red-dark/--red-soft/
+       --line/--line-soft/--blush); no new palette. PMR red is the
+       single accent, used sparingly at key moments.
+     - Type: --font-display Pixelify Sans headings, --font-accent
+       Jersey 10 kickers + FAQ numbers + metadata, --font-mono
+       Silkscreen retro labels, --font-body DM Sans for body + UI.
+       Pixel type only on headings/labels, never long body copy.
+       Fluid clamp() scale, tuned mobile step. Tabular numerals on
+       numbered markers.
+     - Frames: retro-window pixel frame (2px ink border + hard offset
+       ink shadow, radius --radius-lg) for hero aside, FAQ controls,
+       contact + correction panels; hard shadow is 8-bit identity,
+       not soft elevation; nothing clips.
+     - Rhythm: RHYTHM 3 asymmetric; hero 8/4 split with offset panel,
+       FAQ sticky rail 4 + list 8, contact asymmetric + ruled rows,
+       varied section padding; full-width FAQ + contact panels, no
+       uniform card grids. Pixel-divider rule + hard ink rules mark
+       section breaks (repo identity motif).
+     - Pixel deco: original CC0 pixel SVGs from assets/pixel
+       (pixel-divider/pixel-star/pixel-sparkle/leaf/flower-red/
+       flower-small/speech-bubble/potted-plant/clipboard/grass),
+       aria-hidden + alt="", crisp image-rendering, integer sizes,
+       purely decorative; core meaning never depends on them.
+     - Motion: MOTION 1; distinct hover/active/focus states, FAQ
+       chevron rotate, chip + button press; no loops, no scroll
+       hijack; prefers-reduced-motion kills all motion.
+     - A11y: WCAG AA token contrast, 44px+ tap targets, visible
+       focus-visible, keyboard-native details/summary + buttons,
+       cursor:pointer, no outline removal without replacement,
+       [hidden] respected, no-JS SSR <details> intact, i18n keys
+       untouched, no fabricated content, no em dash, no emoji.
+     - JS hooks untouched (informasi-page.ts): #faqList #faqSearch
+       #faqCount #faqEmpty #faqReset #correctionNote #contactSchool
+       #contactInstagram #contactTiktok #contactEmail #contactAddress
+       .faq-item(summary) .ux-chip[data-ux-category] aria-pressed
+       hidden is-active. Contact honesty: email hidden + unverified.
      ============================================================ */
+
+  /* ---- Base scoped resets ---- */
+  img.info-px { display: block; }
+  .info-px {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    shape-rendering: crispEdges;
+    pointer-events: none;
+    user-select: none;
+    flex: 0 0 auto;
+  }
+  /* Pixel deco placement: decorative corners + section rules. */
+  .info-hero { position: relative; }
+  .info-hero-copy { position: relative; }
+  .info-px-hero-star { position: absolute; right: clamp(8px, 2vw, 24px); top: 4px; width: 16px; height: 16px; opacity: .9; }
+  .info-px-hero-leaf { position: absolute; left: 0; bottom: -8px; width: 16px; height: 16px; opacity: .85; }
+  .info-px-aside-sparkle { position: absolute; top: 10px; right: 10px; width: 16px; height: 16px; }
+  .info-px-aside-flower { position: absolute; right: 12px; bottom: 10px; width: 16px; height: 16px; }
+  .info-px-divider {
+    display: block; width: 32px; height: 32px; margin: 0 auto;
+    padding: clamp(8px, 2vw, 18px) 0; box-sizing: content-box;
+  }
+  .info-px-rail-plant { width: 32px; height: 32px; margin-top: 18px; }
+  .info-px-rail-bubble { width: 16px; height: 16px; margin-top: 10px; margin-left: 6px; }
+  .info-px-empty-plant { width: 32px; height: 32px; margin: 10px 0 4px; }
+  .info-px-note-clip { position: absolute; top: 12px; right: 12px; width: 16px; height: 16px; }
+  .info-px-aside-grass { width: 16px; height: 16px; margin-top: 14px; }
+  .info-px-aside-flower-sm { width: 16px; height: 16px; margin-top: 8px; margin-left: 6px; }
+  .ux-contact-note { position: relative; }
 
   /* Breadcrumb tap targets. */
   .ux-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .ux-breadcrumb li:last-child span { display: inline-flex; align-items: center; min-height: 44px; }
+  .ux-breadcrumb a { font-family: var(--font-mono); font-size: var(--type-metadata); }
 
-  .info-title-accent { color: var(--red); font-family: var(--font-accent, var(--font-display)); letter-spacing: -0.01em; }
+  /* Interactive affordances: cursor + focus. */
+  .ux-chip, .ux-search-input input, a[href], button, summary { cursor: pointer; }
+  .ux-chip:focus-visible, .btn:focus-visible, .secondary-btn:focus-visible,
+  .ux-search-input input:focus-visible, summary:focus-visible, a[href]:focus-visible {
+    outline: 2px solid var(--red); outline-offset: 3px; box-shadow: var(--focus);
+  }
+
+  /* ---- Retro-window pixel frame ---- */
+  .info-frame {
+    position: relative; min-width: 0;
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  /* ---- Hero: asymmetric, pixel-framed, full width ---- */
+  .info-title-accent { color: var(--red); font-family: var(--font-accent, var(--font-display)); letter-spacing: 0; }
   .info-title-soft { color: var(--ink-muted); }
 
-  /* ---- Hero: full container, asymmetric, no empty right side. ---- */
-  .info-hero { padding-top: clamp(24px, 3vw, 44px); padding-bottom: clamp(28px, 4vw, 48px); }
+  .info-hero { padding-top: clamp(24px, 3vw, 44px); padding-bottom: clamp(28px, 4vw, 52px); }
   .info-hero .page-hero-inner { max-width: none; width: 100%; }
   .info-hero::after { content: none; }
   .info-hero-inner { align-items: end; }
   .info-hero-copy { min-width: 0; grid-column: 1 / 9; }
-  .info-title { font-size: clamp(2.4rem, 5.2vw, 4.5rem); margin-bottom: 16px; letter-spacing: -0.035em; }
+  .info-hero-copy .eyebrow { font-family: var(--font-accent); }
+  .info-hero-copy .eyebrow-line { background: var(--red); height: 4px; border-radius: 0; }
+  .info-title { font-size: clamp(2.4rem, 5.2vw, 4.5rem); margin-bottom: 16px; letter-spacing: -0.02em; line-height: 1.04; }
   .info-lead { max-width: 46ch; }
   .info-hero-aside {
     grid-column: 10 / -1;
-    padding: clamp(20px, 2.4vw, 30px) 0 8px clamp(20px, 2.4vw, 30px);
-    border-left: 1px solid var(--line); border-top: 2px solid var(--red);
+    padding: clamp(20px, 2.4vw, 30px);
+    border: 2px solid var(--ink); border-radius: var(--radius-lg);
+    background: var(--surface); box-shadow: 4px 4px 0 var(--red-dark);
     max-width: 38ch; justify-self: end; min-width: 0; margin-top: clamp(20px, 3vw, 36px);
+    position: relative;
   }
   /* Non-interactive aside: no hover affordance. */
-  .info-aside-glyph { display: block; width: clamp(56px, 6vw, 68px); height: auto; margin-bottom: 18px; color: var(--red); }
-  .info-aside-label { font-size: var(--type-metadata); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; }
+  .info-aside-glyph { display: block; width: clamp(56px, 6vw, 68px); height: auto; margin-bottom: 18px; color: var(--red); image-rendering: pixelated; }
+  .info-aside-label { font-family: var(--font-mono); font-size: var(--type-metadata); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; }
   .info-aside-text { color: var(--ink-muted); line-height: 1.8; font-size: 0.9375rem; }
 
   /* One icon system: 15px outlined glyph aligned to metadata baseline. */
-  .info-kicker { display: inline-flex; align-items: center; gap: 8px; }
+  .info-kicker { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-accent); color: var(--red-dark); }
   .info-kicker svg { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* ---- FAQ: reference index. Rail stays put while list is read. ---- */
+  /* ---- FAQ: pixel-framed reference index. Rail stays put while list is read. ---- */
+  .info-faq-section { background: var(--bg-soft); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .info-faq-section.section-soft { background-image: none; }
   .info-faq-layout { align-items: start; }
   .info-faq-rail { grid-column: 1 / 5; position: sticky; top: calc(108px + env(safe-area-inset-top, 0px)); }
   .info-faq-head { margin-bottom: 24px; }
   .info-faq-head .section-title { margin-bottom: 0; font-size: clamp(1.8rem, 3vw, 2.7rem); }
   .info-faq-lead { margin-top: 16px; max-width: 30ch; }
-  .ux-faq-controls { display: grid; gap: 20px; }
-  .ux-search-input { position: relative; display: flex; align-items: center; }
+  .ux-faq-controls { display: grid; gap: 20px; padding: clamp(16px, 2vw, 22px); margin-top: 4px; }
+  .ux-search-wrap { min-width: 0; }
+  .field-label { font-family: var(--font-mono); font-size: var(--type-metadata); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint-aa); margin-bottom: 8px; display: block; }
+  .ux-search-input { position: relative; display: flex; align-items: center; min-width: 0; }
   .ux-search-input svg { position: absolute; left: 14px; color: var(--ink-faint); pointer-events: none; z-index: 1; transition: color var(--t-fast) ease, transform var(--t-fast) var(--ease-out); }
   .ux-search-input:focus-within svg { color: var(--red); transform: scale(1.08); }
   .ux-search-input input {
-    width: 100%; min-height: 50px; padding: 12px 16px 12px 42px; border: 1px solid var(--interactive-border); border-radius: 6px;
-    background: var(--surface); font-size: 0.9375rem; transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
+    width: 100%; min-width: 0; min-height: 50px; padding: 12px 16px 12px 42px; border: 2px solid var(--ink); border-radius: var(--radius);
+    background: var(--bg); color: var(--ink); font-size: 0.9375rem; font-family: var(--font-body);
+    transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease, background-color var(--t-fast) ease;
   }
   .ux-search-input input::placeholder { color: var(--ink-faint); }
-  .ux-search-input input:focus-visible { outline: none; border-color: var(--interactive-border-hover); box-shadow: var(--focus); }
+  .ux-search-input input:hover { border-color: var(--red-dark); }
+  .ux-search-input input:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); box-shadow: var(--focus); background: var(--surface); }
   .ux-chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .ux-chip {
-    min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
-    color: var(--ink-muted); font-size: 0.8125rem; font-weight: 600; transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease;
+    min-height: 44px; min-width: 44px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface);
+    color: var(--ink); font-family: var(--font-body); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em;
+    box-shadow: 2px 2px 0 var(--ink); touch-action: manipulation;
+    transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t-micro-1) var(--ease-out), box-shadow var(--t-micro-1) var(--ease-out);
   }
-  .ux-chip:hover { border-color: var(--interactive-border-hover); color: var(--ink); }
-  .ux-chip:focus-visible { outline: none; box-shadow: var(--focus); }
-  .ux-chip.is-active { background: var(--red); border-color: var(--red); color: #fff; }
-  .ux-chip.is-active:hover { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }
-  .info-faq-count { margin-top: 0; font-size: 0.875rem; max-width: none; }
+  .ux-chip:hover { border-color: var(--red-dark); color: var(--red-dark); background: var(--bg-soft); }
+  .ux-chip:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+  .ux-chip:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; box-shadow: var(--focus); }
+  .ux-chip.is-active { background: var(--red); border-color: var(--ink); color: var(--on-red-aa, #fff); }
+  .ux-chip.is-active:hover { background: var(--red-dark); border-color: var(--ink); color: var(--on-red-aa, #fff); }
+  .info-faq-count { margin-top: 0; font-family: var(--font-mono); font-size: var(--type-metadata); line-height: 1.6; max-width: none; color: var(--ink-muted); }
 
-  /* FAQ list: numbered editorial entries, no cards. */
+  /* FAQ list: numbered pixel entries, no cards. */
   .info-faq-main { min-width: 0; grid-column: 6 / -1; }
-  .ux-faq-list { counter-reset: faq; display: grid; gap: 0; border-top: 2px solid var(--ink); }
-  .ux-faq-list :global(.faq-item) { counter-increment: faq; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; overflow: visible; }
+  .ux-faq-list { counter-reset: faq; display: grid; gap: 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--line); }
+  .ux-faq-list :global(.faq-item) { counter-increment: faq; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; overflow: visible; margin: 0; box-shadow: none; }
   .ux-faq-list :global(.faq-item[hidden]) { display: none !important; }
   .ux-faq-list :global(.faq-item summary) {
     position: relative; display: block; list-style: none; padding: 22px 48px 22px 56px; min-height: 52px; cursor: pointer;
-    font-weight: 600; color: var(--ink); line-height: 1.6; font-size: 1rem; transition: color var(--t-fast) ease;
+    font-family: var(--font-body); font-weight: 600; color: var(--ink); line-height: 1.6; font-size: 1rem;
+    border-radius: var(--radius); transition: color var(--t-fast) ease, background-color var(--t-fast) ease;
   }
   .ux-faq-list :global(.faq-item summary::-webkit-details-marker) { display: none; }
+  .ux-faq-list :global(.faq-item summary)::marker { content: none; }
   .ux-faq-list :global(.faq-item summary)::before {
     content: counter(faq, decimal-leading-zero); position: absolute; left: 0; top: 19px;
-    font-family: var(--font-accent, var(--font-display)); font-size: 1.3rem; font-weight: 700; letter-spacing: 0.04em; color: var(--red); font-variant-numeric: tabular-nums;
+    font-family: var(--font-accent, var(--font-display)); font-size: 1.3rem; font-weight: 700; letter-spacing: 0.04em; color: var(--red-dark); font-variant-numeric: tabular-nums;
   }
   .ux-faq-list :global(.faq-item summary)::after {
-    content: "+"; position: absolute; right: 0; top: 20px; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
-    border-radius: 50%; border: 1px solid var(--line); color: var(--red); font-size: 1rem; line-height: 1;
-    transition: transform var(--t-micro-2) var(--ease-out), background-color var(--t-fast) ease, border-color var(--t-fast) ease;
+    content: "+"; position: absolute; right: 0; top: 18px; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: var(--radius); border: 2px solid var(--ink); background: var(--surface); color: var(--red-dark); font-size: 1rem; line-height: 1; font-weight: 700;
+    transition: transform var(--t-micro-2) var(--ease-out), background-color var(--t-fast) ease, border-color var(--t-fast) ease; box-sizing: border-box;
   }
-  .ux-faq-list :global(.faq-item[open] summary)::after { transform: rotate(45deg); background: var(--red-soft); border-color: var(--interactive-border-hover); }
-  .ux-faq-list :global(.faq-item summary:hover) { color: var(--red-dark); }
-  .ux-faq-list :global(.faq-item summary:focus-visible) { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 6px; }
+  .ux-faq-list :global(.faq-item[open] summary)::after { content: "+"; transform: rotate(45deg); background: var(--red-soft); border-color: var(--red-dark); }
+  .ux-faq-list :global(.faq-item summary:hover) { color: var(--red-dark); background: var(--bg-soft); }
+  .ux-faq-list :global(.faq-item summary:active) { background: var(--red-soft); }
+  .ux-faq-list :global(.faq-item summary:focus-visible) { outline: 2px solid var(--red); outline-offset: 4px; border-radius: var(--radius); }
   .ux-faq-list :global(.faq-answer) { padding: 0 48px 24px 56px; color: var(--ink-muted); line-height: 1.85; font-size: 0.9375rem; max-width: 68ch; }
-  .ux-faq-empty { margin-top: 20px; }
+  .ux-faq-empty { margin-top: 20px; border: 2px solid var(--ink); border-radius: var(--radius-lg); background: var(--surface); box-shadow: 4px 4px 0 var(--ink); }
+  .ux-faq-empty[hidden] { display: none; }
+  .ux-faq-empty strong { font-family: var(--font-display); }
   .ux-faq-empty .actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .ux-faq-noscript { display: block; margin-top: 20px; border: 2px solid var(--ink); border-radius: var(--radius-lg); background: var(--surface); }
+  /* Scoped overrides for global .btn retro press. */
+  .ux-faq-empty .btn { box-shadow: 3px 3px 0 var(--ink); }
 
-  /* ---- Contact: ruled specimen sheet + correction steps, asymmetric. ---- */
-  .info-contact-layout { align-items: start; }
-  .info-contact-card { border-top: 2px solid var(--ink); padding-top: clamp(20px, 2.4vw, 26px); min-width: 0; grid-column: 1 / 8; }
+  /* ---- Contact: pixel-framed ruled sheet + correction steps, asymmetric. ---- */
+  .info-contact-layout { align-items: stretch; }
+  .info-contact-card { min-width: 0; grid-column: 1 / 8; padding: clamp(22px, 2.6vw, 32px); }
   .info-contact-card .content-title { margin-bottom: 14px; }
   .info-contact-lead { color: var(--ink-muted); line-height: 1.85; margin-bottom: 24px; max-width: 58ch; }
-  .info-contact-list { display: grid; gap: 0; border-top: 1px solid var(--line-soft); margin: 0; }
+  .info-contact-list { display: grid; gap: 0; border-top: 2px solid var(--ink); margin: 0; }
   .info-contact-row { display: grid; grid-template-columns: clamp(90px, 9vw, 130px) minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); align-items: baseline; min-width: 0; }
-  .info-contact-row dt { font-size: 0.8125rem; font-weight: 700; color: var(--ink-faint-aa); text-transform: uppercase; letter-spacing: 0.06em; }
+  .info-contact-row dt { font-family: var(--font-mono); font-size: var(--type-metadata); font-weight: 700; color: var(--ink-faint-aa); text-transform: uppercase; letter-spacing: 0.06em; }
   .info-contact-row dd { color: var(--ink); line-height: 1.7; min-width: 0; overflow-wrap: break-word; margin: 0; }
-  .info-contact-row a { color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+  .info-contact-row a { color: var(--red-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; border-radius: var(--radius); }
+  .info-contact-row a:hover { color: var(--red); }
   .info-contact-row a svg { width: 16px; height: 16px; flex: none; }
   .info-contact-unverified { display: inline-block; color: var(--ink-muted); line-height: 1.7; }
-  .ux-contact-note { margin-top: 22px; margin-bottom: 0; }
+  /* Honesty: unverified email stays hidden; keep [hidden] respected. */
+  #contactEmail[hidden] { display: none; }
+  .ux-contact-note { margin-top: 22px; margin-bottom: 0; padding-right: 34px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--bg-soft); }
+  .ux-contact-note strong { font-family: var(--font-display); }
 
-  /* Open ruled column, not a boxed aside. */
-  .info-contact-aside { background: transparent; border: 0; border-top: 2px solid var(--red); padding: clamp(20px, 2.4vw, 28px) 0 0; min-width: 0; grid-column: 9 / -1; }
+  /* Open ruled column, pixel-framed. */
+  .info-contact-aside { min-width: 0; grid-column: 9 / -1; padding: clamp(22px, 2.6vw, 30px); display: flex; flex-direction: column; }
   .info-aside-title { font-size: clamp(1.2rem, 1.6vw, 1.45rem); margin-bottom: 8px; }
-  .info-steps { list-style: none; border-top: 1px solid var(--line); padding-top: 12px; margin: 0; }
-  .info-steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); color: var(--ink); line-height: 1.7; }
-  .info-num { font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; color: var(--red); font-variant-numeric: tabular-nums; }
-  .ux-contact-link { margin-top: 22px; width: fit-content; max-width: 100%; }
+  .info-steps { list-style: none; border-top: 2px solid var(--ink); padding-top: 12px; margin: 0; }
+  .info-steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); color: var(--ink); line-height: 1.7; }
+  .info-num { font-family: var(--font-accent, var(--font-display)); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; color: var(--red); font-variant-numeric: tabular-nums; }
+  .ux-contact-link { margin-top: 22px; width: fit-content; max-width: 100%; box-shadow: 3px 3px 0 var(--ink); }
+  .ux-contact-link:hover { color: var(--red); border-color: var(--red); }
+  .ux-contact-link:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
 
   /* ================= Responsive ================= */
   @media (max-width: 1080px) {
@@ -300,16 +430,20 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     .info-faq-main { grid-column: 1 / -1; }
     .info-contact-card, .info-contact-aside { grid-column: 1 / -1; }
     .info-contact-aside { margin-top: clamp(28px, 4vw, 44px); }
+    .info-px-rail-plant, .info-px-rail-bubble { display: none; }
   }
 
   @media (max-width: 640px) {
     .info-hero { padding-top: 24px; }
-    .info-hero-aside { padding-left: 14px; }
+    .info-hero-aside { padding-left: 18px; }
+    .info-title { font-size: clamp(2rem, 8.5vw, 2.8rem); }
     .info-contact-row { grid-template-columns: 1fr; gap: 4px; }
     .ux-search-input input { font-size: 1rem; }
     .ux-faq-list :global(.faq-item summary) { padding: 18px 44px 18px 40px; }
     .ux-faq-list :global(.faq-item summary)::before { top: 17px; font-size: 1.15rem; }
+    .ux-faq-list :global(.faq-item summary)::after { top: 15px; width: 28px; height: 28px; }
     .ux-faq-list :global(.faq-answer) { padding: 0 0 20px 40px; }
+    .info-px-hero-star { display: none; }
   }
 
   @media (max-width: 420px) {
@@ -317,12 +451,22 @@ const fallbackFaq = Array.isArray(siteConfig.faq) ? siteConfig.faq : [];
     .ux-contact-link { width: 100%; }
     .ux-faq-list :global(.faq-item summary) { padding-left: 36px; }
     .ux-faq-list :global(.faq-answer) { padding-left: 36px; }
+    .info-px-hero-leaf, .info-px-aside-flower { display: none; }
   }
 
+  @media (max-width: 360px) {
+    .info-contact-card, .info-contact-aside { padding-left: 12px; padding-right: 12px; }
+    .ux-faq-controls { padding: 12px; }
+    .info-contact-row { grid-template-columns: 1fr; }
+  }
+
+  /* Hard-constraint: preserve reduced-motion. */
   @media (prefers-reduced-motion: reduce) {
     .ux-chip, .ux-search-input input, .ux-search-input svg,
-    .ux-faq-list :global(.faq-item summary), .ux-faq-list :global(.faq-item summary)::after { transition: none !important; }
-    .ux-chip:hover, .ux-search-input:focus-within svg { transform: none !important; }
+    .ux-faq-list :global(.faq-item summary), .ux-faq-list :global(.faq-item summary)::after,
+    .btn, .secondary-btn, .ux-contact-link { transition: none !important; }
+    .ux-chip:hover, .ux-chip:active, .ux-search-input:focus-within svg,
+    .ux-contact-link:active, .ux-faq-list :global(.faq-item[open] summary)::after { transform: none !important; }
     .ux-faq-list :global(.faq-item[open] summary)::after { transform: none !important; }
   }
 </style>

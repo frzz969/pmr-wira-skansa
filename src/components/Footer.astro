@@ -71,12 +71,21 @@ const linkKey = (href: string) => {
 </footer>
 
 <style>
-  /* Strong contrast close: ink field, paper text. Light tones reuse
-     existing tokens and the white-alpha scale already used on red fields. */
+  /* =====================================================================
+     PMR PIXEL-ART DIGITAL GARDEN x RETRO COMPUTING footer.
+     Phase-2 token set only (no new palette, no new assets): warm pixel
+     field, cream rows, ink, PMR red accent sparingly; hard pixel top
+     rule, 2px ink borders, hard offset shadows (no blur, no glass);
+     Pixelify Sans display, Jersey 10 accent, Silkscreen/VT323 retro
+     labels, DM Sans body. Real socials only. Motion off under
+     reduced-motion. Structure, hooks, data-* and props unchanged.
+     ===================================================================== */
+
+  /* Pixel close: warm field + hard ink rule, readable ink text. */
   .site-footer {
-    border-top: 1px solid var(--ink);
-    background: var(--ink);
-    color: rgba(255, 255, 255, 0.72);
+    border-top: 4px solid var(--ink);
+    background: var(--bg-soft);
+    color: var(--ink);
     padding: 0;
   }
   .footer-inner {
@@ -96,12 +105,14 @@ const linkKey = (href: string) => {
     align-items: center;
     gap: 10px;
     margin: 0 0 clamp(18px, 3vw, 26px);
-    color: var(--blush);
+    color: var(--red-dark);
+    font-family: var(--font-mono);
     font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
+  /* Retro pixel mark (square, 2px ink, hard shadow); PMR brand "+". */
   .footer-kicker-mark {
     width: 20px;
     height: 20px;
@@ -109,7 +120,10 @@ const linkKey = (href: string) => {
     place-items: center;
     flex: 0 0 auto;
     background: var(--red);
-    color: var(--surface);
+    color: var(--on-red-aa);
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    box-shadow: 2px 2px 0 var(--ink);
     font-size: 14px;
     font-weight: 700;
     line-height: 1;
@@ -117,7 +131,7 @@ const linkKey = (href: string) => {
   .footer-title { margin: 0; }
   .footer-title strong {
     display: block;
-    color: var(--bg);
+    color: var(--ink);
     font-family: var(--font-display);
     font-size: clamp(2rem, 4.5vw, 3.4rem);
     font-weight: var(--font-weight-display);
@@ -129,14 +143,14 @@ const linkKey = (href: string) => {
     align-items: center;
     gap: 10px;
     margin: 12px 0 0;
-    color: rgba(255, 255, 255, 0.74);
+    color: var(--ink-muted);
     font-size: 0.9375rem;
     line-height: 1.5;
   }
   .footer-school::before {
     content: "";
     width: 26px;
-    height: 1px;
+    height: 2px;
     flex: 0 0 auto;
     background: var(--red);
   }
@@ -146,7 +160,7 @@ const linkKey = (href: string) => {
     gap: 12px;
     /* No max-width: motto flows organically, not confined to a chord box. */
     margin: clamp(18px, 3vw, 28px) 0 0;
-    color: var(--bg);
+    color: var(--ink);
     font-family: var(--font-display);
     font-size: clamp(1.05rem, 1.6vw, 1.35rem);
     letter-spacing: -0.01em;
@@ -167,7 +181,8 @@ const linkKey = (href: string) => {
   }
   .footer-nav-label {
     margin: 0 0 4px;
-    color: var(--blush);
+    color: var(--red-dark);
+    font-family: var(--font-mono);
     font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -178,6 +193,7 @@ const linkKey = (href: string) => {
     flex-direction: column;
     align-items: stretch;
   }
+  /* Pixel rows: hard ink hairlines, no smooth rounding. */
   .footer-links a {
     display: flex;
     align-items: center;
@@ -185,34 +201,35 @@ const linkKey = (href: string) => {
     gap: 12px;
     min-height: 44px;
     padding: 10px 2px;
-    border-bottom: 1px solid var(--line-soft);
-    color: var(--bg);
+    border-bottom: 1px solid var(--ink);
+    color: var(--ink);
+    font-family: var(--font-display);
     font-size: 0.9375rem;
     font-weight: 500;
     text-decoration: none;
     transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
   }
-  .footer-links a:first-child { border-top: 1px solid var(--line-soft); }
+  .footer-links a:first-child { border-top: 1px solid var(--ink); }
   .footer-links a:hover {
-    color: #f0c9c4;
-    border-color: rgba(255, 255, 255, 0.34);
+    color: var(--red-dark);
+    border-color: var(--red);
   }
   .footer-link-arrow {
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--ink-muted);
     transition: color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
   }
   /* Hover motion only where a real pointer hovers. */
   @media (hover: hover) {
     .footer-links a:hover .footer-link-arrow {
-      color: #f0c9c4;
+      color: var(--red-dark);
       transform: translate(2px, -2px);
     }
   }
   @media not (hover: hover) {
-    .footer-links a:hover .footer-link-arrow { color: #f0c9c4; }
+    .footer-links a:hover .footer-link-arrow { color: var(--red-dark); }
   }
   .footer-links a:focus-visible {
-    outline: 2px solid var(--blush);
+    outline: 2px solid var(--red);
     outline-offset: 3px;
   }
   .footer-socials {
@@ -222,37 +239,41 @@ const linkKey = (href: string) => {
     margin: 20px 0 0;
     padding: 0;
   }
+  /* Retro pixel square social targets (44px, 2px ink, hard shadow). */
   .footer-social {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 44px;
     height: 44px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    color: var(--bg);
-    transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+    border-radius: var(--radius);
+    border: 2px solid var(--ink);
+    background: var(--surface);
+    box-shadow: 2px 2px 0 var(--ink);
+    color: var(--ink);
+    transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
   }
   .footer-social:hover {
     background: var(--red);
-    border-color: var(--red);
+    border-color: var(--ink);
     color: var(--on-red-aa);
+    box-shadow: 1px 1px 0 var(--ink);
   }
   .footer-social:focus-visible {
-    outline: 2px solid var(--blush);
+    outline: 2px solid var(--red);
     outline-offset: 3px;
   }
   .footer-meta {
     display: grid;
     gap: 4px;
     padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-    color: rgba(255, 255, 255, 0.64);
+    border-top: 1px solid var(--ink);
+    color: var(--ink-muted);
     font-size: 0.8125rem;
     line-height: 1.6;
   }
   .footer-meta-line {
-    color: rgba(255, 255, 255, 0.86);
+    color: var(--ink);
     font-weight: 600;
   }
   .footer-meta-note { max-width: 34ch; }
@@ -265,7 +286,7 @@ const linkKey = (href: string) => {
     .footer-side {
       margin-top: 28px;
       padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 2px solid var(--ink);
     }
     .footer-motto { max-width: none; }
     .footer-meta-note { max-width: none; }
@@ -282,5 +303,6 @@ const linkKey = (href: string) => {
     .footer-social {
       transition: none !important;
     }
+    .footer-links a:hover .footer-link-arrow { transform: none !important; }
   }
 </style>

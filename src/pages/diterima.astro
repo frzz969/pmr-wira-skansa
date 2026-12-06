@@ -63,110 +63,154 @@ const link = (p: string) => `${base}${p}`;
       </div>
     </div>
   </section>
+  <!-- ===================================================================
+       PMR PIXEL-ART DIGITAL GARDEN
+       Everything below the shared SNBP announcement is re-planted as a
+       pixel garden. Decoration is CSS-only; aria-hidden on every sprite.
+       No new palette: existing tokens only. No fabricated data.
+       =================================================================== -->
+  <div class="pg-garden">
 
-  <section class="section page-section section-soft" aria-labelledby="acceptTitle">
-    <div class="ed-grid acc-record-grid">
-      <article class="acc-welcome-card ed-span-6">
-        <p class="section-kicker" data-i18n="acc.acceptKicker">Status penerimaan</p>
-        <h2 class="content-title" id="acceptTitle" data-i18n="acc.acceptTitle">Statusmu: diterima di PMR Wira.</h2>
-        <p class="acc-body" data-i18n="acc.acceptText">Selamat bergabung. Ikuti seluruh arahan pengurus dan gunakan informasi di halaman ini sebagai panduan awal.</p>
-        <p class="acc-welcome-note" data-i18n="acc.acceptNote">Perjalananmu di kepalangmerahan baru dimulai. Datang dengan niat baik, sikap siap belajar, dan kepedulian.</p>
-      </article>
+    <!-- SECTION 1: accepted record + orientation. Asymmetric two-column,
+         pixel panels, not a uniform card grid. -->
+    <section class="pg-section pg-record" aria-labelledby="acceptTitle">
+      <span class="pg-deco pg-flower pg-flower--tr" aria-hidden="true"></span>
+      <span class="pg-deco pg-sprout pg-sprout--bl" aria-hidden="true"></span>
 
-      <article class="acc-meeting-card ed-span-6">
-        <p class="section-kicker" data-i18n="acc.orientKicker">Orientasi</p>
-        <h2 class="content-title" id="orientationTitle" data-i18n="acc.orientTitle">Orientasi / Pertemuan Awal</h2>
-        <div class="timeline ux-meeting-timeline acc-meeting-timeline">
-          <div class="timeline-item"><p class="timeline-name" data-i18n="acc.date">Tanggal</p><p class="timeline-date" id="orientDate">Akan diinformasikan pengurus</p></div>
-          <div class="timeline-item"><p class="timeline-name" data-i18n="acc.time">Waktu</p><p class="timeline-date" id="orientTime">Akan diinformasikan pengurus</p></div>
-          <div class="timeline-item"><p class="timeline-name" data-i18n="acc.location">Lokasi</p><p class="timeline-date" id="orientLocation">SMK Negeri 1 Sukoharjo (ruang menyesuaikan pengumuman)</p></div>
-        </div>
-        <p class="acc-schedule-note" data-i18n="acc.scheduleNote">Tanggal dan waktu menunggu pengumuman pengurus. Ruang menyesuaikan pengumuman. Datang hanya setelah jadwal resmi dibagikan.</p>
-        <p class="note-text ux-meeting-note" id="orientNote" data-i18n="acc.orientNote">Datang tepat waktu dan ikuti arahan pengurus.</p>
-        <div class="actions ux-meeting-actions no-print">
-          <a class="btn btn-secondary" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=SMK+Negeri+1+Sukoharjo" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi orientasi di Google Maps" data-i18n-aria-label="acc.mapsAria" data-i18n="acc.maps">Buka Maps</a>
-          <button type="button" class="btn primary-action" id="calendarBtn" aria-describedby="calendarHint" data-i18n="acc.calendar">Tambah ke Kalender</button>
-        </div>
-        <p class="note ux-calendar-hint" id="calendarHint" role="status" aria-live="polite" data-i18n="acc.calendarHint">Kalender aktif setelah tanggal pertemuan diumumkan.</p>
-      </article>
-    </div>
-  </section>
+      <div class="pg-record-grid">
+        <article class="pg-panel pg-panel--accepted">
+          <p class="pg-kicker" data-i18n="acc.acceptKicker">Status penerimaan</p>
+          <h2 class="pg-title" id="acceptTitle" data-i18n="acc.acceptTitle">Statusmu: diterima di PMR Wira.</h2>
+          <p class="pg-text" data-i18n="acc.acceptText">Selamat bergabung. Ikuti seluruh arahan pengurus dan gunakan informasi di halaman ini sebagai panduan awal.</p>
+          <p class="pg-note" data-i18n="acc.acceptNote">Perjalananmu di kepalangmerahan baru dimulai. Datang dengan niat baik, sikap siap belajar, dan kepedulian.</p>
+          <span class="pg-sprite pg-sprite--sprout" aria-hidden="true"></span>
+        </article>
 
-  <section class="section page-section" aria-labelledby="persiapanTitle">
-    <div class="section-head">
-      <div>
-        <p class="section-kicker" data-i18n="acc.prepKicker">Persiapan</p>
-        <h2 class="section-title" id="persiapanTitle"><span data-i18n="acc.prepTitle1">Sebelum pertemuan </span><span class="acc-title-soft" data-i18n="acc.prepTitleSoft">awal.</span></h2>
-      </div>
-      <p class="section-lead" data-i18n="acc.prepLead">Centang perlengkapan yang sudah siap. Progres disimpan hanya di perangkat ini.</p>
-    </div>
+        <article class="pg-panel pg-panel--orientation">
+          <p class="pg-kicker" data-i18n="acc.orientKicker">Orientasi</p>
+          <h2 class="pg-title" id="orientationTitle" data-i18n="acc.orientTitle">Orientasi / Pertemuan Awal</h2>
 
-    <div class="ed-grid acc-prep-layout">
-      <div class="acc-checklist-card ed-span-6">
-        <div class="acc-progress-head">
-          <div>
-            <p class="section-kicker" data-i18n="acc.checkKicker">Checklist pribadi</p>
-            <h3 class="content-title" data-i18n="acc.checkTitle">Progres persiapan</h3>
+          <ul class="pg-ledger">
+            <li class="pg-ledger-row">
+              <p class="pg-ledger-name" data-i18n="acc.date">Tanggal</p>
+              <p class="pg-ledger-value" id="orientDate">Akan diinformasikan pengurus</p>
+            </li>
+            <li class="pg-ledger-row">
+              <p class="pg-ledger-name" data-i18n="acc.time">Waktu</p>
+              <p class="pg-ledger-value" id="orientTime">Akan diinformasikan pengurus</p>
+            </li>
+            <li class="pg-ledger-row">
+              <p class="pg-ledger-name" data-i18n="acc.location">Lokasi</p>
+              <p class="pg-ledger-value" id="orientLocation">SMK Negeri 1 Sukoharjo (ruang menyesuaikan pengumuman)</p>
+            </li>
+          </ul>
+
+          <p class="pg-notice" data-i18n="acc.scheduleNote">Tanggal dan waktu menunggu pengumuman pengurus. Ruang menyesuaikan pengumuman. Datang hanya setelah jadwal resmi dibagikan.</p>
+          <p class="pg-note" id="orientNote" data-i18n="acc.orientNote">Datang tepat waktu dan ikuti arahan pengurus.</p>
+
+          <div class="pg-actions ux-meeting-actions no-print">
+            <a class="pg-btn pg-btn--ghost" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=SMK+Negeri+1+Sukoharjo" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi orientasi di Google Maps" data-i18n-aria-label="acc.mapsAria" data-i18n="acc.maps">Buka Maps</a>
+            <button type="button" class="pg-btn pg-btn--primary" id="calendarBtn" aria-describedby="calendarHint" data-i18n="acc.calendar">Tambah ke Kalender</button>
           </div>
-          <p class="acc-progress-count" id="progressCount" role="status" aria-live="polite">0 dari 0 siap</p>
-        </div>
-        <div class="acc-progress-track no-print" id="progressTrack" role="progressbar" aria-label="Progres persiapan" data-i18n-aria-label="acc.progressAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
-        <ul class="acc-checklist" id="uxChecklist" aria-label="Daftar persiapan yang bisa dicentang" data-i18n-aria-label="acc.checklistAria"></ul>
-        <noscript>
-          <p class="notice notice-info acc-noscript">Checklist interaktif dan progres membutuhkan JavaScript. Tanpa JavaScript, progres tidak bisa disimpan; periksa perlengkapanmu sendiri memakai daftar sumber "Yang dipakai" dan "Yang dibawa" di samping. Progres hanya tersimpan di perangkat ini, tidak dikirim ke mana pun.</p>
-        </noscript>
+          <p class="pg-hint ux-calendar-hint" id="calendarHint" role="status" aria-live="polite" data-i18n="acc.calendarHint">Kalender aktif setelah tanggal pertemuan diumumkan.</p>
+        </article>
       </div>
+    </section>
 
-      <div class="acc-prep-side ed-span-6">
-        <div class="acc-prep-card">
-          <p class="section-kicker" data-i18n="acc.dressKicker">Dress code</p>
-          <h2 class="content-title" data-i18n="acc.dressTitle">Yang dipakai</h2>
-          <ul class="check-list acc-source-list" id="dressList">
-            <li data-i18n="acc.dress1">Seragam/atribut sesuai instruksi pengurus.</li>
-            <li data-i18n="acc.dress2">Berpenampilan rapi dan sopan.</li>
+    <!-- pixel garden divider (aria-hidden) -->
+    <div class="pg-divider" aria-hidden="true"></div>
+
+    <!-- SECTION 2: preparation. Wide checklist + stacked source columns. -->
+    <section class="pg-section pg-prep" aria-labelledby="persiapanTitle">
+      <span class="pg-deco pg-sprout pg-sprout--tr" aria-hidden="true"></span>
+
+      <header class="pg-section-head">
+        <div>
+          <p class="pg-kicker" data-i18n="acc.prepKicker">Persiapan</p>
+          <h2 class="pg-title pg-title--section" id="persiapanTitle"><span data-i18n="acc.prepTitle1">Sebelum pertemuan </span><span class="pg-title-soft" data-i18n="acc.prepTitleSoft">awal.</span></h2>
+        </div>
+        <p class="pg-lead" data-i18n="acc.prepLead">Centang perlengkapan yang sudah siap. Progres disimpan hanya di perangkat ini.</p>
+      </header>
+
+      <div class="pg-prep-grid">
+        <div class="pg-panel pg-panel--checklist">
+          <div class="pg-progress-head">
+            <div>
+              <p class="pg-kicker" data-i18n="acc.checkKicker">Checklist pribadi</p>
+              <h3 class="pg-title pg-title--card" data-i18n="acc.checkTitle">Progres persiapan</h3>
+            </div>
+            <p class="acc-progress-count pg-count" id="progressCount" role="status" aria-live="polite">0 dari 0 siap</p>
+          </div>
+
+          <div class="acc-progress-track pg-track no-print" id="progressTrack" role="progressbar" aria-label="Progres persiapan" data-i18n-aria-label="acc.progressAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
+
+          <ul class="pg-checklist acc-checklist" id="uxChecklist" aria-label="Daftar persiapan yang bisa dicentang" data-i18n-aria-label="acc.checklistAria"></ul>
+
+          <noscript>
+            <p class="notice notice-info acc-noscript pg-notice">Checklist interaktif dan progres membutuhkan JavaScript. Tanpa JavaScript, progres tidak bisa disimpan; periksa perlengkapanmu sendiri memakai daftar sumber "Yang dipakai" dan "Yang dibawa" di samping. Progres hanya tersimpan di perangkat ini, tidak dikirim ke mana pun.</p>
+          </noscript>
+        </div>
+
+        <div class="pg-sources">
+          <div class="pg-panel pg-source">
+            <p class="pg-kicker" data-i18n="acc.dressKicker">Dress code</p>
+            <h2 class="pg-title pg-title--card" data-i18n="acc.dressTitle">Yang dipakai</h2>
+            <ul class="check-list acc-source-list pg-source-list" id="dressList">
+              <li data-i18n="acc.dress1">Seragam/atribut sesuai instruksi pengurus.</li>
+              <li data-i18n="acc.dress2">Berpenampilan rapi dan sopan.</li>
+            </ul>
+            <span class="pg-sprite pg-sprite--flower" aria-hidden="true"></span>
+          </div>
+          <div class="pg-panel pg-source pg-source--alt">
+            <p class="pg-kicker" data-i18n="acc.itemsKicker">Perlengkapan</p>
+            <h2 class="pg-title pg-title--card" data-i18n="acc.itemsTitle">Yang dibawa</h2>
+            <ul class="check-list acc-source-list pg-source-list" id="itemsList">
+              <li data-i18n="acc.items1">Alat tulis.</li>
+              <li data-i18n="acc.items2">Botol minum.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- pixel garden divider (aria-hidden) -->
+    <div class="pg-divider pg-divider--alt" aria-hidden="true"></div>
+
+    <!-- SECTION 3: PIC contact + final reminder. Split layout, not matching
+         cards; pixel reminder seal. -->
+    <section class="pg-section pg-contact" aria-labelledby="picTitle">
+      <span class="pg-deco pg-flower pg-flower--bl" aria-hidden="true"></span>
+
+      <div class="pg-contact-grid">
+        <article class="pg-panel pg-panel--pic">
+          <p class="pg-kicker" data-i18n="acc.picKicker">Kontak PIC</p>
+          <h2 class="pg-title" id="picTitle" data-i18n="acc.picTitle">Hubungi pengurus PIC</h2>
+          <p class="pg-pic-name"><strong id="picName">Pengurus PMR Wira SKANSA</strong></p>
+          <p class="pg-pic-contact" id="picContact" data-i18n="acc.picContact">Hubungi melalui Instagram resmi atau kontak yang diumumkan pengurus.</p>
+          <div class="notice notice-info pg-notice pg-pic-note">
+            <strong data-i18n="acc.picNoteTitle">Catatan</strong>
+            <p data-i18n="acc.picNoteText">Jika berhalangan hadir, konfirmasi ke pengurus lebih awal.</p>
+          </div>
+        </article>
+
+        <aside class="pg-panel pg-panel--reminder" aria-label="Pengingat akhir" data-i18n-aria-label="acc.reminderAria">
+          <p class="pg-kicker" data-i18n="acc.reminderKicker">Pengingat akhir</p>
+          <h2 class="pg-title" data-i18n="acc.reminderTitle">Datang siap dan tepat waktu.</h2>
+          <ul class="check-list pg-reminder-list" id="notesList">
+            <li data-i18n="acc.reminder1">Jadwal dapat berubah sesuai kondisi sekolah.</li>
+            <li data-i18n="acc.reminder2">Informasi terbaru akan disampaikan melalui kanal resmi PMR Wira.</li>
           </ul>
-        </div>
-        <div class="acc-prep-card acc-prep-card--muted">
-          <p class="section-kicker" data-i18n="acc.itemsKicker">Perlengkapan</p>
-          <h2 class="content-title" data-i18n="acc.itemsTitle">Yang dibawa</h2>
-          <ul class="check-list acc-source-list" id="itemsList">
-            <li data-i18n="acc.items1">Alat tulis.</li>
-            <li data-i18n="acc.items2">Botol minum.</li>
-          </ul>
-        </div>
+          <p class="pg-seal"><span class="pg-sprite pg-sprite--sprout" aria-hidden="true"></span><span>Siamo Tutti Fratelli</span></p>
+        </aside>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section class="section page-section section-soft" aria-labelledby="picTitle">
-    <div class="ed-grid acc-bottom-grid">
-      <div class="acc-pic-card ed-span-6">
-        <p class="section-kicker" data-i18n="acc.picKicker">Kontak PIC</p>
-        <h2 class="content-title" id="picTitle" data-i18n="acc.picTitle">Hubungi pengurus PIC</h2>
-        <p class="acc-pic-name"><strong id="picName">Pengurus PMR Wira SKANSA</strong></p>
-        <p class="acc-pic-contact" id="picContact" data-i18n="acc.picContact">Hubungi melalui Instagram resmi atau kontak yang diumumkan pengurus.</p>
-        <div class="notice notice-info acc-pic-note">
-          <strong data-i18n="acc.picNoteTitle">Catatan</strong>
-          <p data-i18n="acc.picNoteText">Jika berhalangan hadir, konfirmasi ke pengurus lebih awal.</p>
-        </div>
-      </div>
-      <aside class="acc-reminder ed-span-6" aria-label="Pengingat akhir" data-i18n-aria-label="acc.reminderAria">
-        <p class="section-kicker" data-i18n="acc.reminderKicker">Pengingat akhir</p>
-        <h2 class="content-title" data-i18n="acc.reminderTitle">Datang siap dan tepat waktu.</h2>
-        <ul class="check-list" id="notesList">
-          <li data-i18n="acc.reminder1">Jadwal dapat berubah sesuai kondisi sekolah.</li>
-          <li data-i18n="acc.reminder2">Informasi terbaru akan disampaikan melalui kanal resmi PMR Wira.</li>
-        </ul>
-        <p class="acc-reminder-seal"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M1 10h18"/><rect x="6.5" y="6.5" width="7" height="7"/></svg><span>Siamo Tutti Fratelli</span></p>
-      </aside>
-    </div>
-  </section>
-
-  <script>
+<script>
     import '../scripts/diterima-page.ts';
   </script>
 
-  <script>
+<script>
     import { translate } from '../scripts/i18n';
     const storeKey = 'pmr_welcome_checklist_v1';
     const checklist = document.getElementById('uxChecklist');
@@ -319,7 +363,6 @@ const link = (p: string) => `${base}${p}`;
       syncMeeting();
     });
   </script>
-</BaseLayout>
 
 <style>
   .acc-title-accent {
@@ -533,8 +576,395 @@ const link = (p: string) => `${base}${p}`;
     .ux-meeting-actions, .no-print, .acc-progress-track { display: none !important; }
     .acc-checklist :global(input[type="checkbox"]) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
-</style>
 
+
+  /* =====================================================================
+     PMR PIXEL-ART DIGITAL GARDEN (scoped additions)
+     Layout + pixel motifs outside the shared SNBP .ann block.
+     Reasons (antislop R-31):
+     - px fonts + stepped borders + CSS sprites = pixel-art identity
+       requested; no images, no new palette; decorations aria-hidden.
+     - asymmetric grids + varied section composition, not uniform cards.
+     - one orchestrated entrance; nothing loops; reduced-motion safe.
+     Existing tokens only; contrast keeps WCAG AA on text.
+     ===================================================================== */
+
+  .pg-garden {
+    position: relative;
+    background:
+      radial-gradient(circle at 1px 1px, var(--line-soft) 1px, transparent 1px) 0 0 / 12px 12px,
+      var(--bg);
+    /* subtle pixel speckle garden soil; supports identity, not text */
+    overflow-x: clip;
+  }
+
+  .pg-section {
+    position: relative;
+    padding: clamp(28px, 5vw, 72px) clamp(16px, 4vw, 56px);
+    min-width: 0;
+  }
+  .pg-section + .pg-divider { margin-top: 0; }
+
+  /* --- pixel garden divider (explicit aria-hidden element) --- */
+  .pg-divider {
+    height: 8px;
+    margin: 0;
+    background:
+      repeating-linear-gradient(90deg, var(--accepted-strong) 0 4px, transparent 4px 8px) 0 0 / 8px 8px,
+      transparent;
+  }
+  .pg-divider--alt { background-image: repeating-linear-gradient(90deg, var(--red-dark) 0 4px, transparent 4px 8px); }
+
+  /* --- aria-hidden pixel deco sprites --- */
+  .pg-deco { position: absolute; pointer-events: none; z-index: 0; }
+  .pg-deco.pg-flower--tr { top: 14px; right: 16px; }
+  .pg-deco.pg-flower--bl { bottom: 14px; left: 16px; }
+  .pg-deco.pg-sprout--bl { bottom: 18px; left: 18px; }
+  .pg-deco.pg-sprout--tr { top: 14px; right: 18px; }
+  .pg-panel, .pg-section-head { position: relative; z-index: 1; }
+
+  /* sprite base: 1px grid scaled; colors from existing tokens */
+  .pg-sprite {
+    --px: 4px;
+    display: inline-block;
+    width: var(--px);
+    height: var(--px);
+    flex: 0 0 auto;
+    position: relative;
+    vertical-align: middle;
+  }
+  .pg-sprite::before { content: ""; position: absolute; inset: 0; background: transparent; }
+
+  /* pixel sprout 5x5 */
+  .pg-sprite--sprout { --px: 3px; width: calc(5 * var(--px)); height: calc(5 * var(--px)); }
+  .pg-sprite--sprout::before {
+    box-shadow:
+      calc(2*var(--px)) calc(1*var(--px)) 0 var(--accepted-strong),
+      calc(2*var(--px)) calc(2*var(--px)) 0 var(--accepted-strong),
+      calc(2*var(--px)) calc(3*var(--px)) 0 var(--accepted-strong),
+      calc(0*var(--px)) calc(3*var(--px)) 0 var(--accepted-strong),
+      calc(4*var(--px)) calc(3*var(--px)) 0 var(--accepted-strong),
+      calc(1*var(--px)) calc(4*var(--px)) 0 var(--accepted-strong),
+      calc(2*var(--px)) calc(4*var(--px)) 0 var(--accepted-strong),
+      calc(3*var(--px)) calc(4*var(--px)) 0 var(--accepted-strong);
+  }
+
+  /* pixel flower 5x5 */
+  .pg-sprite--flower { --px: 4px; width: calc(5 * var(--px)); height: calc(5 * var(--px)); }
+  .pg-sprite--flower::before {
+    box-shadow:
+      calc(1*var(--px)) calc(0*var(--px)) 0 var(--red),
+      calc(3*var(--px)) calc(0*var(--px)) 0 var(--red),
+      calc(0*var(--px)) calc(1*var(--px)) 0 var(--red),
+      calc(1*var(--px)) calc(1*var(--px)) 0 var(--red),
+      calc(2*var(--px)) calc(1*var(--px)) 0 var(--red),
+      calc(3*var(--px)) calc(1*var(--px)) 0 var(--red),
+      calc(4*var(--px)) calc(1*var(--px)) 0 var(--red),
+      calc(1*var(--px)) calc(2*var(--px)) 0 var(--red),
+      calc(2*var(--px)) calc(2*var(--px)) 0 var(--surface),
+      calc(3*var(--px)) calc(2*var(--px)) 0 var(--red),
+      calc(0*var(--px)) calc(3*var(--px)) 0 var(--red),
+      calc(1*var(--px)) calc(3*var(--px)) 0 var(--red),
+      calc(2*var(--px)) calc(3*var(--px)) 0 var(--red),
+      calc(3*var(--px)) calc(3*var(--px)) 0 var(--red),
+      calc(4*var(--px)) calc(3*var(--px)) 0 var(--red),
+      calc(1*var(--px)) calc(4*var(--px)) 0 var(--red),
+      calc(3*var(--px)) calc(4*var(--px)) 0 var(--red);
+  }
+
+  /* standalone aria-hidden pixel decos reuse sprite shapes */
+  .pg-flower { --px: 5px; width: calc(5 * var(--px)); height: calc(5 * var(--px)); }
+  .pg-flower::before { content: ""; position: absolute; inset: 0; background: transparent; }
+  .pg-flower::before {
+    box-shadow:
+      calc(1*var(--px)) calc(0*var(--px)) 0 var(--red-dark),
+      calc(3*var(--px)) calc(0*var(--px)) 0 var(--red-dark),
+      calc(0*var(--px)) calc(1*var(--px)) 0 var(--red-dark),
+      calc(1*var(--px)) calc(1*var(--px)) 0 var(--red-dark),
+      calc(2*var(--px)) calc(1*var(--px)) 0 var(--red-dark),
+      calc(3*var(--px)) calc(1*var(--px)) 0 var(--red-dark),
+      calc(4*var(--px)) calc(1*var(--px)) 0 var(--red-dark),
+      calc(1*var(--px)) calc(2*var(--px)) 0 var(--red-dark),
+      calc(2*var(--px)) calc(2*var(--px)) 0 var(--surface),
+      calc(3*var(--px)) calc(2*var(--px)) 0 var(--red-dark),
+      calc(0*var(--px)) calc(3*var(--px)) 0 var(--red-dark),
+      calc(1*var(--px)) calc(3*var(--px)) 0 var(--red-dark),
+      calc(2*var(--px)) calc(3*var(--px)) 0 var(--red-dark),
+      calc(3*var(--px)) calc(3*var(--px)) 0 var(--red-dark),
+      calc(4*var(--px)) calc(3*var(--px)) 0 var(--red-dark),
+      calc(1*var(--px)) calc(4*var(--px)) 0 var(--red-dark),
+      calc(3*var(--px)) calc(4*var(--px)) 0 var(--red-dark);
+  }
+  .pg-sprout { --px: 4px; width: calc(5 * var(--px)); height: calc(5 * var(--px)); position: relative; }
+  .pg-sprout::before {
+    content: ""; position: absolute; inset: 0; background: transparent;
+    box-shadow:
+      calc(2*var(--px)) calc(1*var(--px)) 0 var(--accepted-strong),
+      calc(2*var(--px)) calc(2*var(--px)) 0 var(--accepted-strong),
+      calc(2*var(--px)) calc(3*var(--px)) 0 var(--accepted-strong),
+      calc(0*var(--px)) calc(3*var(--px)) 0 var(--accepted-strong),
+      calc(4*var(--px)) calc(3*var(--px)) 0 var(--accepted-strong),
+      calc(1*var(--px)) calc(4*var(--px)) 0 var(--accepted-strong),
+      calc(2*var(--px)) calc(4*var(--px)) 0 var(--accepted-strong),
+      calc(3*var(--px)) calc(4*var(--px)) 0 var(--accepted-strong);
+  }
+
+  /* --- type --- */
+  .pg-kicker {
+    margin: 0 0 10px;
+    font-family: var(--font-accent);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--red-dark);
+    line-height: 1.2;
+  }
+  .pg-title {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .pg-title--section { font-size: clamp(1.6rem, 3.4vw, 2.6rem); }
+  .pg-title--card { font-size: clamp(1.15rem, 1.8vw, 1.45rem); margin-bottom: 14px; }
+  h2.pg-title { font-size: clamp(1.4rem, 2.6vw, 2.1rem); }
+  .pg-title-soft { color: var(--ink-muted); }
+  .pg-text { color: var(--ink-muted); line-height: 1.8; margin: 0; max-width: 48ch; }
+  .pg-lead { color: var(--ink-muted); line-height: 1.75; margin: 0; max-width: 44ch; }
+  .pg-note {
+    margin: 18px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-soft);
+    color: var(--ink-muted);
+    line-height: 1.75;
+    max-width: 46ch;
+  }
+  .pg-notice {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--red-dark); /* pixel slab marker, info signalled by text */
+    background: var(--bg-soft);
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  /* --- pixel panel: stepped border + hard offset shadow --- */
+  .pg-panel {
+    min-width: 0;
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    padding: clamp(18px, 2.4vw, 28px);
+    box-shadow: 4px 4px 0 var(--bg-soft); /* pixel block elevation, not glow */
+  }
+  .pg-panel--accepted { box-shadow: 4px 4px 0 var(--accepted-strong); }
+  .pg-panel--orientation { box-shadow: 4px 4px 0 var(--red-dark); }
+  .pg-panel--checklist { box-shadow: 4px 4px 0 var(--ink); }
+  .pg-panel--reminder { background: var(--bg-soft); }
+  .pg-panel .pg-sprite { margin-top: 18px; }
+
+  /* --- SECTION 1: asymmetric record grid --- */
+  .pg-record-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(18px, 3vw, 36px);
+    align-items: start;
+  }
+
+  /* orientation ledger (replaces dense timeline; same ids/keys) */
+  .pg-ledger { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .pg-ledger-row {
+    display: grid;
+    grid-template-columns: minmax(96px, 0.4fr) minmax(0, 1fr);
+    gap: 8px 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    min-width: 0;
+  }
+  .pg-ledger-name {
+    margin: 0;
+    font-family: var(--font-accent);
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .pg-ledger-value { margin: 0; font-weight: 600; color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; min-width: 0; }
+
+  /* honest no-data: orientation values stay "Akan diinformasikan..." until
+     admin publishes real data; styling never implies a set date. */
+
+  .pg-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .pg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px; /* tap target */
+    padding: 12px 20px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--bg-soft);
+    transition: transform var(--t-micro-1) var(--ease-out), box-shadow var(--t-micro-1) var(--ease-out), background-color var(--t-micro-1) var(--ease-out);
+  }
+  .pg-btn:hover { background: var(--bg-soft); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--bg-soft); }
+  .pg-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--bg-soft); }
+  .pg-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .pg-btn--primary { background: var(--red); border-color: var(--red-dark); color: var(--on-red-aa); box-shadow: 3px 3px 0 var(--red-dark); }
+  .pg-btn--primary:hover { background: var(--red-dark); box-shadow: 4px 4px 0 var(--red-dark); color: var(--on-red-aa); }
+  .pg-btn--primary:active { box-shadow: 1px 1px 0 var(--red-dark); }
+  .pg-btn--ghost { background: transparent; }
+  .pg-btn:disabled, .pg-btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    background: var(--bg-soft);
+    color: var(--ink-faint-aa);
+    border-color: var(--line);
+    box-shadow: none;
+    transform: none;
+  }
+  .pg-hint { margin: 12px 0 0; color: var(--ink-muted); font-size: 0.875rem; line-height: 1.7; }
+
+  /* --- SECTION 2: preparation grid, wide checklist + stacked sources --- */
+  .pg-section-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: end;
+    margin-bottom: clamp(22px, 3vw, 36px);
+    flex-wrap: wrap;
+  }
+  .pg-prep-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    gap: clamp(18px, 3vw, 36px);
+    align-items: start;
+  }
+  .pg-sources { display: grid; gap: 18px; min-width: 0; }
+  .pg-source--alt { background: var(--bg-soft); }
+  .pg-panel--checklist { padding-bottom: clamp(18px, 2.4vw, 26px); }
+
+  .pg-progress-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 16px; }
+  .pg-count { margin: 0; font-family: var(--font-accent); font-size: 1rem; color: var(--ink-muted); padding-top: 4px; }
+
+  /* pixel progress bar (not color-only: numeric count beside it) */
+  .pg-track.acc-progress-track {
+    width: 100%;
+    height: 14px;
+    background: var(--bg-soft);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .pg-track.acc-progress-track span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: repeating-linear-gradient(90deg, var(--red) 0 6px, var(--red-dark) 6px 8px); /* pixel blocks */
+    transition: width var(--t-ui-2) var(--ease-out);
+  }
+
+  .pg-checklist { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line); margin: 0; padding: 0; }
+  .pg-checklist :global(li) { border-bottom: 1px solid var(--line-soft); }
+  .pg-checklist :global(.ux-check-row) {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    padding: 14px 0;
+    min-height: 52px; /* tap target */
+    cursor: pointer;
+  }
+  .pg-checklist :global(.ux-check-row input[type="checkbox"]) {
+    width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--red); cursor: pointer;
+  }
+  .pg-checklist :global(.ux-check-row input[type="checkbox"]:focus-visible) { outline: 3px solid var(--red); outline-offset: 3px; }
+  .pg-checklist :global(.ux-check-text) { color: var(--ink); line-height: 1.7; font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .pg-checklist :global(.ux-check-row input[type="checkbox"]:checked + .ux-check-text) { color: var(--ink-muted); }
+  .pg-notice { margin-top: 16px; }
+  .pg-source-list { margin: 0; }
+  .pg-source-list :global(li) { overflow-wrap: anywhere; }
+
+  /* honest no-JS: no fake progress shown (also in global rules) */
+  :global(.no-js) #progressTrack, :global(.no-js) #progressCount { display: none; }
+
+  /* --- SECTION 3: split contact + reminder --- */
+  .pg-contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); align-items: stretch; }
+  .pg-pic-name { color: var(--ink); margin: 6px 0 8px; font-size: 1.05rem; overflow-wrap: anywhere; }
+  .pg-pic-contact { color: var(--ink-muted); line-height: 1.75; margin: 0; overflow-wrap: anywhere; }
+  .pg-pic-note { margin-top: 18px; margin-bottom: 0; }
+  .pg-pic-note p { margin: 6px 0 0; }
+  .pg-panel--reminder { display: flex; flex-direction: column; }
+  .pg-reminder-list { margin: 6px 0 0; flex: 1; }
+  .pg-seal {
+    margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
+    color: var(--ink-faint-aa); font-size: 0.8125rem; letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  /* --- one orchestrated entrance; transform/opacity only; no loops --- */
+  @media (prefers-reduced-motion: no-preference) {
+    .pg-record { animation: pgIn 460ms var(--ease-out) both; }
+    .pg-prep { animation: pgIn 460ms var(--ease-out) 90ms both; }
+    .pg-contact { animation: pgIn 460ms var(--ease-out) 180ms both; }
+    .pg-sprite { animation: pgGrow 520ms var(--ease-out) both; transform-origin: bottom; }
+    .pg-sprite--flower { animation-delay: 120ms; }
+  }
+  @keyframes pgIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes pgGrow { from { opacity: 0; transform: scaleY(0.4); } to { opacity: 1; transform: none; } }
+
+  /* --- responsive reflow: real mobile state, not squeezed desktop --- */
+  @media (max-width: 860px) {
+    .pg-record-grid { grid-template-columns: 1fr; }
+    .pg-prep-grid { grid-template-columns: 1fr; }
+    .pg-contact-grid { grid-template-columns: 1fr; }
+    .pg-section-head { align-items: flex-start; }
+  }
+  @media (max-width: 640px) {
+    .pg-section { padding-inline: clamp(14px, 4vw, 24px); }
+    .pg-panel { box-shadow: 3px 3px 0 var(--bg-soft); }
+    .pg-panel--accepted { box-shadow: 3px 3px 0 var(--accepted-strong); }
+    .pg-panel--orientation { box-shadow: 3px 3px 0 var(--red-dark); }
+    .pg-panel--checklist { box-shadow: 3px 3px 0 var(--ink); }
+    .pg-ledger-row { grid-template-columns: 1fr; gap: 4px; }
+    .pg-actions { flex-direction: column; align-items: stretch; }
+    .pg-actions .pg-btn { width: 100%; }
+    .pg-deco { display: none; } /* keep narrow viewport calm; no overflow */
+  }
+  @media (max-width: 420px) {
+    .pg-checklist :global(.ux-check-row) { gap: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pg-record, .pg-prep, .pg-contact, .pg-sprite { animation: none !important; }
+    .pg-track.acc-progress-track span { transition: none !important; }
+    .pg-btn { transition: none !important; }
+    .pg-btn:hover, .pg-btn:active { transform: none !important; }
+  }
+
+  /* print: drop pixel chrome, keep readable record */
+  @media print {
+    .pg-garden { background: none !important; }
+    .pg-deco, .pg-divider, .pg-sprite, .pg-seal .pg-sprite { display: none !important; }
+    .pg-panel { box-shadow: none !important; border-color: var(--line) !important; background: transparent !important; }
+    .pg-actions, .no-print { display: none !important; }
+  }
+</style>
 
 <style is:global>
   /* =====================================================================
@@ -754,3 +1184,5 @@ const link = (p: string) => `${base}${p}`;
     .view:not(.active) { display: none !important; }
   }
 </style>
+
+</BaseLayout>

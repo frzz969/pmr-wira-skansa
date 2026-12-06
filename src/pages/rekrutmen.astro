@@ -29,8 +29,11 @@ const link = (p: string) => `${base}${p}`;
           <span data-i18n="rek.title1">Bergabung dengan </span><span class="rek-title-accent" data-i18n="rek.titleAccent">PMR Wira.</span>
         </h1>
         <p class="page-lead rek-lead" id="recruitIntro" data-i18n="rek.lead">Informasi persyaratan, tahapan, timeline, dan ketentuan rekrutmen PMR Wira SMK Negeri 1 Sukoharjo.</p>
+        <img class="px px-hero-leaf" src={link('assets/pixel/leaf.svg')} alt="" aria-hidden="true" width="16" height="16" />
+        <img class="px px-hero-flower" src={link('assets/pixel/flower-red.svg')} alt="" aria-hidden="true" width="16" height="16" />
       </div>
       <aside class="rek-hero-note ed-span-4" aria-label="Catatan rekrutmen" data-i18n-aria-label="rek.noteAria">
+        <img class="px px-hero-star" src={link('assets/pixel/pixel-star.svg')} alt="" aria-hidden="true" width="16" height="16" />
         <svg class="rek-volunteer-mark" viewBox="0 0 120 96" fill="none" role="img" aria-labelledby="rekVolunteerTitle">
           <title id="rekVolunteerTitle" data-i18n="rek.volunteerTitle">Ilustrasi skematis empat anggota PMR Wira dalam formasi saling menguatkan</title>
           <g stroke="currentColor" stroke-width="1" opacity=".34">
@@ -50,11 +53,13 @@ const link = (p: string) => `${base}${p}`;
         <p class="ed-stamp rek-hero-stamp">PMR Wira SKANSA</p>
         <p class="rek-hero-note-text" data-i18n="rek.noteText">Satu proses yang jelas. Dari pendaftaran sampai orientasi, setiap langkah diumumkan lewat kanal resmi.</p>
         <span class="ed-rule ed-rule--red rek-hero-rule" aria-hidden="true"></span>
+        <img class="px px-hero-grass" src={link('assets/pixel/grass.svg')} alt="" aria-hidden="true" width="16" height="16" />
       </aside>
     </div>
   </section>
 
-  <section class="section page-section section-soft" aria-labelledby="overviewTitle">
+      <img class="px px-section-rule" src={link('assets/pixel/pixel-divider.svg')} alt="" aria-hidden="true" width="32" height="32" />
+<section class="section page-section section-soft" aria-labelledby="overviewTitle">
     <div class="ed-grid rek-overview">
       <div class="ed-span-4 rek-overview-lead" data-reveal>
         <p class="section-kicker" data-i18n="rek.overviewKicker">Ringkasan</p>
@@ -74,7 +79,8 @@ const link = (p: string) => `${base}${p}`;
     </div>
   </section>
 
-  <section class="section page-section" aria-labelledby="requirementsTitle">
+      <img class="px px-section-rule" src={link('assets/pixel/pixel-divider.svg')} alt="" aria-hidden="true" width="32" height="32" />
+<section class="section page-section" aria-labelledby="requirementsTitle">
     <div class="ed-grid rek-req-grid">
       <div class="ed-span-12 rek-req-intro" data-reveal>
         <p class="section-kicker" data-i18n="rek.requireKicker">Sebelum daftar</p>
@@ -86,7 +92,8 @@ const link = (p: string) => `${base}${p}`;
           <p class="section-kicker" data-i18n="rek.reqGroup1Kicker">Persyaratan · 01</p>
           <p class="rek-group-mark" aria-hidden="true">01</p>
         </div>
-        <h3 class="content-title" data-i18n="rek.reqGroup1Title">Siapa yang bisa mendaftar</h3>
+        
+        <img class="px px-clip" src={link('assets/pixel/clipboard.svg')} alt="" aria-hidden="true" width="16" height="16" /><h3 class="content-title" data-i18n="rek.reqGroup1Title">Siapa yang bisa mendaftar</h3>
         <ul class="check-list" id="requirementsList">
           <li data-i18n="rek.req1">Siswa aktif SMK Negeri 1 Sukoharjo.</li>
           <li data-i18n="rek.req2">Memiliki minat pada kegiatan kepalangmerahan.</li>
@@ -99,7 +106,8 @@ const link = (p: string) => `${base}${p}`;
           <p class="section-kicker" data-i18n="rek.reqGroup2Kicker">Ketentuan · 02</p>
           <p class="rek-group-mark" aria-hidden="true">02</p>
         </div>
-        <h3 class="content-title" data-i18n="rek.reqGroup2Title">Yang perlu diperhatikan</h3>
+        
+        <img class="px px-clip" src={link('assets/pixel/medical-bag.svg')} alt="" aria-hidden="true" width="16" height="16" /><h3 class="content-title" data-i18n="rek.reqGroup2Title">Yang perlu diperhatikan</h3>
         <ul class="check-list" id="notesList">
           <li data-i18n="rek.note1">Informasi resmi mengikuti pengumuman pengurus PMR Wira.</li>
           <li data-i18n="rek.note2">Data pendaftaran harus diisi dengan benar.</li>
@@ -109,13 +117,15 @@ const link = (p: string) => `${base}${p}`;
     </div>
   </section>
 
-  <section class="section page-section section-soft" aria-labelledby="stagesTitle">
+      <img class="px px-section-rule" src={link('assets/pixel/pixel-divider.svg')} alt="" aria-hidden="true" width="32" height="32" />
+<section class="section page-section section-soft" aria-labelledby="stagesTitle">
     <div class="section-head rek-section-head" data-reveal>
       <div>
         <p class="section-kicker" data-i18n="rek.stagesKicker">Tahapan</p>
         <h2 class="section-title" id="stagesTitle" data-i18n="rek.stagesTitle">Alur rekrutmen.</h2>
       </div>
       <p class="section-lead" data-i18n="rek.stagesLead">Tahapan dapat menyesuaikan kebijakan dan jadwal pengurus PMR Wira.</p>
+      <img class="px px-stage-mark" src={link('assets/pixel/p3k-box.svg')} alt="" aria-hidden="true" width="16" height="16" />
     </div>
     <p class="ux-sr-only" id="stageStatusHelp" data-i18n="rek.stageStatusHelp">Status tahapan: Pendaftaran dibuka, Seleksi berjalan, Hasil diumumkan, Orientasi dilaksanakan.</p>
     <div class="rek-stages" id="stagesList" role="list" aria-label="Tahapan seleksi" data-i18n-aria-label="rek.stagesListAria" aria-describedby="stageStatusHelp">
@@ -142,12 +152,14 @@ const link = (p: string) => `${base}${p}`;
     </div>
   </section>
 
-  <section class="section page-section" aria-labelledby="timelineTitle">
+      <img class="px px-section-rule" src={link('assets/pixel/pixel-divider.svg')} alt="" aria-hidden="true" width="32" height="32" />
+<section class="section page-section" aria-labelledby="timelineTitle">
     <div class="ed-grid rek-timeline-layout">
       <div class="ed-span-4 rek-timeline-head" data-reveal>
         <p class="section-kicker" data-i18n="rek.timelineKicker">Timeline</p>
         <h2 class="section-title" id="timelineTitle"><span data-i18n="rek.timelineTitle1">Perkiraan </span><span class="rek-title-soft" data-i18n="rek.timelineTitleSoft">jadwal.</span></h2>
         <p class="section-lead" data-i18n="rek.timelineLead">Tanggal detail diumumkan oleh pengurus. Cek halaman ini atau kanal resmi PMR Wira.</p>
+        <img class="px px-timeline-cloud" src={link('assets/pixel/cloud.svg')} alt="" aria-hidden="true" width="16" height="16" />
       </div>
       <div class="timeline rek-timeline ed-span-8" id="timelineList" role="list" aria-label="Perkiraan jadwal rekrutmen" data-i18n-aria-label="rek.timelineAria">
         <div class="timeline-item" role="listitem">
@@ -162,7 +174,8 @@ const link = (p: string) => `${base}${p}`;
     </div>
   </section>
 
-  <section class="section page-section section-soft" aria-labelledby="siapkanTitle">
+      <img class="px px-section-rule" src={link('assets/pixel/pixel-divider.svg')} alt="" aria-hidden="true" width="32" height="32" />
+<section class="section page-section section-soft" aria-labelledby="siapkanTitle">
     <div class="section-head" data-reveal>
       <div>
         <p class="section-kicker" data-i18n="rek.prepKicker">Persiapan</p>
@@ -172,7 +185,8 @@ const link = (p: string) => `${base}${p}`;
     </div>
     <div class="ed-grid rek-prep-grid">
       <div class="ed-span-6 rek-prep-card">
-        <p class="ed-stamp" data-i18n="rek.prepLabelData">Data</p>
+        <p class="ed-stamp" data-i18n="rek.prepLabelData">Data</p><img class="px px-prep" src={link('assets/pixel/potted-plant.svg')} alt="" aria-hidden="true" width="32" height="32" />
+        
         <h3 class="content-title" data-i18n="rek.prepDataTitle">Data pendaftaran</h3>
         <ul class="check-list">
           <li data-i18n="rek.prepData1">Nama lengkap sesuai data sekolah.</li>
@@ -181,7 +195,8 @@ const link = (p: string) => `${base}${p}`;
         </ul>
       </div>
       <div class="ed-span-6 rek-prep-card rek-prep-card--warm">
-        <p class="ed-stamp" data-i18n="rek.prepLabelAttitude">Sikap</p>
+        <p class="ed-stamp" data-i18n="rek.prepLabelAttitude">Sikap</p><img class="px px-prep" src={link('assets/pixel/mushroom.svg')} alt="" aria-hidden="true" width="16" height="16" />
+        
         <h3 class="content-title" data-i18n="rek.prepAttitudeTitle">Sikap dan kesiapan</h3>
         <ul class="check-list">
           <li data-i18n="rek.prepAttitude1">Minat pada kegiatan kepalangmerahan.</li>
@@ -192,7 +207,8 @@ const link = (p: string) => `${base}${p}`;
     </div>
   </section>
 
-  <section class="section page-section" aria-labelledby="kesiapanTitle" id="kesiapan">
+      <img class="px px-section-rule" src={link('assets/pixel/pixel-divider.svg')} alt="" aria-hidden="true" width="32" height="32" />
+<section class="section page-section" aria-labelledby="kesiapanTitle" id="kesiapan">
     <div class="ed-grid rek-form-layout">
       <div class="ed-span-4 rek-form-intro" data-reveal>
         <p class="section-kicker" data-i18n="rek.readyKicker">Cek kesiapan</p>
@@ -246,6 +262,7 @@ const link = (p: string) => `${base}${p}`;
         <div class="rek-form-status" id="readinessStatus" role="status" aria-live="polite"></div>
 
         <div class="rek-form-success" id="readinessSuccess" hidden>
+          <img class="px px-success-spark" src={link('assets/pixel/pixel-sparkle.svg')} alt="" aria-hidden="true" width="16" height="16" />
           <p><strong data-i18n="rek.readySuccessTitle">Kesiapan lengkap.</strong> <span data-i18n="rek.readySuccessText">Data tidak dikirim ke mana pun. Lanjutkan lewat portal hasil atau tanyakan ke pengurus.</span></p>
           <div class="actions rek-form-links">
             <a class="btn home-link" href={link('cek-hasil/')} data-i18n="rek.ctaButton">Buka Cek Hasil</a>
@@ -362,161 +379,351 @@ const link = (p: string) => `${base}${p}`;
 
 <style>
   /* ============================================================
-     Rekrutmen — Playful Editorial × Institutional.
-     Scoped composition only; tokens owned by global.css.
-     True desktop splits, full-bleed bands, no left-squeeze.
+     Rekrutmen - PMR Pixel-Art Digital Garden x Retro Computing.
+     Total visual redesign, scoped only. Tokens owned by global.css.
+     No new palette. Pixel art is decorative (aria-hidden), calm MOTION.
+     Chunky ink frames + hard offset shadows instead of soft shadows.
      ============================================================ */
 
+  /* ---- Screen-reader utility ---- */
   .ux-sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
 
+  /* ---- Pixel decorations: crisp, inert, never in the a11y tree ---- */
+  .px {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    shape-rendering: crispEdges;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  /* Section break: real pixel-divider asset, centered, quiet. */
+  .px-section-rule {
+    display: block;
+    width: clamp(96px, 18vw, 192px);
+    height: auto;
+    margin: 0 auto clamp(18px, 3vw, 30px);
+    opacity: 0.85;
+  }
+  /* First section after hero keeps breathing room instead of doubling rules. */
+  .page-hero + section .px-section-rule { margin-top: clamp(8px, 2vw, 18px); }
+
   /* Breadcrumb: comfortable tap targets. */
   .ux-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
   .ux-breadcrumb li:last-child span { display: inline-flex; align-items: center; min-height: 44px; }
 
-  .rek-title-accent { color: var(--red); font-family: var(--font-accent, var(--font-display)); letter-spacing: -0.01em; }
+  /* ---- Shared type voices: chunky pixel display, retro label, readable body ---- */
+  .section-kicker {
+    font-family: var(--font-accent, var(--font-display));
+    letter-spacing: 0.08em;
+  }
+  .rek-title-accent {
+    color: var(--red);
+    font-family: var(--font-accent, var(--font-display));
+    letter-spacing: 0.01em;
+  }
   .rek-title-soft { color: var(--ink-muted); }
 
-  /* ---- Hero: full container, asymmetric split, no empty right side. ---- */
-  .rek-hero { padding-top: clamp(24px, 3vw, 44px); padding-bottom: clamp(28px, 4vw, 44px); }
+  /* Focus: always visible, high contrast. */
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+  /* ================= HERO: pixel panel, asymmetric split ================= */
+  .rek-hero {
+    position: relative;
+    padding-top: clamp(24px, 3vw, 44px);
+    padding-bottom: clamp(36px, 5vw, 64px);
+    margin-bottom: clamp(28px, 4vw, 48px);
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+    box-shadow: 6px 6px 0 var(--ink);
+    overflow: visible;
+  }
   /* Kill global 760px inner cap + decorative cross; use full grid width. */
-  .rek-hero .page-hero-inner { max-width: none; width: 100%; }
+  .rek-hero .page-hero-inner { max-width: none; width: 100%; position: relative; z-index: 1; }
   .rek-hero::after { content: none; }
   .rek-hero-inner { align-items: end; }
-  .rek-hero-main { min-width: 0; grid-column: 1 / 9; }
-  .rek-title { font-size: clamp(2.4rem, 5.4vw, 4.6rem); margin-bottom: 16px; letter-spacing: -0.035em; }
+
+  .rek-hero-main { min-width: 0; grid-column: 1 / 9; position: relative; }
+  .rek-title {
+    font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
   .rek-lead { max-width: 46ch; }
+
+  /* hero pixel accents */
+  .px-hero-leaf { width: 24px; height: 24px; margin-top: 18px; margin-right: 10px; display: inline-block; vertical-align: middle; }
+  .px-hero-flower { width: 24px; height: 24px; margin-top: 18px; display: inline-block; vertical-align: middle; }
+  .px-hero-star { position: absolute; top: -14px; right: -10px; width: 28px; height: 28px; z-index: 2; }
+  .px-hero-grass { width: 32px; height: 32px; margin-top: 14px; }
+  .rek-hero-main::after { content: none; }
+
+  /* hero side note: pixel-window panel */
   .rek-hero-note {
-    position: relative; grid-column: 10 / -1;
-    padding: clamp(20px, 2.4vw, 30px) 0 8px clamp(20px, 2.4vw, 30px);
-    border-left: 1px solid var(--line); border-top: 2px solid var(--red);
+    position: relative;
+    grid-column: 10 / -1;
+    padding: clamp(20px, 2.4vw, 30px);
+    background: var(--bg-soft);
+    border: 2px solid var(--ink);
+    border-top: 4px solid var(--red);
+    border-radius: var(--radius);
+    box-shadow: 4px 4px 0 var(--ink);
     max-width: 38ch; justify-self: end; min-width: 0; margin-top: clamp(20px, 3vw, 36px);
   }
   .rek-hero-stamp { margin-bottom: 14px; }
-  .rek-volunteer-mark { display: block; width: clamp(72px, 9vw, 104px); height: auto; margin-bottom: 18px; color: var(--red); overflow: visible; }
+  .rek-volunteer-mark {
+    display: block; width: clamp(72px, 9vw, 104px); height: auto; margin-bottom: 18px;
+    color: var(--red); overflow: visible;
+  }
   .rek-hero-note-text { color: var(--ink-muted); line-height: 1.8; font-size: 0.9375rem; }
   .rek-hero-rule { margin-top: 20px; transform-origin: left; transition: transform var(--t-ui-2) var(--ease-out); }
   .reveal-ready .rek-hero-note:not(.is-visible) .rek-hero-rule { transform: scaleX(0.35); }
 
-  /* ---- Overview: wide numbered ledger, intentional asymmetry. ---- */
+  /* ================= OVERVIEW: numbered pixel ledger ================= */
   .rek-overview { align-items: start; }
   .rek-overview-lead { grid-column: 1 / 5; }
   .rek-overview-lead .section-title { margin-bottom: 18px; }
   .rek-overview-lead .section-title { font-size: clamp(1.8rem, 3vw, 2.6rem); }
-  .rek-inline-link { margin-top: 24px; display: inline-flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; }
+  .rek-inline-link {
+    margin-top: 24px; display: inline-flex; align-items: center; gap: 10px;
+    width: fit-content; max-width: 100%; min-height: 44px;
+  }
   .rek-inline-link svg { flex: 0 0 auto; transition: transform var(--t-micro-2) var(--ease-out); }
   .rek-inline-link:hover svg, .rek-inline-link:focus-visible svg { transform: translateX(4px); }
-  .rek-ledger { list-style: none; margin: 0; border-top: 2px solid var(--ink); grid-column: 6 / -1; }
+
+  .rek-ledger {
+    list-style: none; margin: 0; padding: 0;
+    border: 2px solid var(--ink); border-radius: var(--radius);
+    background: var(--surface); box-shadow: 4px 4px 0 var(--ink);
+    grid-column: 6 / -1; overflow: hidden;
+  }
   .rek-ledger li {
     display: grid; grid-template-columns: clamp(48px, 5vw, 72px) minmax(0, 1fr); gap: 16px; align-items: baseline;
-    padding: clamp(16px, 2vw, 22px) 0; border-bottom: 1px solid var(--line);
+    padding: clamp(16px, 2vw, 22px) clamp(14px, 1.6vw, 22px);
+    border-bottom: 1px solid var(--line);
   }
-  .rek-ledger-num { font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: var(--red); }
+  .rek-ledger li:last-child { border-bottom: 0; }
+  .rek-ledger-num {
+    font-family: var(--font-accent, var(--font-display));
+    font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums; color: var(--red);
+  }
   .rek-ledger-text { color: var(--ink); font-weight: 500; line-height: 1.6; font-size: clamp(1rem, 1.3vw, 1.15rem); }
 
-  /* ---- Requirements: asymmetric split, ruled blocks, no uniform cards. ---- */
+  /* ================= REQUIREMENTS: ruled pixel blocks ================= */
   .rek-req-intro { max-width: 760px; }
   .rek-req-title { max-width: 18ch; font-size: clamp(1.9rem, 3.4vw, 3rem); }
-  .rek-group { border-top: 2px solid var(--ink); padding-top: clamp(18px, 2vw, 24px); min-width: 0; }
+  .rek-group {
+    border: 2px solid var(--ink); border-radius: var(--radius);
+    padding: clamp(18px, 2vw, 26px); min-width: 0;
+    background: var(--surface); box-shadow: 4px 4px 0 var(--ink);
+    position: relative;
+  }
   .rek-group--primary { grid-column: 1 / 7; }
-  .rek-group--note { border-top-color: var(--red); grid-column: 7 / -1; }
+  .rek-group--note { border-top: 4px solid var(--red); grid-column: 7 / -1; background: var(--bg-soft); }
   .rek-group-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-  .rek-group-mark { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--ink-faint-aa); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+  .rek-group-mark {
+    font-family: var(--font-accent, var(--font-display)); font-size: 1.15rem; font-weight: 700;
+    color: var(--ink-faint-aa); font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+  }
   .rek-group--note .rek-group-mark { color: var(--red); }
   .rek-group .content-title { margin-bottom: 18px; font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
-  .rek-note-foot { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line-soft); color: var(--ink-muted); font-size: var(--type-microcopy); line-height: 1.75; max-width: 34ch; }
-
-  /* ---- Stages: connected journey. One line threads accent nodes. ---- */
-  .rek-section-head { margin-bottom: 24px; }
-  .rek-stages { position: relative; display: grid; border-top: 1px solid var(--line); }
-  .rek-stages::before { content: ""; position: absolute; left: 27px; top: 44px; bottom: 44px; width: 2px; background: var(--interactive-border); }
-  .rek-stages .step-card {
-    display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 20px;
-    padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--line-soft); min-width: 0;
+  .px-clip { width: 24px; height: 24px; margin-bottom: 12px; }
+  .rek-note-foot {
+    margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--line);
+    color: var(--ink-muted); font-size: var(--type-microcopy); line-height: 1.75; max-width: 34ch;
   }
-  .rek-stages .step-card:last-child { border-bottom: 0; }
-  .rek-stages .step-num {
-    grid-row: 1 / span 2; margin: 0 auto; padding: 0; width: 44px; height: 44px; min-width: 0;
-    display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 2px solid var(--red);
+
+  /* checklist markers in pixel style (global check-list keeps semantics) */
+  .check-list { list-style: none; margin: 0; padding: 0; }
+  .check-list :global(li), .check-list li { position: relative; padding-left: 26px; margin-bottom: 10px; line-height: 1.65; }
+  .check-list :global(li)::before, .check-list li::before {
+    content: ""; position: absolute; left: 0; top: 0.45em;
+    width: 10px; height: 10px; background: var(--red);
+    box-shadow: 2px 2px 0 var(--red-dark); image-rendering: pixelated;
+  }
+
+  /* ================= STAGES: connected pixel journey ================= */
+  .rek-section-head { margin-bottom: 24px; }
+  .rek-section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; }
+  .px-stage-mark { width: 28px; height: 28px; }
+
+  .rek-stages { position: relative; display: grid; gap: 16px; }
+
+  /* rebuilt by rekrutmen-page.ts without scope attr -> :global */
+  .rek-stages :global(.step-card) {
+    display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 20px;
+    padding: clamp(18px, 2vw, 26px); min-width: 0;
+    background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius);
+    box-shadow: 4px 4px 0 var(--ink); position: relative;
+    transition: transform var(--t-hover, var(--t-micro-2)) var(--ease-out);
+  }
+  .rek-stages :global(.step-card):hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--ink); }
+  /* final stage marked by ink+red frame (no color-only signal; number says 04) */
+  .rek-stages :global(.step-card):nth-child(4) { border-top: 4px solid var(--red); }
+
+  .rek-stages :global(.step-num) {
+    grid-row: 1 / span 2; margin: 0; padding: 0; width: 44px; height: 44px; min-width: 0;
+    display: grid; place-items: center; border-radius: var(--radius);
+    background: var(--surface); border: 2px solid var(--red);
     font-family: var(--font-accent, var(--font-display)); font-size: 1.05rem; font-weight: 700; line-height: 1; letter-spacing: 0.01em;
     color: var(--red); position: relative; z-index: 1; overflow: visible;
   }
-  .rek-stages .step-card:last-child .step-num { background: var(--red); color: var(--surface); }
-  .rek-stages .step-card h3 { font-size: clamp(1.15rem, 1.6vw, 1.4rem); margin-bottom: 6px; }
-  .rek-stages .step-card p:not(.step-num) { color: var(--ink-muted); line-height: 1.75; font-size: 0.9375rem; max-width: 62ch; }
+  .rek-stages :global(.step-card):nth-child(4) :global(.step-num) { background: var(--red); color: var(--surface); border-color: var(--ink); }
+  .rek-stages :global(.step-card) :global(h3) { font-size: clamp(1.15rem, 1.6vw, 1.4rem); margin: 0 0 6px; font-family: var(--font-display); }
+  .rek-stages :global(.step-card) :global(p:not(.step-num)) { color: var(--ink-muted); line-height: 1.75; font-size: 0.9375rem; max-width: 62ch; margin: 0; }
 
-  /* Desktop: 2×2 connected grid rather than a lone left column. */
-  @media (min-width: 981px) {
-    .rek-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-    .rek-stages .step-card { border-bottom: 1px solid var(--line-soft); padding: 26px clamp(24px, 2.5vw, 36px) 26px 0; }
-    .rek-stages .step-card:nth-child(odd) { border-right: 1px solid var(--line-soft); padding-left: 0; }
-    .rek-stages .step-card:nth-child(even) { padding-right: 0; }
-    .rek-stages .step-card:nth-child(-n + 2) { border-bottom: 1px solid var(--line-soft); }
-    .rek-stages .step-card:nth-child(n + 3) { border-bottom: 0; }
-    .rek-stages::before { display: none; }
+  /* pixel corner tick on each stage card (pseudo: survives JS rebuild, not in a11y tree) */
+  .rek-stages :global(.step-card)::after {
+    content: ""; position: absolute; right: 10px; bottom: 10px; width: 8px; height: 8px;
+    background: var(--red); box-shadow: -4px 0 0 var(--red-dark), 0 -4px 0 var(--red-dark); opacity: 0.55;
+    pointer-events: none;
   }
 
-  /* ---- Timeline: ledger rows. ---- */
+  /* connected rail between stages on narrow screens */
+  @media (max-width: 980px) {
+    .rek-stages { gap: 14px; }
+  }
+
+  /* Desktop: 2x2 pixel-window grid, framed. */
+  @media (min-width: 981px) {
+    .rek-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* ================= TIMELINE: pixel ledger rows ================= */
   .rek-timeline-layout { align-items: start; }
   .rek-timeline-head { grid-column: 1 / 5; }
   .rek-timeline-head .section-lead { margin-top: 18px; max-width: 34ch; }
-  .rek-timeline { border-top: 2px solid var(--ink); grid-column: 6 / -1; }
-  .rek-timeline .timeline-item { grid-template-columns: minmax(120px, 240px) minmax(0, 1fr); gap: 8px 28px; padding: 20px 0; align-items: baseline; }
-  .rek-timeline .timeline-name { font-family: var(--font-display); font-size: var(--type-ledger); letter-spacing: -0.01em; }
-  .rek-timeline .timeline-date { font-size: 0.9375rem; }
+  .px-timeline-cloud { width: 28px; height: 28px; margin-top: 16px; }
 
-  /* ---- Preparation: grouped fields with stamps, asymmetric. ---- */
+  .rek-timeline {
+    border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface);
+    box-shadow: 4px 4px 0 var(--ink); grid-column: 6 / -1; overflow: hidden; padding: 0;
+  }
+  /* rebuilt by rekrutmen-page.ts without scope attr -> :global */
+  .rek-timeline :global(.timeline-item) {
+    display: grid; grid-template-columns: minmax(120px, 240px) minmax(0, 1fr); gap: 8px 28px;
+    padding: 20px clamp(14px, 1.6vw, 22px); align-items: baseline;
+    border-bottom: 1px solid var(--line); position: relative;
+  }
+  .rek-timeline :global(.timeline-item):last-child { border-bottom: 0; }
+  .rek-timeline :global(.timeline-name) { font-family: var(--font-display); font-size: var(--type-ledger, 1.05rem); letter-spacing: -0.01em; margin: 0; }
+  .rek-timeline :global(.timeline-date) { font-size: 0.9375rem; color: var(--ink-muted); margin: 0; }
+
+  /* ================= PREPARATION: two pixel panels ================= */
   .rek-prep-grid { align-items: start; }
   .rek-prep-grid > :nth-child(1) { grid-column: 1 / 6; }
   .rek-prep-grid > :nth-child(2) { grid-column: 6 / -1; }
-  .rek-prep-card { padding-top: clamp(18px, 2vw, 24px); border-top: 1px solid var(--line); min-width: 0; }
+  .rek-prep-card {
+    padding: clamp(18px, 2vw, 26px); min-width: 0; position: relative;
+    background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
   .rek-prep-card .ed-stamp { margin-bottom: 16px; }
   .rek-prep-card .content-title { font-size: clamp(1.2rem, 1.6vw, 1.4rem); margin-bottom: 16px; }
-  .rek-prep-card--warm { border-top: 2px solid var(--red); }
+  .rek-prep-card--warm { border-top: 4px solid var(--red); background: var(--bg-soft); }
+  .px-prep { position: absolute; right: 12px; top: 12px; width: 28px; height: 28px; opacity: 0.9; }
 
-  /* ---- Readiness form: open editorial field, not a boxed card. ---- */
+  /* ================= READINESS FORM: pixel field, not a plain admin form ================= */
   .rek-form-layout { align-items: start; }
   .rek-form-intro { grid-column: 1 / 5; }
   .rek-form-intro .section-title { margin-bottom: 18px; font-size: clamp(1.8rem, 3vw, 2.6rem); }
-  .rek-form { border: 0; background: transparent; padding: 0; min-width: 0; grid-column: 6 / -1; }
+  .rek-form {
+    border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface);
+    box-shadow: 5px 5px 0 var(--ink); padding: clamp(18px, 2.4vw, 30px); min-width: 0; grid-column: 6 / -1;
+  }
   .req-mark { color: var(--red); font-weight: 700; }
   .rek-required-note { margin: 0 0 18px; color: var(--ink-muted); font-size: 0.8125rem; font-weight: 600; line-height: 1.6; }
-  .rek-form-error { margin-bottom: 20px; padding: 12px 14px; border: 1px solid var(--rejected); border-radius: 4px; background: var(--rejected-soft); color: var(--rejected-strong); font-size: 0.875rem; line-height: 1.6; }
-  .rek-form-error:focus { outline: 2px solid var(--red); outline-offset: 2px; }
-  .rek-fieldset { border: 0; border-top: 1px solid var(--line); padding: 20px 0 8px; margin: 0; }
+  .rek-form-error {
+    margin-bottom: 20px; padding: 12px 14px; border: 2px solid var(--rejected); border-radius: var(--radius);
+    background: var(--rejected-soft); color: var(--rejected-strong); font-size: 0.875rem; line-height: 1.6;
+  }
+  .rek-form-error:focus { outline: 3px solid var(--red); outline-offset: 2px; }
+
+  .rek-fieldset { border: 0; border-top: 1px dashed var(--line); padding: 20px 0 8px; margin: 0; }
   .rek-fieldset:first-of-type { border-top: 0; padding-top: 0; }
   .rek-legend { padding: 0 0 14px; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+
   .rek-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .rek-field { min-width: 0; }
+  .rek-field .field-label { display: block; margin-bottom: 8px; font-weight: 600; }
   .rek-field input {
-    width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--interactive-border); border-radius: 6px;
-    background: var(--surface); font-size: 1rem; color: var(--ink); transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+    width: 100%; min-height: 48px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: var(--radius);
+    background: var(--bg); font-size: 1rem; color: var(--ink);
+    transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
   }
   .rek-field input::placeholder { color: var(--ink-faint-aa); }
-  .rek-field input:hover { border-color: var(--interactive-border-hover); }
-  .rek-field input:focus-visible { outline: none; border-color: var(--interactive-border-hover); box-shadow: var(--focus); }
+  .rek-field input:hover { border-color: var(--red); }
+  .rek-field input:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); box-shadow: var(--focus-strong, var(--focus)); background: var(--surface); }
   .rek-field input[aria-invalid="true"] { border-color: var(--rejected); box-shadow: 0 0 0 3px var(--rejected-soft); }
   .rek-field .ed-caption { margin-top: 6px; }
   .rek-field-error { margin-top: 6px; color: var(--rejected-strong); font-size: 0.8125rem; line-height: 1.6; font-weight: 600; }
   .rek-form-note { margin: 14px 0 0; }
+
   .rek-checks { display: grid; gap: 10px; }
-  .rek-check { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; min-height: 44px; padding: 8px 0; color: var(--ink-muted); line-height: 1.7; cursor: pointer; }
-  .rek-check input { width: 44px; height: 44px; margin: 0; accent-color: var(--red); }
-  .rek-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 20px; }
-  .rek-submit { width: auto; min-width: 180px; }
+  .rek-check {
+    display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start;
+    min-height: 44px; padding: 10px 12px; color: var(--ink-muted); line-height: 1.7; cursor: pointer;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg);
+    transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+  }
+  .rek-check:hover { border-color: var(--red); background: var(--surface); }
+  .rek-check input {
+    width: 44px; height: 44px; margin: 0; accent-color: var(--red);
+    /* 44px hit area, pixel checkbox glyph stays crisp */
+    outline-offset: 4px;
+  }
+  .rek-check input:focus-visible { outline: 3px solid var(--red); }
+  .rek-check:has(input:checked) { border-color: var(--red); background: var(--surface); color: var(--ink); }
+
+  .rek-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 22px; }
+  .rek-submit {
+    width: auto; min-width: 180px; min-height: 48px; cursor: pointer;
+    font-family: var(--font-display); letter-spacing: 0.01em;
+    border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 3px 3px 0 var(--ink);
+    transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+  }
+  .rek-submit:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+  .rek-submit:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+  .rek-submit:disabled { cursor: not-allowed; opacity: 0.6; transform: none; box-shadow: 2px 2px 0 var(--ink); }
+  .rek-submit.is-loading { cursor: progress; }
+
   .rek-form-status { margin-top: 14px; color: var(--ink-muted); font-size: 0.875rem; line-height: 1.6; min-height: 1.6em; }
-  .rek-form-status[data-state="success"] { color: var(--accepted-strong); }
-  .rek-form-success { margin-top: 16px; padding: 16px 18px; border: 1px solid var(--line); background: var(--bg-soft); border-radius: 4px; color: var(--ink-muted); line-height: 1.75; }
+  .rek-form-status[data-state="loading"] { color: var(--ink); }
+  .rek-form-status[data-state="success"] { color: var(--accepted-strong); font-weight: 600; }
+
+  .rek-form-success {
+    position: relative; margin-top: 16px; padding: clamp(16px, 2vw, 22px);
+    border: 2px solid var(--accepted); border-top: 4px solid var(--accepted); border-radius: var(--radius);
+    background: var(--accepted-soft); color: var(--ink-muted); line-height: 1.75;
+  }
   .rek-form-success strong { color: var(--ink); }
+  .px-success-spark { position: absolute; right: 12px; top: 12px; width: 22px; height: 22px; }
   .rek-form-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .rek-form-links :global(.btn), .rek-form-links .btn { min-height: 44px; }
   .rek-noscript { margin: 18px 0 0; }
 
-  /* ---- CTA ---- */
-  .rek-cta { overflow: clip; }
+  /* ================= CTA: dark pixel garden band ================= */
+  .rek-cta {
+    position: relative; overflow: clip;
+    background: var(--ink); color: var(--surface);
+    border: 2px solid var(--ink); border-radius: var(--radius-lg); box-shadow: 6px 6px 0 var(--red-dark);
+    padding: clamp(28px, 4vw, 56px);
+  }
+  .rek-cta .section-kicker { color: var(--blush); }
+  .rek-cta h2 { color: var(--surface); }
+  .rek-cta .cta-desc { color: var(--bg-soft); }
+  .rek-cta :global(.primary-btn--light), .rek-cta .primary-btn--light { min-height: 48px; }
 
-  /* ================= Responsive ================= */
+  /* ================= RESPONSIVE: real reflow, not squeezed desktop ================= */
+
   /* Tablet / small laptop: two strong columns, nothing squeezed. */
   @media (max-width: 1080px) {
     .rek-hero-main { grid-column: 1 / 8; }
@@ -529,47 +736,67 @@ const link = (p: string) => `${base}${p}`;
     .rek-form { grid-column: 5 / -1; }
   }
 
+  /* Small tablet / large phone. */
   @media (max-width: 980px) {
-    .rek-hero-note { justify-self: start; max-width: 60ch; padding-left: 18px; grid-column: 1 / -1; }
+    .rek-hero { box-shadow: 4px 4px 0 var(--ink); }
+    .rek-hero-note { justify-self: start; max-width: 60ch; grid-column: 1 / -1; }
     .rek-hero-main { grid-column: 1 / -1; }
+    .px-hero-star { right: 8px; top: -12px; }
     .rek-overview-lead, .rek-ledger { grid-column: 1 / -1; }
     .rek-overview-lead .section-lead, .rek-timeline-head .section-lead { max-width: 60ch; }
     .rek-group--primary, .rek-group--note { grid-column: 1 / -1; }
-    .rek-group--note { margin-top: 28px; }
+    .rek-group--note { margin-top: 18px; }
     .rek-timeline-head, .rek-timeline { grid-column: 1 / -1; }
     .rek-prep-grid > :nth-child(1), .rek-prep-grid > :nth-child(2) { grid-column: 1 / -1; }
-    .rek-prep-grid > :nth-child(2) { margin-top: 28px; }
+    .rek-prep-grid > :nth-child(2) { margin-top: 18px; }
     .rek-form-intro, .rek-form { grid-column: 1 / -1; }
     .rek-form-intro { max-width: 60ch; }
     .rek-field-grid { grid-template-columns: 1fr; }
-    .rek-ledger { margin-top: 28px; }
-    .rek-timeline { margin-top: 28px; }
-    .rek-form { margin-top: 32px; }
+    .rek-ledger { margin-top: 18px; }
+    .rek-timeline { margin-top: 18px; }
+    .rek-form { margin-top: 24px; }
+    .rek-stages :global(.step-card) { grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; }
   }
 
+  /* Phone. */
   @media (max-width: 640px) {
-    .rek-hero { padding-top: 24px; }
-    .rek-hero-note { padding-left: 14px; }
-    .rek-ledger li { grid-template-columns: clamp(40px, 11vw, 52px) minmax(0, 1fr); gap: 12px; padding: 15px 0; }
-    .rek-stages .step-card { grid-template-columns: clamp(44px, 12vw, 52px) minmax(0, 1fr); column-gap: 14px; padding: 18px 0; }
-    .rek-stages::before { left: 21px; top: 40px; bottom: 40px; }
-    .rek-stages .step-num { width: 38px; height: 38px; font-size: 0.95rem; }
-    .rek-timeline .timeline-item { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
+    .rek-hero { padding-top: 24px; margin-bottom: 24px; }
+    .rek-title { font-size: clamp(2.1rem, 9vw, 3rem); }
+    .rek-ledger li { grid-template-columns: clamp(40px, 11vw, 52px) minmax(0, 1fr); gap: 12px; padding: 15px 12px; }
+    .rek-stages :global(.step-card) { grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; padding: 16px; }
+    .rek-stages :global(.step-num) { width: 40px; height: 40px; font-size: 0.95rem; }
+    .rek-timeline :global(.timeline-item) { grid-template-columns: 1fr; gap: 4px; padding: 16px 14px; }
     .rek-note-foot { max-width: none; }
-    .rek-form { padding: 0; }
+    .rek-form { padding: 16px; box-shadow: 4px 4px 0 var(--ink); }
     .rek-submit { width: 100%; }
-    .rek-form-links .btn { width: 100%; }
+    .rek-form-links .btn, .rek-form-links :global(.btn) { width: 100%; }
+    .px-section-rule { width: 96px; }
+    .px-hero-leaf, .px-hero-flower { width: 20px; height: 20px; }
   }
 
+  /* Small phone. */
   @media (max-width: 420px) {
     .rek-ledger li { grid-template-columns: minmax(32px, 10vw) minmax(0, 1fr); }
-    .rek-check { gap: 10px; }
+    .rek-check { gap: 10px; padding: 10px; }
+    .rek-cta { padding: 22px; }
   }
 
+  /* Long-string safety: nothing escapes its container. */
+  .rek-ledger-text, .rek-group .content-title, .rek-form :global(.field-label),
+  .rek-stages :global(.step-card) :global(h3), .rek-timeline :global(.timeline-name) {
+    overflow-wrap: anywhere; min-width: 0;
+  }
+
+  /* ---- Reduced motion: kill non-essential movement, keep content visible ---- */
   @media (prefers-reduced-motion: reduce) {
     .rek-inline-link svg, .rek-hero-rule { transition: none !important; }
     .rek-inline-link:hover svg, .rek-inline-link:focus-visible svg { transform: none !important; }
     .reveal-ready .rek-hero-note:not(.is-visible) .rek-hero-rule { transform: none !important; }
     .rek-field input { transition: none !important; }
+    .rek-stages :global(.step-card) { transition: none !important; }
+    .rek-stages :global(.step-card):hover { transform: none !important; box-shadow: 4px 4px 0 var(--ink) !important; }
+    .rek-submit { transition: none !important; }
+    .rek-submit:hover, .rek-submit:active { transform: none !important; }
+    .rek-check { transition: none !important; }
   }
 </style>

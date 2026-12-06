@@ -111,106 +111,222 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
 </BaseLayout>
 
 <style>
-  /* Campaign intake layout (page-scoped; shared .ann system lives in the global block below). */
+  /* =====================================================================
+     PAGE-SCOPED STYLES: CEK HASIL
+     Redesign read (antislop R-37): official-announcement intake + result
+     lookup for PMR Wira SKANSA school volunteers, PMR Pixel-Art Digital
+     Garden x Retro Computing visual language on the Phase-2 token set,
+     retro-terminal announcement chrome OUTSIDE the SNBP result panel.
+     Dial ENERGY 2 / RHYTHM 3 / MOTION 1.
+
+     Per-decision reasons (antislop R-31):
+     - Color: existing tokens only (--bg/--surface/--ink/--ink-muted/--red/
+       --red-dark/--red-soft/--rejected-strong/--accepted...); no new palette.
+       PMR red is the single accent; used sparingly at key moments.
+     - Panel = retro window frame (hard 2px ink border + hard offset ink
+       shadow + titlebar strip) so the form reads as an announcement screen,
+       not a generic admin card; purpose: retro-terminal identity.
+     - Type: Pixelify Sans display headings, Jersey 10 accent numbers,
+       Silkscreen/VT323 mono for retro-terminal labels and metadata, DM Sans
+       for body/inputs. Pixel type only on headings/labels, never body copy.
+     - Motion: minimal. One entrance (global viewEnter), error slide-in,
+       countdown bar, spinner; all disabled under prefers-reduced-motion.
+     - Pixel-art accents: existing original CC0 SVGs (no new assets),
+       crisp `image-rendering: pixelated`, decorative only.
+     - The SNBP result panel `.ann` (style is:global below) is untouched.
+     ===================================================================== */
+
+  /* ---- Views: retro-terminal announcement stage ---------------------- */
   .form-view,
   .countdown-view {
     position: relative;
     padding: clamp(28px, 4vw, 64px) 0 clamp(36px, 5vw, 72px);
     background: var(--bg);
+    overflow-x: clip;
   }
   .form-view.active,
   .countdown-view.active { align-items: stretch; }
 
+  /* Asymmetric editorial split; masthead leads, retro-window form follows. */
   .cek-stage {
     width: min(var(--container), calc(100% - 2 * var(--gutter)));
     margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
     align-items: start;
-    gap: clamp(28px, 5vw, 80px);
+    gap: clamp(28px, 5vw, 84px);
   }
-  .cek-masthead { min-width: 0; padding-top: clamp(8px, 2vw, 26px); }
-  .cek-masthead .eyebrow { color: var(--ink-muted); margin-bottom: 20px; }
+
+  /* ---- Masthead ------------------------------------------------------ */
+  .cek-masthead { position: relative; min-width: 0; padding-top: clamp(8px, 2vw, 26px); }
+
+  /* Retro-terminal eyebrow: monospace prompt, not a pill badge. */
+  .cek-masthead .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin: 0 0 20px; padding: 4px 10px;
+    border: 2px solid var(--ink); border-radius: var(--radius);
+    background: var(--surface); color: var(--ink);
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .cek-masthead .eyebrow::before { content: ">"; color: var(--red-dark); }
+  .cek-masthead .eyebrow .eyebrow-line { display: none; }
+
+  /* Oversized pixel display headline; accent line in PMR red. */
   .cek-masthead-title {
     font-family: var(--font-display);
-    font-size: clamp(2.4rem, 5.4vw, 4.6rem);
-    line-height: 1.0;
-    letter-spacing: -0.03em;
+    font-size: clamp(2.2rem, 6vw, 4.4rem);
+    line-height: 1.02;
+    letter-spacing: 0;
     font-weight: 700;
     color: var(--ink);
     margin: 0 0 20px;
     max-width: 14ch;
     text-wrap: balance;
   }
-  .cek-masthead-accent { color: var(--red-dark); font-style: normal; letter-spacing: -0.03em; }
+  .cek-masthead-accent { color: var(--red-dark); font-style: normal; }
   .cek-masthead-lead {
     max-width: 52ch;
     color: var(--ink-muted);
     font-size: 1.0625rem;
-    line-height: 1.8;
+    line-height: 1.75;
     margin: 0;
     text-wrap: pretty;
   }
 
+  /* Pixel-art garden accent in the masthead corner (existing CC0 SVG). */
+  .cek-masthead::after {
+    content: ""; position: absolute; right: 0; bottom: -12px;
+    width: 32px; height: 32px; pointer-events: none;
+    background: url("/pmr-wira-skansa/assets/pixel/flower-small.svg") center / contain no-repeat;
+    image-rendering: pixelated;
+  }
+
+  /* ---- Format manifest (retro checklist) ----------------------------- */
   .cek-format { margin-top: 36px; max-width: 540px; min-width: 0; }
-  .cek-format-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .cek-format-row { min-width: 0; display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .cek-format-list {
+    margin: 0; padding: 0; list-style: none;
+    border: 2px solid var(--ink); border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .cek-format-row {
+    min-width: 0; display: flex; align-items: baseline; gap: 16px;
+    padding: 14px 16px; border-bottom: 2px solid var(--line);
+  }
+  .cek-format-row:last-child { border-bottom: 0; }
   .cek-format-num {
-    flex: 0 0 auto; min-width: 2ch; font-size: 0.8125rem; line-height: 1.5; font-weight: 700;
+    flex: 0 0 auto; min-width: 2ch;
+    font-family: var(--font-accent); font-size: 1.05rem; line-height: 1.3; font-weight: 700;
     font-variant-numeric: tabular-nums; color: var(--red-dark);
   }
   .cek-format-body { min-width: 0; }
-  .cek-format-name { margin: 0 0 3px; font-size: 11px; line-height: 1.3; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+  .cek-format-name {
+    margin: 0 0 3px; font-family: var(--font-mono);
+    font-size: 0.7rem; line-height: 1.3; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted);
+  }
   .cek-format-desc { margin: 0; font-size: 0.9375rem; line-height: 1.6; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
 
-  /* Editorial panel, not a boxed admin card. */
-  .cek-panel { min-width: 0; width: 100%; max-width: 560px; justify-self: end; border-top: 2px solid var(--ink); padding: clamp(20px, 2.4vw, 30px) 0 0; }
-  .cek-panel-title { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
-  .cek-panel-copy { margin: 10px 0 24px; color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.7; max-width: 44ch; }
+  /* ---- Retro-window form panel -------------------------------------- */
+  .cek-panel {
+    position: relative;
+    min-width: 0; width: 100%; max-width: 520px; justify-self: end;
+    border: 2px solid var(--ink); border-radius: var(--radius);
+    background: var(--surface); color: var(--ink);
+    /* Hard offset shadow (not soft/glow): retro frame lifts form off field. */
+    box-shadow: 5px 5px 0 var(--ink);
+    padding: clamp(56px, 5vw, 64px) clamp(18px, 2.4vw, 28px) clamp(22px, 2.4vw, 30px);
+  }
+  /* Titlebar strip (retro window chrome); visible title stays in markup. */
+  .cek-panel::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0;
+    height: 30px; background: var(--ink); border-bottom: 2px solid var(--ink);
+    border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+    pointer-events: none;
+  }
+  /* One pixel square on the titlebar (retro accent, not a fake control). */
+  .cek-panel::after {
+    content: ""; position: absolute; top: 9px; right: 12px;
+    width: 12px; height: 12px; pointer-events: none;
+    background: var(--red); border: 2px solid var(--surface);
+  }
 
-  .cek-notice { margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--ink-muted); border-radius: 4px; background: var(--bg-soft); }
+  .cek-panel-title {
+    margin: 0; font-family: var(--font-mono);
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.2;
+    letter-spacing: 0.02em; color: var(--ink); text-wrap: balance;
+  }
+  .cek-panel-copy { margin: 12px 0 24px; color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.7; max-width: 44ch; }
+
+  /* Notice + error: retro inset blocks; text + icon, never color alone. */
+  .cek-notice {
+    margin: 0 0 20px; padding: 14px 16px;
+    border: 2px solid var(--ink); border-left-width: 4px; border-radius: var(--radius);
+    background: var(--bg-soft); color: var(--ink);
+    font-size: 0.9375rem; line-height: 1.6;
+  }
   .cek-notice.notice-warn { border-left-color: var(--red-dark); background: var(--red-soft); }
+  .cek-notice.notice-info { border-left-color: var(--ink-muted); }
+  .cek-notice :global(strong) { font-family: var(--font-mono); letter-spacing: 0.02em; }
+  .cek-notice :global(p) { margin: 6px 0 0; }
 
   .cek-error {
     display: none;
-    margin: 0 0 18px; padding: 12px 16px; border: 1px solid var(--line); border-left: 3px solid var(--fail); border-radius: 4px;
-    background: var(--red-soft); color: var(--rejected-strong); font-size: 0.9375rem; line-height: 1.6;
+    margin: 0 0 18px; padding: 12px 16px;
+    border: 2px solid var(--ink); border-left: 4px solid var(--rejected-strong); border-radius: var(--radius);
+    background: var(--red-soft); color: var(--rejected-strong);
+    font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.6;
   }
   .cek-error.show { display: block; animation: cekAlertIn 240ms var(--ease-out) both; }
 
+  /* ---- Retro-terminal form fields ----------------------------------- */
   .cek-form { margin-top: 4px; }
-  .cek-field { margin-bottom: 16px; min-width: 0; }
-  .cek-label { display: block; margin: 0 0 8px; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+  .cek-field { margin-bottom: 18px; min-width: 0; }
+  .cek-label {
+    display: block; margin: 0 0 8px;
+    font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink);
+  }
   .cek-field input {
-    width: 100%; min-height: 54px; padding: 14px 16px; border: 1px solid var(--interactive-border); border-radius: 6px;
-    background: var(--surface); font-size: 1.0625rem; line-height: 1.4; color: var(--ink);
+    width: 100%; min-height: 56px; padding: 14px 16px;
+    border: 2px solid var(--ink); border-radius: var(--radius);
+    background: var(--bg); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.4; color: var(--ink);
     transition: border-color var(--t-micro-2) var(--ease-out), box-shadow var(--t-micro-2) var(--ease-out), background-color var(--t-micro-2) var(--ease-out);
   }
   .cek-field input::placeholder { color: var(--ink-faint-aa); }
   .cek-field input:hover { border-color: var(--interactive-border-hover); }
-  .cek-field input:focus-visible { outline: 2px solid var(--red-dark); outline-offset: 2px; border-color: var(--red-dark); background: var(--surface); }
-  .cek-field input[aria-invalid="true"] { border-color: var(--rejected); background: var(--rejected-soft); }
+  .cek-field input:focus-visible {
+    outline: 2px solid var(--red-dark); outline-offset: 2px;
+    border-color: var(--red-dark); background: var(--surface);
+  }
+  .cek-field input[aria-invalid="true"] { border-color: var(--rejected-strong); background: var(--red-soft); }
   .cek-field input[aria-invalid="true"]:focus-visible { outline-color: var(--rejected-strong); }
   .req-mark { color: var(--red-dark); font-weight: 700; }
 
   .cek-field-error {
     margin: 7px 0 0; min-height: 1.5em; display: flex; align-items: center; gap: 6px;
-    color: var(--rejected-strong); font-size: 0.8125rem; line-height: 1.5; font-weight: 600;
+    color: var(--rejected-strong); font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.5; font-weight: 600;
   }
   .cek-field-error[hidden] { display: none; visibility: hidden; }
-  .cek-field-error :global(.field-error-icon) { flex: 0 0 auto; width: 14px; height: 14px; display: grid; place-items: center; color: var(--rejected); font-weight: 700; }
+  .cek-field-error :global(.field-error-icon) { flex: 0 0 auto; width: 14px; height: 14px; display: grid; place-items: center; color: var(--rejected-strong); font-weight: 700; }
   .cek-field-error :global(.field-error-text) { font-size: 0.8125rem; line-height: 1.5; }
 
-  .cek-note { margin: 2px 0 22px; color: var(--ink-faint-aa); font-size: 0.8125rem; line-height: 1.7; }
+  .cek-note { margin: 2px 0 22px; color: var(--ink-faint-aa); font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.7; }
 
+  /* Primary action: retro hard-shadow button, keeps spinner + is-loading. */
   .cek-submit {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    width: 100%; min-height: 56px; padding: 14px 20px; border: 1px solid var(--red); border-radius: 6px;
-    background: var(--red); color: var(--on-red-aa); font-family: var(--font-body); font-size: 1.0625rem; font-weight: 700; letter-spacing: 0.01em;
-    touch-action: manipulation; cursor: pointer; transition: background-color var(--t-micro-2) var(--ease-out), border-color var(--t-micro-2) var(--ease-out);
+    width: 100%; min-height: 56px; padding: 14px 20px;
+    border: 2px solid var(--ink); border-radius: var(--radius);
+    background: var(--red); color: var(--on-red-aa);
+    font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    box-shadow: 4px 4px 0 var(--ink);
+    touch-action: manipulation; cursor: pointer;
+    transition: background-color var(--t-micro-2) var(--ease-out), border-color var(--t-micro-2) var(--ease-out), box-shadow var(--t-micro-2) var(--ease-out), transform var(--t-micro-1) var(--ease-out);
   }
-  .cek-submit:hover:not(:disabled) { background: var(--red-dark); border-color: var(--red-dark); }
-  .cek-submit:active:not(:disabled) { transform: translateY(1px); }
+  .cek-submit:hover:not(:disabled) { background: var(--red-dark); border-color: var(--ink); }
+  .cek-submit:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
   .cek-submit:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .cek-submit:disabled { cursor: not-allowed; }
   .cek-submit.is-loading { pointer-events: none; }
@@ -223,27 +339,55 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   .cek-submit-label { display: inline-block; }
   @keyframes cekSpin { to { transform: rotate(360deg); } }
 
-  .cek-tagline { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--line-soft); color: var(--ink-muted); font-size: 0.8125rem; line-height: 1.7; }
+  .cek-tagline {
+    margin: 22px 0 0; padding-top: 18px; border-top: 2px dashed var(--line);
+    color: var(--ink-muted); font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.7;
+  }
 
   @keyframes cekAlertIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
-  /* Countdown: calm, same shared rhythm. */
-  .countdown-view .count-card { width: min(560px, calc(100% - 2 * var(--gutter))); margin: 0 auto; text-align: left; }
-  .count-kicker { margin: 0 0 18px; font-family: var(--font-body); font-size: var(--type-metadata); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
-  .count-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; color: var(--ink); margin: 0 0 10px; text-wrap: balance; }
+  /* ---- Countdown: retro status screen ------------------------------- */
+  .countdown-view .count-card {
+    position: relative;
+    width: min(560px, calc(100% - 2 * var(--gutter))); margin: 0 auto; text-align: left;
+    border: 2px solid var(--ink); border-radius: var(--radius);
+    background: var(--surface); color: var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    padding: clamp(24px, 4vw, 44px);
+  }
+  /* Pixel-art accent at the countdown base (existing CC0 SVG). */
+  .count-card::after {
+    content: ""; position: absolute; right: 16px; bottom: 14px;
+    width: 28px; height: 28px; pointer-events: none;
+    background: url("/pmr-wira-skansa/assets/pixel/grass.svg") center / contain no-repeat;
+    image-rendering: pixelated;
+  }
+  .count-kicker {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin: 0 0 18px; padding: 4px 10px;
+    border: 2px solid var(--ink); border-radius: var(--radius); background: var(--bg);
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
+  }
+  .count-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.1; letter-spacing: 0; font-weight: 700; color: var(--ink); margin: 0 0 10px; text-wrap: balance; }
   .count-mini { margin: 0 0 26px; color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.75; max-width: 44ch; }
   .count-orbit { display: block; }
-  .count-number { font-family: var(--font-display); font-size: clamp(3.4rem, 9vw, 5rem); line-height: 1; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
-  .count-line { width: 100%; max-width: 240px; height: 3px; margin: 18px 0 0; background: var(--line-soft); overflow: hidden; }
+  .count-number {
+    font-family: var(--font-accent); font-size: clamp(3.4rem, 9vw, 5rem); line-height: 1;
+    color: var(--red-dark); font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  /* Pixel progress bar (JS restarts the countLine animation). */
+  .count-line { width: 100%; max-width: 240px; height: 10px; margin: 18px 0 0; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--bg-soft); overflow: hidden; }
   .count-line span { display: block; height: 100%; width: 0; background: var(--red-dark); animation: countLine var(--countdown-duration, 3s) linear forwards; }
   @keyframes countLine { from { width: 0; } to { width: 100%; } }
 
-  /* No-JS (P1): only the form view renders; countdown/result need JS. */
+  /* ---- No-JS (P1): only the form view renders; countdown/result need JS. */
   :global(.no-js) #countdownView,
   :global(.no-js) #resultView { display: none; }
 
   :global(#resultPage):focus-visible { outline: 2px solid var(--red); outline-offset: 6px; border-radius: 4px; }
 
+  /* ---- Result view: SNBP .ann panel untouched; retro-free printable. -- */
   :global(body.is-result) { background: var(--surface); }
   :global(body.is-result) :global(.ux-site-header),
   :global(body.is-result) :global(.site-footer) { display: none; }
@@ -252,6 +396,7 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   .result-view.active { min-height: 100svh; padding: 0; }
   .result-page { width: 100%; }
 
+  /* ---- Responsive: real reflow at content breaks, not a squeezed grid. */
   @media (max-width: 980px) {
     .cek-stage { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .cek-masthead { padding-top: 0; }
@@ -260,12 +405,21 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   @media (max-width: 640px) {
     .form-view,
     .countdown-view { padding: 20px 0 32px; }
-    .cek-masthead-title { font-size: clamp(2rem, 9.5vw, 3rem); margin-bottom: 18px; }
+    .cek-masthead-title { font-size: clamp(1.95rem, 9.5vw, 3rem); margin-bottom: 18px; }
+    .cek-masthead::after { width: 24px; height: 24px; bottom: -8px; }
     .cek-format { margin-top: 26px; }
-    .cek-panel { padding-top: 24px; }
+    .cek-panel { padding-top: clamp(50px, 14vw, 60px); padding-inline: 16px; box-shadow: 3px 3px 0 var(--ink); }
+    .cek-submit { box-shadow: 3px 3px 0 var(--ink); }
+    .cek-submit:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+    .countdown-view .count-card { box-shadow: 3px 3px 0 var(--ink); }
+  }
+  @media (max-width: 480px) {
+    .cek-format-row { gap: 12px; padding-inline: 12px; }
+    .cek-format-num { font-size: 0.95rem; }
   }
   @media (max-width: 360px) {
-    .cek-masthead-title { font-size: clamp(1.85rem, 9.5vw, 2.4rem); }
+    .cek-masthead-title { font-size: clamp(1.8rem, 9.5vw, 2.4rem); }
+    .cek-panel::after { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -273,12 +427,14 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
     .cek-error.show { animation: none; }
     .count-line span { animation: none; width: 100%; }
     .cek-submit, .cek-field input { transition: none; }
+    .cek-submit:active:not(:disabled) { transform: none; }
   }
 
   /* Print friendly: intake chrome hidden, readable record. */
   @media print {
     .form-view, .countdown-view { display: none !important; }
     .result-view { min-height: 0 !important; }
+    .cek-panel, .count-card { box-shadow: none; }
   }
 </style>
 

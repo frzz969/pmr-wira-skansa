@@ -26,7 +26,7 @@ const base = import.meta.env.BASE_URL;
 const link = (p: string) => `${base}${p}`;
 // Desktop dedupe + active state. The bar already carries the primary pill
 // and (usually) the secondary link, so a list link is a duplicate only
-// when its destination is one of those visible carriers — that varies by
+// when its destination is one of those visible carriers; that varies by
 // page (e.g. on Rekrutmen the pill points to Cek Hasil and there is no
 // secondary). Duplicate list items get .nav-link-dup (hidden ≥981px in
 // the scoped style; always shown in the ≤980px panel).
@@ -134,15 +134,29 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
 </script>
 
 <style>
+  /* =====================================================================
+     PMR PIXEL-ART DIGITAL GARDEN x RETRO COMPUTING chrome.
+     Phase-2 token set only (no new palette, no new assets): warm ivory
+     field, cream surface, ink, PMR red accent used sparingly; 2px ink
+     borders, small pixel radius, hard offset ink shadows (no blur, no
+     glass); Pixelify Sans display, Jersey 10 accent labels, Silkscreen/
+     VT323 retro labels, DM Sans body; pixel type only on headings and
+     labels. Motion is one-shot + hover, all off under reduced-motion.
+     Structure, hooks, ids, data-* and inline script are unchanged.
+     ===================================================================== */
+
   .ux-skip {
     position: absolute;
     left: calc(12px + env(safe-area-inset-left, 0px));
     top: calc(-72px - env(safe-area-inset-top, 0px));
     z-index: 100;
     background: var(--red);
-    color: #fff;
+    color: var(--on-red-aa);
     padding: 10px 16px;
-    border-radius: 0 0 6px 6px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 2px 2px 0 var(--ink);
+    font-family: var(--font-display);
     font-size: 0.875rem;
     font-weight: 600;
     min-height: 44px;
@@ -151,8 +165,12 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
   }
   /* Visually hidden until keyboard focus; clears sticky header + safe-area. */
   .ux-skip:focus { top: env(safe-area-inset-top, 0px); }
+  .ux-skip:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
 
-  /* Header surface: flat editorial paper, hairline rule on scroll, no glass. */
+  /* Header surface: pixel paper, hard ink rule on scroll, no glass. */
   .ux-site-header {
     position: sticky;
     top: 0;
@@ -161,26 +179,22 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     padding-left: env(safe-area-inset-left, 0px);
     padding-right: env(safe-area-inset-right, 0px);
     background: var(--bg);
-    border-bottom: 1px solid transparent;
-    transition:
-      background-color var(--t-med) var(--ease-out),
-      border-color var(--t-med) var(--ease-out);
+    transition: background-color var(--t-med) var(--ease-out);
     animation: navHeaderIn var(--t-med) var(--ease-out) both;
   }
-  /* Scroll state changes only the surface rule — header height never
+  /* Scroll state changes only the surface rule; header height never
      shrinks, so nothing shifts. Load fade is one-shot and cheap. */
-  .ux-site-header.is-shrunk {
-    background: var(--bg);
-    border-bottom-color: var(--line);
-  }
+  .ux-site-header.is-shrunk { background: var(--bg); }
+  /* Scroll reduces the hard shadow one pixel step; nothing shifts. */
+  .ux-site-header.is-shrunk .nav { box-shadow: 2px 2px 0 var(--ink); }
   @keyframes navHeaderIn {
     from { opacity: 0; transform: translateY(-6px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Announcement strip: slim metadata row. */
+  /* Announcement strip: slim pixel metadata row. */
   .ux-announce {
-    border-bottom: 1px solid var(--line-soft);
+    border-bottom: 2px solid var(--ink);
     background: var(--bg-soft);
   }
   .ux-announce-inner {
@@ -195,10 +209,11 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     line-height: 1.5;
     padding: 3px 0;
   }
+  /* Pixel square mark (no smooth dot, no pulse): announcement indicator. */
   .ux-announce-dot {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
+    border-radius: 0;
     background: var(--red);
     flex: 0 0 auto;
   }
@@ -211,6 +226,7 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
   }
   .ux-announce-label {
     color: var(--ink);
+    font-family: var(--font-mono);
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -218,7 +234,7 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
   }
   .ux-announce-copy { color: var(--ink-muted); }
   .ux-announce-link {
-    color: var(--red);
+    color: var(--red-dark);
     font-weight: 600;
     margin-left: auto;
     display: inline-flex;
@@ -232,7 +248,7 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
   .ux-announce-link:focus-visible {
     outline: 2px solid var(--red);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
   .ux-announce-arrow {
     display: inline-block;
@@ -243,19 +259,25 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     .ux-announce-link:hover .ux-announce-arrow { transform: translate(1px, -1px); }
   }
 
-  /* Identity: compact flat mark, editorial wordmark. */
+  /* Identity: compact pixel mark, retro wordmark. PMR brand unchanged. */
   .nav {
     min-height: 62px;
     gap: clamp(12px, 2vw, 28px);
-    padding: 8px 0;
+    padding: 8px 12px;
+    /* Hard pixel frame (Phase-2 retro window); not stripped flat. */
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 4px 4px 0 var(--ink);
+    background: var(--surface);
   }
   .nav-btn { flex: 0 0 auto; }
   .brand { min-width: 0; gap: 10px; }
   .brand-mark {
     width: 36px;
     height: 36px;
-    border-radius: 6px;
-    box-shadow: none;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 2px 2px 0 var(--ink);
     transition: transform var(--t-fast) var(--ease-out);
   }
   .brand-mark-plus { position: relative; top: -0.5px; }
@@ -265,14 +287,15 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
   .brand-text { min-width: 0; }
   .brand-text strong,
   .brand-text span { overflow-wrap: anywhere; }
-  .brand-text strong { letter-spacing: 0.02em; }
+  .brand-text strong { letter-spacing: 0.02em; font-family: var(--font-display); }
   .brand-text span {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     font-size: 0.6875rem;
+    font-family: var(--font-mono);
   }
 
-  /* Primary links: quiet, with one clear active rule. */
+  /* Primary links: retro pixel type, one clear active rule. */
   .nav-links {
     gap: clamp(14px, 1.8vw, 26px);
     font-family: var(--font-display);
@@ -284,7 +307,8 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     min-height: 44px;
     padding: 6px 2px;
   }
-  .nav-links a::after { height: 2px; }
+  /* Pixel active rule: 2px solid ink-red bar, not a smooth underline. */
+  .nav-links a::after { height: 2px; background: var(--red); }
   .nav-links a.is-current {
     color: var(--ink);
     font-weight: 700;
@@ -294,7 +318,7 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     height: 2px;
   }
   .nav-links a.nav-link-recruit {
-    color: var(--red);
+    color: var(--red-dark);
     font-weight: 600;
   }
   .nav-links a.nav-link-recruit::after { background: var(--red); }
@@ -320,35 +344,47 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     margin-left: 4px;
   }
   .nav-lang-label {
+    font-family: var(--font-mono);
     font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--ink-muted);
     text-transform: uppercase;
   }
+  /* Retro pixel select: 2px ink, small radius, no smooth chrome. */
   .nav-lang .lang {
     min-height: 44px;
     padding: 8px 30px 8px 10px;
     background-position: right 9px center;
     font-weight: 600;
-    border-radius: 6px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+  }
+  .nav-lang .lang:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
   }
 
-  /* CTA: strongest control in the bar. */
+  /* CTA: strongest control in the bar. Retro pixel button, not a pill. */
   .nav-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 11px 18px;
-    border-radius: 999px;
-    box-shadow: none;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--red);
+    color: var(--on-red-aa);
+    box-shadow: 3px 3px 0 var(--ink);
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 0.8125rem;
     letter-spacing: 0.01em;
     white-space: nowrap;
+    min-height: 44px;
   }
-  /* Secondary action: quiet text link beside the solid primary. */
+  /* Secondary action: quiet pixel underline beside the solid primary. */
   .nav-btn-secondary {
     display: inline-flex;
     align-items: center;
@@ -359,21 +395,21 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     font-size: 0.8125rem;
     color: var(--ink);
     text-decoration: underline;
-    text-decoration-color: var(--line);
+    text-decoration-color: var(--ink);
     text-underline-offset: 4px;
     transition: color var(--t-fast) var(--ease-out), text-decoration-color var(--t-fast) var(--ease-out);
   }
-  .nav-btn-secondary:hover { color: var(--red); text-decoration-color: var(--red); }
+  .nav-btn-secondary:hover { color: var(--red-dark); text-decoration-color: var(--red); }
   .nav-btn-secondary:focus-visible {
     outline: 2px solid var(--red);
     outline-offset: 3px;
     border-radius: 2px;
   }
   /* Bar carrier is the current page: visible state beyond colour alone
-     (inset paper ring on the pill; heavier weight + 2px rule on the
+     (inset paper ring on the button; heavier weight + 2px rule on the
      secondary). aria-current is set in markup alongside .is-current. */
   .nav-btn.is-current {
-    box-shadow: inset 0 0 0 2px var(--bg);
+    box-shadow: inset 0 0 0 2px var(--bg), 3px 3px 0 var(--ink);
     font-weight: 700;
   }
   .nav-btn-secondary.is-current {
@@ -390,17 +426,23 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     .nav-btn:hover .nav-btn-icon { transform: translateX(3px); }
   }
 
+  /* Retro pixel toggle: 2px ink, small radius, hard shadow. */
   .mobile-menu {
     position: relative;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 2px 2px 0 var(--ink);
     transition:
       background-color var(--t-fast) ease,
       border-color var(--t-fast) ease,
       color var(--t-fast) ease,
-      transform var(--t-fast) ease;
+      transform var(--t-fast) ease,
+      box-shadow var(--t-fast) ease;
   }
   .mobile-menu:hover {
-    border-color: var(--interactive-border-hover);
+    border-color: var(--ink);
     background: var(--interactive-bg-hover);
+    box-shadow: 1px 1px 0 var(--ink);
   }
   .mobile-menu:active { transform: scale(0.98); }
   .mobile-menu-icon { transition: opacity var(--t-fast) ease, transform var(--t-fast) var(--ease-out); }
@@ -423,20 +465,21 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
   }
   .mobile-menu[aria-expanded="true"] {
     background: var(--red-soft);
-    border-color: var(--line);
-    color: var(--red);
+    border-color: var(--ink);
+    color: var(--red-dark);
   }
 
   @media (max-width: 980px) {
-    .nav { min-height: 56px; }
+    .nav { min-height: 56px; padding: 8px 10px; }
     .nav-links.show {
       top: calc(100% + 6px);
       gap: 2px;
       padding: 8px;
-      border-radius: 8px;
-      /* The one justified shadow in the chrome: this panel floats over
-         page content and must separate from whatever scrolls beneath. */
-      box-shadow: 0 16px 40px rgba(31, 29, 27, 0.16);
+      border-radius: var(--radius-lg);
+      /* Pixel dropdown frame: hard ink shadow over page content. */
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      box-shadow: 4px 4px 0 var(--ink);
       animation: navPanelIn var(--t-med) var(--ease-out) both;
       overscroll-behavior: contain;
       scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
@@ -448,7 +491,7 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     .nav-btn { padding: 10px 14px; min-height: 44px; font-size: 0.75rem; }
     .nav-links a {
       padding: 11px 12px;
-      border-radius: 6px;
+      border-radius: var(--radius);
       min-height: 44px;
       justify-content: flex-start;
       scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
@@ -472,7 +515,7 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
       margin: 4px -8px -8px;
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
       background: var(--surface);
-      border-top: 1px solid var(--line-soft);
+      border-top: 2px solid var(--ink);
       scroll-margin-bottom: 96px;
     }
     .nav-lang .lang { flex: 0 0 auto; scroll-margin-bottom: 96px; }
@@ -483,7 +526,7 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
        slack beside the link instead of truncating mid-word, and the label
        leaves the visual flow but stays available to assistive tech (same
        declarations as the global .sr-only utility). The link never wraps
-       below the copy, so the sticky shell keeps its height — the 44px
+       below the copy, so the sticky shell keeps its height; the 44px
        link minimum is taller than two wrapped copy lines. */
     .ux-announce-inner {
       font-size: 0.6875rem;
@@ -526,7 +569,7 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     .nav { gap: 10px; }
     .nav-actions { gap: 8px; }
     .brand { gap: 8px; }
-    .brand-mark { width: 34px; height: 34px; border-radius: 6px; font-size: 18px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: var(--radius); font-size: 18px; }
     .brand-text strong { font-size: 0.95rem; }
     .ux-announce-text { flex: 1 1 180px; }
   }
@@ -543,25 +586,29 @@ const resultsIsCurrent = current === 'cek-hasil' && !(primaryIsCurrent && primar
     to { opacity: 1; transform: translateY(0); }
   }
 
+  /* Reduced motion: no non-essential animation; keep state changes. */
   @media (prefers-reduced-motion: reduce) {
     .ux-site-header,
     .ux-announce-link,
     .ux-announce-arrow,
     .brand-mark,
+    .nav-btn,
     .nav-btn-icon,
+    .nav-btn-secondary,
     .mobile-menu,
     .mobile-menu-icon,
+    .nav-lang .lang,
     .nav-links a {
       transition: none !important;
     }
     .nav-links a:hover,
     .brand:hover .brand-mark,
     .nav-btn:hover .nav-btn-icon,
-    .ux-announce-link:hover .ux-announce-arrow {
+    .ux-announce-link:hover .ux-announce-arrow,
+    .mobile-menu:active {
       transform: none !important;
     }
     .nav-links.show { animation: none !important; }
     .ux-site-header { animation: none !important; }
-    .nav-btn-secondary { transition: none !important; }
   }
 </style>

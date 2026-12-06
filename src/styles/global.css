@@ -1,3 +1,5 @@
+/* PMR Pixel-Art Digital Garden x Retro Computing. Fonts loaded in BaseLayout. */
+
 :root{
   color-scheme:light;
 
@@ -5,44 +7,47 @@
   --ink-faint-aa:#625e5a;
   --on-red-aa:#ffffff;
 
-  /* Brand identity: red stays primary across the site. */
-  --red:#b83a2d;
-  --red-dark:#9f3025;
-  --red-soft:#fbefed;
-  --red-veil:rgba(184,58,45,.12);
+  /* Brand identity: PMR red accent, used sparingly (not everywhere). */
+  --red:#C92F3A;
+  --red-dark:#762B36;
+  --red-soft:#F3DADA;
+  --red-veil:rgba(201,47,58,.14);
 
-  /* Warm paper, soft blush, charcoal ink, and white surface. */
-  --bg:#faf7f5;
-  --bg-soft:#f6f2f0;
-  --surface:#ffffff;
-  --blush:#f8e9e6;
-  --ink:#1f1d1b;
+  /* Warm ivory field, soft sand, ink, and cream surface (pixel digital garden). */
+  --bg:#F8F5EF;
+  --bg-soft:#E9E5DD;
+  --surface:#FFFDF8;
+  --blush:#F0C8C8;
+  --ink:#292B30;
   --charcoal:var(--ink);
+  /* Muted ink stays readable WCAG AA on ivory field and cream surface. */
   --ink-muted:#5f5a57;
-  --ink-faint:#7a7572;
-  --line:#e8e1de;
-  --line-soft:#efe9e7;
+  --ink-faint:#6b6562;
+  /* Hairline derived from ink; strong borders use 2px solid var(--ink). */
+  --line:rgba(41,43,48,.18);
+  --line-soft:rgba(41,43,48,.10);
 
-  /* Semantic state colors: accepted blue, rejected red, neutral charcoal. */
-  --accepted:#2f6f9f;
-  --accepted-strong:#245a94;
-  --accepted-soft:rgba(47,111,159,.12);
+  /* Semantic state colors: accepted GREEN (pass), rejected red (fail),
+     neutral not-found separate. Keep --pass / --fail aliases. */
+  --accepted:#2E7D4F;
+  --accepted-strong:#24663F;
+  --accepted-soft:rgba(46,125,79,.14);
   --pass:var(--accepted);
-  --rejected:#a4443a;
-  --rejected-strong:#8f372e;
-  --rejected-soft:rgba(164,68,58,.12);
+  --rejected:#C92F3A;
+  --rejected-strong:#762B36;
+  --rejected-soft:rgba(201,47,58,.14);
   --fail:var(--rejected);
   --neutral:#4a4543;
-  --neutral-soft:rgba(31,29,27,.08);
+  --neutral-soft:rgba(41,43,48,.08);
 
-  /* Editorial radius scale: plates/cards 2–8px; buttons may stay pill (999px). */
-  --radius:6px;
+  /* Small pixel-ish radius; --radius-lg for frames; borders 2px ink/red. */
+  --radius:4px;
   --radius-lg:8px;
   /* Flat by default: borders and rules carry separation, not shadows. */
   --shadow:none;
   --shadow-hover:none;
-  --focus:0 0 0 3px rgba(184,58,45,.18);
-  --focus-strong:0 0 0 3px rgba(184,58,45,.28);
+  --focus:0 0 0 3px rgba(201,47,58,.20);
+  --focus-strong:0 0 0 3px rgba(201,47,58,.30);
 
   /* Interactive state tints. */
   --interactive-bg:var(--surface);
@@ -77,14 +82,19 @@
   --t-med:var(--t-ui-1);
   --stagger:80ms;
 
-  /* Type roles (decided 2026-12-05, see AGENTS.md): Bricolage Grotesque
-     display/headings/nav, Baloo 2 accents only (hero highlight, big
-     numbers, stickers), Plus Jakarta Sans body/UI/metadata. All SIL OFL
-     via Google Fonts, latin + latin-ext subsets. */
-  --font-display:'Bricolage Grotesque',"Avenir Next",Arial,sans-serif;
-  --font-accent:'Baloo 2',"Avenir Next",Arial,sans-serif;
-  --font-body:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  --font-mono:var(--font-body);
+  /* Type roles: PMR Pixel-Art Digital Garden x Retro Computing.
+     --font-display Pixelify Sans (headings), --font-accent Jersey 10
+     (labels / accents / big numbers), --font-mono Silkscreen (mono +
+     retro computing labels), retro VT323 for mono already used (see
+     code/kbd/samp rule), body DM Sans. Pixel fonts ONLY on headings
+     and labels, never long body text. Loaded via BaseLayout Google
+     Fonts; fluid clamp() scale below stays. */
+  --font-display:'Pixelify Sans','DM Sans',sans-serif;
+  --font-accent:'Jersey 10','Pixelify Sans','DM Sans',sans-serif;
+  --font-body:'DM Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-mono:'Silkscreen',ui-monospace,monospace;
+  /* Retro terminal VT323 where mono is already used. */
+  --font-retro:'VT323','Silkscreen',ui-monospace,monospace;
 
   /* Fluid type tokens: display, hero, page, section, sub, card, body, support. */
   --font-weight-display:700;
@@ -160,10 +170,10 @@
   --grid-8:repeat(8,minmax(0,1fr));
   --grid-4:repeat(4,minmax(0,1fr));
 
-  /* PMR graphic motif: cross/grid, subtle and warm. */
-  --motif-grid:rgba(184,58,45,.035);
+  /* PMR graphic motif: pixel grid, subtle and warm. */
+  --motif-grid:rgba(201,47,58,.035);
   --motif-grid-size:32px;
-  --motif-cross:rgba(184,58,45,.045);
+  --motif-cross:rgba(201,47,58,.045);
 
   /* Editorial aliases: semantic names over the identity palette. No new hue. */
   --field-red:var(--red);
@@ -299,7 +309,7 @@ p,h1,h2,h3,h4,h5,h6,li,dd,dt,summary,a,span,button,label,strong,td,th{overflow-w
   white-space:nowrap;border:0;
 }
 .eyebrow,.section-kicker,.result-kicker,.result-next-label,.about-visual-kicker,.corner,.step-num{
-  font-family:var(--font-body);
+  font-family:var(--font-accent);
   font-size:var(--type-metadata);
   font-weight:var(--font-weight-metadata);
   line-height:var(--type-metadata-line-height);
@@ -350,20 +360,30 @@ p,h1,h2,h3,h4,h5,h6,li,dd,dt,summary,a,span,button,label,strong,td,th{overflow-w
 .nav{
   min-height:78px;
   width:min(var(--container),calc(100% - 2 * var(--gutter)));
-  margin:0 auto;
+  margin:10px auto 0;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:24px;
-  padding:10px 0;
+  padding:10px 16px;
   position:relative;
+  /* Retro desktop window chrome. */
+  background:var(--surface);
+  border:2px solid var(--ink);
+  border-radius:var(--radius);
+  box-shadow:4px 4px 0 var(--ink);
 }
 .brand{display:inline-flex;align-items:center;gap:12px;flex:0 0 auto;min-height:44px}
 .brand-mark{
-  width:42px;height:42px;border-radius:6px;
-  background:var(--blush);color:var(--on-red-aa);
+  width:42px;height:42px;border-radius:var(--radius);
+  background:var(--red);color:var(--on-red-aa);
   display:grid;place-items:center;
+  font-family:var(--font-display);
   font-size:22px;font-weight:700;line-height:1;
+  border:2px solid var(--ink);
+  /* Crisp pixels on raster marks; no smoothing. */
+  image-rendering:pixelated;
+  shape-rendering:crispEdges;
 }
 .brand-text strong{
   display:block;
@@ -384,6 +404,7 @@ p,h1,h2,h3,h4,h5,h6,li,dd,dt,summary,a,span,button,label,strong,td,th{overflow-w
   display:flex;align-items:center;gap:28px;
   font-family:var(--font-display);
   font-size:0.875rem;font-weight:600;color:var(--ink-muted);
+  letter-spacing:0.02em;
 }
 .nav-links a{
   position:relative;
@@ -406,10 +427,10 @@ p,h1,h2,h3,h4,h5,h6,li,dd,dt,summary,a,span,button,label,strong,td,th{overflow-w
 .nav-actions{display:flex;align-items:center;gap:10px}
 .lang{
   appearance:none;
-  border:1px solid var(--line);
+  border:2px solid var(--ink);
   background:var(--surface);
   color:var(--ink-muted);
-  border-radius:6px;
+  border-radius:var(--radius);
   padding:10px 36px 10px 12px;
   font-size:0.8125rem;
   min-height:44px;
@@ -422,10 +443,10 @@ p,h1,h2,h3,h4,h5,h6,li,dd,dt,summary,a,span,button,label,strong,td,th{overflow-w
 .lang:hover{border-color:#d2c8c5}
 .lang:focus{outline:none;border-color:#d7a7a1;box-shadow:var(--focus)}
 .nav-btn,.primary-btn{
-  border:1px solid transparent;
+  border:2px solid var(--ink);
   background:var(--red);
   color:var(--on-red-aa);
-  border-radius:999px;
+  border-radius:var(--radius);
   padding:12px 22px;
   font-family:var(--font-body);
   font-size:var(--type-button);
@@ -433,10 +454,11 @@ p,h1,h2,h3,h4,h5,h6,li,dd,dt,summary,a,span,button,label,strong,td,th{overflow-w
   line-height:var(--type-button-line-height);
   letter-spacing:var(--type-button-tracking);
   min-height:44px;
+  box-shadow:3px 3px 0 var(--ink);
   transition:background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
 }
 .nav-btn:hover,.primary-btn:hover{background:var(--red-dark);transform:translateY(-1px)}
-.nav-btn:active,.primary-btn:active{transform:translateY(0)}
+.nav-btn:active,.primary-btn:active{transform:translateY(2px);box-shadow:1px 1px 0 var(--ink)}
 .primary-btn--light{
   background:var(--surface);color:var(--ink);
 }
@@ -444,11 +466,12 @@ p,h1,h2,h3,h4,h5,h6,li,dd,dt,summary,a,span,button,label,strong,td,th{overflow-w
 .mobile-menu{
   display:none;
   min-height:44px;min-width:44px;
-  border:1px solid var(--line);
+  border:2px solid var(--ink);
   background:var(--surface);
-  border-radius:999px;
+  border-radius:var(--radius);
   color:var(--ink);
   font-size:18px;line-height:1;
+  box-shadow:2px 2px 0 var(--ink);
 }
 /* ===== Hero ===== */
 .hero{
@@ -501,14 +524,17 @@ p,h1,h2,h3,h4,h5,h6,li,dd,dt,summary,a,span,button,label,strong,td,th{overflow-w
 .secondary-btn{
   display:inline-flex;align-items:center;justify-content:center;
   min-height:44px;
-  padding:12px 8px;
+  padding:12px 16px;
   font-family:var(--font-body);
   font-size:var(--type-button);
   font-weight:var(--font-weight-strong);
   line-height:var(--type-button-line-height);
   color:var(--ink);
-  border-bottom:1px solid #cfc6c3;
-  transition:color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  border:2px solid var(--ink);
+  border-radius:var(--radius);
+  background:var(--surface);
+  box-shadow:3px 3px 0 var(--ink);
+  transition:color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
 }
 .secondary-btn:hover{color:var(--red);border-color:var(--red)}
 .hero-note{
@@ -526,14 +552,16 @@ p,h1,h2,h3,h4,h5,h6,li,dd,dt,summary,a,span,button,label,strong,td,th{overflow-w
 .art-card{
   width:min(460px,100%);
   margin-left:auto;
-  /* Open plate: top rule carries the separation; no box, no radius. */
-  background:transparent;
-  border:0;
+  /* Retro desktop window panel. */
+  background:var(--surface);
+  border:2px solid var(--ink);
   border-top:2px solid var(--ink);
-  border-radius:0;
-  padding:28px 0 0;
-  box-shadow:none;
+  border-radius:var(--radius-lg);
+  padding:28px 24px 24px;
+  box-shadow:6px 6px 0 var(--ink);
   position:relative;
+  /* Non-monotonic: nudge off the baseline grid. */
+  transform:rotate(-1deg);
 }
 .art-top{
   display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
@@ -615,6 +643,8 @@ h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]{scroll-margin-top:8px}
   align-items:flex-end;
   gap:32px;
   margin-bottom:36px;
+  /* Asymmetric editorial offset; collapses on narrow screens. */
+  flex-wrap:wrap;
 }
 
 /* Info grid */
@@ -669,8 +699,9 @@ h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]{scroll-margin-top:8px}
 }
 .about-visual{
   background:var(--blush);
-  color:var(--on-red-aa);
-  border-radius:2px;
+  color:var(--ink);
+  border-radius:var(--radius-lg);
+  border:2px solid var(--ink);
   padding:36px 32px;
   min-height:340px;
   display:flex;
@@ -687,11 +718,11 @@ h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]{scroll-margin-top:8px}
   font-size:clamp(4.5rem,18vw,8rem);
   line-height:.8;
   font-weight:700;
-  color:rgba(255,255,255,.12);
+  color:rgba(41,43,48,.10);
   pointer-events:none;
 }
 .about-visual-kicker{
-  color:rgba(255,255,255,.76);
+  color:var(--ink);
   margin-bottom:18px;
   position:relative;
 }
@@ -709,7 +740,7 @@ h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]{scroll-margin-top:8px}
 .about-visual-desc{
   font-size:0.9375rem;
   line-height:1.8;
-  color:rgba(255,255,255,.84);
+  color:var(--ink);
   max-width:340px;
   position:relative;
 }
@@ -736,9 +767,11 @@ h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]{scroll-margin-top:8px}
 .cta{
   width:min(var(--container),calc(100% - 2 * var(--gutter)));
   margin:clamp(64px,8vw,120px) auto;
-  background:#2a2524;
-  color:var(--on-red-aa);
-  border-radius:2px;
+  background:var(--surface);
+  color:var(--ink);
+  border:2px solid var(--ink);
+  border-radius:var(--radius-lg);
+  box-shadow:6px 6px 0 var(--ink);
   padding:44px 44px;
   display:flex;
   justify-content:space-between;
@@ -758,17 +791,23 @@ h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]{scroll-margin-top:8px}
 .cta-desc{
   font-size:var(--type-body);
   line-height:1.75;
-  color:#d8d2d0;
+  color:var(--ink-muted);
   max-width:440px;
 }
 .cta .primary-btn{flex:0 0 auto;white-space:nowrap}
 
 /* ===== Footer ===== */
 footer{
-  border-top:1px solid var(--ink);
+  border-top:2px solid var(--ink);
+  border-bottom:0;
   padding:28px var(--gutter) calc(36px + env(safe-area-inset-bottom,0px));
-  background:var(--ink);
-  color:rgba(255,255,255,.72);
+  background:var(--bg-soft);
+  color:var(--ink-muted);
+  /* Retro window strip; keep warm ivory field dominant. */
+  background-image:
+    linear-gradient(var(--motif-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--motif-grid) 1px, transparent 1px);
+  background-size:var(--motif-grid-size) var(--motif-grid-size);
 }
 .footer-inner{
   width:min(var(--container),100%);
@@ -781,7 +820,9 @@ footer{
   font-size:0.8125rem;
   line-height:1.8;
 }
-.footer-inner strong{color:var(--bg);font-weight:600}
+.footer-inner strong{color:var(--ink);font-weight:600}
+.footer-links a{color:var(--ink-muted)}
+.footer-links a:hover{color:var(--red-dark)}
 /* ===== Form / Countdown / Result shells ===== */
 .form-view,.countdown-view,.result-view{
   position:relative;
@@ -861,15 +902,13 @@ footer{
   max-width:520px;
   grid-column:span 4;
   margin-left:auto;
-  /* Open form composition: the page field carries the surface, a strong
-     top rule carries separation. No box around the form itself. Pages
-     may add their own surface treatment in scoped styles. */
-  background:transparent;
-  padding:28px 0 0;
-  border-radius:0;
-  border:0;
-  border-top:3px solid var(--ink);
-  box-shadow:none;
+  /* Retro desktop window panel. Pages may add own surface in scoped styles. */
+  background:var(--surface);
+  padding:28px 24px;
+  border-radius:var(--radius-lg);
+  border:2px solid var(--ink);
+  border-top:2px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);
 }
 .corner{
   display:inline-block;
@@ -930,8 +969,8 @@ footer{
   width:100%;
   min-height:50px;
   padding:12px 16px;
-  border:1px solid var(--interactive-border);
-  border-radius:2px;
+  border:2px solid var(--ink);
+  border-radius:var(--radius);
   background:var(--surface);
   font-size:1rem;
   line-height:1.4;
@@ -955,17 +994,18 @@ footer{
 }
 .main-btn{
   width:100%;
-  border:0;
+  border:2px solid var(--ink);
   min-height:50px;
   padding:14px 20px;
-  border-radius:999px;
+  border-radius:var(--radius);
   background:var(--red);
   color:var(--on-red-aa);
   font-family:var(--font-body);
   font-size:var(--type-button);
   font-weight:var(--font-weight-button);
   line-height:var(--type-button-line-height);
-  transition:background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  box-shadow:3px 3px 0 var(--ink);
+  transition:background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
 }
 .main-btn:hover{background:var(--red-dark);transform:translateY(-1px)}
 .main-btn:active{transform:translateY(0)}
@@ -981,13 +1021,13 @@ footer{
   position:relative;
   z-index:2;
   text-align:center;
-  /* Open composition: orbit carries the visual, top rule separates. */
-  background:transparent;
-  border:0;
+  /* Retro desktop window. */
+  background:var(--surface);
+  border:2px solid var(--ink);
   border-top:2px solid var(--ink);
-  border-radius:0;
-  padding:40px 0 0;
-  box-shadow:none;
+  border-radius:var(--radius-lg);
+  padding:40px 24px 24px;
+  box-shadow:6px 6px 0 var(--ink);
   width:min(520px,calc(100vw - 48px));
 }
 .count-title{
@@ -1065,6 +1105,7 @@ footer{
   position:relative;
   overflow:hidden;
   background:var(--bg);
+  border-bottom:2px solid var(--ink);
   transition:background-color var(--t-large-1) var(--ease);
 }
 .result-hero.pass{background:var(--accepted)}
@@ -1113,7 +1154,7 @@ footer{
 }
 .status-mark{
   width:38px;height:38px;
-  border-radius:6px;
+  border-radius:var(--radius);
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -1124,13 +1165,13 @@ footer{
 }
 .status-mark svg{display:block}
 .status-word{
-  font-family:var(--font-body);
+  font-family:var(--font-mono);
   font-size:var(--type-result-status);
   font-weight:var(--font-weight-metadata);
   line-height:var(--type-result-status-line-height);
   letter-spacing:var(--type-result-status-tracking);
   text-transform:uppercase;
-  color:rgba(255,255,255,.9);
+  color:var(--on-red-aa);
 }
 .result-top h2{
   font-family:var(--font-display);
@@ -1215,8 +1256,11 @@ footer{
   line-height:1.8;
   color:var(--ink);
   margin:32px 0 32px;
-  padding:18px 0 0 20px;
-  border-left:2px solid #c9c1be;
+  padding:18px 18px 18px 20px;
+  border:2px solid var(--ink);
+  border-left:4px solid var(--ink);
+  border-radius:var(--radius);
+  background:var(--surface);
   max-width:700px;
 }
 .quote-pass{
@@ -1230,17 +1274,18 @@ footer{
 
 .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .btn{
-  border:1px solid transparent;
-  border-radius:999px;
+  border:2px solid var(--ink);
+  border-radius:var(--radius);
   padding:13px 22px;
   font-size:0.9375rem;
   font-weight:600;
   cursor:pointer;
   min-height:48px;
+  box-shadow:3px 3px 0 var(--ink);
   transition:background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .btn:hover{transform:translateY(-1px)}
-.btn:active{transform:translateY(0)}
+.btn:active{transform:translateY(2px);box-shadow:1px 1px 0 var(--ink)}
 .wa{background:var(--accepted);color:var(--on-red-aa)}
 .wa:hover{background:var(--accepted-strong)}
 .primary-action{background:var(--red);color:var(--on-red-aa)}
@@ -1264,7 +1309,7 @@ footer{
 .btn-editorial{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:48px;padding:12px 22px;
-  border:1px solid transparent;border-radius:2px;
+  border:2px solid var(--ink);border-radius:var(--radius);
   background:var(--red-dark);color:var(--bg);
   font-family:var(--font-display);
   font-size:var(--type-button);font-weight:600;
@@ -1452,7 +1497,7 @@ footer{
   .hero-desc{font-size:1rem;line-height:1.8;margin-bottom:28px}
   .hero-buttons{flex-direction:column;align-items:stretch}
   .primary-btn,.secondary-btn{width:100%;justify-content:center}
-  .secondary-btn{border:1px solid var(--line);border-radius:999px;padding:12px 20px}
+  .secondary-btn{border:2px solid var(--ink);border-radius:var(--radius);padding:12px 20px}
   .secondary-btn:hover{border-color:#cfc6c3}
   .hero-note{margin-top:24px}
   .art-card{padding:24px;border-radius:8px}
@@ -1585,13 +1630,13 @@ footer{
   gap:24px;
 }
 .content-card{
-  /* Open block: top rule + whitespace, no filled box. */
-  background:transparent;
-  border:0;
+  /* Retro window panel. */
+  background:var(--surface);
+  border:2px solid var(--ink);
   border-top:2px solid var(--ink);
-  border-radius:0;
-  padding:24px 0 0;
-  box-shadow:none;
+  border-radius:var(--radius-lg);
+  padding:24px;
+  box-shadow:4px 4px 0 var(--ink);
 }
 .content-title{
   font-family:var(--font-display);
@@ -1657,13 +1702,13 @@ footer{
 /* FAQ */
 .faq-list{display:grid;gap:12px}
 .faq-item{
-  /* Hairline-separated row, not a boxed card. */
-  background:transparent;
-  border:0;
-  border-bottom:1px solid var(--line);
-  border-radius:0;
+  /* Retro window row; state shown by marker and border, not color alone. */
+  background:var(--surface);
+  border:2px solid var(--ink);
+  border-radius:var(--radius);
   padding:0;
   overflow:hidden;
+  margin-bottom:4px;
 }
 .faq-item summary{
   list-style:none;
@@ -1693,25 +1738,26 @@ footer{
 .contact-card p{color:var(--ink-muted);line-height:1.8;margin-bottom:10px}
 .contact-card a{color:var(--red);font-weight:600}
 .notice{
-  border-radius:6px;
+  border-radius:var(--radius);
   padding:16px 18px;
   margin-bottom:20px;
-  border:1px solid transparent;
+  border:2px solid var(--ink);
+  background:var(--surface);
 }
 .notice strong{display:block;margin-bottom:6px;color:var(--ink)}
 .notice p{margin:0;color:var(--ink-muted);line-height:1.75}
-.notice-info{background:#f7f4f2;border-color:var(--line)}
-.notice-warn{background:#fbf3f1;border-color:#f0d9d5}
+.notice-info{background:#f7f4f2;border-color:var(--ink)}
+.notice-warn{background:#fbf3f1;border-color:var(--red-dark)}
 
 /* Admin */
 .admin-shell{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:40px 0 72px}
 .admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .admin-card{
   background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:8px;
+  border:2px solid var(--ink);
+  border-radius:var(--radius-lg);
   padding:24px;
-  box-shadow:none;
+  box-shadow:4px 4px 0 var(--ink);
 }
 .admin-card.full{grid-column:1/-1}
 .admin-card h2{
@@ -1727,8 +1773,8 @@ footer{
   width:100%;
   min-height:48px;
   padding:12px 14px;
-  border:1px solid var(--interactive-border);
-  border-radius:2px;
+  border:2px solid var(--ink);
+  border-radius:var(--radius);
   background:var(--surface);
   font:inherit;
   color:var(--ink);
@@ -1740,11 +1786,11 @@ footer{
 .form-row-inline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .admin-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .btn-secondary{
-  background:var(--line-soft);color:var(--ink);border:1px solid #ddd5d2;
+  background:var(--line-soft);color:var(--ink);border:2px solid var(--ink);
 }
 .btn-secondary:hover{background:#e6dfdc}
 .btn-danger{
-  background:var(--red-soft);color:var(--rejected);border:1px solid #efcfcb;
+  background:var(--red-soft);color:var(--rejected-strong);border:2px solid var(--red-dark);
 }
 .btn-danger:hover{background:#f7e5e3}
 .admin-status{
@@ -1756,7 +1802,7 @@ footer{
 }
 .admin-status.ok{color:var(--accepted)}
 .admin-status.err{color:var(--rejected)}
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:6px}
+.table-wrap{overflow:auto;border:2px solid var(--ink);border-radius:var(--radius)}
 .admin-table{width:100%;border-collapse:collapse;min-width:620px;background:var(--surface)}
 .admin-table th,.admin-table td{
   padding:12px 14px;
@@ -1769,16 +1815,16 @@ footer{
 .admin-table tr:last-child td{border-bottom:0}
 .table-actions{display:flex;gap:8px;flex-wrap:wrap}
 .small-btn{
-  min-height:44px;padding:8px 12px;font-size:0.8rem;border-radius:999px;
+  min-height:44px;padding:8px 12px;font-size:0.8rem;border-radius:var(--radius);
 }
 .admin-lock{
   max-width:520px;
   margin:32px auto 0;
   background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:8px;
+  border:2px solid var(--ink);
+  border-radius:var(--radius-lg);
   padding:28px;
-  box-shadow:var(--shadow);
+  box-shadow:5px 5px 0 var(--ink);
 }
 .hidden{display:none !important}
 
@@ -1992,10 +2038,10 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   overflow:auto;
   overscroll-behavior:contain;
   background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
+  border:2px solid var(--ink);
+  border-radius:var(--radius-lg);
   padding:clamp(20px,4vw,32px);
-  box-shadow:0 12px 32px rgba(31,29,27,.18);
+  box-shadow:6px 6px 0 var(--ink);
   animation:modalIn var(--t-ui-2) var(--ease-out) both;
 }
 .modal h2{font-family:var(--font-display);font-size:var(--type-sub);margin-bottom:12px}
@@ -2004,8 +2050,8 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   position:absolute;top:12px;right:12px;
   width:44px;height:44px;
   display:grid;place-items:center;
-  border:1px solid var(--line);
-  border-radius:6px;
+  border:2px solid var(--ink);
+  border-radius:var(--radius);
   background:var(--surface);
   color:var(--ink);
 }
@@ -2021,11 +2067,11 @@ input[aria-invalid="false"]:not(:placeholder-shown){
     calc(100vw - 2 * var(--gutter) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))
   );
   padding:12px max(16px, env(safe-area-inset-right,0px)) 12px max(16px, env(safe-area-inset-left,0px));
-  border-radius:6px;
-  border:1px solid var(--line);
+  border-radius:var(--radius);
+  border:2px solid var(--ink);
   background:var(--surface);
   color:var(--ink);
-  box-shadow:var(--shadow-hover);
+  box-shadow:3px 3px 0 var(--ink);
   font-size:var(--type-microcopy);
   line-height:var(--type-microcopy-line-height);
   animation:toastIn var(--t-ui-1) var(--ease-out) both;
@@ -2188,8 +2234,8 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   position:relative;
   display:block;
   margin:0;
-  border:1px solid var(--line);
-  border-radius:var(--radius-editorial);
+  border:2px solid var(--ink);
+  border-radius:var(--radius);
   background:var(--field-warm);
   overflow:hidden;
   min-width:0;
@@ -2207,10 +2253,10 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   gap:8px;
   max-width:100%;
   padding:6px 10px;
-  border:1px solid var(--line);
-  border-radius:var(--radius-editorial);
-  background:transparent;
-  font-family:var(--font-body);
+  border:2px solid var(--ink);
+  border-radius:var(--radius);
+  background:var(--surface);
+  font-family:var(--font-mono);
   font-size:var(--type-metadata);
   font-weight:var(--font-weight-metadata);
   line-height:var(--type-metadata-line-height);
@@ -2333,7 +2379,8 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   gap:8px;
   max-width:100%;
   padding:6px 14px;
-  border-radius:999px;
+  border-radius:var(--radius);
+  border:2px solid var(--ink);
   background:var(--red-dark);
   color:var(--bg);
   font-family:var(--font-accent);
@@ -2501,8 +2548,8 @@ input[aria-invalid="false"]:not(:placeholder-shown){
   width:100%;
   min-height:52px;
   padding:13px 16px;
-  border:1px solid var(--interactive-border);
-  border-radius:2px;
+  border:2px solid var(--ink);
+  border-radius:var(--radius);
   background:var(--surface);
   font-family:var(--font-body);
   font-size:var(--type-form);
@@ -2685,6 +2732,123 @@ body[data-translate="off"] .admin-card{
 }
 body[data-translate="off"] .admin-table{font-variant-numeric:tabular-nums}
 body[data-translate="off"] .admin-table th{letter-spacing:0.06em}
+
+/* ============================================================
+   PMR Pixel-Art Digital Garden x Retro Computing additive layer.
+   New utilities only; nothing here touches `.ann` or classes inside
+   `.ann`, no JS hook class is renamed or removed, reduced-motion /
+   no-js / print blocks above stay intact. No em dash in added copy.
+   Reason: nostalgic 8/16-bit pixel feel + retro desktop windows on a
+   warm ivory field, PMR red accent used sparingly, playful editorial
+   asymmetric rhythm, pixel type only on headings/labels, WCAG AA.
+   ============================================================ */
+
+/* ---- Pixel rendering helpers ----
+   image-rendering:pixelated keeps raster art crisp at integer scale;
+   shape-rendering:crispEdges keeps SVG edges pixel-clean. */
+.image-rendering-pixelated,.pixelated,.pixel-image{image-rendering:pixelated}
+.image-rendering-pixelated *,.pixelated *{image-rendering:pixelated}
+.crisp-edges,.shape-crisp,.shape-rendering-crispEdges{shape-rendering:crispEdges}
+svg.crisp-edges,svg.shape-crisp{shape-rendering:crispEdges}
+
+/* ---- Retro mono / VT323 where mono is already used ---- */
+code,kbd,samp{font-family:var(--font-retro);}
+.font-mono{font-family:var(--font-mono)}
+.font-retro,.font-vt323{font-family:var(--font-retro)}
+
+/* ---- .pixel-frame: retro desktop window ----
+   2px ink border + small radius + hard offset shadow; reserved titlebar
+   slot at top (titlebar slot via ::before). Content padding keeps text
+   off the frame; nothing clips. */
+.pixel-frame{
+  position:relative;
+  background:var(--surface);
+  border:2px solid var(--ink);
+  border-radius:var(--radius-lg);
+  padding:calc(22px + 1em) 16px 16px;
+  box-shadow:4px 4px 0 var(--ink);
+  min-width:0;
+}
+/* Titlebar slot: draggable-looking retro strip, reserved height. */
+.pixel-frame::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:22px;
+  background:var(--red);
+  border-bottom:2px solid var(--ink);
+  border-radius:calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+  pointer-events:none;
+}
+/* Optional real titlebar label slot; visible text stays in markup. */
+.pixel-frame-title,.pixel-titlebar{
+  position:absolute;
+  top:3px;left:8px;right:40px;
+  height:16px;
+  display:flex;align-items:center;
+  font-family:var(--font-mono);
+  font-size:0.625rem;
+  line-height:1;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--on-red-aa);
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  pointer-events:none;
+}
+
+/* ---- .pixel-divider: retro pixel rule ---- */
+.pixel-divider{
+  display:block;
+  border:0;
+  width:100%;
+  height:6px;
+  margin:16px 0;
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 8px) 0 0/8px 4px no-repeat,
+    repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 8px) 0 100%/8px 4px no-repeat;
+  background-position:0 0,0 100%;
+}
+hr.pixel-divider{height:4px;margin:16px 0;
+  background:repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 8px);
+  background-size:8px 4px;background-repeat:repeat-x;background-position:0 50%;}
+
+/* ---- .pixel-sticker: rotated retro label ---- */
+.pixel-sticker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  max-width:100%;
+  padding:6px 12px;
+  border:2px solid var(--ink);
+  border-radius:var(--radius);
+  background:var(--red);
+  color:var(--on-red-aa);
+  font-family:var(--font-accent);
+  font-size:0.875rem;
+  font-weight:700;
+  line-height:1.2;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  transform:rotate(-3deg);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.pixel-sticker.pixel-sticker--green{background:var(--accepted)}
+.pixel-sticker.pixel-sticker--cream{background:var(--surface);color:var(--ink)}
+
+/* ---- Non-monotonic / asymmetric rhythm (desktop; collapses mobile) ----
+   RHYTHM 3: vary section offset + card nudges; never reorder DOM, never
+   break source order, no horizontal overflow. Avoid transforms on
+   reveal targets (data-reveal / .reveal-* / [data-choreo]) so JS reveal
+   and reduced-motion end states stay authoritative. */
+@media (min-width:981px){
+  .section:nth-of-type(even) > .section-head{margin-left:clamp(24px,4vw,72px)}
+  .section:nth-of-type(odd) > .section-head{margin-right:clamp(16px,3vw,48px)}
+  .page-section:nth-of-type(even) .page-title{margin-left:clamp(16px,3vw,56px)}
+  .content-grid > .content-card:nth-child(odd){margin-top:clamp(16px,3vw,40px)}
+  .content-grid > .content-card:nth-child(even){margin-bottom:clamp(16px,3vw,40px)}
+  .hero .art-card{margin-top:clamp(16px,3vw,40px)}
+  .about-inner .about-visual{margin-left:clamp(16px,3vw,56px)}
+}
 
 /* ---- Shared print: public pages + admin ---- */
 @media print{
