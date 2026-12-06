@@ -215,6 +215,11 @@ async function init(): Promise<void> {
   document.addEventListener('pmr:languagechange', () => apply(false));
 
   try {
+    const started = Date.now();
+    while (Date.now() - started < 3000 && !window.PMR?.getConfig) {
+      await new Promise((r) => setTimeout(r, 30));
+    }
+    if (!window.PMR?.getConfig) throw new Error('PMR belum siap');
     const config = await window.PMR.getConfig() as SiteConfig;
     const faq = Array.isArray(config.faq)
       ? config.faq.filter((item): item is FaqItem => !!item && typeof item.q === 'string' && typeof item.a === 'string')
@@ -255,7 +260,8 @@ async function init(): Promise<void> {
       }
     }
     const email = document.getElementById('contactEmail');
-    if (c.email && email) email.textContent = c.email;
+    const emailFallback = document.getElementById('contactEmailFallback');
+    if (c.email && email) { email.textContent = c.email; email.hidden = false; if (emailFallback) emailFallback.hidden = true; }
     const addr = document.getElementById('contactAddress');
     if (c.address && addr) addr.textContent = c.address;
   } catch (e) {

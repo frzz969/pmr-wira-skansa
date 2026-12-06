@@ -1,308 +1,59 @@
----
-import Icon from './Icon.astro';
-
+﻿---
 interface Props {
-  links?: Array<{ href: string; label: string }>;
+  links?: { href: string; label: string; external?: boolean }[];
 }
+const { links } = Astro.props as Props;
 const base = import.meta.env.BASE_URL;
-const link = (p: string) => `${base}${p}`;
-const { links = [
+const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
+const navLinks = links && links.length ? links : [
+  { href: link(''), label: 'Beranda' },
   { href: link('rekrutmen/'), label: 'Rekrutmen' },
-  { href: link('informasi/'), label: 'Informasi' },
   { href: link('cek-hasil/'), label: 'Cek Hasil' },
-] } = Astro.props;
+  { href: link('informasi/'), label: 'Informasi' },
+];
 const year = new Date().getFullYear();
-const linkKey = (href: string) => {
-  if (/cek-hasil/.test(href)) return 'nav.results';
-  if (/rekrutmen/.test(href)) return 'nav.recruitment';
-  if (/informasi/.test(href)) return 'nav.info';
-  if (/\/$/.test(href) && !/rekrutmen|informasi|cek-hasil|admin|login/.test(href)) return 'nav.home';
-  return '';
-};
 ---
-
-<footer class="site-footer" aria-label="Footer situs PMR Wira" data-i18n-aria-label="footer.siteAria">
-  <div class="footer-inner" data-choreo-group>
-    <div class="footer-brand">
-      <p class="footer-kicker">
-        <span class="footer-kicker-mark" aria-hidden="true">+</span>
-        <span data-i18n="footer.kicker">Palang Merah Remaja</span>
-      </p>
-      <p class="footer-title"><strong>PMR Wira</strong></p>
-      <p class="footer-school">SMK Negeri 1 Sukoharjo</p>
-      <p class="footer-motto">
-        <span class="footer-motto-line" aria-hidden="true"></span>
-        <span>Siamo Tutti Fratelli</span>
-      </p>
-      <!-- Socials: Instagram in the shared outline stroke system;
-           TikTok is the one filled brand exception (lucide brand path). -->
-      <ul class="footer-socials">
-        <li>
-          <a class="footer-social" href="https://www.instagram.com/pmrwira_smkn1skh/" target="_blank" rel="noopener noreferrer" aria-label="Instagram PMR Wira SKANSA (buka di tab baru)">
-            <Icon name="instagram" size={20} />
-          </a>
-        </li>
-        <li>
-          <a class="footer-social" href="https://www.tiktok.com/@pmrwiraskansaa" target="_blank" rel="noopener noreferrer" aria-label="TikTok PMR Wira SKANSA (buka di tab baru)">
-            <Icon name="tiktok" size={20} />
-          </a>
-        </li>
-      </ul>
+<footer class="px-footer" id="kontak">
+  <div class="px-footer-grid">
+    <div class="px-footer-col">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+        <span class="px-brand-mark" aria-hidden="true" style="width:36px;height:36px;">
+          <svg width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <rect x="4" y="1" width="4" height="10" fill="#FFFFFF"></rect>
+            <rect x="1" y="4" width="10" height="4" fill="#FFFFFF"></rect>
+          </svg>
+        </span>
+        <span class="px-footer-brand-name">PMR WIRA SKANSA</span>
+      </div>
+      <p class="px-footer-text">Palang Merah Remaja Wira SMK Negeri 1 Sukoharjo.</p>
+      <p class="px-footer-text">Siap Siaga, Peduli Sesama.</p>
     </div>
 
-    <div class="footer-side">
-      <div class="footer-nav">
-        <p class="footer-nav-label" data-i18n="footer.navLabel">Navigasi</p>
-        <nav class="footer-links" aria-label="Tautan footer" data-i18n-aria-label="footer.navAria">
-          {links.map((l) => (
-            <a href={l.href}>
-              <span data-i18n={linkKey(l.href) || undefined}>{l.label}</span>
-              <Icon name="arrow-up-right" size={16} class="footer-link-arrow" />
-            </a>
-          ))}
-        </nav>
-      </div>
-      <div class="footer-meta">
-        <p class="footer-meta-line">© {year} PMR Wira SKANSA</p>
-        <p class="footer-meta-note" data-i18n="footer.note">Informasi resmi untuk anggota dan calon anggota.</p>
-      </div>
+    <div class="px-footer-col">
+      <p class="px-footer-col-title">NAVIGASI</p>
+      {navLinks.map((item) => (
+        <a class="px-footer-link" href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined}>{item.label}</a>
+      ))}
+    </div>
+
+    <div class="px-footer-col">
+      <p class="px-footer-col-title">KONTAK KAMI</p>
+      <p class="px-footer-text">SMK Negeri 1 Sukoharjo</p>
+      <p class="px-footer-text">Ruang UKS / PMR Wira</p>
+      <p class="px-footer-text">Sukoharjo, Jawa Tengah</p>
+      <a class="px-footer-link" href={link('informasi/')}>Halaman informasi</a>
+    </div>
+
+    <div class="px-footer-col">
+      <p class="px-footer-col-title">IKUTI KAMI</p>
+      <a class="px-footer-link" href="https://www.instagram.com/pmrwira_smkn1skh/" target="_blank" rel="noopener noreferrer">Instagram @pmrwira_smkn1skh</a>
+      <a class="px-footer-link" href="https://www.tiktok.com/@pmrwiraskansaa" target="_blank" rel="noopener noreferrer">TikTok @pmrwiraskansaa</a>
+      <p class="px-footer-text" style="margin-top:8px; color:#E8A1A5;">Siamo Tutti Fratelli.</p>
     </div>
   </div>
+
+  <div class="px-footer-bottom">
+    <p class="px-footer-copy">© {year} PMR Wira SMK Negeri 1 Sukoharjo.</p>
+    <p class="px-footer-copy">Siamo Tutti Fratelli</p>
+  </div>
 </footer>
-
-<style>
-  /* =====================================================================
-     PMR PIXEL-ART DIGITAL GARDEN x RETRO COMPUTING footer.
-     Phase-2 token set only (no new palette, no new assets): warm pixel
-     field, cream rows, ink, PMR red accent sparingly; hard pixel top
-     rule, 2px ink borders, hard offset shadows (no blur, no glass);
-     Pixelify Sans display, Jersey 10 accent, Silkscreen/VT323 retro
-     labels, DM Sans body. Real socials only. Motion off under
-     reduced-motion. Structure, hooks, data-* and props unchanged.
-     ===================================================================== */
-
-  /* Pixel close: warm field + hard ink rule, readable ink text. */
-  .site-footer {
-    border-top: 4px solid var(--ink);
-    background: var(--bg-soft);
-    color: var(--ink);
-    padding: 0;
-  }
-  .footer-inner {
-    width: min(var(--container), calc(100% - 2 * var(--gutter)));
-    margin: 0 auto;
-    padding: clamp(28px, 4vw, 44px) 0 calc(28px + env(safe-area-inset-bottom, 0px));
-    padding-left: env(safe-area-inset-left, 0px);
-    padding-right: env(safe-area-inset-right, 0px);
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: clamp(28px, 5vw, 72px);
-    align-items: start;
-  }
-  .footer-brand { min-width: 0; }
-  .footer-kicker {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 clamp(18px, 3vw, 26px);
-    color: var(--red-dark);
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-  /* Retro pixel mark (square, 2px ink, hard shadow); PMR brand "+". */
-  .footer-kicker-mark {
-    width: 20px;
-    height: 20px;
-    display: grid;
-    place-items: center;
-    flex: 0 0 auto;
-    background: var(--red);
-    color: var(--on-red-aa);
-    border: 2px solid var(--ink);
-    border-radius: 0;
-    box-shadow: 2px 2px 0 var(--ink);
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1;
-  }
-  .footer-title { margin: 0; }
-  .footer-title strong {
-    display: block;
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 4.5vw, 3.4rem);
-    font-weight: var(--font-weight-display);
-    letter-spacing: -0.045em;
-    line-height: 0.92;
-  }
-  .footer-school {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 12px 0 0;
-    color: var(--ink-muted);
-    font-size: 0.9375rem;
-    line-height: 1.5;
-  }
-  .footer-school::before {
-    content: "";
-    width: 26px;
-    height: 2px;
-    flex: 0 0 auto;
-    background: var(--red);
-  }
-  .footer-motto {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    /* No max-width: motto flows organically, not confined to a chord box. */
-    margin: clamp(18px, 3vw, 28px) 0 0;
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
-    letter-spacing: -0.01em;
-    line-height: 1.4;
-  }
-  .footer-motto-line {
-    width: 34px;
-    height: 2px;
-    flex: 0 0 auto;
-    background: var(--red);
-  }
-
-  .footer-side {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    min-width: 0;
-  }
-  .footer-nav-label {
-    margin: 0 0 4px;
-    color: var(--red-dark);
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .footer-links {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-  }
-  /* Pixel rows: hard ink hairlines, no smooth rounding. */
-  .footer-links a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 44px;
-    padding: 10px 2px;
-    border-bottom: 1px solid var(--ink);
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
-  }
-  .footer-links a:first-child { border-top: 1px solid var(--ink); }
-  .footer-links a:hover {
-    color: var(--red-dark);
-    border-color: var(--red);
-  }
-  .footer-link-arrow {
-    color: var(--ink-muted);
-    transition: color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
-  }
-  /* Hover motion only where a real pointer hovers. */
-  @media (hover: hover) {
-    .footer-links a:hover .footer-link-arrow {
-      color: var(--red-dark);
-      transform: translate(2px, -2px);
-    }
-  }
-  @media not (hover: hover) {
-    .footer-links a:hover .footer-link-arrow { color: var(--red-dark); }
-  }
-  .footer-links a:focus-visible {
-    outline: 2px solid var(--red);
-    outline-offset: 3px;
-  }
-  .footer-socials {
-    list-style: none;
-    display: flex;
-    gap: 10px;
-    margin: 20px 0 0;
-    padding: 0;
-  }
-  /* Retro pixel square social targets (44px, 2px ink, hard shadow). */
-  .footer-social {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius);
-    border: 2px solid var(--ink);
-    background: var(--surface);
-    box-shadow: 2px 2px 0 var(--ink);
-    color: var(--ink);
-    transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
-  }
-  .footer-social:hover {
-    background: var(--red);
-    border-color: var(--ink);
-    color: var(--on-red-aa);
-    box-shadow: 1px 1px 0 var(--ink);
-  }
-  .footer-social:focus-visible {
-    outline: 2px solid var(--red);
-    outline-offset: 3px;
-  }
-  .footer-meta {
-    display: grid;
-    gap: 4px;
-    padding-top: 16px;
-    border-top: 1px solid var(--ink);
-    color: var(--ink-muted);
-    font-size: 0.8125rem;
-    line-height: 1.6;
-  }
-  .footer-meta-line {
-    color: var(--ink);
-    font-weight: 600;
-  }
-  .footer-meta-note { max-width: 34ch; }
-
-  @media (max-width: 760px) {
-    .footer-inner {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
-    .footer-side {
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 2px solid var(--ink);
-    }
-    .footer-motto { max-width: none; }
-    .footer-meta-note { max-width: none; }
-  }
-
-  @media (max-width: 420px) {
-    .footer-title strong { font-size: clamp(2.1rem, 10vw, 2.8rem); }
-    .footer-kicker-mark { width: 18px; height: 18px; font-size: 13px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .footer-links a,
-    .footer-link-arrow,
-    .footer-social {
-      transition: none !important;
-    }
-    .footer-links a:hover .footer-link-arrow { transform: none !important; }
-  }
-</style>

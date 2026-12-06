@@ -1,223 +1,82 @@
----
+﻿---
 import BaseLayout from '../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
-const link = (p: string) => `${base}${p}`;
+const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
 ---
 
 <BaseLayout
   title="Akses Admin | PMR Wira SMK Negeri 1 Sukoharjo"
-  description="Penghalang UI lokal untuk konsol admin PMR Wira."
+  description="Akses lokal untuk panel admin PMR Wira."
   current="admin"
   ctaHref={link('')}
-  ctaLabel="Kembali ke Beranda"
+  ctaLabel="BERANDA"
   brandSub="Akses Admin"
   noindex={true}
-  mainClass="page-main"
-  footerLinks={[
-    { href: link(''), label: 'Beranda' },
-    { href: link('cek-hasil/'), label: 'Cek Hasil' },
-  ]}
 >
-  {/* Modern Editorial Administration × Functional Swiss Design.
-      Quiet, hairline-ruled, type-led. Existing tokens only. No new palette.
-      Local PIN gate — honest limits preserved verbatim. */}
-  <div class="login-shell" id="loginShell">
-    <div class="login-layout">
-      <section class="login-panel" aria-labelledby="loginTitle">
-        <nav class="login-breadcrumb" aria-label="Breadcrumb">
-          <a href={link('')}>Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Akses Admin</span>
-        </nav>
+  <section class="px-cek" aria-labelledby="loginTitle">
+    <div class="px-cek-inner" style="max-width:760px;">
+      <div class="px-cek-head">
+        <span class="px-badge">AKSES ADMIN</span>
+        <h1 class="px-display" id="loginTitle" style="font-size:clamp(30px,4.5vw,48px); line-height:1.08;">
+          MASUK PANEL <span class="accent">ADMIN</span>
+        </h1>
+        <p class="px-lead">Halaman ini membuka panel pengelolaan konten lokal di browser ini. Masukkan PIN untuk melanjutkan.</p>
+      </div>
 
-        <div class="login-kicker-row">
-          <span class="login-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" focusable="false">
-              <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6V4Z" fill="currentColor"/>
-            </svg>
-          </span>
-          <p class="section-kicker login-kicker">Konsol Lokal</p>
+      <div class="login-grid">
+        <div class="px-form-card">
+          <div class="px-window-topbar" style="margin:-8px -8px 20px; border-radius:4px 4px 0 0;">
+            <div class="px-window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="px-window-title">LOGIN LOKAL</span>
+          </div>
+
+          <form class="login-form" id="loginForm" novalidate>
+            <div class="px-field">
+              <label class="px-label" for="loginPin">PIN Admin Lokal</label>
+              <input class="px-input" type="password" id="loginPin" name="pin" autocomplete="current-password" inputmode="text" placeholder="Masukkan PIN" aria-describedby="loginHint loginError" required />
+            </div>
+            <p class="px-field-error" id="loginError" role="alert" aria-live="assertive" hidden></p>
+            <div class="px-btn-row" style="margin-top:8px;">
+              <button type="submit" class="px-btn-primary" id="loginSubmit">MASUK KE PANEL</button>
+              <a class="px-btn-secondary" href={link('')}>BATAL</a>
+            </div>
+            <p class="login-status" id="loginStatus" role="status" aria-live="polite"></p>
+          </form>
+
+          <p class="px-note" id="loginHint" style="margin-top:16px; margin-bottom:0;">
+            Gunakan PIN admin lokal yang ditetapkan pengurus. PIN ini hanya penghalang tampilan di browser, bukan autentikasi server.
+          </p>
         </div>
 
-        <h1 class="login-title" id="loginTitle">Buka panel admin.</h1>
-        <p class="login-lead">
-          Halaman ini membuka konsol pengelolaan konten yang berjalan di browser ini saja.
-          Masukkan PIN UI untuk melanjutkan.
-        </p>
-
-        <form class="login-form" id="loginForm" novalidate>
-          <div class="login-field">
-            <label for="loginPin">PIN UI lokal</label>
-            <input
-              type="password"
-              id="loginPin"
-              name="pin"
-              autocomplete="current-password"
-              inputmode="text"
-              spellcheck="false"
-              placeholder="…"
-              aria-describedby="loginHint loginError"
-              required
-            />
-            <p class="login-error" id="loginError" role="alert" aria-live="assertive" hidden></p>
-          </div>
-          <div class="login-actions">
-            <button type="submit" class="btn primary-action" id="loginSubmit">
-              <span class="login-spinner" aria-hidden="true"></span>
-              <span class="login-submit-label" id="loginSubmitLabel">Masuk ke Panel</span>
-            </button>
-            <a class="btn btn-secondary" href={link('')}>Batal</a>
-          </div>
-          <noscript>
-            <p class="login-noscript">
-              Kirim PIN memerlukan JavaScript. Tanpa JavaScript, konten halaman tetap terlihat tetapi panel admin tidak dapat dibuka. Tidak ada keberhasilan masuk yang ditampilkan.
-            </p>
-          </noscript>
-          <p class="login-status" id="loginStatus" role="status" aria-live="polite"></p>
-        </form>
-
-        <p class="login-hint" id="loginHint">
-          PIN bawaan: <code>pmrwira2026</code>. Nilai ini bisa diubah dari panel admin.
-        </p>
-      </section>
-
-      <aside class="login-aside" aria-label="Keterbatasan akses">
-        <div class="login-aside-top">
-          <span class="login-aside-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" focusable="false">
-              <path d="M12 3 4.5 6.2V11c0 4.7 3.2 7.8 7.5 9.8 4.3-2 7.5-5.1 7.5-9.8V6.2L12 3Z" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M9.2 12.1 11 14l3.9-4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <p class="section-kicker login-kicker">Batasan</p>
-        </div>
-        <h2 class="login-aside-title">Ini penghalang UI, bukan keamanan server.</h2>
-        <ul class="login-notes">
-          <li>Situs statis di GitHub Pages tidak punya server auth.</li>
-          <li>PIN dan config berada di file publik. Jangan pakai untuk data sensitif.</li>
-          <li>Status masuk tersimpan di browser ini dan mudah dihapus.</li>
-          <li>Perubahan admin hanya berlaku lokal sampai di-export dan dipublikasikan.</li>
-        </ul>
-        <a class="login-aside-link" href={link('informasi/')}>Baca informasi kontak & koreksi data</a>
-      </aside>
+        <aside class="px-req-card" aria-label="Catatan akses">
+          <span class="px-badge">CATATAN</span>
+          <h2 class="px-h3" style="margin-top:12px; margin-bottom:10px;">BATASAN AKSES</h2>
+          <ul class="px-checklist">
+            <li><span class="px-check" aria-hidden="true">!</span><span>Ini penghalang tampilan, bukan keamanan server.</span></li>
+            <li><span class="px-check" aria-hidden="true">!</span><span>Situs statis di GitHub Pages tidak punya autentikasi server.</span></li>
+            <li><span class="px-check" aria-hidden="true">!</span><span>Status masuk tersimpan di browser ini.</span></li>
+            <li><span class="px-check" aria-hidden="true">!</span><span>Perubahan admin hanya berlaku lokal sampai dipublikasikan.</span></li>
+          </ul>
+          <a class="px-link-arrow" href={link('informasi/')} style="margin-top:16px; display:inline-flex;">
+            BACA PUSAT INFORMASI <span class="material-symbols-rounded" aria-hidden="true" style="font-size:16px;">arrow_forward</span>
+          </a>
+        </aside>
+      </div>
     </div>
-  </div>
+  </section>
 
   <script>
     import '../scripts/login.ts';
   </script>
 </BaseLayout>
 
-<style is:global>
-  /* ── Login: Modern Editorial Administration × Functional Swiss Design ──
-     Hairline rules, type-led, restrained. Existing tokens only.
-     No new palette. Content visible without JS. */
-  .login-shell{
-    position:relative;
-    width:min(var(--container),calc(100% - 2 * var(--gutter)));
-    margin-inline:auto;
-    padding-block:clamp(32px,6vw,80px) clamp(56px,8vw,104px);
-    isolation:isolate;
-    overflow-wrap:break-word;
-  }
-  .login-shell code{overflow-wrap:anywhere;word-break:break-word}
-  .login-shell :focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:2px}
-  .login-shell .btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:44px}
-  .login-shell .btn:disabled,.login-shell .btn[aria-disabled="true"]{cursor:not-allowed;opacity:.55;transform:none}
-
-  .login-layout{
-    position:relative;z-index:1;
-    display:grid;
-    grid-template-columns:minmax(0,1.35fr) minmax(260px,0.72fr);
-    gap:clamp(24px,4vw,56px);
-    align-items:stretch;
-  }
-  .login-panel,.login-aside{
-    min-width:0;
-    border:1px solid var(--line);
-    border-radius:var(--radius-lg);
-    background:var(--surface);
-  }
-  .login-panel{padding:clamp(24px,4vw,44px);position:relative;overflow:clip;border-top:3px solid var(--red)}
-  .login-breadcrumb{
-    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-    margin-bottom:clamp(20px,3.5vw,34px);
-    color:var(--ink-faint-aa);
-    font-size:var(--type-eyebrow,0.75rem);letter-spacing:0.08em;text-transform:uppercase;font-weight:600;
-  }
-  .login-breadcrumb a{color:var(--ink-faint-aa);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;transition:color var(--t-hover) var(--ease)}
-  .login-breadcrumb a:hover{color:var(--red)}
-  .login-kicker-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-  .login-mark{
-    display:inline-flex;align-items:center;justify-content:center;
-    width:34px;height:34px;border-radius:var(--radius);
-    color:var(--red);background:var(--red-soft);border:1px solid var(--line);flex:0 0 auto;
-  }
-  .login-kicker{margin-bottom:0}
-  .login-title{
-    font-family:var(--font-display);
-    font-size:clamp(2rem,4.8vw,3.5rem);line-height:1.06;letter-spacing:-0.03em;
-    max-width:14ch;margin-bottom:16px;color:var(--ink);text-wrap:balance;
-  }
-  .login-lead{max-width:50ch;color:var(--ink-muted);font-size:var(--type-body-lg,1.125rem);line-height:1.7;margin-bottom:28px}
-
-  .login-form{display:grid;gap:18px;max-width:440px}
-  .login-field{display:grid;gap:8px;min-width:0}
-  .login-field label{font-size:0.8125rem;font-weight:600;color:var(--ink);letter-spacing:0.01em}
-  .login-field input{
-    min-height:50px;width:100%;min-width:0;
-    border:1px solid var(--interactive-border);border-radius:var(--radius);
-    background:var(--surface);padding:12px 14px;font-size:1rem;font-family:var(--font-body);color:var(--ink);
-    transition:border-color var(--t-hover) var(--ease),box-shadow var(--t-hover) var(--ease),background-color var(--t-hover) var(--ease);
-  }
-  .login-field input::placeholder{color:var(--ink-faint);opacity:1}
-  .login-field input:hover{border-color:var(--interactive-border-hover)}
-  .login-field input:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-color:var(--red);box-shadow:var(--focus)}
-  .login-field input[aria-invalid='true']{border-color:var(--fail);background:var(--rejected-soft)}
-  .login-field input:disabled{background:var(--interactive-disabled-bg);color:var(--interactive-disabled-text);cursor:not-allowed}
-  .login-error{color:var(--fail);font-size:0.875rem;font-weight:600;line-height:1.5}
-  .login-error:empty{display:none}
-  .login-actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:4px}
-  .login-actions .btn{min-height:48px;flex:1 1 180px;transition:transform var(--t-hover) var(--ease),box-shadow var(--t-hover) var(--ease),background-color var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease)}
-  .login-actions .btn:hover{transform:translateY(-1px)}
-  .login-actions .btn:active{transform:translateY(0)}
-  .login-actions .btn:disabled:hover,.login-actions .btn:disabled:active{transform:none}
-  .login-submit-label{display:inline-flex;align-items:center;gap:8px}
-  .login-spinner{display:none;width:14px;height:14px;flex:0 0 auto;border-radius:999px;border:2px solid currentColor;border-top-color:transparent}
-  .login-actions #loginSubmit.is-submitting .login-spinner{display:inline-block;animation:login-spin 700ms linear infinite}
-  .login-noscript{margin:0;padding:10px 12px;border:1px solid var(--fail);border-radius:var(--radius);color:var(--fail);font-size:0.875rem;line-height:1.5}
-  @keyframes login-spin{to{transform:rotate(360deg)}}
-  .login-status{min-height:1.4em;font-size:0.8125rem;color:var(--ink-muted);line-height:1.6}
-  .login-status.is-ok{color:var(--accepted-strong)}
-  .login-status.is-err{color:var(--rejected-strong)}
-  .login-hint{max-width:52ch;margin-top:24px;padding-top:18px;border-top:1px solid var(--line-soft);color:var(--ink-muted);font-size:0.8125rem;line-height:1.8}
-  .login-hint code{font-family:var(--font-mono);color:var(--ink);background:var(--bg-soft);padding:1px 6px;border-radius:4px;border:1px solid var(--line-soft)}
-
-  .login-aside{padding:clamp(22px,3vw,32px);align-self:start;background:var(--bg-soft);border-color:var(--line)}
-  .login-aside-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-  .login-aside-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:var(--radius);color:var(--red);background:var(--surface);border:1px solid var(--line);flex:0 0 auto}
-  .login-aside-title{font-family:var(--font-display);font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.2;margin-bottom:18px;color:var(--ink);max-width:18ch;letter-spacing:-0.02em;text-wrap:balance}
-  .login-notes{display:grid;gap:12px;list-style:none;color:var(--ink-muted);font-size:0.875rem;line-height:1.75;margin:0;padding:0}
-  .login-notes li{padding-left:18px;position:relative}
-  .login-notes li::before{content:'';position:absolute;left:0;top:0.72em;width:6px;height:6px;background:var(--red);transform:translateY(-50%)}
-  .login-aside-link{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;color:var(--red);font-size:0.875rem;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;transition:text-decoration-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease)}
-  .login-aside-link:hover{text-decoration-color:currentColor}
-
-  /* restrained entrance; respects reduced motion */
-  .login-panel{animation:login-rise var(--t-ui-2,400ms) var(--ease-out,cubic-bezier(0.23,1,0.32,1)) both}
-  .login-aside{animation:login-rise var(--t-ui-2,400ms) var(--ease-out,cubic-bezier(0.23,1,0.32,1)) 90ms both}
-  @keyframes login-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
-  @media (max-width:900px){
-    .login-layout{grid-template-columns:1fr;gap:18px}
-    .login-aside{order:2}
-  }
-  @media (max-width:640px){
-    .login-shell{padding-block:28px 56px;width:calc(100% - 2 * var(--gutter))}
-    .login-panel,.login-aside{padding:22px 18px;border-radius:var(--radius-lg)}
-    .login-title{max-width:none}
-    .login-lead{font-size:1rem;margin-bottom:22px}
-    .login-actions .btn{flex-basis:100%}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .login-panel,.login-aside,.login-actions .btn,.login-field input,.login-breadcrumb a,.login-aside-link,.login-actions #loginSubmit.is-submitting .login-spinner{animation:none!important;transition:none!important}
-  }
+<style>
+  .login-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+  @media (min-width: 900px) { .login-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); } }
+  .login-form { display: flex; flex-direction: column; }
+  .login-status { min-height: 1.4em; margin-top: 12px; font-family: var(--font-body); font-size: 13px; line-height: 20px; color: var(--muted); }
+  :global(.login-status.is-ok) { color: #1f6a35; }
+  :global(.login-status.is-err) { color: #a31212; }
+  #loginError { color: #a31212; font-family: var(--font-body); font-size: 13px; line-height: 18px; margin-top: 6px; }
+  #loginError[hidden] { display: none !important; }
 </style>

@@ -39,7 +39,7 @@ function addChecklistNote(): void {
   if (!target) return;
   const p = document.createElement('p');
   p.id = 'checklistNote';
-  p.className = 'note-text';
+  p.className = 'px-note';
   p.textContent = translate('acc.checklistNote');
   target.parentElement?.appendChild(p);
   document.addEventListener('pmr:languagechange', () => {

@@ -1,158 +1,94 @@
----
-import Nav from '../components/Nav.astro';
+﻿---
+import Topbar from '../components/Topbar.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 
 interface Props {
   title: string;
-  description?: string;
-  current?: 'home' | 'rekrutmen' | 'cek-hasil' | 'informasi' | 'diterima' | 'admin';
+  description: string;
+  current: string;
   ctaHref?: string;
   ctaLabel?: string;
   ctaKey?: string;
-  secondaryHref?: string;
-  secondaryLabel?: string;
-  secondaryKey?: string;
   brandSub?: string;
-  footerLinks?: Array<{ href: string; label: string }>;
   noindex?: boolean;
   mainClass?: string;
+  footerLinks?: { href: string; label: string; external?: boolean }[];
+  showPublicChrome?: boolean;
+  includeMainScript?: boolean;
 }
 
 const {
   title,
-  description = 'Portal resmi PMR Wira SMK Negeri 1 Sukoharjo.',
-  current = 'home',
+  description,
+  current,
   ctaHref,
-  ctaLabel,
-  ctaKey,
-  secondaryHref,
-  secondaryLabel,
-  secondaryKey,
-  brandSub,
-  footerLinks,
+  ctaLabel = 'Cek Hasil',
+  ctaKey = 'nav.ctaView',
+  brandSub = 'PMR Wira SKANSA',
   noindex = false,
-  mainClass,
+  mainClass = '',
+  footerLinks,
+  showPublicChrome = true,
+  includeMainScript = true,
 } = Astro.props;
-const isPublic = current !== 'admin';
+
 const base = import.meta.env.BASE_URL;
-const site = Astro.site ?? new URL(base, 'https://frzz969.github.io');
-const canonical = new URL(Astro.url.pathname, site).href;
-const ogImage = new URL(`${base}og-image.svg`, site).href;
-const siteName = 'PMR Wira SMK Negeri 1 Sukoharjo';
-
-// Single breadcrumb source. Pages that render their own breadcrumb
-// (rekrutmen / informasi / cek-hasil render `.ux-breadcrumb`; admin renders
-// `.adm-breadcrumb`; login renders `.login-breadcrumb`) are NOT duplicated:
-// the injected `.bc-breadcrumb` only appears when the page has none.
-// `base` is NOT shadowed; home crumb href === import.meta.env.BASE_URL.
-// (uses `base` declared above)
-
-const BREADCRUMB_LABELS: Record<string, string> = {
-  home: 'Beranda',
-  rekrutmen: 'Rekrutmen',
-  'cek-hasil': 'Cek Hasil',
-  informasi: 'Informasi',
-  diterima: 'Diterima',
-  admin: 'Admin',
-};
-const CURRENT_PAGE_LABEL = BREADCRUMB_LABELS[current] ?? 'Beranda';
-
-// Pages with their own breadcrumb landmark; skip injecting ours.
-const PAGE_OWNED_BREADCRUMB_PAGES = new Set(['rekrutmen', 'informasi', 'cek-hasil', 'admin']);
-const pageHasOwnBreadcrumb = PAGE_OWNED_BREADCRUMB_PAGES.has(current);
-
-interface Crumb { label: string; href?: string; current?: boolean; }
-const crumbs: Crumb[] = current === 'home'
-  ? [{ label: 'Beranda', current: true }]
-  : [
-      { label: 'Beranda', href: base },
-      { label: CURRENT_PAGE_LABEL, current: true },
-    ];
+const publicDataVersion = '2026-04-04-1';
+const siteUrl = Astro.site ? Astro.site.toString() : 'https://frzz969.github.io/pmr-wira-skansa/';
+const pageUrl = Astro.url ? Astro.url.toString() : siteUrl;
 ---
-<!DOCTYPE html>
-<html lang="id" class="no-js">
-<head>
-  <script is:inline>document.documentElement.classList.remove('no-js');</script>
-  <script is:inline>try{if(!/\/(admin|login)\//.test(location.pathname)&&localStorage.getItem('pmr_lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>{title}</title>
-  <meta name="description" content={description} />
-  {noindex ? <meta name="robots" content="noindex,nofollow" /> : <meta name="robots" content="index,follow" />}
-  <link rel="canonical" href={canonical} />
-  <meta name="theme-color" content="#F8F5EF" />
-
-  <meta property="og:locale" content="id_ID" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content={siteName} />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={ogImage} />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={title} />
-  <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={ogImage} />
-
-  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&family=Jersey+10&family=Silkscreen:wght@400;700&family=VT323&family=DM+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <!-- Anchor offset owned by html scroll-padding-top in global.css
-       (tracks the sticky Nav shell per breakpoint). No inline copy. -->
-</head>
-<body data-base={base} data-translate={isPublic ? 'on' : 'off'}>
-  <Nav current={current} ctaHref={ctaHref} ctaLabel={ctaLabel} ctaKey={ctaKey} secondaryHref={secondaryHref} secondaryLabel={secondaryLabel} secondaryKey={secondaryKey} brandSub={brandSub} />
-  <!-- Breadcrumb: valid <nav aria-label> + <ol>/<li>; single source,
-       no duplicate when the page renders its own breadcrumb. -->
-  {!pageHasOwnBreadcrumb && (
-    <nav class="bc-breadcrumb" aria-label="Breadcrumb">
-      <ol>
-        {crumbs.map((crumb, index) => (
-          <li class:list={{ 'bc-breadcrumb-current': crumb.current }} aria-current={crumb.current ? 'page' : undefined}>
-            {index > 0 ? <span class="bc-breadcrumb-sep" aria-hidden="true"> / </span> : null}
-            {crumb.current
-              ? <span class="bc-breadcrumb-current-label">{crumb.label}</span>
-              : <a href={crumb.href} class="bc-breadcrumb-link">{crumb.label}</a>}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  )}
-
-  <!-- Single skip link lives in Nav (.ux-skip -> #mainContent). -->
-  <main class={mainClass} id="mainContent" tabindex="-1">
-    <slot />
-  </main>
-  <Footer links={footerLinks} />
-  <script>
-    import '../scripts/main.ts';
-    import '../scripts/i18n.ts';
-    import '../scripts/choreography.ts';
-  </script>
-  <slot name="scripts" />
-  <!-- Normalize page-owned `.ux-breadcrumb` (pages outside this layout's
-       scope): drop invalid role="breadcrumb", clear misplaced aria-current,
-       mark CURRENT item (last <li>) aria-current="page". No markup rewrite.
-       `.adm-breadcrumb` / `.login-breadcrumb` already set aria-current on
-       the current item and carry no invalid role; left untouched. -->
-  <script is:inline>
-    (function () {
-      var sel = '.ux-breadcrumb';
-      document.querySelectorAll(sel).forEach(function (nav) {
-        if (nav.getAttribute('role') === 'breadcrumb') nav.removeAttribute('role');
-        nav.querySelectorAll('[aria-current="page"]').forEach(function (el) { el.removeAttribute('aria-current'); });
-        var items = nav.querySelectorAll('li');
-        if (items.length) items[items.length - 1].setAttribute('aria-current', 'page');
-      });
-    })();
-  </script>
-</body>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="theme-color" content="#F8F5EF" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="PMR Wira SKANSA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body data-page={current} data-base={base} data-config-version={publicDataVersion}>
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+    {showPublicChrome ? (
+      <div class="px-shell">
+        <Topbar current={current} />
+        <main id="main" class:list={['px-page', mainClass]} tabindex="-1">
+          <slot />
+        </main>
+        <Footer links={footerLinks} />
+      </div>
+    ) : (
+      <main id="main" class:list={[mainClass]} tabindex="-1">
+        <slot />
+      </main>
+    )}
+    {includeMainScript && (
+      <script>
+        import '../scripts/main.ts';
+      </script>
+    )}
+  </body>
 </html>
 
 <style>

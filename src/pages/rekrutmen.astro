@@ -1,802 +1,283 @@
----
+﻿---
 import BaseLayout from '../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
-const link = (p: string) => `${base}${p}`;
+const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
 ---
 
 <BaseLayout
   title="Rekrutmen PMR Wira | SMK Negeri 1 Sukoharjo"
-  description="Informasi rekrutmen PMR Wira SMK Negeri 1 Sukoharjo: persyaratan, tahapan, timeline, dan ketentuan."
+  description="Informasi rekrutmen PMR Wira SMK Negeri 1 Sukoharjo: persyaratan, tahapan, jadwal, dan cara cek hasil."
   current="rekrutmen"
   ctaHref={link('cek-hasil/')}
-  ctaLabel="Lihat Hasil"
-  ctaKey="nav.ctaView"
-  mainClass="page-main"
+  ctaLabel="CEK HASIL"
 >
-  <!-- Breadcrumb -->
-  <nav aria-label="Breadcrumb navigasi" class="ux-breadcrumb">
-    <ol>
-      <li><a href={link('')} data-nav>Beranda</a></li>
-      <li><span aria-current="page">Rekrutmen</span></li>
-    </ol>
-  </nav>
-
-  <section class="page-hero rek-hero" aria-labelledby="rekrutmenTitle">
-    <div class="page-hero-inner rek-hero-inner ed-grid">
-      <div class="rek-hero-main ed-span-8" data-reveal>
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="rek.eyebrow">Rekrutmen</span></p>
-        <h1 class="page-title rek-title" id="rekrutmenTitle">
-          <span data-i18n="rek.title1">Bergabung dengan </span><span class="rek-title-accent" data-i18n="rek.titleAccent">PMR Wira.</span>
+  <section class="px-hero-simple" aria-labelledby="rekTitle">
+    <div class="px-hero-simple-grid">
+      <div class="px-hero-simple-copy">
+        <div class="px-hero-meta">
+          <span class="px-badge px-badge-red">REKRUTMEN</span>
+          <span class="px-badge">PMR WIRA SKANSA</span>
+        </div>
+        <h1 class="px-display" id="rekTitle" style="font-size:clamp(32px,5vw,56px); line-height:1.05;">
+          JADILAH BAGIAN DARI<br /><span class="accent">RELAWAN MUDA SKANSA</span>
         </h1>
-        <p class="page-lead rek-lead" id="recruitIntro" data-i18n="rek.lead">Informasi persyaratan, tahapan, timeline, dan ketentuan rekrutmen PMR Wira SMK Negeri 1 Sukoharjo.</p>
-        <img class="px px-hero-leaf" src={link('assets/pixel/leaf.svg')} alt="" aria-hidden="true" width="16" height="16" />
-        <img class="px px-hero-flower" src={link('assets/pixel/flower-red.svg')} alt="" aria-hidden="true" width="16" height="16" />
+        <p class="px-lead">
+          PMR Wira membuka kesempatan bagi siswa yang ingin belajar, bertumbuh, dan membantu sesama
+          lewat kegiatan kepalangmerahan.
+        </p>
+        <div class="px-btn-row">
+          <a class="px-btn-primary" href="#alur">
+            <span class="material-symbols-rounded" aria-hidden="true">arrow_downward</span>
+            LIHAT ALUR PENDAFTARAN
+          </a>
+          <a class="px-btn-secondary" href={link('cek-hasil/')}>CEK HASIL</a>
+        </div>
       </div>
-      <aside class="rek-hero-note ed-span-4" aria-label="Catatan rekrutmen" data-i18n-aria-label="rek.noteAria">
-        <img class="px px-hero-star" src={link('assets/pixel/pixel-star.svg')} alt="" aria-hidden="true" width="16" height="16" />
-        <svg class="rek-volunteer-mark" viewBox="0 0 120 96" fill="none" role="img" aria-labelledby="rekVolunteerTitle">
-          <title id="rekVolunteerTitle" data-i18n="rek.volunteerTitle">Ilustrasi skematis empat anggota PMR Wira dalam formasi saling menguatkan</title>
-          <g stroke="currentColor" stroke-width="1" opacity=".34">
-            <path d="M8 48h104M60 4v88M24 16l72 64M96 16L24 80"/>
-          </g>
-          <g fill="var(--surface)" stroke="currentColor" stroke-width="1.5">
-            <circle cx="60" cy="20" r="7"/>
-            <circle cx="32" cy="46" r="7"/>
-            <circle cx="88" cy="46" r="7"/>
-            <circle cx="60" cy="72" r="7"/>
-          </g>
-          <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-            <path d="M60 27v12M60 39l-22 4M60 39l22 4M32 53v26M88 53v26M53 79l7 8 7-8"/>
-          </g>
-          <path d="M60 44h0" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-        <p class="ed-stamp rek-hero-stamp">PMR Wira SKANSA</p>
-        <p class="rek-hero-note-text" data-i18n="rek.noteText">Satu proses yang jelas. Dari pendaftaran sampai orientasi, setiap langkah diumumkan lewat kanal resmi.</p>
-        <span class="ed-rule ed-rule--red rek-hero-rule" aria-hidden="true"></span>
-        <img class="px px-hero-grass" src={link('assets/pixel/grass.svg')} alt="" aria-hidden="true" width="16" height="16" />
-      </aside>
+      <div class="px-hero-simple-art" aria-hidden="true">
+        <div class="px-sun-frame" style="max-width:300px;">
+          <svg viewBox="0 0 220 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi pixel-art rekrutmen PMR: megafon, papan pendaftaran, kotak P3K, dan relawan">
+            <defs>
+              <pattern id="rekDots" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+                <rect width="16" height="16" fill="#F8F5EF"/>
+                <rect x="2" y="2" width="2" height="2" fill="#F3DADA"/>
+                <rect x="10" y="10" width="2" height="2" fill="#F3DADA"/>
+              </pattern>
+            </defs>
+            <!-- latar lembut -->
+            <rect x="0" y="0" width="220" height="220" rx="16" ry="16" fill="url(#rekDots)"/>
+            <rect x="14" y="152" width="192" height="46" rx="12" ry="12" fill="#F3DADA"/>
+            <rect x="24" y="168" width="172" height="4" rx="2" fill="#762B36" opacity="0.12"/>
+
+            <!-- aksen silang kecil -->
+            <g fill="#E8A1A5" opacity="0.7">
+              <rect x="24" y="28" width="4" height="4"/><rect x="188" y="34" width="4" height="4"/><rect x="196" y="96" width="3" height="3"/>
+            </g>
+
+            <!-- panji "AYO GABUNG" -->
+            <g>
+              <rect x="96" y="22" width="4" height="34" fill="#762B36"/>
+              <rect x="100" y="24" width="44" height="20" rx="3" fill="#C92F3A" stroke="#762B36" stroke-width="2"/>
+              <text x="122" y="38" text-anchor="middle" font-family="'Silkscreen', monospace" font-size="8" fill="#FEFCF9" font-weight="700">AYO!</text>
+              <rect x="100" y="44" width="10" height="4" fill="#762B36" opacity="0.25"/>
+            </g>
+
+            <!-- megafon (pengumuman rekrutmen) -->
+            <g aria-label="Megafon">
+              <path d="M34 96 L70 82 L70 118 L34 108 Z" fill="#FEFCF9" stroke="#762B36" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="28" y="96" width="10" height="14" rx="2" fill="#C92F3A" stroke="#762B36" stroke-width="2"/>
+              <rect x="70" y="86" width="6" height="28" rx="2" fill="#E8A1A5" stroke="#762B36" stroke-width="2"/>
+              <path d="M46 108 L54 128 L62 126 L56 108 Z" fill="#762B36" stroke="#762B36" stroke-width="1.5" stroke-linejoin="round"/>
+              <!-- gelombang suara -->
+              <path d="M80 90 L86 86 M82 100 L90 100 M80 110 L86 114" stroke="#C92F3A" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- papan pendaftaran / clipboard -->
+            <g aria-label="Papan pendaftaran">
+              <rect x="86" y="70" width="58" height="78" rx="5" fill="#FEFCF9" stroke="#762B36" stroke-width="2.5"/>
+              <rect x="104" y="62" width="22" height="14" rx="4" fill="#F3DADA" stroke="#762B36" stroke-width="2"/>
+              <rect x="110" y="66" width="10" height="4" rx="1" fill="#E8A1A5"/>
+              <!-- palang PMR di kepala papan -->
+              <rect x="109" y="80" width="12" height="20" rx="1" fill="#C92F3A"/>
+              <rect x="103" y="86" width="24" height="8" rx="1" fill="#C92F3A"/>
+              <!-- baris daftar -->
+              <rect x="96" y="106" width="6" height="6" rx="1" fill="none" stroke="#762B36" stroke-width="1.5"/>
+              <rect x="106" y="108" width="28" height="3" rx="1" fill="#E8A1A5"/>
+              <rect x="96" y="118" width="6" height="6" rx="1" fill="none" stroke="#762B36" stroke-width="1.5"/>
+              <rect x="106" y="120" width="24" height="3" rx="1" fill="#E8A1A5"/>
+              <rect x="96" y="130" width="6" height="6" rx="1" fill="none" stroke="#762B36" stroke-width="1.5"/>
+              <rect x="106" y="132" width="20" height="3" rx="1" fill="#E8A1A5"/>
+              <!-- centang -->
+              <path d="M97 109 L99 111 L102 107" fill="none" stroke="#C92F3A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M97 121 L99 123 L102 119" fill="none" stroke="#C92F3A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <!-- kotak P3K -->
+            <g aria-label="Kotak P3K">
+              <rect x="156" y="126" width="40" height="28" rx="4" fill="#FEFCF9" stroke="#762B36" stroke-width="2"/>
+              <rect x="168" y="120" width="16" height="8" rx="2" fill="none" stroke="#762B36" stroke-width="2"/>
+              <rect x="173" y="132" width="6" height="16" rx="1" fill="#C92F3A"/>
+              <rect x="166" y="137" width="20" height="6" rx="1" fill="#C92F3A"/>
+            </g>
+
+            <!-- figur relawan kecil (menyapa/ajak daftar) -->
+            <g aria-label="Relawan menyapa">
+              <!-- badan -->
+              <rect x="46" y="128" width="20" height="18" rx="3" fill="#FEFCF9" stroke="#762B36" stroke-width="2"/>
+              <rect x="53" y="132" width="6" height="10" rx="1" fill="#C92F3A"/>
+              <rect x="50" y="135" width="12" height="4" rx="1" fill="#C92F3A"/>
+              <!-- kaki -->
+              <rect x="50" y="146" width="5" height="10" rx="1" fill="#762B36"/>
+              <rect x="57" y="146" width="5" height="10" rx="1" fill="#762B36"/>
+              <rect x="48" y="154" width="8" height="4" rx="1" fill="#5A2230"/>
+              <rect x="56" y="154" width="8" height="4" rx="1" fill="#5A2230"/>
+              <!-- kepala -->
+              <rect x="50" y="112" width="12" height="12" rx="3" fill="#F2D2BF" stroke="#762B36" stroke-width="1.5"/>
+              <rect x="49" y="108" width="14" height="6" rx="2" fill="#292B30"/>
+              <rect x="53" y="117" width="1.5" height="1.5" fill="#292B30"/>
+              <rect x="57" y="117" width="1.5" height="1.5" fill="#292B30"/>
+              <rect x="55" y="120" width="2" height="1" rx="0.5" fill="#D9A88F"/>
+              <!-- lengan melambai -->
+              <path d="M66 132 L76 122" stroke="#762B36" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="74" y="118" width="5" height="5" rx="1.5" fill="#F2D2BF" stroke="#762B36" stroke-width="1"/>
+              <!-- lengan kiri -->
+              <path d="M46 136 L38 144" stroke="#762B36" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="35" y="142" width="5" height="5" rx="1.5" fill="#F2D2BF" stroke="#762B36" stroke-width="1"/>
+            </g>
+
+            <!-- bayangan tanah -->
+            <ellipse cx="56" cy="160" rx="18" ry="3" fill="#762B36" opacity="0.10"/>
+            <ellipse cx="115" cy="160" rx="24" ry="3" fill="#762B36" opacity="0.10"/>
+            <ellipse cx="176" cy="158" rx="18" ry="3" fill="#762B36" opacity="0.10"/>
+
+            <!-- aksen plus kecil -->
+            <g fill="#C92F3A" opacity="0.55">
+              <rect x="166" y="72" width="8" height="2" rx="1"/><rect x="169" y="69" width="2" height="8" rx="1"/>
+              <rect x="30" y="146" width="6" height="2" rx="1"/><rect x="32" y="144" width="2" height="6" rx="1"/>
+            </g>
+          </svg>
+        </div>
+      </div>
     </div>
   </section>
 
-      <img class="px px-section-rule" src={link('assets/pixel/pixel-divider.svg')} alt="" aria-hidden="true" width="32" height="32" />
-<section class="section page-section section-soft" aria-labelledby="overviewTitle">
-    <div class="ed-grid rek-overview">
-      <div class="ed-span-4 rek-overview-lead" data-reveal>
-        <p class="section-kicker" data-i18n="rek.overviewKicker">Ringkasan</p>
-        <h2 class="section-title" id="overviewTitle"><span data-i18n="rek.overviewTitle1">Satu jalur, </span><span class="rek-title-soft" data-i18n="rek.overviewTitleSoft">empat tahap.</span></h2>
-        <p class="section-lead" data-i18n="rek.overviewLead">Proses rekrutmen dijalankan pengurus PMR Wira. Persiapkan data diri, ikuti seleksi, pantau pengumuman, lalu hadiri orientasi jika lolos.</p>
-        <a class="secondary-btn rek-inline-link" href={link('cek-hasil/')}>
-          <span data-i18n="rek.overviewLink">Cek hasil seleksi</span>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  <section class="px-section" id="alur" aria-labelledby="alurTitle">
+    <div class="px-section-head">
+      <div class="px-head-meta">
+        <span class="px-badge">ALUR PENDAFTARAN</span>
+        <span class="px-head-note">4 tahap singkat</span>
+      </div>
+      <h2 class="px-h2" id="alurTitle" style="margin-top:10px;">EMPAT LANGKAH BERGABUNG</h2>
+      <p class="px-lead" style="max-width:70ch;">Proses rekrutmen dijalankan oleh pengurus PMR Wira. Ikuti setiap tahap sesuai pengumuman resmi.</p>
+    </div>
+
+    <div class="px-step-cards" aria-label="Tahapan rekrutmen">
+      <article class="px-step-card">
+        <span class="px-step-tag is-active">TAHAP 1</span>
+        <h3>PENDAFTARAN</h3>
+        <p>Mengisi data diri calon anggota sesuai periode yang diumumkan pengurus.</p>
+      </article>
+      <article class="px-step-card">
+        <span class="px-step-tag is-soft">TAHAP 2</span>
+        <h3>VERIFIKASI &amp; SELEKSI</h3>
+        <p>Mengikuti proses seleksi dan pengecekan data sesuai ketentuan panitia.</p>
+      </article>
+      <article class="px-step-card">
+        <span class="px-step-tag is-soft">TAHAP 3</span>
+        <h3>PENGUMUMAN HASIL</h3>
+        <p>Cek status kelulusan secara mandiri melalui halaman Cek Hasil.</p>
+      </article>
+      <article class="px-step-card">
+        <span class="px-step-tag is-soft">TAHAP 4</span>
+        <h3>ORIENTASI &amp; LATIHAN</h3>
+        <p>Peserta yang lolos mengikuti pengenalan dan pembinaan awal bersama anggota.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="px-section-alt" aria-labelledby="syaratTitle">
+    <div class="px-section-head">
+      <div class="px-head-meta">
+        <span class="px-badge">PERSYARATAN</span>
+        <span class="px-head-note">Untuk calon anggota baru</span>
+      </div>
+      <h2 class="px-h2" id="syaratTitle" style="margin-top:10px;">SIAPA YANG BISA DAFTAR?</h2>
+      <p class="px-lead" style="max-width:70ch;">Pastikan kamu memenuhi persyaratan dasar berikut sebelum mendaftar.</p>
+    </div>
+    <div class="px-req-grid">
+      <article class="px-req-card">
+        <h3 class="px-h3">PERSYARATAN</h3>
+        <ul class="px-checklist">
+          <li><span class="px-check" aria-hidden="true">+</span><span>Siswa aktif SMK Negeri 1 Sukoharjo.</span></li>
+          <li><span class="px-check" aria-hidden="true">+</span><span>Memiliki minat pada kegiatan kepalangmerahan dan kepedulian sosial.</span></li>
+          <li><span class="px-check" aria-hidden="true">+</span><span>Bersedia mengikuti seleksi dan pembinaan sesuai arahan pengurus.</span></li>
+          <li><span class="px-check" aria-hidden="true">+</span><span>Siap bekerja sama dalam tim dan menjaga sikap yang baik.</span></li>
+        </ul>
+      </article>
+      <article class="px-req-card">
+        <h3 class="px-h3">KETENTUAN</h3>
+        <ul class="px-checklist">
+          <li><span class="px-check" aria-hidden="true">+</span><span>Isi data pendaftaran dengan benar, terutama nama lengkap dan kelas.</span></li>
+          <li><span class="px-check" aria-hidden="true">+</span><span>Simpan informasi pendaftaran yang diberikan panitia.</span></li>
+          <li><span class="px-check" aria-hidden="true">+</span><span>Pantau pengumuman resmi melalui halaman Cek Hasil dan kanal PMR Wira.</span></li>
+          <li><span class="px-check" aria-hidden="true">+</span><span>Jadwal dan teknis kegiatan mengikuti pengumuman panitia.</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="px-section" aria-labelledby="jadwalTitle">
+    <div class="px-section-head">
+      <div class="px-head-meta">
+        <span class="px-badge">JADWAL</span>
+        <span class="px-head-note">Mengikuti pengumuman panitia</span>
+      </div>
+      <h2 class="px-h2" id="jadwalTitle" style="margin-top:10px;">JADWAL REKRUTMEN</h2>
+      <p class="px-lead" style="max-width:70ch;">Tanggal pasti mengikuti pengumuman pengurus. Cek halaman ini dan kanal resmi PMR Wira.</p>
+    </div>
+
+    <div class="px-jadwal" aria-label="Jadwal rekrutmen">
+      <div class="px-jadwal-head">
+        <h2 class="px-h3" style="font-size:20px;line-height:28px;">JADWAL REKRUTMEN</h2>
+        <span class="px-badge">[TANGGAL RESMI MENYUSUL]</span>
+      </div>
+      <div class="px-jadwal-row">
+        <div>
+          <p class="px-jadwal-title">Pendaftaran</p>
+          <p class="px-jadwal-meta">Jadwal: [Diumumkan Panitia]</p>
+        </div>
+        <span class="px-status-pill is-open">DIBUKA</span>
+      </div>
+      <div class="px-jadwal-row">
+        <div>
+          <p class="px-jadwal-title">Seleksi / Verifikasi</p>
+          <p class="px-jadwal-meta">Jadwal: [Diumumkan Panitia]</p>
+        </div>
+        <span class="px-status-pill is-soon">TERJADWAL</span>
+      </div>
+      <div class="px-jadwal-row">
+        <div>
+          <p class="px-jadwal-title">Pengumuman Hasil Seleksi</p>
+          <p class="px-jadwal-meta">Jadwal: [Diumumkan Panitia]</p>
+        </div>
+        <span class="px-status-pill is-later">MENYUSUL</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-section-alt" aria-labelledby="rekCtaTitle">
+    <div class="px-callout">
+      <div>
+        <div class="px-head-meta">
+          <span class="px-badge">SUDAH MENDAFTAR?</span>
+          <span class="px-head-note">Hasil seleksi diumumkan resmi</span>
+        </div>
+        <h2 class="px-h2" id="rekCtaTitle" style="margin-top:12px; margin-bottom:8px;">CEK HASIL SELEKSIMU</h2>
+        <p>Siapkan nama lengkap dan kelas sesuai data pendaftaran, lalu cek hasil di halaman pengumuman.</p>
+      </div>
+      <div class="px-btn-row" style="margin-top:0;">
+        <a class="px-btn-primary" href={link('cek-hasil/')}>
+          <span class="material-symbols-rounded" aria-hidden="true">search</span>
+          BUKA CEK HASIL
         </a>
-      </div>
-      <ol class="rek-ledger ed-span-8" aria-label="Ringkasan alur rekrutmen" data-i18n-aria-label="rek.stepsAria">
-        <li><span class="rek-ledger-num" aria-hidden="true">01</span><span class="rek-ledger-text" data-i18n="rek.step1">Daftar sesuai periode</span></li>
-        <li><span class="rek-ledger-num" aria-hidden="true">02</span><span class="rek-ledger-text" data-i18n="rek.step2">Ikuti proses seleksi</span></li>
-        <li><span class="rek-ledger-num" aria-hidden="true">03</span><span class="rek-ledger-text" data-i18n="rek.step3">Pantau hasil di portal</span></li>
-        <li><span class="rek-ledger-num" aria-hidden="true">04</span><span class="rek-ledger-text" data-i18n="rek.step4">Hadiri orientasi anggota baru</span></li>
-      </ol>
-    </div>
-  </section>
-
-      <img class="px px-section-rule" src={link('assets/pixel/pixel-divider.svg')} alt="" aria-hidden="true" width="32" height="32" />
-<section class="section page-section" aria-labelledby="requirementsTitle">
-    <div class="ed-grid rek-req-grid">
-      <div class="ed-span-12 rek-req-intro" data-reveal>
-        <p class="section-kicker" data-i18n="rek.requireKicker">Sebelum daftar</p>
-        <h2 class="section-title rek-req-title" id="requirementsTitle"><span data-i18n="rek.requireTitle1">Siap ikut dengan </span><span class="rek-title-soft" data-i18n="rek.requireTitleSoft">tanggung jawab.</span></h2>
-      </div>
-
-      <article class="ed-span-6 rek-group rek-group--primary">
-        <div class="rek-group-top">
-          <p class="section-kicker" data-i18n="rek.reqGroup1Kicker">Persyaratan · 01</p>
-          <p class="rek-group-mark" aria-hidden="true">01</p>
-        </div>
-        
-        <img class="px px-clip" src={link('assets/pixel/clipboard.svg')} alt="" aria-hidden="true" width="16" height="16" /><h3 class="content-title" data-i18n="rek.reqGroup1Title">Siapa yang bisa mendaftar</h3>
-        <ul class="check-list" id="requirementsList">
-          <li data-i18n="rek.req1">Siswa aktif SMK Negeri 1 Sukoharjo.</li>
-          <li data-i18n="rek.req2">Memiliki minat pada kegiatan kepalangmerahan.</li>
-          <li data-i18n="rek.req3">Bersedia mengikuti seleksi dan pembinaan.</li>
-        </ul>
-      </article>
-
-      <article class="ed-span-6 rek-group rek-group--note">
-        <div class="rek-group-top">
-          <p class="section-kicker" data-i18n="rek.reqGroup2Kicker">Ketentuan · 02</p>
-          <p class="rek-group-mark" aria-hidden="true">02</p>
-        </div>
-        
-        <img class="px px-clip" src={link('assets/pixel/medical-bag.svg')} alt="" aria-hidden="true" width="16" height="16" /><h3 class="content-title" data-i18n="rek.reqGroup2Title">Yang perlu diperhatikan</h3>
-        <ul class="check-list" id="notesList">
-          <li data-i18n="rek.note1">Informasi resmi mengikuti pengumuman pengurus PMR Wira.</li>
-          <li data-i18n="rek.note2">Data pendaftaran harus diisi dengan benar.</li>
-        </ul>
-        <p class="rek-note-foot" data-i18n="rek.noteFoot">Saat ragu, cek kanal resmi PMR Wira sebelum bertindak.</p>
-      </article>
-    </div>
-  </section>
-
-      <img class="px px-section-rule" src={link('assets/pixel/pixel-divider.svg')} alt="" aria-hidden="true" width="32" height="32" />
-<section class="section page-section section-soft" aria-labelledby="stagesTitle">
-    <div class="section-head rek-section-head" data-reveal>
-      <div>
-        <p class="section-kicker" data-i18n="rek.stagesKicker">Tahapan</p>
-        <h2 class="section-title" id="stagesTitle" data-i18n="rek.stagesTitle">Alur rekrutmen.</h2>
-      </div>
-      <p class="section-lead" data-i18n="rek.stagesLead">Tahapan dapat menyesuaikan kebijakan dan jadwal pengurus PMR Wira.</p>
-      <img class="px px-stage-mark" src={link('assets/pixel/p3k-box.svg')} alt="" aria-hidden="true" width="16" height="16" />
-    </div>
-    <p class="ux-sr-only" id="stageStatusHelp" data-i18n="rek.stageStatusHelp">Status tahapan: Pendaftaran dibuka, Seleksi berjalan, Hasil diumumkan, Orientasi dilaksanakan.</p>
-    <div class="rek-stages" id="stagesList" role="list" aria-label="Tahapan seleksi" data-i18n-aria-label="rek.stagesListAria" aria-describedby="stageStatusHelp">
-      <div class="step-card" role="listitem">
-        <p class="step-num">01</p>
-        <h3 data-i18n="rek.stage1Title">Pendaftaran</h3>
-        <p data-i18n="rek.stage1Copy">Calon anggota mengisi formulir pendaftaran.</p>
-      </div>
-      <div class="step-card" role="listitem">
-        <p class="step-num">02</p>
-        <h3 data-i18n="rek.stage2Title">Seleksi</h3>
-        <p data-i18n="rek.stage2Copy">Proses seleksi sesuai ketentuan panitia.</p>
-      </div>
-      <div class="step-card" role="listitem">
-        <p class="step-num">03</p>
-        <h3 data-i18n="rek.stage3Title">Pengumuman</h3>
-        <p data-i18n="rek.stage3Copy">Hasil diumumkan melalui portal cek hasil.</p>
-      </div>
-      <div class="step-card" role="listitem">
-        <p class="step-num">04</p>
-        <h3 data-i18n="rek.stage4Title">Orientasi</h3>
-        <p data-i18n="rek.stage4Copy">Peserta lolos mengikuti pembinaan awal.</p>
+        <a class="px-btn-secondary" href={link('informasi/')}>PUSAT INFORMASI</a>
       </div>
     </div>
   </section>
-
-      <img class="px px-section-rule" src={link('assets/pixel/pixel-divider.svg')} alt="" aria-hidden="true" width="32" height="32" />
-<section class="section page-section" aria-labelledby="timelineTitle">
-    <div class="ed-grid rek-timeline-layout">
-      <div class="ed-span-4 rek-timeline-head" data-reveal>
-        <p class="section-kicker" data-i18n="rek.timelineKicker">Timeline</p>
-        <h2 class="section-title" id="timelineTitle"><span data-i18n="rek.timelineTitle1">Perkiraan </span><span class="rek-title-soft" data-i18n="rek.timelineTitleSoft">jadwal.</span></h2>
-        <p class="section-lead" data-i18n="rek.timelineLead">Tanggal detail diumumkan oleh pengurus. Cek halaman ini atau kanal resmi PMR Wira.</p>
-        <img class="px px-timeline-cloud" src={link('assets/pixel/cloud.svg')} alt="" aria-hidden="true" width="16" height="16" />
-      </div>
-      <div class="timeline rek-timeline ed-span-8" id="timelineList" role="list" aria-label="Perkiraan jadwal rekrutmen" data-i18n-aria-label="rek.timelineAria">
-        <div class="timeline-item" role="listitem">
-          <p class="timeline-name" data-i18n="rek.timeline1Name">Pendaftaran</p>
-          <p class="timeline-date" data-i18n="rek.timeline1Date">Menyesuaikan pengumuman pengurus</p>
-        </div>
-        <div class="timeline-item" role="listitem">
-          <p class="timeline-name" data-i18n="rek.timeline2Name">Pengumuman hasil</p>
-          <p class="timeline-date" data-i18n="rek.timeline2Date">Lihat portal cek hasil</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-      <img class="px px-section-rule" src={link('assets/pixel/pixel-divider.svg')} alt="" aria-hidden="true" width="32" height="32" />
-<section class="section page-section section-soft" aria-labelledby="siapkanTitle">
-    <div class="section-head" data-reveal>
-      <div>
-        <p class="section-kicker" data-i18n="rek.prepKicker">Persiapan</p>
-        <h2 class="section-title" id="siapkanTitle" data-i18n="rek.prepTitle">Sebelum mendaftar.</h2>
-      </div>
-      <p class="section-lead" data-i18n="rek.prepLead">Siapkan hal-hal berikut agar proses pendaftaran dan seleksi berjalan lancar.</p>
-    </div>
-    <div class="ed-grid rek-prep-grid">
-      <div class="ed-span-6 rek-prep-card">
-        <p class="ed-stamp" data-i18n="rek.prepLabelData">Data</p><img class="px px-prep" src={link('assets/pixel/potted-plant.svg')} alt="" aria-hidden="true" width="32" height="32" />
-        
-        <h3 class="content-title" data-i18n="rek.prepDataTitle">Data pendaftaran</h3>
-        <ul class="check-list">
-          <li data-i18n="rek.prepData1">Nama lengkap sesuai data sekolah.</li>
-          <li data-i18n="rek.prepData2">Kelas yang diikuti saat pendaftaran.</li>
-          <li data-i18n="rek.prepData3">Informasi resmi dari pengurus PMR Wira.</li>
-        </ul>
-      </div>
-      <div class="ed-span-6 rek-prep-card rek-prep-card--warm">
-        <p class="ed-stamp" data-i18n="rek.prepLabelAttitude">Sikap</p><img class="px px-prep" src={link('assets/pixel/mushroom.svg')} alt="" aria-hidden="true" width="16" height="16" />
-        
-        <h3 class="content-title" data-i18n="rek.prepAttitudeTitle">Sikap dan kesiapan</h3>
-        <ul class="check-list">
-          <li data-i18n="rek.prepAttitude1">Minat pada kegiatan kepalangmerahan.</li>
-          <li data-i18n="rek.prepAttitude2">Bersedia mengikuti seleksi dan pembinaan.</li>
-          <li data-i18n="rek.prepAttitude3">Siap bekerja sama dalam tim.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-      <img class="px px-section-rule" src={link('assets/pixel/pixel-divider.svg')} alt="" aria-hidden="true" width="32" height="32" />
-<section class="section page-section" aria-labelledby="kesiapanTitle" id="kesiapan">
-    <div class="ed-grid rek-form-layout">
-      <div class="ed-span-4 rek-form-intro" data-reveal>
-        <p class="section-kicker" data-i18n="rek.readyKicker">Cek kesiapan</p>
-        <h2 class="section-title" id="kesiapanTitle" data-i18n="rek.readyTitle">Sebelum lanjut.</h2>
-        <p class="ed-note" data-i18n="rek.readyNote">Pemeriksaan ini hanya mengecek kesiapan di perangkatmu. Tidak ada data yang dikirim dan ini bukan pendaftaran resmi. Pendaftaran mengikuti pengumuman pengurus.</p>
-      </div>
-
-      <form class="rek-form ed-span-8" id="readinessForm" name="readinessForm" action="#kesiapan" method="get" novalidate>
-        <div class="rek-form-error" id="readinessError" role="alert" tabindex="-1" hidden></div>
-        <p class="rek-required-note"><span class="req-mark" aria-hidden="true">*</span> <span data-i18n="rek.requiredNote">Wajib diisi</span></p>
-
-        <fieldset class="rek-fieldset">
-          <legend class="rek-legend"><span data-i18n="rek.prepLabelData">Data</span></legend>
-          <div class="rek-field-grid">
-            <div class="rek-field">
-              <label class="field-label" for="readyName"><span data-i18n="cek.nameLabel">Nama Lengkap</span> <span class="req-mark" aria-hidden="true">*</span></label>
-              <input id="readyName" name="readyName" type="text" autocomplete="name" spellcheck="false" placeholder="…" aria-describedby="readyNameHelp readyNameError" required />
-              <p class="ed-caption" id="readyNameHelp" data-i18n="rek.readyNameHelp">Tulis nama sesuai data sekolah.</p>
-              <p class="rek-field-error" id="readyNameError" hidden></p>
-            </div>
-            <div class="rek-field">
-              <label class="field-label" for="readyClass"><span data-i18n="cek.classLabel">Kelas</span> <span class="req-mark" aria-hidden="true">*</span></label>
-              <input id="readyClass" name="readyClass" type="text" autocomplete="off" spellcheck="false" placeholder="…" aria-describedby="readyClassHelp readyClassError" required />
-              <p class="ed-caption" id="readyClassHelp" data-i18n="rek.readyClassHelp">Tulis kelas saat mendaftar.</p>
-              <p class="rek-field-error" id="readyClassError" hidden></p>
-            </div>
-          </div>
-          <p class="note rek-form-note" data-i18n="cek.note">Pastikan nama dan kelas sesuai data saat pendaftaran.</p>
-        </fieldset>
-
-        <fieldset class="rek-fieldset">
-          <legend class="rek-legend"><span data-i18n="rek.prepLabelAttitude">Sikap</span></legend>
-          <div class="rek-checks">
-            <label class="rek-check">
-              <input type="checkbox" id="readyInterest" name="readyInterest" aria-describedby="readyChecksError" required />
-              <span data-i18n="rek.req2">Memiliki minat pada kegiatan kepalangmerahan.</span>
-            </label>
-            <label class="rek-check">
-              <input type="checkbox" id="readyCommit" name="readyCommit" aria-describedby="readyChecksError" required />
-              <span data-i18n="rek.req3">Bersedia mengikuti seleksi dan pembinaan.</span>
-            </label>
-          </div>
-          <p class="rek-field-error" id="readyChecksError" hidden></p>
-        </fieldset>
-
-        <div class="rek-form-actions">
-          <button class="primary-btn rek-submit" id="readinessSubmit" type="submit" data-i18n="rek.readySubmit">Periksa kesiapan</button>
-          <p class="ed-caption" data-i18n="rek.readyLocal">Data tetap di perangkat ini.</p>
-        </div>
-
-        <div class="rek-form-status" id="readinessStatus" role="status" aria-live="polite"></div>
-
-        <div class="rek-form-success" id="readinessSuccess" hidden>
-          <img class="px px-success-spark" src={link('assets/pixel/pixel-sparkle.svg')} alt="" aria-hidden="true" width="16" height="16" />
-          <p><strong data-i18n="rek.readySuccessTitle">Kesiapan lengkap.</strong> <span data-i18n="rek.readySuccessText">Data tidak dikirim ke mana pun. Lanjutkan lewat portal hasil atau tanyakan ke pengurus.</span></p>
-          <div class="actions rek-form-links">
-            <a class="btn home-link" href={link('cek-hasil/')} data-i18n="rek.ctaButton">Buka Cek Hasil</a>
-            <a class="btn btn-secondary" href="https://instagram.com/pmrwira.sknsa" target="_blank" rel="noopener noreferrer">Instagram @pmrwira.sknsa</a>
-          </div>
-        </div>
-
-        <noscript>
-          <p class="notice notice-info rek-noscript" data-i18n="rek.readyNoscript">Pemeriksaan kesiapan membutuhkan JavaScript. Persyaratan dan informasi di atas tetap bisa dibaca tanpa JavaScript.</p>
-        </noscript>
-      </form>
-    </div>
-  </section>
-
-  <section class="cta rek-cta" aria-labelledby="rekrutmenCtaTitle" data-reveal>
-    <div class="cta-copy">
-      <p class="section-kicker section-kicker--light" data-i18n="rek.ctaKicker">Sudah mendaftar?</p>
-      <h2 id="rekrutmenCtaTitle" data-i18n="rek.ctaTitle">Cek hasil seleksimu.</h2>
-      <p class="cta-desc" data-i18n="rek.ctaDesc">Hasil seleksi diumumkan melalui portal ini. Siapkan nama lengkap dan kelas sesuai pendaftaran.</p>
-    </div>
-    <a class="primary-btn primary-btn--light" href={link('cek-hasil/')} data-i18n="rek.ctaButton">Buka Cek Hasil</a>
-  </section>
-
-  <script>
-    import '../scripts/rekrutmen-page.ts';
-  </script>
-
-  <script>
-    import { translate } from '../scripts/i18n';
-    const form = document.getElementById('readinessForm') as HTMLFormElement | null;
-    const nameInput = document.getElementById('readyName') as HTMLInputElement | null;
-    const classInput = document.getElementById('readyClass') as HTMLInputElement | null;
-    const interest = document.getElementById('readyInterest') as HTMLInputElement | null;
-    const commit = document.getElementById('readyCommit') as HTMLInputElement | null;
-    const submit = document.getElementById('readinessSubmit') as HTMLButtonElement | null;
-    const status = document.getElementById('readinessStatus');
-    const success = document.getElementById('readinessSuccess');
-    const summary = document.getElementById('readinessError');
-    const nameError = document.getElementById('readyNameError');
-    const classError = document.getElementById('readyClassError');
-    const checksError = document.getElementById('readyChecksError');
-
-    function setError(field: HTMLInputElement | null, box: HTMLElement | null, message: string | null): void {
-      if (!field || !box) return;
-      if (message) {
-        field.setAttribute('aria-invalid', 'true');
-        box.textContent = message;
-        box.hidden = false;
-      } else {
-        field.removeAttribute('aria-invalid');
-        box.textContent = '';
-        box.hidden = true;
-      }
-    }
-
-    function resetState(): void {
-      setError(nameInput, nameError, null);
-      setError(classInput, classError, null);
-      setError(interest, checksError, null);
-      setError(commit, checksError, null);
-      if (summary) { summary.hidden = true; summary.textContent = ''; }
-      if (status) { status.textContent = ''; status.removeAttribute('data-state'); }
-      if (success) success.hidden = true;
-    }
-
-    nameInput?.addEventListener('input', () => setError(nameInput, nameError, null));
-    classInput?.addEventListener('input', () => setError(classInput, classError, null));
-    const clearChecksWhenDone = (): void => {
-      if (interest?.checked) interest.removeAttribute('aria-invalid');
-      if (commit?.checked) commit.removeAttribute('aria-invalid');
-      if (interest?.checked && commit?.checked && checksError) {
-        checksError.textContent = '';
-        checksError.hidden = true;
-      }
-    };
-    interest?.addEventListener('change', clearChecksWhenDone);
-    commit?.addEventListener('change', clearChecksWhenDone);
-
-    form?.addEventListener('submit', (event) => {
-      event.preventDefault();
-      resetState();
-      const errors: string[] = [];
-      if (!nameInput || nameInput.value.trim().length < 3) {
-        errors.push(translate('rek.readyErrSummaryName'));
-        setError(nameInput, nameError, translate('rek.readyErrName'));
-      }
-      if (!classInput || classInput.value.trim().length < 1) {
-        errors.push(translate('rek.readyErrSummaryClass'));
-        setError(classInput, classError, translate('rek.readyErrClass'));
-      }
-      if (!interest?.checked || !commit?.checked) {
-        errors.push(translate('rek.readyErrSummaryChecks'));
-        if (!interest?.checked) setError(interest, checksError, translate('rek.readyErrChecks'));
-        if (!commit?.checked) setError(commit, checksError, translate('rek.readyErrChecks'));
-      }
-      if (errors.length) {
-        if (summary) {
-          summary.textContent = errors.join(' ');
-          summary.hidden = false;
-          summary.focus();
-        }
-        return;
-      }
-      if (submit) { submit.disabled = true; submit.classList.add('is-loading'); }
-      if (status) { status.dataset.state = 'loading'; status.textContent = translate('rek.readyChecking'); }
-      window.setTimeout(() => {
-        if (submit) { submit.disabled = false; submit.classList.remove('is-loading'); }
-        if (status) { status.dataset.state = 'success'; status.textContent = translate('rek.readyDone'); }
-        if (success) success.hidden = false;
-      }, 600);
-    });
-  </script>
 </BaseLayout>
 
 <style>
-  /* ============================================================
-     Rekrutmen - PMR Pixel-Art Digital Garden x Retro Computing.
-     Total visual redesign, scoped only. Tokens owned by global.css.
-     No new palette. Pixel art is decorative (aria-hidden), calm MOTION.
-     Chunky ink frames + hard offset shadows instead of soft shadows.
-     ============================================================ */
-
-  /* ---- Screen-reader utility ---- */
-  .ux-sr-only {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  .px-head-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
   }
-
-  /* ---- Pixel decorations: crisp, inert, never in the a11y tree ---- */
-  .px {
-    display: block;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-    shape-rendering: crispEdges;
-    pointer-events: none;
-    user-select: none;
-    -webkit-user-drag: none;
-  }
-
-  /* Section break: real pixel-divider asset, centered, quiet. */
-  .px-section-rule {
-    display: block;
-    width: clamp(96px, 18vw, 192px);
-    height: auto;
-    margin: 0 auto clamp(18px, 3vw, 30px);
-    opacity: 0.85;
-  }
-  /* First section after hero keeps breathing room instead of doubling rules. */
-  .page-hero + section .px-section-rule { margin-top: clamp(8px, 2vw, 18px); }
-
-  /* Breadcrumb: comfortable tap targets. */
-  .ux-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
-  .ux-breadcrumb li:last-child span { display: inline-flex; align-items: center; min-height: 44px; }
-
-  /* ---- Shared type voices: chunky pixel display, retro label, readable body ---- */
-  .section-kicker {
-    font-family: var(--font-accent, var(--font-display));
-    letter-spacing: 0.08em;
-  }
-  .rek-title-accent {
-    color: var(--red);
-    font-family: var(--font-accent, var(--font-display));
-    letter-spacing: 0.01em;
-  }
-  .rek-title-soft { color: var(--ink-muted); }
-
-  /* Focus: always visible, high contrast. */
-  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
-
-  /* ================= HERO: pixel panel, asymmetric split ================= */
-  .rek-hero {
-    position: relative;
-    padding-top: clamp(24px, 3vw, 44px);
-    padding-bottom: clamp(36px, 5vw, 64px);
-    margin-bottom: clamp(28px, 4vw, 48px);
-    background: var(--surface);
-    border: 2px solid var(--ink);
-    border-radius: var(--radius-lg);
-    box-shadow: 6px 6px 0 var(--ink);
-    overflow: visible;
-  }
-  /* Kill global 760px inner cap + decorative cross; use full grid width. */
-  .rek-hero .page-hero-inner { max-width: none; width: 100%; position: relative; z-index: 1; }
-  .rek-hero::after { content: none; }
-  .rek-hero-inner { align-items: end; }
-
-  .rek-hero-main { min-width: 0; grid-column: 1 / 9; position: relative; }
-  .rek-title {
-    font-size: clamp(2.4rem, 5.4vw, 4.6rem);
-    margin-bottom: 16px;
-    letter-spacing: -0.01em;
-    line-height: 1.05;
-  }
-  .rek-lead { max-width: 46ch; }
-
-  /* hero pixel accents */
-  .px-hero-leaf { width: 24px; height: 24px; margin-top: 18px; margin-right: 10px; display: inline-block; vertical-align: middle; }
-  .px-hero-flower { width: 24px; height: 24px; margin-top: 18px; display: inline-block; vertical-align: middle; }
-  .px-hero-star { position: absolute; top: -14px; right: -10px; width: 28px; height: 28px; z-index: 2; }
-  .px-hero-grass { width: 32px; height: 32px; margin-top: 14px; }
-  .rek-hero-main::after { content: none; }
-
-  /* hero side note: pixel-window panel */
-  .rek-hero-note {
-    position: relative;
-    grid-column: 10 / -1;
-    padding: clamp(20px, 2.4vw, 30px);
-    background: var(--bg-soft);
-    border: 2px solid var(--ink);
-    border-top: 4px solid var(--red);
-    border-radius: var(--radius);
-    box-shadow: 4px 4px 0 var(--ink);
-    max-width: 38ch; justify-self: end; min-width: 0; margin-top: clamp(20px, 3vw, 36px);
-  }
-  .rek-hero-stamp { margin-bottom: 14px; }
-  .rek-volunteer-mark {
-    display: block; width: clamp(72px, 9vw, 104px); height: auto; margin-bottom: 18px;
-    color: var(--red); overflow: visible;
-  }
-  .rek-hero-note-text { color: var(--ink-muted); line-height: 1.8; font-size: 0.9375rem; }
-  .rek-hero-rule { margin-top: 20px; transform-origin: left; transition: transform var(--t-ui-2) var(--ease-out); }
-  .reveal-ready .rek-hero-note:not(.is-visible) .rek-hero-rule { transform: scaleX(0.35); }
-
-  /* ================= OVERVIEW: numbered pixel ledger ================= */
-  .rek-overview { align-items: start; }
-  .rek-overview-lead { grid-column: 1 / 5; }
-  .rek-overview-lead .section-title { margin-bottom: 18px; }
-  .rek-overview-lead .section-title { font-size: clamp(1.8rem, 3vw, 2.6rem); }
-  .rek-inline-link {
-    margin-top: 24px; display: inline-flex; align-items: center; gap: 10px;
-    width: fit-content; max-width: 100%; min-height: 44px;
-  }
-  .rek-inline-link svg { flex: 0 0 auto; transition: transform var(--t-micro-2) var(--ease-out); }
-  .rek-inline-link:hover svg, .rek-inline-link:focus-visible svg { transform: translateX(4px); }
-
-  .rek-ledger {
-    list-style: none; margin: 0; padding: 0;
-    border: 2px solid var(--ink); border-radius: var(--radius);
-    background: var(--surface); box-shadow: 4px 4px 0 var(--ink);
-    grid-column: 6 / -1; overflow: hidden;
-  }
-  .rek-ledger li {
-    display: grid; grid-template-columns: clamp(48px, 5vw, 72px) minmax(0, 1fr); gap: 16px; align-items: baseline;
-    padding: clamp(16px, 2vw, 22px) clamp(14px, 1.6vw, 22px);
-    border-bottom: 1px solid var(--line);
-  }
-  .rek-ledger li:last-child { border-bottom: 0; }
-  .rek-ledger-num {
-    font-family: var(--font-accent, var(--font-display));
-    font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em;
-    font-variant-numeric: tabular-nums; color: var(--red);
-  }
-  .rek-ledger-text { color: var(--ink); font-weight: 500; line-height: 1.6; font-size: clamp(1rem, 1.3vw, 1.15rem); }
-
-  /* ================= REQUIREMENTS: ruled pixel blocks ================= */
-  .rek-req-intro { max-width: 760px; }
-  .rek-req-title { max-width: 18ch; font-size: clamp(1.9rem, 3.4vw, 3rem); }
-  .rek-group {
-    border: 2px solid var(--ink); border-radius: var(--radius);
-    padding: clamp(18px, 2vw, 26px); min-width: 0;
-    background: var(--surface); box-shadow: 4px 4px 0 var(--ink);
-    position: relative;
-  }
-  .rek-group--primary { grid-column: 1 / 7; }
-  .rek-group--note { border-top: 4px solid var(--red); grid-column: 7 / -1; background: var(--bg-soft); }
-  .rek-group-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-  .rek-group-mark {
-    font-family: var(--font-accent, var(--font-display)); font-size: 1.15rem; font-weight: 700;
-    color: var(--ink-faint-aa); font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
-  }
-  .rek-group--note .rek-group-mark { color: var(--red); }
-  .rek-group .content-title { margin-bottom: 18px; font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
-  .px-clip { width: 24px; height: 24px; margin-bottom: 12px; }
-  .rek-note-foot {
-    margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--line);
-    color: var(--ink-muted); font-size: var(--type-microcopy); line-height: 1.75; max-width: 34ch;
-  }
-
-  /* checklist markers in pixel style (global check-list keeps semantics) */
-  .check-list { list-style: none; margin: 0; padding: 0; }
-  .check-list :global(li), .check-list li { position: relative; padding-left: 26px; margin-bottom: 10px; line-height: 1.65; }
-  .check-list :global(li)::before, .check-list li::before {
-    content: ""; position: absolute; left: 0; top: 0.45em;
-    width: 10px; height: 10px; background: var(--red);
-    box-shadow: 2px 2px 0 var(--red-dark); image-rendering: pixelated;
-  }
-
-  /* ================= STAGES: connected pixel journey ================= */
-  .rek-section-head { margin-bottom: 24px; }
-  .rek-section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; }
-  .px-stage-mark { width: 28px; height: 28px; }
-
-  .rek-stages { position: relative; display: grid; gap: 16px; }
-
-  /* rebuilt by rekrutmen-page.ts without scope attr -> :global */
-  .rek-stages :global(.step-card) {
-    display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 20px;
-    padding: clamp(18px, 2vw, 26px); min-width: 0;
-    background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius);
-    box-shadow: 4px 4px 0 var(--ink); position: relative;
-    transition: transform var(--t-hover, var(--t-micro-2)) var(--ease-out);
-  }
-  .rek-stages :global(.step-card):hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--ink); }
-  /* final stage marked by ink+red frame (no color-only signal; number says 04) */
-  .rek-stages :global(.step-card):nth-child(4) { border-top: 4px solid var(--red); }
-
-  .rek-stages :global(.step-num) {
-    grid-row: 1 / span 2; margin: 0; padding: 0; width: 44px; height: 44px; min-width: 0;
-    display: grid; place-items: center; border-radius: var(--radius);
-    background: var(--surface); border: 2px solid var(--red);
-    font-family: var(--font-accent, var(--font-display)); font-size: 1.05rem; font-weight: 700; line-height: 1; letter-spacing: 0.01em;
-    color: var(--red); position: relative; z-index: 1; overflow: visible;
-  }
-  .rek-stages :global(.step-card):nth-child(4) :global(.step-num) { background: var(--red); color: var(--surface); border-color: var(--ink); }
-  .rek-stages :global(.step-card) :global(h3) { font-size: clamp(1.15rem, 1.6vw, 1.4rem); margin: 0 0 6px; font-family: var(--font-display); }
-  .rek-stages :global(.step-card) :global(p:not(.step-num)) { color: var(--ink-muted); line-height: 1.75; font-size: 0.9375rem; max-width: 62ch; margin: 0; }
-
-  /* pixel corner tick on each stage card (pseudo: survives JS rebuild, not in a11y tree) */
-  .rek-stages :global(.step-card)::after {
-    content: ""; position: absolute; right: 10px; bottom: 10px; width: 8px; height: 8px;
-    background: var(--red); box-shadow: -4px 0 0 var(--red-dark), 0 -4px 0 var(--red-dark); opacity: 0.55;
-    pointer-events: none;
-  }
-
-  /* connected rail between stages on narrow screens */
-  @media (max-width: 980px) {
-    .rek-stages { gap: 14px; }
-  }
-
-  /* Desktop: 2x2 pixel-window grid, framed. */
-  @media (min-width: 981px) {
-    .rek-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-
-  /* ================= TIMELINE: pixel ledger rows ================= */
-  .rek-timeline-layout { align-items: start; }
-  .rek-timeline-head { grid-column: 1 / 5; }
-  .rek-timeline-head .section-lead { margin-top: 18px; max-width: 34ch; }
-  .px-timeline-cloud { width: 28px; height: 28px; margin-top: 16px; }
-
-  .rek-timeline {
-    border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface);
-    box-shadow: 4px 4px 0 var(--ink); grid-column: 6 / -1; overflow: hidden; padding: 0;
-  }
-  /* rebuilt by rekrutmen-page.ts without scope attr -> :global */
-  .rek-timeline :global(.timeline-item) {
-    display: grid; grid-template-columns: minmax(120px, 240px) minmax(0, 1fr); gap: 8px 28px;
-    padding: 20px clamp(14px, 1.6vw, 22px); align-items: baseline;
-    border-bottom: 1px solid var(--line); position: relative;
-  }
-  .rek-timeline :global(.timeline-item):last-child { border-bottom: 0; }
-  .rek-timeline :global(.timeline-name) { font-family: var(--font-display); font-size: var(--type-ledger, 1.05rem); letter-spacing: -0.01em; margin: 0; }
-  .rek-timeline :global(.timeline-date) { font-size: 0.9375rem; color: var(--ink-muted); margin: 0; }
-
-  /* ================= PREPARATION: two pixel panels ================= */
-  .rek-prep-grid { align-items: start; }
-  .rek-prep-grid > :nth-child(1) { grid-column: 1 / 6; }
-  .rek-prep-grid > :nth-child(2) { grid-column: 6 / -1; }
-  .rek-prep-card {
-    padding: clamp(18px, 2vw, 26px); min-width: 0; position: relative;
-    background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius);
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-  .rek-prep-card .ed-stamp { margin-bottom: 16px; }
-  .rek-prep-card .content-title { font-size: clamp(1.2rem, 1.6vw, 1.4rem); margin-bottom: 16px; }
-  .rek-prep-card--warm { border-top: 4px solid var(--red); background: var(--bg-soft); }
-  .px-prep { position: absolute; right: 12px; top: 12px; width: 28px; height: 28px; opacity: 0.9; }
-
-  /* ================= READINESS FORM: pixel field, not a plain admin form ================= */
-  .rek-form-layout { align-items: start; }
-  .rek-form-intro { grid-column: 1 / 5; }
-  .rek-form-intro .section-title { margin-bottom: 18px; font-size: clamp(1.8rem, 3vw, 2.6rem); }
-  .rek-form {
-    border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface);
-    box-shadow: 5px 5px 0 var(--ink); padding: clamp(18px, 2.4vw, 30px); min-width: 0; grid-column: 6 / -1;
-  }
-  .req-mark { color: var(--red); font-weight: 700; }
-  .rek-required-note { margin: 0 0 18px; color: var(--ink-muted); font-size: 0.8125rem; font-weight: 600; line-height: 1.6; }
-  .rek-form-error {
-    margin-bottom: 20px; padding: 12px 14px; border: 2px solid var(--rejected); border-radius: var(--radius);
-    background: var(--rejected-soft); color: var(--rejected-strong); font-size: 0.875rem; line-height: 1.6;
-  }
-  .rek-form-error:focus { outline: 3px solid var(--red); outline-offset: 2px; }
-
-  .rek-fieldset { border: 0; border-top: 1px dashed var(--line); padding: 20px 0 8px; margin: 0; }
-  .rek-fieldset:first-of-type { border-top: 0; padding-top: 0; }
-  .rek-legend { padding: 0 0 14px; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
-
-  .rek-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .rek-field { min-width: 0; }
-  .rek-field .field-label { display: block; margin-bottom: 8px; font-weight: 600; }
-  .rek-field input {
-    width: 100%; min-height: 48px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: var(--radius);
-    background: var(--bg); font-size: 1rem; color: var(--ink);
-    transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
-  }
-  .rek-field input::placeholder { color: var(--ink-faint-aa); }
-  .rek-field input:hover { border-color: var(--red); }
-  .rek-field input:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); box-shadow: var(--focus-strong, var(--focus)); background: var(--surface); }
-  .rek-field input[aria-invalid="true"] { border-color: var(--rejected); box-shadow: 0 0 0 3px var(--rejected-soft); }
-  .rek-field .ed-caption { margin-top: 6px; }
-  .rek-field-error { margin-top: 6px; color: var(--rejected-strong); font-size: 0.8125rem; line-height: 1.6; font-weight: 600; }
-  .rek-form-note { margin: 14px 0 0; }
-
-  .rek-checks { display: grid; gap: 10px; }
-  .rek-check {
-    display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start;
-    min-height: 44px; padding: 10px 12px; color: var(--ink-muted); line-height: 1.7; cursor: pointer;
-    border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg);
-    transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
-  }
-  .rek-check:hover { border-color: var(--red); background: var(--surface); }
-  .rek-check input {
-    width: 44px; height: 44px; margin: 0; accent-color: var(--red);
-    /* 44px hit area, pixel checkbox glyph stays crisp */
-    outline-offset: 4px;
-  }
-  .rek-check input:focus-visible { outline: 3px solid var(--red); }
-  .rek-check:has(input:checked) { border-color: var(--red); background: var(--surface); color: var(--ink); }
-
-  .rek-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 22px; }
-  .rek-submit {
-    width: auto; min-width: 180px; min-height: 48px; cursor: pointer;
-    font-family: var(--font-display); letter-spacing: 0.01em;
-    border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 3px 3px 0 var(--ink);
-    transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
-  }
-  .rek-submit:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
-  .rek-submit:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
-  .rek-submit:disabled { cursor: not-allowed; opacity: 0.6; transform: none; box-shadow: 2px 2px 0 var(--ink); }
-  .rek-submit.is-loading { cursor: progress; }
-
-  .rek-form-status { margin-top: 14px; color: var(--ink-muted); font-size: 0.875rem; line-height: 1.6; min-height: 1.6em; }
-  .rek-form-status[data-state="loading"] { color: var(--ink); }
-  .rek-form-status[data-state="success"] { color: var(--accepted-strong); font-weight: 600; }
-
-  .rek-form-success {
-    position: relative; margin-top: 16px; padding: clamp(16px, 2vw, 22px);
-    border: 2px solid var(--accepted); border-top: 4px solid var(--accepted); border-radius: var(--radius);
-    background: var(--accepted-soft); color: var(--ink-muted); line-height: 1.75;
-  }
-  .rek-form-success strong { color: var(--ink); }
-  .px-success-spark { position: absolute; right: 12px; top: 12px; width: 22px; height: 22px; }
-  .rek-form-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-  .rek-form-links :global(.btn), .rek-form-links .btn { min-height: 44px; }
-  .rek-noscript { margin: 18px 0 0; }
-
-  /* ================= CTA: dark pixel garden band ================= */
-  .rek-cta {
-    position: relative; overflow: clip;
-    background: var(--ink); color: var(--surface);
-    border: 2px solid var(--ink); border-radius: var(--radius-lg); box-shadow: 6px 6px 0 var(--red-dark);
-    padding: clamp(28px, 4vw, 56px);
-  }
-  .rek-cta .section-kicker { color: var(--blush); }
-  .rek-cta h2 { color: var(--surface); }
-  .rek-cta .cta-desc { color: var(--bg-soft); }
-  .rek-cta :global(.primary-btn--light), .rek-cta .primary-btn--light { min-height: 48px; }
-
-  /* ================= RESPONSIVE: real reflow, not squeezed desktop ================= */
-
-  /* Tablet / small laptop: two strong columns, nothing squeezed. */
-  @media (max-width: 1080px) {
-    .rek-hero-main { grid-column: 1 / 8; }
-    .rek-hero-note { grid-column: 8 / -1; }
-    .rek-overview-lead { grid-column: 1 / 5; }
-    .rek-ledger { grid-column: 5 / -1; }
-    .rek-timeline-head { grid-column: 1 / 5; }
-    .rek-timeline { grid-column: 5 / -1; }
-    .rek-form-intro { grid-column: 1 / 5; }
-    .rek-form { grid-column: 5 / -1; }
-  }
-
-  /* Small tablet / large phone. */
-  @media (max-width: 980px) {
-    .rek-hero { box-shadow: 4px 4px 0 var(--ink); }
-    .rek-hero-note { justify-self: start; max-width: 60ch; grid-column: 1 / -1; }
-    .rek-hero-main { grid-column: 1 / -1; }
-    .px-hero-star { right: 8px; top: -12px; }
-    .rek-overview-lead, .rek-ledger { grid-column: 1 / -1; }
-    .rek-overview-lead .section-lead, .rek-timeline-head .section-lead { max-width: 60ch; }
-    .rek-group--primary, .rek-group--note { grid-column: 1 / -1; }
-    .rek-group--note { margin-top: 18px; }
-    .rek-timeline-head, .rek-timeline { grid-column: 1 / -1; }
-    .rek-prep-grid > :nth-child(1), .rek-prep-grid > :nth-child(2) { grid-column: 1 / -1; }
-    .rek-prep-grid > :nth-child(2) { margin-top: 18px; }
-    .rek-form-intro, .rek-form { grid-column: 1 / -1; }
-    .rek-form-intro { max-width: 60ch; }
-    .rek-field-grid { grid-template-columns: 1fr; }
-    .rek-ledger { margin-top: 18px; }
-    .rek-timeline { margin-top: 18px; }
-    .rek-form { margin-top: 24px; }
-    .rek-stages :global(.step-card) { grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; }
-  }
-
-  /* Phone. */
-  @media (max-width: 640px) {
-    .rek-hero { padding-top: 24px; margin-bottom: 24px; }
-    .rek-title { font-size: clamp(2.1rem, 9vw, 3rem); }
-    .rek-ledger li { grid-template-columns: clamp(40px, 11vw, 52px) minmax(0, 1fr); gap: 12px; padding: 15px 12px; }
-    .rek-stages :global(.step-card) { grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; padding: 16px; }
-    .rek-stages :global(.step-num) { width: 40px; height: 40px; font-size: 0.95rem; }
-    .rek-timeline :global(.timeline-item) { grid-template-columns: 1fr; gap: 4px; padding: 16px 14px; }
-    .rek-note-foot { max-width: none; }
-    .rek-form { padding: 16px; box-shadow: 4px 4px 0 var(--ink); }
-    .rek-submit { width: 100%; }
-    .rek-form-links .btn, .rek-form-links :global(.btn) { width: 100%; }
-    .px-section-rule { width: 96px; }
-    .px-hero-leaf, .px-hero-flower { width: 20px; height: 20px; }
-  }
-
-  /* Small phone. */
-  @media (max-width: 420px) {
-    .rek-ledger li { grid-template-columns: minmax(32px, 10vw) minmax(0, 1fr); }
-    .rek-check { gap: 10px; padding: 10px; }
-    .rek-cta { padding: 22px; }
-  }
-
-  /* Long-string safety: nothing escapes its container. */
-  .rek-ledger-text, .rek-group .content-title, .rek-form :global(.field-label),
-  .rek-stages :global(.step-card) :global(h3), .rek-timeline :global(.timeline-name) {
-    overflow-wrap: anywhere; min-width: 0;
-  }
-
-  /* ---- Reduced motion: kill non-essential movement, keep content visible ---- */
-  @media (prefers-reduced-motion: reduce) {
-    .rek-inline-link svg, .rek-hero-rule { transition: none !important; }
-    .rek-inline-link:hover svg, .rek-inline-link:focus-visible svg { transform: none !important; }
-    .reveal-ready .rek-hero-note:not(.is-visible) .rek-hero-rule { transform: none !important; }
-    .rek-field input { transition: none !important; }
-    .rek-stages :global(.step-card) { transition: none !important; }
-    .rek-stages :global(.step-card):hover { transform: none !important; box-shadow: 4px 4px 0 var(--ink) !important; }
-    .rek-submit { transition: none !important; }
-    .rek-submit:hover, .rek-submit:active { transform: none !important; }
-    .rek-check { transition: none !important; }
+  .px-head-note {
+    font-family: var(--font-label);
+    font-size: 10px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    text-transform: uppercase;
   }
 </style>

@@ -1,4 +1,4 @@
-import type { SiteConfig } from './main';
+﻿import type { SiteConfig } from './main';
 import { getLang, translate } from './i18n';
 import { isPublished as isPublishedNow, lookupParticipant, normalizeCountdown } from '../lib/participants';
 
@@ -67,12 +67,8 @@ function init(): void {
     if (!btn) return;
     btn.disabled = on;
     btn.classList.toggle('is-loading', on);
-    btn.setAttribute('aria-busy', on ? 'true' : 'false');
-    // Swap only the label; keep the spinner element.
-    const label = btn.querySelector<HTMLElement>('.cek-submit-label');
-    const text = on ? translate('cek.checking') : translate('cek.submit');
-    if (label) label.textContent = text;
-    else btn.textContent = text;
+    const icon = '<span class="material-symbols-rounded" aria-hidden="true">search</span> ';
+    btn.innerHTML = icon + (on ? translate('cek.checking') : translate('cek.submit'));
   }
 
   function showView(id: string): void {
@@ -128,9 +124,20 @@ function init(): void {
     box.innerHTML = '';
   }
 
+  async function waitForPMR(timeoutMs = 3000): Promise<NonNullable<typeof window.PMR> | null> {
+    const started = Date.now();
+    while (Date.now() - started < timeoutMs) {
+      if (window.PMR?.getConfig) return window.PMR;
+      await new Promise((r) => setTimeout(r, 30));
+    }
+    return window.PMR?.getConfig ? window.PMR : null;
+  }
+
   async function loadData(): Promise<void> {
     try {
-      config = await window.PMR.getConfig();
+      const pmr = await waitForPMR();
+      if (!pmr) throw new Error('PMR belum siap');
+      config = await pmr.getConfig();
       showPublishState();
     } catch (err) {
       const box = document.getElementById('errorBox');
@@ -240,63 +247,69 @@ function init(): void {
     const namaAman = escapeHTML(nama);
     const kelasAman = escapeHTML(kelas);
 
-    // Official announcement wording (PMR Wira SKANSA identity); data statuses stay Lolos / Tidak Lolos.
-    const statusWord = lolos
-      ? 'SELAMAT! ANDA DINYATAKAN DITERIMA SEBAGAI ANGGOTA PMR WIRA SKANSA.'
+    const headerTitle = 'PENGUMUMAN RESMI HASIL SELEKSI';
+    const headerBadge = lolos ? 'DITERIMA' : found ? 'BELUM DITERIMA' : 'DATA TIDAK DITEMUKAN';
+    const bannerTitle = lolos
+      ? 'SELAMAT! KAMU DINYATAKAN DITERIMA'
       : found
-        ? 'ANDA DINYATAKAN BELUM DITERIMA SEBAGAI ANGGOTA PMR WIRA SKANSA.'
-        : translate('cek.headerNotFound');
+        ? 'TERIMA KASIH SUDAH MENDAFTAR'
+        : 'DATA TIDAK DITEMUKAN';
+    const bannerText = lolos
+      ? 'Selamat bergabung bersama keluarga besar PMR Wira Skansa.'
+      : found
+        ? 'Untuk saat ini, kamu belum dapat bergabung sebagai anggota PMR Wira Skansa.'
+        : 'Pastikan nama lengkap dan kelas sesuai data pendaftaran, lalu coba lagi.';
     const statusValue = lolos
-      ? translate('cek.statusValuePass')
+      ? 'LULUS / DITERIMA'
       : found
-        ? translate('cek.statusValueFail')
-        : translate('cek.statusValueNotFound');
-    const rawStatus = lolos ? 'Lolos' : found ? 'Tidak Lolos' : translate('cek.statusValueNotFound');
-    const kicker = translate('cek.headerKicker') + (config?.site?.year ? ' ' + config.site.year : '');
+        ? 'BELUM DAPAT BERGABUNG'
+        : 'TIDAK DITEMUKAN';
+    const statusClass = lolos ? 'is-pass' : found ? 'is-fail' : 'is-neutral';
     const school = config?.site?.school || 'SMK Negeri 1 Sukoharjo';
-    const year = config?.site?.year || '';
+    const regNumber = '—';
     const noticeTitle = lolos
-      ? translate('cek.noticePassTitle')
+      ? 'INFORMASI LANJUTAN'
       : found
-        ? translate('cek.noticeFailTitle')
-        : translate('cek.noticeNotFoundTitle');
+        ? 'PESAN PANITIA'
+        : 'CEK KEMBALI DATA';
     const noticeText = lolos
-      ? translate('cek.noticePassText')
+      ? 'Silakan menunggu informasi lanjutan dari panitia PMR Wira Skansa sesuai pengumuman resmi.'
       : found
-        ? translate('cek.noticeFailText')
-        : (config?.correctionNote || translate('cek.noticeNotFoundText'));
-    // Keep every action. Navigation stays links; in-page actions stay buttons.
+        ? 'Jangan berkecil hati. Terima kasih sudah menunjukkan semangat dan kepedulian untuk menjadi bagian dari PMR. Tetap semangat berkontribusi di kegiatan positif lainnya.'
+        : (config?.correctionNote || 'Jika kamu merasa sudah mendaftar, hubungi panitia PMR Wira SKANSA untuk pengecekan data.');
+
     const actions = lolos
-      ? '<span class="ann-wa-group">\
-            <button type="button" class="ann-btn" id="waButton" aria-describedby="waError">' + escapeHTML(translate('cek.actionWa')) + '</button>\
-            <p class="field-error" id="waError" role="alert" aria-live="assertive" aria-atomic="true" hidden></p>\
-          </span>\
-            <a class="ann-btn ann-btn-primary" href="' + link('diterima/') + '">' + escapeHTML(translate('cek.actionAcceptedInfo')) + '</a>\
-            <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>\
-            <button type="button" class="ann-btn" id="checkAgainBtn">' + escapeHTML(translate('cek.actionCheckAgain')) + '</button>'
+      ? '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">&#8592; KEMBALI</button>\
+            <button type="button" class="ann-btn" id="waButton">' + escapeHTML(translate('cek.actionWa')) + '</button>\
+            <a class="ann-btn" href="' + link('diterima/') + '">INFO DITERIMA</a>\
+            <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>'
       : found
-        ? '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">' + escapeHTML(translate('cek.actionCheckAgain')) + '</button>\
+        ? '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">&#8592; KEMBALI</button>\
             <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>\
             <a class="ann-btn" href="' + link('') + '">' + escapeHTML(translate('cek.actionHome')) + '</a>'
-        : '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">' + escapeHTML(translate('cek.actionCheckAgainShort')) + '</button>\
+        : '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">&#8592; KEMBALI</button>\
             <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionReport')) + '</a>\
             <a class="ann-btn" href="' + link('') + '">' + escapeHTML(translate('cek.actionHome')) + '</a>';
 
-    // Participant profile fields: status + name + kelas + school + school year.
-    const facts = [
-      '<li class="ann-fact" data-ann-fact="kelas"><span class="ann-fact-label">' + escapeHTML(translate('cek.labelClass')) + '</span><span class="ann-fact-value">' + kelasAman + '</span></li>',
-      '<li class="ann-fact" data-ann-fact="school"><span class="ann-fact-label">' + escapeHTML(translate('cek.labelSchool')) + '</span><span class="ann-fact-value">' + escapeHTML(school) + '</span></li>',
-      year ? '<li class="ann-fact" data-ann-fact="year"><span class="ann-fact-label">' + escapeHTML(translate('cek.labelYear')) + '</span><span class="ann-fact-value">' + escapeHTML(year) + '</span></li>' : '',
-      '<li class="ann-fact" data-ann-fact="status"><span class="ann-fact-label">' + escapeHTML(translate('cek.labelStatus')) + '</span><span class="ann-fact-value">' + escapeHTML(rawStatus) + '</span></li>',
-    ].filter(Boolean).join('');
+    const dataItems = [
+      '<div class="ann-data-item"><dt>NOMOR PENDAFTARAN</dt><dd>' + escapeHTML(regNumber) + '</dd></div>',
+      '<div class="ann-data-item"><dt>NAMA PESERTA</dt><dd>' + namaAman + '</dd></div>',
+      '<div class="ann-data-item"><dt>KELAS</dt><dd>' + kelasAman + '</dd></div>',
+      '<div class="ann-data-item"><dt>SEKOLAH</dt><dd>' + escapeHTML(school) + '</dd></div>',
+      '<div class="ann-data-item"><dt>STATUS</dt><dd>' + escapeHTML(statusValue) + '</dd></div>',
+    ].join('');
 
     page.innerHTML = '\
-    <article class="ann" data-result="' + variant + '" aria-labelledby="annStatusWord">\
-      <header class="ann-banner">\
-        <div class="ann-banner-inner">\
-          <div class="ann-banner-copy">\
-            <p class="ann-kicker">' + escapeHTML(kicker) + '</p>\
-            <h1 class="ann-status-word" id="annStatusWord">' + escapeHTML(statusWord) + '</h1>\
+    <div class="ann" data-result="' + variant + '">\
+      <header class="ann-head ' + heroClass + '">\
+        <div class="ann-head-inner">\
+          <div class="ann-head-copy">\
+            <p class="ann-kicker">' + escapeHTML(headerTitle) + '</p>\
+            <h1 class="ann-title">PMR WIRA SKANSA</h1>\
+          </div>\
+          <div class="ann-brand" aria-hidden="true">\
+            <span class="ann-brand-mark">+</span>\
+            <span class="ann-brand-text">' + escapeHTML(headerBadge) + '</span>\
           </div>\
           <span class="ann-logo" aria-label="PMR Wira SKANSA">\
             <svg class="ann-logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">\
@@ -309,16 +322,20 @@ function init(): void {
         </div>\
       </header>\
       <div class="ann-body">\
-        <div class="ann-inner">\
-          <section class="ann-profile" aria-label="' + escapeHTML(translate('cek.labelName')) + '">\
-            <p class="ann-profile-label">' + escapeHTML(translate('cek.labelName')) + '</p>\
-            <h2 class="ann-name">' + namaAman + '</h2>\
-            <p class="ann-designation">' + escapeHTML(translate('cek.designation')) + '</p>\
-            <p class="ann-school">' + escapeHTML(school) + '</p>\
-            <ul class="ann-facts">' + facts + '</ul>\
-          </section>\
-          <section class="ann-notice">\
-            <h3 class="ann-notice-title">' + escapeHTML(noticeTitle) + '</h3>\
+        <div class="ann-sheet">\
+          <div class="ann-identity">\
+            <p class="ann-label">HASIL SELEKSI</p>\
+            <h2 class="ann-name">' + escapeHTML(bannerTitle) + '</h2>\
+            <p class="ann-designation">' + (lolos ? 'STATUS: DITERIMA' : found ? 'STATUS: BELUM DITERIMA' : 'STATUS: TIDAK DITEMUKAN') + '</p>\
+            <p class="ann-school">' + escapeHTML(bannerText) + '</p>\
+          </div>\
+          <div class="ann-status-hero ' + statusClass + '">\
+            <p class="ann-status-label">' + escapeHTML(translate('cek.labelStatus')) + '</p>\
+            <p class="ann-status-word"><span class="ann-status-dot" aria-hidden="true"></span><span class="ann-status-accent">' + escapeHTML(statusValue) + '</span></p>\
+          </div>\
+          <dl class="ann-data">' + dataItems + '</dl>\
+          <div class="ann-notice">\
+            <h3>' + escapeHTML(noticeTitle) + '</h3>\
             <p>' + escapeHTML(noticeText) + '</p>\
           </section>\
           <p class="ann-footnote">' + escapeHTML(translate('cek.footnote')) + '</p>\
@@ -417,11 +434,7 @@ function init(): void {
     }
     queueMicrotask(() => {
       const btn = document.getElementById('checkButton') as HTMLButtonElement | null;
-      if (btn?.classList.contains('is-loading')) {
-        const label = btn.querySelector<HTMLElement>('.cek-submit-label');
-        if (label) label.textContent = translate('cek.checking');
-        else btn.textContent = translate('cek.checking');
-      }
+      if (btn?.classList.contains('is-loading')) btn.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">search</span> ' + translate('cek.checking');
     });
     if (resultView.classList.contains('active') && currentResult) renderResult();
   });

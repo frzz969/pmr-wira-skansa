@@ -1,65 +1,47 @@
----
+﻿---
 import BaseLayout from '../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
-const link = (p: string) => `${base}${p}`;
+const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
 ---
 
 <BaseLayout
   title="Info Peserta Lolos | PMR Wira SMK Negeri 1 Sukoharjo"
-  description="Informasi untuk peserta lolos seleksi PMR Wira: orientasi, dress code, perlengkapan, dan kontak PIC."
+  description="Informasi untuk peserta lolos seleksi PMR Wira: orientasi, perlengkapan, dan kontak pengurus."
   current="diterima"
   ctaHref={link('rekrutmen/')}
-  ctaLabel="Rekrutmen"
-  ctaKey="nav.recruitment"
-  mainClass="page-main"
+  ctaLabel="REKRUTMEN"
   footerLinks={[
     { href: link(''), label: 'Beranda' },
     { href: link('informasi/'), label: 'Informasi' },
     { href: link('cek-hasil/'), label: 'Cek Hasil' },
   ]}
 >
-  <!-- Shared official announcement system: accepted variant. -->
-  <section class="ann acc-hero" data-result="accepted" aria-labelledby="annStatusWord">
-    <header class="ann-banner">
-      <div class="ann-banner-inner">
-        <div class="ann-banner-copy">
-          <p class="ann-kicker"><span data-i18n="cek.eyebrow">Pengumuman Resmi PMR Wira</span></p>
-          <h1 class="ann-status-word" id="annStatusWord">SELAMAT! ANDA DINYATAKAN DITERIMA SEBAGAI ANGGOTA PMR WIRA SKANSA.</h1>
+  <section class="px-hero-simple" aria-labelledby="welcomeTitle">
+    <div class="px-hero-simple-grid">
+      <div class="px-hero-simple-copy">
+        <div class="px-hero-meta">
+          <span class="px-badge px-badge-blue">STATUS: DITERIMA</span>
+          <span class="px-badge">PMR WIRA SKANSA</span>
         </div>
-        <span class="ann-logo" aria-label="PMR Wira SKANSA">
-          <svg class="ann-logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-            <rect width="64" height="64" rx="14" fill="#ffffff" fill-opacity=".16"/>
-            <rect x="27" y="14" width="10" height="36" rx="2" fill="#ffffff"/>
-            <rect x="14" y="27" width="36" height="10" rx="2" fill="#ffffff"/>
-          </svg>
-          <span class="ann-logo-word"><strong>PMR WIRA</strong><span>SKANSA</span></span>
-        </span>
+        <h1 class="px-display" id="welcomeTitle" style="font-size:clamp(32px,5vw,52px); line-height:1.06;">
+          SELAMAT DATANG DI<br /><span style="color:var(--accepted-blue);">PMR WIRA.</span>
+        </h1>
+        <p class="px-lead" id="welcomeLead">Selamat untuk peserta yang lolos seleksi PMR Wira SMK Negeri 1 Sukoharjo. Simpan informasi berikut dan pantau update dari pengurus.</p>
+        <p class="px-quote" style="margin-top:4px;">"Siamo Tutti Fratelli" - Kita semua bersaudara.</p>
       </div>
-    </header>
-
-    <div class="ann-body acc-hero-body">
-      <div class="page-hero-inner acc-hero-inner ed-grid">
-        <div class="acc-hero-copy ed-span-8" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>PMR Wira SKANSA</span></p>
-          <p class="acc-status-badge">
-            <svg class="acc-status-mark" viewBox="0 0 24 24" role="img" aria-labelledby="accStatusTitle">
-              <title id="accStatusTitle" data-i18n="acc.statusTitle">Status diterima</title>
-              <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span data-i18n="acc.statusBadge">Status: Diterima</span>
-          </p>
-          <h2 class="page-title acc-title" id="welcomeTitle">
-            <span data-i18n="acc.title1">Selamat datang di </span><span class="acc-title-accent" data-i18n="acc.titleAccent">PMR Wira.</span>
-          </h2>
-          <p class="page-lead acc-lead" id="welcomeLead">Selamat untuk peserta yang lolos seleksi PMR Wira SMK Negeri 1 Sukoharjo. Simpan informasi berikut dan pantau update dari pengurus.</p>
-          <p class="acc-seal"><span aria-hidden="true">+</span> Siamo Tutti Fratelli</p>
+      <div class="px-hero-simple-art" aria-hidden="true">
+        <div class="px-sun-frame" style="max-width:280px; border-color:var(--accepted-blue-ink); box-shadow:4px 4px 0 var(--accepted-blue-ink);">
+          <svg viewBox="0 0 220 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="220" height="220" fill="#F8F5EF"/>
+            <circle cx="110" cy="96" r="44" fill="#D6E8F8" stroke="#0A2E52" stroke-width="3"/>
+            <path d="M90 98 L104 112 L132 80" fill="none" stroke="#0F4C81" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="58" y="156" width="104" height="18" rx="2" fill="#FEFCF9" stroke="#0A2E52" stroke-width="2"/>
+            <rect x="72" y="160" width="76" height="4" fill="#D6E8F8"/>
+            <g fill="#E8A1A5">
+              <rect x="34" y="50" width="6" height="6"/><rect x="180" y="60" width="6" height="6"/><rect x="170" y="150" width="6" height="6"/><rect x="44" y="150" width="6" height="6"/>
+            </g>
+          </svg>
         </div>
-        <aside class="acc-hero-aside ed-span-4" aria-label="Pesan pengurus" data-i18n-aria-label="acc.asideAria">
-          <p class="acc-aside-label" data-i18n="acc.asideLabel">Langkah berikutnya</p>
-          <p class="acc-aside-text" data-i18n="acc.asideText">Baca info orientasi, siapkan perlengkapan, lalu datang tepat waktu. Kalau ada kendala, hubungi pengurus lebih awal.</p>
-          <div class="acc-aside-rule" aria-hidden="true"></div>
-        </aside>
       </div>
     </div>
   </section>
@@ -71,142 +53,111 @@ const link = (p: string) => `${base}${p}`;
        =================================================================== -->
   <div class="pg-garden">
 
-    <!-- SECTION 1: accepted record + orientation. Asymmetric two-column,
-         pixel panels, not a uniform card grid. -->
-    <section class="pg-section pg-record" aria-labelledby="acceptTitle">
-      <span class="pg-deco pg-flower pg-flower--tr" aria-hidden="true"></span>
-      <span class="pg-deco pg-sprout pg-sprout--bl" aria-hidden="true"></span>
+  <section class="px-section" aria-labelledby="acceptTitle">
+    <div class="px-req-grid">
+      <article class="px-req-card">
+        <div class="px-hero-meta">
+          <span class="px-badge px-badge-blue">STATUS PENERIMAAN</span>
+          <span class="px-note" style="margin:0;">Resmi dari panitia</span>
+        </div>
+        <h2 class="px-h3" id="acceptTitle" style="margin-top:12px; margin-bottom:10px;">KAMU DITERIMA DI PMR WIRA</h2>
+        <p class="px-prose" id="welcomeText" style="margin-bottom:10px;">Selamat bergabung. Ikuti arahan pengurus dan gunakan informasi di halaman ini sebagai panduan awal.</p>
+        <p class="px-note" style="margin:0;">Perjalananmu di kepalangmerahan baru dimulai. Datang dengan niat baik, sikap siap belajar, dan kepedulian.</p>
+      </article>
 
-      <div class="pg-record-grid">
-        <article class="pg-panel pg-panel--accepted">
-          <p class="pg-kicker" data-i18n="acc.acceptKicker">Status penerimaan</p>
-          <h2 class="pg-title" id="acceptTitle" data-i18n="acc.acceptTitle">Statusmu: diterima di PMR Wira.</h2>
-          <p class="pg-text" data-i18n="acc.acceptText">Selamat bergabung. Ikuti seluruh arahan pengurus dan gunakan informasi di halaman ini sebagai panduan awal.</p>
-          <p class="pg-note" data-i18n="acc.acceptNote">Perjalananmu di kepalangmerahan baru dimulai. Datang dengan niat baik, sikap siap belajar, dan kepedulian.</p>
-          <span class="pg-sprite pg-sprite--sprout" aria-hidden="true"></span>
-        </article>
+      <article class="px-req-card" id="orientasi" style="border-color:var(--accepted-blue-ink); box-shadow:4px 4px 0 var(--accepted-blue-ink);">
+        <span class="px-badge">ORIENTASI / PERTEMUAN AWAL</span>
+        <h2 class="px-h3" id="orientationTitle" style="margin-top:12px; margin-bottom:10px;">INFO PERTEMUAN</h2>
+        <div class="info-contact-list">
+          <div class="info-contact-row"><span class="px-label">Tanggal</span><span class="info-contact-val" id="orientDate">Akan diinformasikan pengurus</span></div>
+          <div class="info-contact-row"><span class="px-label">Waktu</span><span class="info-contact-val" id="orientTime">Akan diinformasikan pengurus</span></div>
+          <div class="info-contact-row"><span class="px-label">Lokasi</span><span class="info-contact-val" id="orientLocation">SMK Negeri 1 Sukoharjo (ruang menyesuaikan pengumuman)</span></div>
+        </div>
+        <p class="px-note" id="orientNote" style="margin-top:12px;">Datang tepat waktu dan ikuti arahan pengurus.</p>
+        <div class="px-btn-row" style="margin-top:8px;">
+          <a class="px-btn-secondary" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=SMK+Negeri+1+Sukoharjo" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi orientasi di Google Maps">BUKA MAPS</a>
+          <button type="button" class="px-btn-primary" id="calendarBtn" aria-describedby="calendarHint" style="background:var(--accepted-blue); border-color:var(--accepted-blue-ink); box-shadow:3px 3px 0 var(--accepted-blue-ink);">TAMBAH KE KALENDER</button>
+        </div>
+        <p class="px-note" id="calendarHint" role="status" aria-live="polite" style="margin-top:10px; margin-bottom:0;">Kalender aktif setelah tanggal pertemuan diumumkan.</p>
+      </article>
+    </div>
+  </section>
 
-        <article class="pg-panel pg-panel--orientation">
-          <p class="pg-kicker" data-i18n="acc.orientKicker">Orientasi</p>
-          <h2 class="pg-title" id="orientationTitle" data-i18n="acc.orientTitle">Orientasi / Pertemuan Awal</h2>
+  <section class="px-section-alt" aria-labelledby="persiapanTitle">
+    <div class="px-section-head">
+      <div class="px-hero-meta">
+        <span class="px-badge">PERSIAPAN</span>
+        <span class="px-note" style="margin:0;">Cek satu per satu</span>
+      </div>
+      <h2 class="px-h2" id="persiapanTitle" style="margin-top:10px;">SEBELUM PERTEMUAN AWAL</h2>
+      <p class="px-lead" style="max-width:70ch;">Centang perlengkapan yang sudah siap. Progres disimpan hanya di perangkat ini.</p>
+    </div>
 
-          <ul class="pg-ledger">
-            <li class="pg-ledger-row">
-              <p class="pg-ledger-name" data-i18n="acc.date">Tanggal</p>
-              <p class="pg-ledger-value" id="orientDate">Akan diinformasikan pengurus</p>
-            </li>
-            <li class="pg-ledger-row">
-              <p class="pg-ledger-name" data-i18n="acc.time">Waktu</p>
-              <p class="pg-ledger-value" id="orientTime">Akan diinformasikan pengurus</p>
-            </li>
-            <li class="pg-ledger-row">
-              <p class="pg-ledger-name" data-i18n="acc.location">Lokasi</p>
-              <p class="pg-ledger-value" id="orientLocation">SMK Negeri 1 Sukoharjo (ruang menyesuaikan pengumuman)</p>
-            </li>
-          </ul>
-
-          <p class="pg-notice" data-i18n="acc.scheduleNote">Tanggal dan waktu menunggu pengumuman pengurus. Ruang menyesuaikan pengumuman. Datang hanya setelah jadwal resmi dibagikan.</p>
-          <p class="pg-note" id="orientNote" data-i18n="acc.orientNote">Datang tepat waktu dan ikuti arahan pengurus.</p>
-
-          <div class="pg-actions ux-meeting-actions no-print">
-            <a class="pg-btn pg-btn--ghost" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=SMK+Negeri+1+Sukoharjo" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi orientasi di Google Maps" data-i18n-aria-label="acc.mapsAria" data-i18n="acc.maps">Buka Maps</a>
-            <button type="button" class="pg-btn pg-btn--primary" id="calendarBtn" aria-describedby="calendarHint" data-i18n="acc.calendar">Tambah ke Kalender</button>
+    <div class="px-req-grid">
+      <div class="px-req-card">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap; margin-bottom:12px;">
+          <div>
+            <span class="px-badge">CHECKLIST PRIBADI</span>
+            <h3 class="px-h3" style="margin-top:10px;">PROGRES PERSIAPAN</h3>
           </div>
-          <p class="pg-hint ux-calendar-hint" id="calendarHint" role="status" aria-live="polite" data-i18n="acc.calendarHint">Kalender aktif setelah tanggal pertemuan diumumkan.</p>
-        </article>
+          <p class="px-label" id="progressCount" role="status" aria-live="polite">0 dari 0 siap</p>
+        </div>
+        <div class="acc-progress-track" id="progressTrack" role="progressbar" aria-label="Progres persiapan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
+        <ul class="acc-checklist" id="uxChecklist" aria-label="Daftar persiapan yang bisa dicentang"></ul>
       </div>
     </section>
 
-    <!-- pixel garden divider (aria-hidden) -->
-    <div class="pg-divider" aria-hidden="true"></div>
-
-    <!-- SECTION 2: preparation. Wide checklist + stacked source columns. -->
-    <section class="pg-section pg-prep" aria-labelledby="persiapanTitle">
-      <span class="pg-deco pg-sprout pg-sprout--tr" aria-hidden="true"></span>
-
-      <header class="pg-section-head">
-        <div>
-          <p class="pg-kicker" data-i18n="acc.prepKicker">Persiapan</p>
-          <h2 class="pg-title pg-title--section" id="persiapanTitle"><span data-i18n="acc.prepTitle1">Sebelum pertemuan </span><span class="pg-title-soft" data-i18n="acc.prepTitleSoft">awal.</span></h2>
-        </div>
-        <p class="pg-lead" data-i18n="acc.prepLead">Centang perlengkapan yang sudah siap. Progres disimpan hanya di perangkat ini.</p>
-      </header>
-
-      <div class="pg-prep-grid">
-        <div class="pg-panel pg-panel--checklist">
-          <div class="pg-progress-head">
-            <div>
-              <p class="pg-kicker" data-i18n="acc.checkKicker">Checklist pribadi</p>
-              <h3 class="pg-title pg-title--card" data-i18n="acc.checkTitle">Progres persiapan</h3>
-            </div>
-            <p class="acc-progress-count pg-count" id="progressCount" role="status" aria-live="polite">0 dari 0 siap</p>
-          </div>
-
-          <div class="acc-progress-track pg-track no-print" id="progressTrack" role="progressbar" aria-label="Progres persiapan" data-i18n-aria-label="acc.progressAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
-
-          <ul class="pg-checklist acc-checklist" id="uxChecklist" aria-label="Daftar persiapan yang bisa dicentang" data-i18n-aria-label="acc.checklistAria"></ul>
-
-          <noscript>
-            <p class="notice notice-info acc-noscript pg-notice">Checklist interaktif dan progres membutuhkan JavaScript. Tanpa JavaScript, progres tidak bisa disimpan; periksa perlengkapanmu sendiri memakai daftar sumber "Yang dipakai" dan "Yang dibawa" di samping. Progres hanya tersimpan di perangkat ini, tidak dikirim ke mana pun.</p>
-          </noscript>
-        </div>
-
-        <div class="pg-sources">
-          <div class="pg-panel pg-source">
-            <p class="pg-kicker" data-i18n="acc.dressKicker">Dress code</p>
-            <h2 class="pg-title pg-title--card" data-i18n="acc.dressTitle">Yang dipakai</h2>
-            <ul class="check-list acc-source-list pg-source-list" id="dressList">
-              <li data-i18n="acc.dress1">Seragam/atribut sesuai instruksi pengurus.</li>
-              <li data-i18n="acc.dress2">Berpenampilan rapi dan sopan.</li>
-            </ul>
-            <span class="pg-sprite pg-sprite--flower" aria-hidden="true"></span>
-          </div>
-          <div class="pg-panel pg-source pg-source--alt">
-            <p class="pg-kicker" data-i18n="acc.itemsKicker">Perlengkapan</p>
-            <h2 class="pg-title pg-title--card" data-i18n="acc.itemsTitle">Yang dibawa</h2>
-            <ul class="check-list acc-source-list pg-source-list" id="itemsList">
-              <li data-i18n="acc.items1">Alat tulis.</li>
-              <li data-i18n="acc.items2">Botol minum.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- pixel garden divider (aria-hidden) -->
-    <div class="pg-divider pg-divider--alt" aria-hidden="true"></div>
-
-    <!-- SECTION 3: PIC contact + final reminder. Split layout, not matching
-         cards; pixel reminder seal. -->
-    <section class="pg-section pg-contact" aria-labelledby="picTitle">
-      <span class="pg-deco pg-flower pg-flower--bl" aria-hidden="true"></span>
-
-      <div class="pg-contact-grid">
-        <article class="pg-panel pg-panel--pic">
-          <p class="pg-kicker" data-i18n="acc.picKicker">Kontak PIC</p>
-          <h2 class="pg-title" id="picTitle" data-i18n="acc.picTitle">Hubungi pengurus PIC</h2>
-          <p class="pg-pic-name"><strong id="picName">Pengurus PMR Wira SKANSA</strong></p>
-          <p class="pg-pic-contact" id="picContact" data-i18n="acc.picContact">Hubungi melalui Instagram resmi atau kontak yang diumumkan pengurus.</p>
-          <div class="notice notice-info pg-notice pg-pic-note">
-            <strong data-i18n="acc.picNoteTitle">Catatan</strong>
-            <p data-i18n="acc.picNoteText">Jika berhalangan hadir, konfirmasi ke pengurus lebih awal.</p>
-          </div>
-        </article>
-
-        <aside class="pg-panel pg-panel--reminder" aria-label="Pengingat akhir" data-i18n-aria-label="acc.reminderAria">
-          <p class="pg-kicker" data-i18n="acc.reminderKicker">Pengingat akhir</p>
-          <h2 class="pg-title" data-i18n="acc.reminderTitle">Datang siap dan tepat waktu.</h2>
-          <ul class="check-list pg-reminder-list" id="notesList">
-            <li data-i18n="acc.reminder1">Jadwal dapat berubah sesuai kondisi sekolah.</li>
-            <li data-i18n="acc.reminder2">Informasi terbaru akan disampaikan melalui kanal resmi PMR Wira.</li>
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <article class="px-req-card">
+          <h3 class="px-h3">YANG DIPAKAI</h3>
+          <ul class="px-checklist" id="dressList">
+            <li>Seragam/atribut sesuai instruksi pengurus.</li>
+            <li>Berpenampilan rapi dan sopan.</li>
           </ul>
-          <p class="pg-seal"><span class="pg-sprite pg-sprite--sprout" aria-hidden="true"></span><span>Siamo Tutti Fratelli</span></p>
-        </aside>
+        </article>
+        <article class="px-req-card">
+          <h3 class="px-h3">YANG DIBAWA</h3>
+          <ul class="px-checklist" id="itemsList">
+            <li>Alat tulis.</li>
+            <li>Botol minum.</li>
+          </ul>
+        </article>
       </div>
     </section>
   </div>
 
-<script>
+  <section class="px-section" aria-labelledby="picTitle">
+    <div class="px-req-grid">
+      <article class="px-req-card">
+        <div class="px-hero-meta">
+          <span class="px-badge">KONTAK PIC</span>
+          <span class="px-note" style="margin:0;">Tanya &amp; konfirmasi</span>
+        </div>
+        <h2 class="px-h3" id="picTitle" style="margin-top:12px; margin-bottom:10px;">HUBUNGI PENGURUS PIC</h2>
+        <p style="font-family:var(--font-body); font-size:16px; line-height:24px; color:var(--dark-ink); margin-bottom:6px;"><strong id="picName">Pengurus PMR Wira SKANSA</strong></p>
+        <p class="px-note" id="picContact" style="margin-top:0;">Hubungi melalui Instagram resmi atau kontak yang diumumkan pengurus.</p>
+        <div class="px-notice info" style="margin-top:16px; margin-bottom:0;">
+          <strong>Catatan</strong>
+          <p>Jika berhalangan hadir, konfirmasi ke pengurus lebih awal.</p>
+        </div>
+      </article>
+
+      <aside class="px-req-card" aria-label="Pengingat akhir">
+        <div class="px-hero-meta">
+          <span class="px-badge">PENGINGAT</span>
+          <span class="px-note" style="margin:0;">Sebelum berangkat</span>
+        </div>
+        <h2 class="px-h3" id="reminderTitle" style="margin-top:12px; margin-bottom:10px;">DATANG SIAP DAN TEPAT WAKTU</h2>
+        <ul class="px-checklist" id="notesList">
+          <li>Jadwal dapat berubah sesuai kondisi sekolah.</li>
+          <li>Informasi terbaru akan disampaikan melalui kanal resmi PMR Wira.</li>
+        </ul>
+        <p class="px-quote" style="margin-top:18px; font-size:16px;">Siamo Tutti Fratelli</p>
+      </aside>
+    </div>
+  </section>
+
+  <script>
     import '../scripts/diterima-page.ts';
   </script>
 
@@ -282,13 +233,13 @@ const link = (p: string) => `${base}${p}`;
       if (!d) {
         calendarBtn.disabled = true;
         calendarBtn.setAttribute('aria-disabled', 'true');
-        if (calendarHint) calendarHint.textContent = translate('acc.calendarHint');
+        if (calendarHint) calendarHint.textContent = 'Kalender aktif setelah tanggal pertemuan diumumkan.';
         calendarBtn.onclick = null;
         return;
       }
       calendarBtn.disabled = false;
       calendarBtn.removeAttribute('aria-disabled');
-      if (calendarHint) calendarHint.textContent = translate('acc.calendarReady');
+      if (calendarHint) calendarHint.textContent = 'Unduh file kalender (.ics) untuk pengingat.';
       const end = new Date(d.getTime() + 90 * 60000);
       calendarBtn.onclick = () => {
         const blob = new Blob([formatICS(d, end)], { type: 'text/calendar;charset=utf-8' });
@@ -317,8 +268,8 @@ const link = (p: string) => `${base}${p}`;
       checklist.innerHTML = labels.map((label, i) => {
         const safe = esc(label);
         const key = String(i);
-        const checked = saved[key] ?? saved[label];
-        return '<li><label class="ux-check-row"><input type="checkbox" name="checklist" data-ux-item="' + key + '"' + (checked ? ' checked' : '') + ' aria-label="' + safe + '" /><span class="ux-check-text">' + safe + '</span></label></li>';
+        const checked = saved[key] ?? (saved as any)[label];
+        return '<li><label class="ux-check-row"><input type="checkbox" data-ux-item="' + key + '"' + (checked ? ' checked' : '') + ' aria-label="' + safe + '" /><span class="ux-check-text">' + safe + '</span></label></li>';
       }).join('');
       checklist.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((input) => {
         input.addEventListener('change', () => {
@@ -335,12 +286,12 @@ const link = (p: string) => `${base}${p}`;
       const inputs = checklist ? Array.from(checklist.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')) : [];
       const done = inputs.filter((input) => input.checked).length;
       const percent = inputs.length ? Math.round((done / inputs.length) * 100) : 0;
-      if (countEl) countEl.textContent = translate('acc.progress', { done, total: inputs.length });
+      if (countEl) countEl.textContent = done + ' dari ' + inputs.length + ' siap';
       if (track) {
         track.setAttribute('aria-valuenow', String(percent));
-        track.setAttribute('aria-valuetext', translate('acc.progressText', { done, total: inputs.length }));
+        track.setAttribute('aria-valuetext', done + ' dari ' + inputs.length + ' siap');
       }
-      if (bar) bar.style.width = percent + '%';
+      if (bar) (bar as HTMLElement).style.width = percent + '%';
     }
 
     [dressList, itemsList].forEach((el) => {
@@ -365,605 +316,20 @@ const link = (p: string) => `${base}${p}`;
   </script>
 
 <style>
-  .acc-title-accent {
-    color: var(--red);
-    font-family: var(--font-accent, var(--font-display));
-    font-style: normal;
-    letter-spacing: -0.01em;
-  }
-  .acc-title-soft { color: var(--ink-muted); }
-
-  /* Hero restyled on shared announcement banner. */
-  .acc-hero { padding-top: 0; padding-bottom: 0; }
-  .acc-hero-body { padding-top: clamp(24px, 3vw, 44px); }
-  .acc-hero-inner { align-items: end; }
-  .acc-title { font-size: var(--type-page); margin-bottom: 16px; }
-  .acc-lead { max-width: 54ch; }
-  .acc-status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    width: fit-content;
-    margin-bottom: 18px;
-    padding: 7px 14px 7px 10px;
-    border-radius: 999px;
-    background: var(--accepted-soft);
-    border: 1px solid var(--line);
-    color: var(--accepted-strong);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-  }
-  .acc-status-mark { width: 22px; height: 22px; flex: 0 0 auto; }
-  .acc-seal {
-    margin-top: 24px;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--ink-muted);
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
-  .acc-seal span[aria-hidden="true"] { color: var(--red); font-size: 1rem; line-height: 1; }
-  .acc-hero-aside {
-    padding: 0 0 6px 24px;
-    border-left: 1px solid var(--line);
-    max-width: 34ch;
-    justify-self: end;
-    min-width: 0;
-  }
-  .acc-aside-label {
-    font-size: var(--type-metadata);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 14px;
-  }
-  .acc-aside-text { color: var(--ink-muted); line-height: 1.85; font-size: 0.9375rem; }
-  .acc-aside-rule { width: 40px; height: 2px; background: var(--red); margin-top: 20px; }
-
-  /* Record: acceptance plus orientation ledger. */
-  .acc-record-grid { align-items: stretch; }
-  /* Open ruled records, no stacked boxes: top rules carry the grouping. */
-  .acc-welcome-card,
-  .acc-meeting-card {
-    min-width: 0;
-    border: 0;
-    background: transparent;
-    padding: 22px 0 0;
-  }
-  .acc-welcome-card { border-top: 2px solid var(--ink); }
-  .acc-meeting-card { border-top: 2px solid var(--red); }
-  .acc-welcome-card .content-title { margin-bottom: 12px; }
-  .acc-body { color: var(--ink-muted); line-height: 1.85; }
-  .acc-welcome-note {
-    margin-top: 20px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line-soft);
-    color: var(--ink-muted);
-    line-height: 1.8;
-    max-width: 40ch;
-  }
-  .acc-meeting-card .content-title { margin-bottom: 10px; }
-  .acc-meeting-timeline { margin-top: 8px; border-top: 1px solid var(--line); }
-  .acc-meeting-timeline .timeline-item {
-    grid-template-columns: 110px minmax(0, 1fr);
-    gap: 16px;
-    padding: 16px 0;
-  }
-  .acc-meeting-timeline .timeline-name { color: var(--ink-muted); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-  .acc-schedule-note {
-    margin-top: 16px;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    background: var(--bg-soft);
-    color: var(--ink-muted);
-    font-size: var(--type-microcopy);
-    line-height: 1.7;
-  }
-  .ux-meeting-note { margin-top: 18px; color: var(--ink-muted); line-height: 1.75; }
-  .ux-meeting-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
-  .ux-calendar-hint { margin-top: 12px; }
-
-  /* Preparation */
-  .acc-prep-layout { align-items: start; }
-  .acc-checklist-card,
-  .acc-prep-card {
-    min-width: 0;
-    border: 0;
-    background: transparent;
-    padding: 22px 0 0;
-  }
-  .acc-checklist-card { border-top: 2px solid var(--ink); }
-  .acc-prep-card { border-top: 1px solid var(--line); }
-  .acc-prep-card--muted { border-top-color: var(--red); }
-  .acc-progress-head {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    align-items: flex-start;
-    margin-bottom: 18px;
-    flex-wrap: wrap;
-  }
-  .acc-progress-head .content-title { margin-bottom: 0; }
-  .acc-progress-count { color: var(--ink-muted); font-size: 0.875rem; font-weight: 600; padding-top: 6px; }
-  .acc-progress-track {
-    width: 100%;
-    height: 8px;
-    background: var(--line-soft);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 20px;
-  }
-  .acc-progress-track span {
-    display: block;
-    height: 100%;
-    width: 0%;
-    background: var(--red);
-    border-radius: 999px;
-    transition: width var(--t-ui-2) var(--ease-out);
-  }
-  .acc-checklist { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line-soft); margin: 0; padding: 0; }
-  .acc-noscript { margin-top: 14px; }
-  /* No-JS: checklist cannot be filled; do not show fake progress. */
-  :global(.no-js) #progressTrack, :global(.no-js) #progressCount { display: none; }
-  .acc-checklist :global(li) { border-bottom: 1px solid var(--line-soft); }
-  .acc-checklist :global(.ux-check-row) {
-    display: grid;
-    grid-template-columns: 20px minmax(0, 1fr);
-    gap: 14px;
-    align-items: start;
-    padding: 14px 0;
-    min-height: 52px;
-    cursor: pointer;
-  }
-  .acc-checklist :global(.ux-check-row input[type="checkbox"]) { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--red); cursor: pointer; }
-  .acc-checklist :global(.ux-check-text) { color: var(--ink); line-height: 1.75; font-size: 0.9375rem; }
-  .acc-checklist :global(.ux-check-row input[type="checkbox"]:checked + .ux-check-text) { color: var(--ink-muted); }
-  .acc-checklist :global(.ux-check-row input[type="checkbox"]:focus-visible) { outline: 2px solid var(--red); outline-offset: 3px; }
-  .acc-prep-side { display: grid; gap: 20px; }
-  .acc-prep-card .content-title { font-size: 1.35rem; margin-bottom: 14px; }
-  .acc-source-list { margin: 0; }
-
-  /* PIC and reminder */
-  .acc-bottom-grid { align-items: stretch; }
-  .acc-pic-card,
-  .acc-reminder {
-    min-width: 0;
-    border: 0;
-    background: transparent;
-    padding: 22px 0 0;
-  }
-  .acc-pic-card { border-top: 2px solid var(--ink); }
-  .acc-reminder { border-top: 2px solid var(--red); }
-  .acc-pic-name { color: var(--ink); margin-bottom: 8px; }
-  .acc-pic-contact { color: var(--ink-muted); line-height: 1.75; }
-  .acc-pic-note { margin-top: 18px; margin-bottom: 0; }
-  .acc-reminder-seal {
-    margin-top: 24px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line-soft);
-    color: var(--ink-faint-aa);
-    font-size: 0.8125rem;
-    letter-spacing: 0.04em;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-  .acc-reminder-seal svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: var(--red); stroke-width: 1.4; opacity: 0.8; }
-
-  @media (max-width: 980px) {
-    .acc-hero-aside { justify-self: start; max-width: 60ch; padding-left: 18px; }
-  }
-  @media (max-width: 640px) {
-    .acc-hero-body { padding-top: 24px; }
-    .acc-hero-aside { padding-left: 14px; }
-    .acc-meeting-timeline .timeline-item { grid-template-columns: 1fr; gap: 4px; }
-    .acc-progress-head { flex-direction: column; align-items: flex-start; }
-    .acc-welcome-note { max-width: none; }
-    .ux-meeting-actions .btn { width: 100%; }
-  }
-  @media (max-width: 420px) {
-    .acc-hero-aside { max-width: none; }
-    .acc-checklist :global(.ux-check-row) { gap: 12px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .acc-progress-track span { transition: none !important; }
-  }
-
-  @media print {
-    .ux-meeting-actions, .no-print, .acc-progress-track { display: none !important; }
-    .acc-checklist :global(input[type="checkbox"]) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  }
-
-
-  /* =====================================================================
-     PMR PIXEL-ART DIGITAL GARDEN (scoped additions)
-     Layout + pixel motifs outside the shared SNBP .ann block.
-     Reasons (antislop R-31):
-     - px fonts + stepped borders + CSS sprites = pixel-art identity
-       requested; no images, no new palette; decorations aria-hidden.
-     - asymmetric grids + varied section composition, not uniform cards.
-     - one orchestrated entrance; nothing loops; reduced-motion safe.
-     Existing tokens only; contrast keeps WCAG AA on text.
-     ===================================================================== */
-
-  .pg-garden {
-    position: relative;
-    background:
-      radial-gradient(circle at 1px 1px, var(--line-soft) 1px, transparent 1px) 0 0 / 12px 12px,
-      var(--bg);
-    /* subtle pixel speckle garden soil; supports identity, not text */
-    overflow-x: clip;
-  }
-
-  .pg-section {
-    position: relative;
-    padding: clamp(28px, 5vw, 72px) clamp(16px, 4vw, 56px);
-    min-width: 0;
-  }
-  .pg-section + .pg-divider { margin-top: 0; }
-
-  /* --- pixel garden divider (explicit aria-hidden element) --- */
-  .pg-divider {
-    height: 8px;
-    margin: 0;
-    background:
-      repeating-linear-gradient(90deg, var(--accepted-strong) 0 4px, transparent 4px 8px) 0 0 / 8px 8px,
-      transparent;
-  }
-  .pg-divider--alt { background-image: repeating-linear-gradient(90deg, var(--red-dark) 0 4px, transparent 4px 8px); }
-
-  /* --- aria-hidden pixel deco sprites --- */
-  .pg-deco { position: absolute; pointer-events: none; z-index: 0; }
-  .pg-deco.pg-flower--tr { top: 14px; right: 16px; }
-  .pg-deco.pg-flower--bl { bottom: 14px; left: 16px; }
-  .pg-deco.pg-sprout--bl { bottom: 18px; left: 18px; }
-  .pg-deco.pg-sprout--tr { top: 14px; right: 18px; }
-  .pg-panel, .pg-section-head { position: relative; z-index: 1; }
-
-  /* sprite base: 1px grid scaled; colors from existing tokens */
-  .pg-sprite {
-    --px: 4px;
-    display: inline-block;
-    width: var(--px);
-    height: var(--px);
-    flex: 0 0 auto;
-    position: relative;
-    vertical-align: middle;
-  }
-  .pg-sprite::before { content: ""; position: absolute; inset: 0; background: transparent; }
-
-  /* pixel sprout 5x5 */
-  .pg-sprite--sprout { --px: 3px; width: calc(5 * var(--px)); height: calc(5 * var(--px)); }
-  .pg-sprite--sprout::before {
-    box-shadow:
-      calc(2*var(--px)) calc(1*var(--px)) 0 var(--accepted-strong),
-      calc(2*var(--px)) calc(2*var(--px)) 0 var(--accepted-strong),
-      calc(2*var(--px)) calc(3*var(--px)) 0 var(--accepted-strong),
-      calc(0*var(--px)) calc(3*var(--px)) 0 var(--accepted-strong),
-      calc(4*var(--px)) calc(3*var(--px)) 0 var(--accepted-strong),
-      calc(1*var(--px)) calc(4*var(--px)) 0 var(--accepted-strong),
-      calc(2*var(--px)) calc(4*var(--px)) 0 var(--accepted-strong),
-      calc(3*var(--px)) calc(4*var(--px)) 0 var(--accepted-strong);
-  }
-
-  /* pixel flower 5x5 */
-  .pg-sprite--flower { --px: 4px; width: calc(5 * var(--px)); height: calc(5 * var(--px)); }
-  .pg-sprite--flower::before {
-    box-shadow:
-      calc(1*var(--px)) calc(0*var(--px)) 0 var(--red),
-      calc(3*var(--px)) calc(0*var(--px)) 0 var(--red),
-      calc(0*var(--px)) calc(1*var(--px)) 0 var(--red),
-      calc(1*var(--px)) calc(1*var(--px)) 0 var(--red),
-      calc(2*var(--px)) calc(1*var(--px)) 0 var(--red),
-      calc(3*var(--px)) calc(1*var(--px)) 0 var(--red),
-      calc(4*var(--px)) calc(1*var(--px)) 0 var(--red),
-      calc(1*var(--px)) calc(2*var(--px)) 0 var(--red),
-      calc(2*var(--px)) calc(2*var(--px)) 0 var(--surface),
-      calc(3*var(--px)) calc(2*var(--px)) 0 var(--red),
-      calc(0*var(--px)) calc(3*var(--px)) 0 var(--red),
-      calc(1*var(--px)) calc(3*var(--px)) 0 var(--red),
-      calc(2*var(--px)) calc(3*var(--px)) 0 var(--red),
-      calc(3*var(--px)) calc(3*var(--px)) 0 var(--red),
-      calc(4*var(--px)) calc(3*var(--px)) 0 var(--red),
-      calc(1*var(--px)) calc(4*var(--px)) 0 var(--red),
-      calc(3*var(--px)) calc(4*var(--px)) 0 var(--red);
-  }
-
-  /* standalone aria-hidden pixel decos reuse sprite shapes */
-  .pg-flower { --px: 5px; width: calc(5 * var(--px)); height: calc(5 * var(--px)); }
-  .pg-flower::before { content: ""; position: absolute; inset: 0; background: transparent; }
-  .pg-flower::before {
-    box-shadow:
-      calc(1*var(--px)) calc(0*var(--px)) 0 var(--red-dark),
-      calc(3*var(--px)) calc(0*var(--px)) 0 var(--red-dark),
-      calc(0*var(--px)) calc(1*var(--px)) 0 var(--red-dark),
-      calc(1*var(--px)) calc(1*var(--px)) 0 var(--red-dark),
-      calc(2*var(--px)) calc(1*var(--px)) 0 var(--red-dark),
-      calc(3*var(--px)) calc(1*var(--px)) 0 var(--red-dark),
-      calc(4*var(--px)) calc(1*var(--px)) 0 var(--red-dark),
-      calc(1*var(--px)) calc(2*var(--px)) 0 var(--red-dark),
-      calc(2*var(--px)) calc(2*var(--px)) 0 var(--surface),
-      calc(3*var(--px)) calc(2*var(--px)) 0 var(--red-dark),
-      calc(0*var(--px)) calc(3*var(--px)) 0 var(--red-dark),
-      calc(1*var(--px)) calc(3*var(--px)) 0 var(--red-dark),
-      calc(2*var(--px)) calc(3*var(--px)) 0 var(--red-dark),
-      calc(3*var(--px)) calc(3*var(--px)) 0 var(--red-dark),
-      calc(4*var(--px)) calc(3*var(--px)) 0 var(--red-dark),
-      calc(1*var(--px)) calc(4*var(--px)) 0 var(--red-dark),
-      calc(3*var(--px)) calc(4*var(--px)) 0 var(--red-dark);
-  }
-  .pg-sprout { --px: 4px; width: calc(5 * var(--px)); height: calc(5 * var(--px)); position: relative; }
-  .pg-sprout::before {
-    content: ""; position: absolute; inset: 0; background: transparent;
-    box-shadow:
-      calc(2*var(--px)) calc(1*var(--px)) 0 var(--accepted-strong),
-      calc(2*var(--px)) calc(2*var(--px)) 0 var(--accepted-strong),
-      calc(2*var(--px)) calc(3*var(--px)) 0 var(--accepted-strong),
-      calc(0*var(--px)) calc(3*var(--px)) 0 var(--accepted-strong),
-      calc(4*var(--px)) calc(3*var(--px)) 0 var(--accepted-strong),
-      calc(1*var(--px)) calc(4*var(--px)) 0 var(--accepted-strong),
-      calc(2*var(--px)) calc(4*var(--px)) 0 var(--accepted-strong),
-      calc(3*var(--px)) calc(4*var(--px)) 0 var(--accepted-strong);
-  }
-
-  /* --- type --- */
-  .pg-kicker {
-    margin: 0 0 10px;
-    font-family: var(--font-accent);
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--red-dark);
-    line-height: 1.2;
-  }
-  .pg-title {
-    margin: 0 0 12px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    overflow-wrap: anywhere;
-    text-wrap: balance;
-  }
-  .pg-title--section { font-size: clamp(1.6rem, 3.4vw, 2.6rem); }
-  .pg-title--card { font-size: clamp(1.15rem, 1.8vw, 1.45rem); margin-bottom: 14px; }
-  h2.pg-title { font-size: clamp(1.4rem, 2.6vw, 2.1rem); }
-  .pg-title-soft { color: var(--ink-muted); }
-  .pg-text { color: var(--ink-muted); line-height: 1.8; margin: 0; max-width: 48ch; }
-  .pg-lead { color: var(--ink-muted); line-height: 1.75; margin: 0; max-width: 44ch; }
-  .pg-note {
-    margin: 18px 0 0;
-    padding-top: 16px;
-    border-top: 1px solid var(--line-soft);
-    color: var(--ink-muted);
-    line-height: 1.75;
-    max-width: 46ch;
-  }
-  .pg-notice {
-    margin-top: 16px;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--red-dark); /* pixel slab marker, info signalled by text */
-    background: var(--bg-soft);
-    color: var(--ink-muted);
-    font-size: 0.875rem;
-    line-height: 1.7;
-  }
-
-  /* --- pixel panel: stepped border + hard offset shadow --- */
-  .pg-panel {
-    min-width: 0;
-    background: var(--surface);
-    border: 2px solid var(--ink);
-    border-radius: var(--radius);
-    padding: clamp(18px, 2.4vw, 28px);
-    box-shadow: 4px 4px 0 var(--bg-soft); /* pixel block elevation, not glow */
-  }
-  .pg-panel--accepted { box-shadow: 4px 4px 0 var(--accepted-strong); }
-  .pg-panel--orientation { box-shadow: 4px 4px 0 var(--red-dark); }
-  .pg-panel--checklist { box-shadow: 4px 4px 0 var(--ink); }
-  .pg-panel--reminder { background: var(--bg-soft); }
-  .pg-panel .pg-sprite { margin-top: 18px; }
-
-  /* --- SECTION 1: asymmetric record grid --- */
-  .pg-record-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(18px, 3vw, 36px);
-    align-items: start;
-  }
-
-  /* orientation ledger (replaces dense timeline; same ids/keys) */
-  .pg-ledger { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
-  .pg-ledger-row {
-    display: grid;
-    grid-template-columns: minmax(96px, 0.4fr) minmax(0, 1fr);
-    gap: 8px 18px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-    min-width: 0;
-  }
-  .pg-ledger-name {
-    margin: 0;
-    font-family: var(--font-accent);
-    font-size: 0.95rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-  }
-  .pg-ledger-value { margin: 0; font-weight: 600; color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; min-width: 0; }
-
-  /* honest no-data: orientation values stay "Akan diinformasikan..." until
-     admin publishes real data; styling never implies a set date. */
-
-  .pg-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .pg-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px; /* tap target */
-    padding: 12px 20px;
-    border: 2px solid var(--ink);
-    border-radius: var(--radius);
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    line-height: 1.2;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-    box-shadow: 3px 3px 0 var(--bg-soft);
-    transition: transform var(--t-micro-1) var(--ease-out), box-shadow var(--t-micro-1) var(--ease-out), background-color var(--t-micro-1) var(--ease-out);
-  }
-  .pg-btn:hover { background: var(--bg-soft); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--bg-soft); }
-  .pg-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--bg-soft); }
-  .pg-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
-  .pg-btn--primary { background: var(--red); border-color: var(--red-dark); color: var(--on-red-aa); box-shadow: 3px 3px 0 var(--red-dark); }
-  .pg-btn--primary:hover { background: var(--red-dark); box-shadow: 4px 4px 0 var(--red-dark); color: var(--on-red-aa); }
-  .pg-btn--primary:active { box-shadow: 1px 1px 0 var(--red-dark); }
-  .pg-btn--ghost { background: transparent; }
-  .pg-btn:disabled, .pg-btn[aria-disabled="true"] {
-    cursor: not-allowed;
-    background: var(--bg-soft);
-    color: var(--ink-faint-aa);
-    border-color: var(--line);
-    box-shadow: none;
-    transform: none;
-  }
-  .pg-hint { margin: 12px 0 0; color: var(--ink-muted); font-size: 0.875rem; line-height: 1.7; }
-
-  /* --- SECTION 2: preparation grid, wide checklist + stacked sources --- */
-  .pg-section-head {
-    display: flex;
-    justify-content: space-between;
-    gap: 24px;
-    align-items: end;
-    margin-bottom: clamp(22px, 3vw, 36px);
-    flex-wrap: wrap;
-  }
-  .pg-prep-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-    gap: clamp(18px, 3vw, 36px);
-    align-items: start;
-  }
-  .pg-sources { display: grid; gap: 18px; min-width: 0; }
-  .pg-source--alt { background: var(--bg-soft); }
-  .pg-panel--checklist { padding-bottom: clamp(18px, 2.4vw, 26px); }
-
-  .pg-progress-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 16px; }
-  .pg-count { margin: 0; font-family: var(--font-accent); font-size: 1rem; color: var(--ink-muted); padding-top: 4px; }
-
-  /* pixel progress bar (not color-only: numeric count beside it) */
-  .pg-track.acc-progress-track {
-    width: 100%;
-    height: 14px;
-    background: var(--bg-soft);
-    border: 2px solid var(--ink);
-    border-radius: var(--radius);
-    overflow: hidden;
-    margin-bottom: 20px;
-  }
-  .pg-track.acc-progress-track span {
-    display: block;
-    height: 100%;
-    width: 0%;
-    background: repeating-linear-gradient(90deg, var(--red) 0 6px, var(--red-dark) 6px 8px); /* pixel blocks */
-    transition: width var(--t-ui-2) var(--ease-out);
-  }
-
-  .pg-checklist { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line); margin: 0; padding: 0; }
-  .pg-checklist :global(li) { border-bottom: 1px solid var(--line-soft); }
-  .pg-checklist :global(.ux-check-row) {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr);
-    gap: 14px;
-    align-items: start;
-    padding: 14px 0;
-    min-height: 52px; /* tap target */
-    cursor: pointer;
-  }
-  .pg-checklist :global(.ux-check-row input[type="checkbox"]) {
-    width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--red); cursor: pointer;
-  }
-  .pg-checklist :global(.ux-check-row input[type="checkbox"]:focus-visible) { outline: 3px solid var(--red); outline-offset: 3px; }
-  .pg-checklist :global(.ux-check-text) { color: var(--ink); line-height: 1.7; font-size: 0.9375rem; overflow-wrap: anywhere; }
-  .pg-checklist :global(.ux-check-row input[type="checkbox"]:checked + .ux-check-text) { color: var(--ink-muted); }
-  .pg-notice { margin-top: 16px; }
-  .pg-source-list { margin: 0; }
-  .pg-source-list :global(li) { overflow-wrap: anywhere; }
-
-  /* honest no-JS: no fake progress shown (also in global rules) */
-  :global(.no-js) #progressTrack, :global(.no-js) #progressCount { display: none; }
-
-  /* --- SECTION 3: split contact + reminder --- */
-  .pg-contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); align-items: stretch; }
-  .pg-pic-name { color: var(--ink); margin: 6px 0 8px; font-size: 1.05rem; overflow-wrap: anywhere; }
-  .pg-pic-contact { color: var(--ink-muted); line-height: 1.75; margin: 0; overflow-wrap: anywhere; }
-  .pg-pic-note { margin-top: 18px; margin-bottom: 0; }
-  .pg-pic-note p { margin: 6px 0 0; }
-  .pg-panel--reminder { display: flex; flex-direction: column; }
-  .pg-reminder-list { margin: 6px 0 0; flex: 1; }
-  .pg-seal {
-    margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
-    color: var(--ink-faint-aa); font-size: 0.8125rem; letter-spacing: 0.04em;
-    display: flex; align-items: center; gap: 10px;
-  }
-
-  /* --- one orchestrated entrance; transform/opacity only; no loops --- */
-  @media (prefers-reduced-motion: no-preference) {
-    .pg-record { animation: pgIn 460ms var(--ease-out) both; }
-    .pg-prep { animation: pgIn 460ms var(--ease-out) 90ms both; }
-    .pg-contact { animation: pgIn 460ms var(--ease-out) 180ms both; }
-    .pg-sprite { animation: pgGrow 520ms var(--ease-out) both; transform-origin: bottom; }
-    .pg-sprite--flower { animation-delay: 120ms; }
-  }
-  @keyframes pgIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  @keyframes pgGrow { from { opacity: 0; transform: scaleY(0.4); } to { opacity: 1; transform: none; } }
-
-  /* --- responsive reflow: real mobile state, not squeezed desktop --- */
-  @media (max-width: 860px) {
-    .pg-record-grid { grid-template-columns: 1fr; }
-    .pg-prep-grid { grid-template-columns: 1fr; }
-    .pg-contact-grid { grid-template-columns: 1fr; }
-    .pg-section-head { align-items: flex-start; }
-  }
-  @media (max-width: 640px) {
-    .pg-section { padding-inline: clamp(14px, 4vw, 24px); }
-    .pg-panel { box-shadow: 3px 3px 0 var(--bg-soft); }
-    .pg-panel--accepted { box-shadow: 3px 3px 0 var(--accepted-strong); }
-    .pg-panel--orientation { box-shadow: 3px 3px 0 var(--red-dark); }
-    .pg-panel--checklist { box-shadow: 3px 3px 0 var(--ink); }
-    .pg-ledger-row { grid-template-columns: 1fr; gap: 4px; }
-    .pg-actions { flex-direction: column; align-items: stretch; }
-    .pg-actions .pg-btn { width: 100%; }
-    .pg-deco { display: none; } /* keep narrow viewport calm; no overflow */
-  }
-  @media (max-width: 420px) {
-    .pg-checklist :global(.ux-check-row) { gap: 12px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .pg-record, .pg-prep, .pg-contact, .pg-sprite { animation: none !important; }
-    .pg-track.acc-progress-track span { transition: none !important; }
-    .pg-btn { transition: none !important; }
-    .pg-btn:hover, .pg-btn:active { transform: none !important; }
-  }
-
-  /* print: drop pixel chrome, keep readable record */
-  @media print {
-    .pg-garden { background: none !important; }
-    .pg-deco, .pg-divider, .pg-sprite, .pg-seal .pg-sprite { display: none !important; }
-    .pg-panel { box-shadow: none !important; border-color: var(--line) !important; background: transparent !important; }
-    .pg-actions, .no-print { display: none !important; }
-  }
+  .acc-progress-track { width:100%; height:10px; background: var(--pale-rose); border:2px solid var(--deep-burgundy); border-radius:999px; overflow:hidden; margin-bottom: 16px; }
+  .acc-progress-track span { display:block; height:100%; width:0%; background: var(--pmr-red); transition: width 180ms ease-out; }
+  .acc-checklist { list-style:none; display:flex; flex-direction:column; gap:0; margin:0; padding:0; }
+  :global(.acc-checklist li) { border-bottom: 1px dashed rgba(118,43,54,0.25); }
+  :global(.acc-checklist li:last-child) { border-bottom: none; }
+  :global(.ux-check-row) { display:grid; grid-template-columns: 20px minmax(0,1fr); gap: 12px; align-items:start; padding: 12px 0; cursor:pointer; min-height:44px; }
+  :global(.ux-check-row input[type="checkbox"]) { width:20px; height:20px; margin-top:2px; accent-color: var(--pmr-red); }
+  :global(.ux-check-text) { font-family: var(--font-body); font-size:14px; line-height:22px; color: var(--dark-ink); }
+  :global(.ux-check-row input[type="checkbox"]:checked + .ux-check-text) { color: var(--muted); }
+  .info-contact-list { display:flex; flex-direction:column; }
+  .info-contact-row { display:grid; grid-template-columns: 110px minmax(0,1fr); gap: 10px; padding: 10px 0; border-bottom: 1px dashed rgba(118,43,54,0.25); align-items:start; }
+  .info-contact-row:last-child { border-bottom:none; }
+  .info-contact-val { font-family: var(--font-body); font-size: 14px; line-height: 22px; color: var(--dark-ink); overflow-wrap:anywhere; }
+  @media (max-width: 520px) { .info-contact-row { grid-template-columns: 1fr; gap: 4px; } }
 </style>
 
 <style is:global>

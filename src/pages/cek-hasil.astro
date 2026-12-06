@@ -1,4 +1,4 @@
----
+﻿---
 import BaseLayout from '../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
@@ -9,100 +9,84 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   description="Cek hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo dengan nama lengkap dan kelas."
   current="cek-hasil"
   ctaHref={link('rekrutmen/')}
-  ctaLabel="Rekrutmen"
-  ctaKey="nav.recruitment"
-  mainClass="cek-hasil-main"
+  ctaLabel="REKRUTMEN"
 >
-  <!-- Breadcrumb -->
-  <nav aria-label="Breadcrumb navigasi" class="ux-breadcrumb no-print">
-    <ol>
-      <li><a href={link('')} data-nav>Beranda</a></li>
-      <li><span aria-current="page">Cek Hasil</span></li>
-    </ol>
-  </nav>
+  <p class="px-sr-only" id="resultLive" role="status" aria-live="polite" aria-atomic="true">Formulir cek hasil siap diisi.</p>
 
-  <p class="ux-sr-only" id="resultLive" role="status" aria-live="polite" aria-atomic="true" data-i18n="cek.liveReady">Formulir cek hasil siap diisi.</p>
-
-  <!-- Official announcement campaign: intake view, not an admin form. -->
-  <section id="formView" class="view form-view active" aria-labelledby="cekHasilTitle">
-    <div class="cek-stage">
-      <header class="cek-masthead">
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="cek.eyebrow">Pengumuman Resmi PMR Wira</span></p>
-        <h1 id="cekHasilTitle" class="cek-masthead-title"><span data-i18n="cek.title1">Hasil seleksi PMR Wira,</span><br /><span class="cek-masthead-accent" data-i18n="cek.titleAccent">langsung di sini.</span></h1>
-        <p class="cek-masthead-lead" data-i18n="cek.lead">Masukkan nama lengkap dan kelas sesuai data pendaftaran. Pastikan penulisannya sama agar hasil seleksi bisa ditemukan.</p>
-
-        <div class="cek-format" aria-label="Contoh format pengisian" data-i18n-aria-label="cek.formatAria">
-          <ol class="cek-format-list">
-            <li class="cek-format-row">
-              <span class="cek-format-num" aria-hidden="true">01</span>
-              <div class="cek-format-body">
-                <p class="cek-format-name" data-i18n="cek.nameLabel">Nama Lengkap</p>
-                <p class="cek-format-desc" data-i18n="cek.formatNameExample">Nama sesuai bukti pendaftaran</p>
-              </div>
-            </li>
-            <li class="cek-format-row">
-              <span class="cek-format-num" aria-hidden="true">02</span>
-              <div class="cek-format-body">
-                <p class="cek-format-name" data-i18n="cek.classLabel">Kelas</p>
-                <p class="cek-format-desc" data-i18n="cek.formatClassExample">Contoh: XI TJKT 2</p>
-              </div>
-            </li>
-            <li class="cek-format-row">
-              <span class="cek-format-num" aria-hidden="true">03</span>
-              <div class="cek-format-body">
-                <p class="cek-format-name" data-i18n="cek.formatTitle">Tulis persis seperti saat mendaftar</p>
-                <p class="cek-format-desc" data-i18n="cek.formatExactDesc">Ejaan nama, spasi, dan penulisan kelas harus sama.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </header>
-
-      <div class="cek-panel">
-        <h2 class="cek-panel-title" data-i18n="cek.cardTitle">Cek Hasil Seleksi</h2>
-        <p class="cek-panel-copy" data-i18n="cek.cardCopy">Apa pun hasilnya, usaha yang sudah dijalani tetap berarti. Tetap semangat dan terus bertumbuh.</p>
-
-        <div id="publishState" class="notice cek-notice" hidden aria-live="polite"></div>
-        <div id="errorBox" class="cek-error" role="alert" aria-live="assertive" aria-atomic="true"></div>
-
-        <form id="resultForm" class="cek-form" novalidate>
-          <div class="cek-field">
-            <label class="cek-label" for="inputNama"><span data-i18n="cek.nameLabel">Nama Lengkap</span> <span class="req-mark" aria-hidden="true">*</span></label>
-            <input type="text" id="inputNama" name="nama" autocomplete="name" spellcheck="false" placeholder="…" aria-describedby="cekNameError cekFormNote" required />
-            <p class="cek-field-error" id="cekNameError" hidden></p>
-          </div>
-
-          <div class="cek-field">
-            <label class="cek-label" for="inputKelas"><span data-i18n="cek.classLabel">Kelas</span> <span class="req-mark" aria-hidden="true">*</span></label>
-            <input type="text" id="inputKelas" name="kelas" autocomplete="off" spellcheck="false" placeholder="…" aria-describedby="cekClassError cekFormNote" required />
-            <p class="cek-field-error" id="cekClassError" hidden></p>
-          </div>
-
-          <p class="cek-note" id="cekFormNote" data-i18n="cek.note">Pastikan nama dan kelas sesuai data saat pendaftaran.</p>
-          <button class="cek-submit" id="checkButton" type="submit" aria-busy="false">
-            <span class="cek-submit-spinner" aria-hidden="true"></span>
-            <span class="cek-submit-label" data-i18n="cek.submit">Lihat Hasil Seleksi</span>
-          </button>
-        </form>
-
-        <p class="cek-tagline" data-i18n="cek.tagline">Siamo Tutti Fratelli, kita semua bersaudara.</p>
+  <section id="formView" class="view active px-cek" aria-labelledby="cekHasilTitle">
+    <div class="px-cek-inner">
+      <div class="px-cek-head">
+        <span class="px-badge">PORTAL PENGUMUMAN</span>
+        <h1 class="px-display" id="cekHasilTitle" style="font-size:clamp(32px,5vw,56px); line-height:1.05;">
+          CEK HASIL <span class="accent">SELEKSI</span>
+        </h1>
+        <p class="px-lead">
+          Masukkan nama lengkap dan kelasmu untuk melihat status hasil seleksi calon anggota PMR Wira Skansa.
+        </p>
       </div>
+
+      <div class="px-form-card">
+        <div class="px-window-chrome" style="margin:-8px -8px 20px; border-radius:4px 4px 0 0;">
+          <div class="px-window-chrome-left">
+            <span class="px-window-filename" style="color:var(--deep-burgundy); font-size:11px;">VERIFIKASI_PESERTA.EXE</span>
+          </div>
+          <div class="px-window-controls" aria-hidden="true">
+            <span>-</span><span class="is-close">×</span>
+          </div>
+        </div>
+
+        <div id="publishState" class="px-notice" hidden aria-live="polite"></div>
+        <div id="errorBox" class="px-error" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+        <form id="resultForm" novalidate>
+          <div class="px-field">
+            <label class="px-label" for="inputNama">NAMA LENGKAP <span style="color:var(--pmr-red);" aria-hidden="true">*</span></label>
+            <input class="px-input" type="text" id="inputNama" name="nama" autocomplete="name" placeholder="Contoh: Budi Santoso" aria-describedby="namaHint cekNameError" required />
+            <p class="px-note" id="namaHint" style="margin:6px 0 0;">Sesuai formulir pendaftaran.</p>
+            <p class="px-field-error" id="cekNameError" hidden></p>
+          </div>
+
+          <div class="px-field">
+            <label class="px-label" for="inputKelas">KELAS <span style="color:var(--pmr-red);" aria-hidden="true">*</span></label>
+            <input class="px-input" type="text" id="inputKelas" name="kelas" autocomplete="off" placeholder="Contoh: X RPL 1" aria-describedby="kelasHint cekClassError" required />
+            <p class="px-note" id="kelasHint" style="margin:6px 0 0;">Masukkan tingkat dan jurusan kelasmu saat ini.</p>
+            <p class="px-field-error" id="cekClassError" hidden></p>
+          </div>
+
+          <div class="px-form-actions">
+            <button class="px-btn-primary" id="checkButton" type="submit">
+              <span class="material-symbols-rounded" aria-hidden="true">search</span>
+              CEK HASIL
+            </button>
+            <p class="px-note" style="margin:0;">Butuh bantuan? <a href={link('informasi/')} style="color:var(--pmr-red); text-decoration:underline; text-underline-offset:3px;">Hubungi pengurus</a>.</p>
+          </div>
+        </form>
+      </div>
+
+      <p class="px-note px-center" style="margin:0;">
+        <span class="px-badge" style="font-size:10px;">SIAMO TUTTI FRATELLI</span>
+      </p>
     </div>
   </section>
 
-  <!-- Polished loading: shared announcement rhythm while the result is prepared. -->
-  <section id="countdownView" class="view countdown-view" aria-label="Menyiapkan hasil seleksi" data-i18n-aria-label="cek.countdownAria">
-    <div class="count-card" role="status" aria-live="polite" aria-atomic="true">
-      <p class="count-kicker">PMR Wira SKANSA</p>
-      <p class="count-title" id="countTitle" data-i18n="cek.countTitle">Hasil seleksi sedang disiapkan</p>
-      <p class="count-mini" data-i18n="cek.countMini">Tenang, hasilmu akan ditampilkan sebentar lagi.</p>
-      <div class="count-orbit" aria-hidden="true"><span id="countdownBox" class="count-number">3</span></div>
-      <div class="count-line" aria-hidden="true"><span id="countLineBar"></span></div>
+  <section id="countdownView" class="view px-countdown" aria-label="Menyiapkan hasil seleksi">
+    <div class="px-count-card" role="status" aria-live="polite" aria-atomic="true">
+      <div class="px-window-chrome" style="margin:-16px -8px 20px; border-radius:4px 4px 0 0;">
+        <div class="px-window-chrome-left">
+          <span class="px-window-filename" style="color:var(--deep-burgundy); font-size:11px;">MEMUAT_HASIL.EXE</span>
+        </div>
+        <div class="px-window-controls" aria-hidden="true"><span>-</span><span class="is-close">×</span></div>
+      </div>
+      <p class="px-count-label">PMR WIRA SKANSA</p>
+      <p class="px-count-title" id="countTitle">HASIL SEDANG DISIAPKAN</p>
+      <p class="px-count-sub">Tunggu sebentar, hasilmu sedang dicari.</p>
+      <div id="countdownBox" class="px-count-num">3</div>
+      <div class="px-count-bar count-line" aria-hidden="true"><span id="countLineBar"></span></div>
     </div>
   </section>
 
-  <section id="resultView" class="view result-view" aria-label="Hasil seleksi" data-i18n-aria-label="cek.resultAria">
-    <div id="resultPage" class="result-page" tabindex="-1"></div>
+  <section id="resultView" class="view px-result" aria-label="Hasil seleksi">
+    <div id="resultPage" class="px-result-shell" tabindex="-1"></div>
   </section>
 
   <script>
@@ -111,549 +95,82 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
 </BaseLayout>
 
 <style>
-  /* =====================================================================
-     PAGE-SCOPED STYLES: CEK HASIL
-     Redesign read (antislop R-37): official-announcement intake + result
-     lookup for PMR Wira SKANSA school volunteers, PMR Pixel-Art Digital
-     Garden x Retro Computing visual language on the Phase-2 token set,
-     retro-terminal announcement chrome OUTSIDE the SNBP result panel.
-     Dial ENERGY 2 / RHYTHM 3 / MOTION 1.
-
-     Per-decision reasons (antislop R-31):
-     - Color: existing tokens only (--bg/--surface/--ink/--ink-muted/--red/
-       --red-dark/--red-soft/--rejected-strong/--accepted...); no new palette.
-       PMR red is the single accent; used sparingly at key moments.
-     - Panel = retro window frame (hard 2px ink border + hard offset ink
-       shadow + titlebar strip) so the form reads as an announcement screen,
-       not a generic admin card; purpose: retro-terminal identity.
-     - Type: Pixelify Sans display headings, Jersey 10 accent numbers,
-       Silkscreen/VT323 mono for retro-terminal labels and metadata, DM Sans
-       for body/inputs. Pixel type only on headings/labels, never body copy.
-     - Motion: minimal. One entrance (global viewEnter), error slide-in,
-       countdown bar, spinner; all disabled under prefers-reduced-motion.
-     - Pixel-art accents: existing original CC0 SVGs (no new assets),
-       crisp `image-rendering: pixelated`, decorative only.
-     - The SNBP result panel `.ann` (style is:global below) is untouched.
-     ===================================================================== */
-
-  /* ---- Views: retro-terminal announcement stage ---------------------- */
-  .form-view,
-  .countdown-view {
-    position: relative;
-    padding: clamp(28px, 4vw, 64px) 0 clamp(36px, 5vw, 72px);
-    background: var(--bg);
-    overflow-x: clip;
-  }
-  .form-view.active,
-  .countdown-view.active { align-items: stretch; }
-
-  /* Asymmetric editorial split; masthead leads, retro-window form follows. */
-  .cek-stage {
-    width: min(var(--container), calc(100% - 2 * var(--gutter)));
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    align-items: start;
-    gap: clamp(28px, 5vw, 84px);
-  }
-
-  /* ---- Masthead ------------------------------------------------------ */
-  .cek-masthead { position: relative; min-width: 0; padding-top: clamp(8px, 2vw, 26px); }
-
-  /* Retro-terminal eyebrow: monospace prompt, not a pill badge. */
-  .cek-masthead .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    margin: 0 0 20px; padding: 4px 10px;
-    border: 2px solid var(--ink); border-radius: var(--radius);
-    background: var(--surface); color: var(--ink);
-    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
-    letter-spacing: 0.08em; text-transform: uppercase;
-  }
-  .cek-masthead .eyebrow::before { content: ">"; color: var(--red-dark); }
-  .cek-masthead .eyebrow .eyebrow-line { display: none; }
-
-  /* Oversized pixel display headline; accent line in PMR red. */
-  .cek-masthead-title {
-    font-family: var(--font-display);
-    font-size: clamp(2.2rem, 6vw, 4.4rem);
-    line-height: 1.02;
-    letter-spacing: 0;
-    font-weight: 700;
-    color: var(--ink);
-    margin: 0 0 20px;
-    max-width: 14ch;
-    text-wrap: balance;
-  }
-  .cek-masthead-accent { color: var(--red-dark); font-style: normal; }
-  .cek-masthead-lead {
-    max-width: 52ch;
-    color: var(--ink-muted);
-    font-size: 1.0625rem;
-    line-height: 1.75;
-    margin: 0;
-    text-wrap: pretty;
-  }
-
-  /* Pixel-art garden accent in the masthead corner (existing CC0 SVG). */
-  .cek-masthead::after {
-    content: ""; position: absolute; right: 0; bottom: -12px;
-    width: 32px; height: 32px; pointer-events: none;
-    background: url("/pmr-wira-skansa/assets/pixel/flower-small.svg") center / contain no-repeat;
-    image-rendering: pixelated;
-  }
-
-  /* ---- Format manifest (retro checklist) ----------------------------- */
-  .cek-format { margin-top: 36px; max-width: 540px; min-width: 0; }
-  .cek-format-list {
-    margin: 0; padding: 0; list-style: none;
-    border: 2px solid var(--ink); border-radius: var(--radius);
-    background: var(--surface);
-  }
-  .cek-format-row {
-    min-width: 0; display: flex; align-items: baseline; gap: 16px;
-    padding: 14px 16px; border-bottom: 2px solid var(--line);
-  }
-  .cek-format-row:last-child { border-bottom: 0; }
-  .cek-format-num {
-    flex: 0 0 auto; min-width: 2ch;
-    font-family: var(--font-accent); font-size: 1.05rem; line-height: 1.3; font-weight: 700;
-    font-variant-numeric: tabular-nums; color: var(--red-dark);
-  }
-  .cek-format-body { min-width: 0; }
-  .cek-format-name {
-    margin: 0 0 3px; font-family: var(--font-mono);
-    font-size: 0.7rem; line-height: 1.3; font-weight: 700;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted);
-  }
-  .cek-format-desc { margin: 0; font-size: 0.9375rem; line-height: 1.6; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
-
-  /* ---- Retro-window form panel -------------------------------------- */
-  .cek-panel {
-    position: relative;
-    min-width: 0; width: 100%; max-width: 520px; justify-self: end;
-    border: 2px solid var(--ink); border-radius: var(--radius);
-    background: var(--surface); color: var(--ink);
-    /* Hard offset shadow (not soft/glow): retro frame lifts form off field. */
-    box-shadow: 5px 5px 0 var(--ink);
-    padding: clamp(56px, 5vw, 64px) clamp(18px, 2.4vw, 28px) clamp(22px, 2.4vw, 30px);
-  }
-  /* Titlebar strip (retro window chrome); visible title stays in markup. */
-  .cek-panel::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0;
-    height: 30px; background: var(--ink); border-bottom: 2px solid var(--ink);
-    border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
-    pointer-events: none;
-  }
-  /* One pixel square on the titlebar (retro accent, not a fake control). */
-  .cek-panel::after {
-    content: ""; position: absolute; top: 9px; right: 12px;
-    width: 12px; height: 12px; pointer-events: none;
-    background: var(--red); border: 2px solid var(--surface);
-  }
-
-  .cek-panel-title {
-    margin: 0; font-family: var(--font-mono);
-    font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.2;
-    letter-spacing: 0.02em; color: var(--ink); text-wrap: balance;
-  }
-  .cek-panel-copy { margin: 12px 0 24px; color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.7; max-width: 44ch; }
-
-  /* Notice + error: retro inset blocks; text + icon, never color alone. */
-  .cek-notice {
-    margin: 0 0 20px; padding: 14px 16px;
-    border: 2px solid var(--ink); border-left-width: 4px; border-radius: var(--radius);
-    background: var(--bg-soft); color: var(--ink);
-    font-size: 0.9375rem; line-height: 1.6;
-  }
-  .cek-notice.notice-warn { border-left-color: var(--red-dark); background: var(--red-soft); }
-  .cek-notice.notice-info { border-left-color: var(--ink-muted); }
-  .cek-notice :global(strong) { font-family: var(--font-mono); letter-spacing: 0.02em; }
-  .cek-notice :global(p) { margin: 6px 0 0; }
-
-  .cek-error {
-    display: none;
-    margin: 0 0 18px; padding: 12px 16px;
-    border: 2px solid var(--ink); border-left: 4px solid var(--rejected-strong); border-radius: var(--radius);
-    background: var(--red-soft); color: var(--rejected-strong);
-    font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.6;
-  }
-  .cek-error.show { display: block; animation: cekAlertIn 240ms var(--ease-out) both; }
-
-  /* ---- Retro-terminal form fields ----------------------------------- */
-  .cek-form { margin-top: 4px; }
-  .cek-field { margin-bottom: 18px; min-width: 0; }
-  .cek-label {
-    display: block; margin: 0 0 8px;
-    font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
-    letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink);
-  }
-  .cek-field input {
-    width: 100%; min-height: 56px; padding: 14px 16px;
-    border: 2px solid var(--ink); border-radius: var(--radius);
-    background: var(--bg); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.4; color: var(--ink);
-    transition: border-color var(--t-micro-2) var(--ease-out), box-shadow var(--t-micro-2) var(--ease-out), background-color var(--t-micro-2) var(--ease-out);
-  }
-  .cek-field input::placeholder { color: var(--ink-faint-aa); }
-  .cek-field input:hover { border-color: var(--interactive-border-hover); }
-  .cek-field input:focus-visible {
-    outline: 2px solid var(--red-dark); outline-offset: 2px;
-    border-color: var(--red-dark); background: var(--surface);
-  }
-  .cek-field input[aria-invalid="true"] { border-color: var(--rejected-strong); background: var(--red-soft); }
-  .cek-field input[aria-invalid="true"]:focus-visible { outline-color: var(--rejected-strong); }
-  .req-mark { color: var(--red-dark); font-weight: 700; }
-
-  .cek-field-error {
-    margin: 7px 0 0; min-height: 1.5em; display: flex; align-items: center; gap: 6px;
-    color: var(--rejected-strong); font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.5; font-weight: 600;
-  }
-  .cek-field-error[hidden] { display: none; visibility: hidden; }
-  .cek-field-error :global(.field-error-icon) { flex: 0 0 auto; width: 14px; height: 14px; display: grid; place-items: center; color: var(--rejected-strong); font-weight: 700; }
-  .cek-field-error :global(.field-error-text) { font-size: 0.8125rem; line-height: 1.5; }
-
-  .cek-note { margin: 2px 0 22px; color: var(--ink-faint-aa); font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.7; }
-
-  /* Primary action: retro hard-shadow button, keeps spinner + is-loading. */
-  .cek-submit {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    width: 100%; min-height: 56px; padding: 14px 20px;
-    border: 2px solid var(--ink); border-radius: var(--radius);
-    background: var(--red); color: var(--on-red-aa);
-    font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700;
-    letter-spacing: 0.06em; text-transform: uppercase;
-    box-shadow: 4px 4px 0 var(--ink);
-    touch-action: manipulation; cursor: pointer;
-    transition: background-color var(--t-micro-2) var(--ease-out), border-color var(--t-micro-2) var(--ease-out), box-shadow var(--t-micro-2) var(--ease-out), transform var(--t-micro-1) var(--ease-out);
-  }
-  .cek-submit:hover:not(:disabled) { background: var(--red-dark); border-color: var(--ink); }
-  .cek-submit:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
-  .cek-submit:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  .cek-submit:disabled { cursor: not-allowed; }
-  .cek-submit.is-loading { pointer-events: none; }
-
-  .cek-submit-spinner {
-    width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-top-color: transparent;
-    display: none; animation: cekSpin 700ms linear infinite;
-  }
-  .cek-submit.is-loading .cek-submit-spinner { display: inline-block; }
-  .cek-submit-label { display: inline-block; }
-  @keyframes cekSpin { to { transform: rotate(360deg); } }
-
-  .cek-tagline {
-    margin: 22px 0 0; padding-top: 18px; border-top: 2px dashed var(--line);
-    color: var(--ink-muted); font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.7;
-  }
-
-  @keyframes cekAlertIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-
-  /* ---- Countdown: retro status screen ------------------------------- */
-  .countdown-view .count-card {
-    position: relative;
-    width: min(560px, calc(100% - 2 * var(--gutter))); margin: 0 auto; text-align: left;
-    border: 2px solid var(--ink); border-radius: var(--radius);
-    background: var(--surface); color: var(--ink);
-    box-shadow: 5px 5px 0 var(--ink);
-    padding: clamp(24px, 4vw, 44px);
-  }
-  /* Pixel-art accent at the countdown base (existing CC0 SVG). */
-  .count-card::after {
-    content: ""; position: absolute; right: 16px; bottom: 14px;
-    width: 28px; height: 28px; pointer-events: none;
-    background: url("/pmr-wira-skansa/assets/pixel/grass.svg") center / contain no-repeat;
-    image-rendering: pixelated;
-  }
-  .count-kicker {
-    display: inline-flex; align-items: center; gap: 6px;
-    margin: 0 0 18px; padding: 4px 10px;
-    border: 2px solid var(--ink); border-radius: var(--radius); background: var(--bg);
-    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
-  }
-  .count-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.1; letter-spacing: 0; font-weight: 700; color: var(--ink); margin: 0 0 10px; text-wrap: balance; }
-  .count-mini { margin: 0 0 26px; color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.75; max-width: 44ch; }
-  .count-orbit { display: block; }
-  .count-number {
-    font-family: var(--font-accent); font-size: clamp(3.4rem, 9vw, 5rem); line-height: 1;
-    color: var(--red-dark); font-weight: 700; font-variant-numeric: tabular-nums;
-  }
-  /* Pixel progress bar (JS restarts the countLine animation). */
-  .count-line { width: 100%; max-width: 240px; height: 10px; margin: 18px 0 0; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--bg-soft); overflow: hidden; }
-  .count-line span { display: block; height: 100%; width: 0; background: var(--red-dark); animation: countLine var(--countdown-duration, 3s) linear forwards; }
-  @keyframes countLine { from { width: 0; } to { width: 100%; } }
-
-  /* ---- No-JS (P1): only the form view renders; countdown/result need JS. */
-  :global(.no-js) #countdownView,
-  :global(.no-js) #resultView { display: none; }
-
-  :global(#resultPage):focus-visible { outline: 2px solid var(--red); outline-offset: 6px; border-radius: 4px; }
-
-  /* ---- Result view: SNBP .ann panel untouched; retro-free printable. -- */
-  :global(body.is-result) { background: var(--surface); }
-  :global(body.is-result) :global(.ux-site-header),
-  :global(body.is-result) :global(.site-footer) { display: none; }
-  :global(body.is-result) :global(.cek-hasil-main) { padding-bottom: 0; }
-  .result-view { background: var(--surface); }
-  .result-view.active { min-height: 100svh; padding: 0; }
-  .result-page { width: 100%; }
-
-  /* ---- Responsive: real reflow at content breaks, not a squeezed grid. */
-  @media (max-width: 980px) {
-    .cek-stage { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    .cek-masthead { padding-top: 0; }
-    .cek-panel { max-width: none; justify-self: stretch; }
-  }
-  @media (max-width: 640px) {
-    .form-view,
-    .countdown-view { padding: 20px 0 32px; }
-    .cek-masthead-title { font-size: clamp(1.95rem, 9.5vw, 3rem); margin-bottom: 18px; }
-    .cek-masthead::after { width: 24px; height: 24px; bottom: -8px; }
-    .cek-format { margin-top: 26px; }
-    .cek-panel { padding-top: clamp(50px, 14vw, 60px); padding-inline: 16px; box-shadow: 3px 3px 0 var(--ink); }
-    .cek-submit { box-shadow: 3px 3px 0 var(--ink); }
-    .cek-submit:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
-    .countdown-view .count-card { box-shadow: 3px 3px 0 var(--ink); }
-  }
-  @media (max-width: 480px) {
-    .cek-format-row { gap: 12px; padding-inline: 12px; }
-    .cek-format-num { font-size: 0.95rem; }
-  }
-  @media (max-width: 360px) {
-    .cek-masthead-title { font-size: clamp(1.8rem, 9.5vw, 2.4rem); }
-    .cek-panel::after { display: none; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cek-submit-spinner { animation-duration: 1.4s; }
-    .cek-error.show { animation: none; }
-    .count-line span { animation: none; width: 100%; }
-    .cek-submit, .cek-field input { transition: none; }
-    .cek-submit:active:not(:disabled) { transform: none; }
-  }
-
-  /* Print friendly: intake chrome hidden, readable record. */
-  @media print {
-    .form-view, .countdown-view { display: none !important; }
-    .result-view { min-height: 0 !important; }
-    .cek-panel, .count-card { box-shadow: none; }
-  }
-</style>
-
-
-<style is:global>
-  /* =====================================================================
-     SHARED OFFICIAL ANNOUNCEMENT SYSTEM (.ann) — SNBP-2026-style panel
-     One structure, scale and rhythm; accepted + rejected (+ not-found)
-     differ ONLY in accent color + status text. Never color alone.
-     Reused on cek-hasil (dynamic result) and diterima (accepted info).
-     SNBP accents (required): accepted #086DB4, rejected #E91D25, text #FFFFFF.
-     ===================================================================== */
-  .ann {
-    --ann-accent: #086DB4;
-    --ann-accent-strong: #065A96;
-    --ann-accent-light: #9DC3E6;
-    --ann-accent-soft: rgba(8, 109, 180, .14);
-    --ann-dark: #1B1B1B;
-    --ann-dark-2: #141414;
-    --ann-line: rgba(255, 255, 255, .16);
-    --ann-line-soft: rgba(255, 255, 255, .10);
-    --ann-on-dark: #FFFFFF;
-    --ann-on-dark-muted: #C9C9C9;
-    width: 100%;
-    max-width: 100%;
-    background: var(--surface);
-    color: var(--ink);
+  /* Keep the script-generated announcement/result markup readable in the pixel theme.
+     The cek-hasil.ts renders .ann-* markup into #resultPage; we preserve those hooks. */
+  :global(.px-result .ann) {
+    background: var(--surface-card);
+    border: 2px solid var(--deep-burgundy);
+    border-radius: 8px;
+    box-shadow: 6px 6px 0 var(--deep-burgundy);
+    overflow: hidden;
     font-family: var(--font-body);
-    overflow-x: clip;
   }
-  .ann[data-result="accepted"] {
-    --ann-accent: #086DB4;
-    --ann-accent-strong: #065A96;
-    --ann-accent-light: #9DC3E6;
-    --ann-accent-soft: rgba(8, 109, 180, .14);
+  :global(.px-result .ann-head) {
+    padding: 16px 24px;
+    border-bottom: 2px solid var(--deep-burgundy);
+    background: var(--deep-burgundy);
+    color: #fff;
   }
-  .ann[data-result="rejected"] {
-    --ann-accent: #E91D25;
-    --ann-accent-strong: #C41821;
-    --ann-accent-light: #F6A5AA;
-    --ann-accent-soft: rgba(233, 29, 37, .14);
+  :global(.px-result .ann-head.pass) { background: var(--accepted-blue); border-bottom-color: var(--accepted-blue-ink); }
+  :global(.px-result .ann-head.fail) { background: var(--deep-burgundy); }
+  :global(.px-result .ann-head.neutral) { background: #5a5a5a; }
+  :global(.px-result .ann-head-inner) { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  :global(.px-result .ann-kicker) { margin:0 0 6px; font-family: var(--font-label); font-size:11px; letter-spacing:0.5px; text-transform:uppercase; color: var(--pale-rose); }
+  :global(.px-result .ann-head.pass .ann-kicker) { color: #d6e8f8; }
+  :global(.px-result .ann-title) { margin:0; font-family: var(--font-display); font-size: clamp(20px,3vw,28px); line-height:1.2; font-weight:700; text-transform:uppercase; color:#fff; max-width: 640px; }
+  :global(.px-result .ann-brand) { display:flex; align-items:center; gap:8px; font-family: var(--font-label); font-size:11px; font-weight:700; letter-spacing:0.5px; }
+  :global(.px-result .ann-brand-mark) { width:32px; height:32px; display:grid; place-items:center; background:#fff; color:var(--pmr-red); border:2px solid var(--deep-burgundy); border-radius:4px; font-size:20px; }
+  :global(.px-result .ann-head.pass .ann-brand-mark) { color: var(--accepted-blue); border-color: var(--accepted-blue-ink); }
+  :global(.px-result .ann-body) { padding: 0; background: var(--warm-ivory); }
+  :global(.px-result .ann-sheet) { background: var(--surface-card); }
+  :global(.px-result .ann-identity) { padding: 20px 24px; border-bottom: 2px solid rgba(118,43,54,0.2); }
+  :global(.px-result .ann-label) { margin:0 0 6px; font-family: var(--font-label); font-size:11px; letter-spacing:0.5px; text-transform:uppercase; color: var(--muted); }
+  :global(.px-result .ann-name) { margin:0 0 4px; font-family: var(--font-display); font-size: clamp(24px,4vw,34px); line-height:1.15; font-weight:700; color: var(--deep-burgundy); text-transform:uppercase; overflow-wrap:anywhere; }
+  :global(.px-result .ann-designation) { margin:0; font-size:16px; line-height:24px; color: var(--dark-ink); font-weight:600; }
+  :global(.px-result .ann-school) { margin:2px 0 0; font-size:14px; line-height:22px; color: var(--muted); }
+  :global(.px-result .ann-status-hero) { padding: 18px 24px; border-bottom: 2px solid rgba(118,43,54,0.2); }
+  :global(.px-result .ann-status-hero.is-pass) { background: var(--accepted-blue-soft); color: var(--accepted-blue-ink); }
+  :global(.px-result .ann-status-hero.is-fail) { background: var(--pale-rose); color: var(--deep-burgundy); }
+  :global(.px-result .ann-status-hero.is-neutral) { background: #f0efee; color: var(--dark-ink); }
+  :global(.px-result .ann-status-label) { margin:0 0 6px; font-family: var(--font-label); font-size:11px; letter-spacing:0.5px; text-transform:uppercase; color: inherit; opacity:0.85; }
+  :global(.px-result .ann-status-word) { margin:0; display:flex; align-items:center; gap:12px; font-family: var(--font-display); font-size: clamp(28px,5vw,44px); line-height:1.05; font-weight:700; text-transform:uppercase; }
+  :global(.px-result .ann-status-dot) { width:14px; height:14px; background: currentColor; border-radius:2px; flex-shrink:0; }
+  :global(.px-result .ann-data) { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 28px; margin:0; padding: 6px 24px 10px; border-bottom: none; }
+  :global(.px-result .ann-data-item) { padding: 12px 0; min-width:0; border-bottom: none; }
+  :global(.px-result .ann-data-item:nth-child(even)) { padding-left:0; border-left: none; }
+  :global(.px-result .ann-data-item dt) { margin:0 0 4px; font-family: var(--font-label); font-size:11px; letter-spacing:0.5px; text-transform:uppercase; color: var(--muted); }
+  :global(.px-result .ann-data-item dd) { margin:0; font-size:16px; line-height:24px; font-weight:600; color: var(--dark-ink); overflow-wrap:anywhere; }
+  :global(.px-result .ann-notice) { margin: 0 24px; padding: 12px 0 0; background: transparent; border: none; border-radius: 0; }
+  :global(.px-result .ann-notice h3) { margin:0 0 4px; font-family: var(--font-label); font-size:11px; letter-spacing:0.5px; text-transform:uppercase; color: var(--deep-burgundy); }
+  :global(.px-result .ann-notice p) { margin:0; font-size:14px; line-height:22px; color: var(--dark-ink); }
+  :global(.px-result .ann-footnote) { margin: 0 24px; padding: 8px 0 0; border: none; font-size:13px; line-height:20px; color: var(--muted); }
+  :global(.px-result .ann-actions) { margin-top: 10px; padding: 14px 24px 20px; display:flex; flex-wrap:wrap; gap: 10px; border-top: 2px solid var(--deep-burgundy); background: transparent; }
+  :global(.px-result .ann-btn) {
+    display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px;
+    border:2px solid var(--deep-burgundy); border-radius:6px; background: var(--warm-ivory); color: var(--deep-burgundy);
+    font-family: var(--font-label); font-size:11px; line-height:16px; letter-spacing:0.5px; font-weight:700; text-transform:uppercase;
+    text-decoration:none; cursor:pointer; box-shadow: 2px 2px 0 var(--deep-burgundy);
   }
-  .ann[data-result="neutral"] {
-    --ann-accent: var(--neutral);
-    --ann-accent-strong: var(--neutral);
-    --ann-accent-light: #D8D5D2;
-    --ann-accent-soft: var(--neutral-soft);
-  }
-
-  /* Single centered announcement panel, proportional width on a neutral page. */
-  .result-page .ann,
-  .ann.acc-hero {
-    width: min(100%, 54rem);
-    max-width: 54rem;
-    margin-inline: auto;
-    border: 1px solid var(--line, rgba(0, 0, 0, .12));
-    border-top: 0;
-  }
-  .ann.acc-hero { width: 100%; max-width: 100%; margin-inline: 0; border-inline: 0; border-bottom: 1px solid var(--line, rgba(0, 0, 0, .12)); }
-  .result-page { display: flex; justify-content: center; }
-
-  /* ---- A. HEADER STATUS (full panel width; logo on the right, like SNBP) ---- */
-  .ann-banner {
-    width: 100%;
-    background: var(--ann-accent);
-    color: #FFFFFF;
-    padding: clamp(28px, 4vw, 52px) clamp(20px, 4vw, 56px);
-    border-bottom: 1px solid var(--ann-accent-strong);
-  }
-  .ann-banner-inner {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: clamp(16px, 3vw, 40px);
-    flex-wrap: wrap;
-  }
-  .ann-banner-copy { min-width: 0; flex: 1 1 22rem; }
-  .ann-kicker {
-    margin: 0 0 clamp(12px, 1.6vw, 18px);
-    font-size: clamp(11px, 1vw, 13px); line-height: 1.4; font-weight: 700;
-    letter-spacing: 0.12em; text-transform: uppercase; color: #FFFFFF;
-  }
-  .ann-status-word {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3.8vw, 2.75rem);
-    line-height: 1.08; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase;
-    color: #FFFFFF; overflow-wrap: anywhere; text-wrap: balance;
-  }
-  .ann-kicker + .ann-status-word { margin-top: 0; }
-  .ann[data-result="accepted"] .ann-status-word,
-  .ann[data-result="rejected"] .ann-status-word { display: block; min-height: 4.4em; }
-  /* Identitas/logo PMR Wira SKANSA on the right, SNBP logo placement. */
-  .ann-logo {
-    flex: 0 0 auto; margin-left: auto;
-    display: inline-flex; align-items: center; gap: clamp(8px, 1vw, 12px);
-    color: #FFFFFF; max-width: 100%; min-width: 0;
-  }
-  .ann-logo-mark { width: clamp(36px, 4vw, 52px); height: clamp(36px, 4vw, 52px); flex: 0 0 auto; display: block; }
-  .ann-logo-word { display: flex; flex-direction: column; line-height: 1.08; min-width: 0; }
-  .ann-logo-word strong {
-    font-family: var(--font-display); font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-    font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: #FFFFFF;
-  }
-  .ann-logo-word span {
-    font-size: clamp(0.72rem, 1vw, 0.85rem); font-weight: 600;
-    letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF;
-  }
-
-  /* ---- Body: one dark unit, not stacked cards ---- */
-  .ann-body {
-    padding: clamp(24px, 3.4vw, 44px) clamp(20px, 4vw, 56px) clamp(28px, 4vw, 48px);
-    background: var(--ann-dark);
-    color: var(--ann-on-dark);
-  }
-  .ann.acc-hero > .ann-body { background: var(--surface); color: var(--ink); padding: clamp(24px, 3vw, 44px); }
-  .ann-inner { width: 100%; max-width: 100%; margin: 0; }
-
-  /* ---- B. IDENTITAS PESERTA (dark, name most prominent) ---- */
-  .ann-profile { margin: 0 0 clamp(22px, 3vw, 32px); min-width: 0; color: var(--ann-on-dark); }
-  .ann-profile-label {
-    margin: 0 0 8px; font-size: 11px; line-height: 1.3; font-weight: 700;
-    letter-spacing: 0.1em; text-transform: uppercase; color: var(--ann-accent-light);
-  }
-  .ann-name {
-    margin: 0 0 clamp(14px, 1.8vw, 20px); font-family: var(--font-display);
-    font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.08; font-weight: 700;
-    letter-spacing: -0.02em; color: #FFFFFF; overflow-wrap: anywhere; text-wrap: balance;
-  }
-  .ann-designation { margin: 0 0 4px; font-size: clamp(0.95rem, 1.3vw, 1.0625rem); line-height: 1.4; font-weight: 600; color: var(--ann-accent-light); }
-  .ann-school { margin: 0 0 clamp(16px, 2vw, 22px); font-size: 0.9375rem; line-height: 1.5; color: var(--ann-on-dark-muted); }
-
-  /* ---- C. INFORMASI PESERTA (label + value rows, SNBP rhythm) ---- */
-  .ann-facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ann-line); display: grid; gap: 0; }
-  .ann-fact {
-    display: grid; grid-template-columns: minmax(96px, 0.42fr) minmax(0, 1fr); gap: 8px 24px;
-    padding: 14px 0; border-bottom: 1px solid var(--ann-line); min-width: 0;
-  }
-  .ann-fact-label { font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ann-accent-light); }
-  .ann-fact-value { font-size: 1rem; line-height: 1.45; font-weight: 600; color: #FFFFFF; overflow-wrap: anywhere; }
-
-  .ann-status-caption { margin: 0 0 clamp(20px, 2.4vw, 28px); display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 700; color: var(--ann-accent-light); }
-  .ann-status-caption::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--ann-accent); flex: 0 0 auto; }
-
-  /* ---- D. INFORMASI TAMBAHAN / penutup (same style as info) ---- */
-  .ann-notice {
-    margin: 0 0 clamp(22px, 2.6vw, 30px); padding: clamp(16px, 2vw, 22px);
-    background: var(--ann-dark-2); border: 1px solid var(--ann-line); border-left: 3px solid var(--ann-accent); border-radius: 6px;
-  }
-  .ann-notice-title { margin: 0 0 6px; font-family: var(--font-display); font-size: 0.8125rem; line-height: 1.3; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ann-accent-light); }
-  .ann-notice p { margin: 0; max-width: 72ch; font-size: 0.9375rem; line-height: 1.65; color: var(--ann-on-dark); }
-
-  .ann-footnote { margin: 0 0 clamp(20px, 2.4vw, 28px); padding-top: 14px; border-top: 1px solid var(--ann-line-soft); font-size: 0.8125rem; line-height: 1.6; color: var(--ann-on-dark-muted); }
-
-  /* Keep every action; navigation stays links; in-page actions stay buttons. */
-  .ann-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
-  .ann-wa-group { display: inline-flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .ann-wa-group .field-error { margin-top: 0; color: var(--fail); font-size: 0.8125rem; font-weight: 600; }
-  .ann-btn {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 18px;
-    border: 1px solid rgba(255, 255, 255, .32); border-radius: 6px; background: transparent; color: #FFFFFF;
-    font-family: var(--font-body); font-size: 0.9375rem; line-height: 1.2; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer;
-    transition: background-color var(--t-micro-2) var(--ease-out), border-color var(--t-micro-2) var(--ease-out), color var(--t-micro-2) var(--ease-out);
-  }
-  .ann-btn:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .55); color: #FFFFFF; }
-  .ann-btn:active { background: rgba(255, 255, 255, .12); transform: translateY(1px); }
-  .ann-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
-  .ann-btn-primary { background: var(--ann-accent); border-color: var(--ann-accent); color: #FFFFFF; }
-  .ann-btn-primary:hover { background: var(--ann-accent-strong); border-color: var(--ann-accent-strong); color: #FFFFFF; }
-
-  /* Single restrained entrance; content is visible if JS or motion is off. */
-  @media (prefers-reduced-motion: no-preference) {
-    .ann { animation: annIn 420ms var(--ease-out) both; }
-    .ann-banner { animation: annBannerIn 320ms var(--ease-out) both; }
-  }
-  @keyframes annIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  @keyframes annBannerIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-
-  /* ---- Responsive: mobile keeps hierarchy, no overflow, no overlap ---- */
-  @media (max-width: 600px) {
-    .ann-fact { grid-template-columns: 1fr; gap: 3px; }
-    .ann-actions { flex-direction: column; align-items: stretch; }
-    .ann-btn { width: 100%; }
-    .ann-wa-group { width: 100%; }
-  }
-  @media (max-width: 480px) {
-    .ann-banner { padding: clamp(22px, 5vw, 34px) clamp(16px, 4vw, 24px); }
-    .ann-banner-inner { gap: 14px; }
-    .ann-logo { width: 100%; margin-left: 0; order: 2; }
-    .ann-banner-copy { flex-basis: 100%; }
-    .ann-status-word { font-size: clamp(1.35rem, 6.5vw, 1.9rem); }
-    .ann-body { padding-inline: clamp(16px, 4vw, 24px); }
-    .ann-fact { grid-template-columns: 1fr; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ann, .ann-banner { animation: none !important; }
-    .ann-btn { transition: none !important; }
-  }
-
-  /* ---- Print friendly ---- */
-  @media print {
-    @page { margin: 14mm; }
-    :root { color-scheme: light; }
-    html, body { background: var(--surface) !important; color: var(--ink) !important; }
-    .ux-site-header, .site-footer, nav.ux-breadcrumb, .no-print,
-    .ann-actions, .cek-panel, .cek-masthead, .countdown-view, .form-view, .ux-meeting-actions { display: none !important; }
-    .ann, .ann-banner, .ann-body, .ann-profile, .ann-notice, .ann-facts, .ann-fact { background: transparent !important; color: var(--ink) !important; box-shadow: none !important; border-color: var(--line) !important; }
-    .ann-kicker, .ann-profile-label, .ann-fact-label, .ann-notice-title, .ann-status-caption, .ann-designation, .ann-school, .ann-on-dark-muted, .ann-fact-value, .ann-name, .ann-notice p, .ann-logo, .ann-logo-word strong, .ann-logo-word span { color: var(--ink) !important; opacity: 1 !important; }
-    .ann-status-word { color: var(--ink) !important; font-size: clamp(1.8rem, 8vw, 3rem) !important; }
-    .ann-banner { border-bottom: 2px solid var(--ink) !important; padding: 12pt 0 !important; background: transparent !important; color: var(--ink) !important; }
-    .ann, .ann-banner { animation: none !important; }
-    .ann-notice { border: 1px solid var(--line) !important; border-left: 3px solid var(--ink) !important; }
-    a { color: var(--ink) !important; text-decoration: underline; }
-    .ann-btn { border: 1px solid var(--line) !important; color: var(--ink) !important; }
-    .result-view { display: block !important; min-height: 0 !important; padding: 0 !important; }
-    .view:not(.active) { display: none !important; }
+  :global(.px-result .ann-btn:hover) { background: var(--pale-rose); transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--deep-burgundy); }
+  :global(.px-result .ann-btn:focus-visible) { outline:2px solid var(--pmr-red); outline-offset:2px; }
+  :global(.px-result .ann-btn-primary) { background: var(--pmr-red); color:#fff; box-shadow: 3px 3px 0 var(--deep-burgundy); }
+  :global(.px-result .ann-btn-primary:hover) { background: #b32832; color:#fff; }
+  :global(.px-result .ann[data-result="accepted"] .ann-btn-primary) { background: var(--accepted-blue); border-color: var(--accepted-blue-ink); box-shadow: 3px 3px 0 var(--accepted-blue-ink); }
+  :global(.px-result .ann[data-result="accepted"] .ann-btn-primary:hover) { background: #0a3f6d; }
+  /* base notice styles because script overwrites publishState className */
+  :global(#publishState.notice) { padding: 12px 14px; border: 2px solid var(--deep-burgundy); border-radius: 6px; font-family: var(--font-body); font-size: 14px; line-height: 22px; margin-bottom: 16px; background: var(--pale-rose); color: var(--dark-ink); }
+  :global(#publishState.notice strong) { display:block; font-family: var(--font-label); font-size: 11px; letter-spacing:0.5px; margin-bottom: 4px; color: var(--deep-burgundy); text-transform: uppercase; }
+  :global(#publishState.notice.notice-warn) { background:#fff8e8; border-color:#b7791f; }
+  :global(#publishState.notice.notice-warn strong) { color:#7a4f00; }
+  :global(#publishState.notice.notice-info) { background: var(--accepted-blue-soft); border-color: var(--accepted-blue-ink); }
+  :global(#publishState.notice.notice-info strong) { color: var(--accepted-blue-ink); }
+  /* countdown bar animation hook (script sets --countdown-duration and resets animation) */
+  :global(.count-line span) { animation: pxCountDown var(--countdown-duration, 3s) linear forwards; width: 0%; }
+  @keyframes pxCountDown { from { width: 0%; } to { width: 100%; } }
+  @media (max-width: 640px) {
+    :global(.px-result .ann-data) { grid-template-columns: 1fr; }
+    :global(.px-result .ann-data-item:nth-child(even)) { padding-left:0; border-left:0; border-top:1px solid rgba(118,43,54,0.2); }
+    :global(.px-result .ann-actions) { flex-direction: column; }
+    :global(.px-result .ann-btn) { width: 100%; }
   }
 </style>

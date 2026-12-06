@@ -1,0 +1,49 @@
+---
+interface Props {
+  current?: string;
+}
+const { current = '' } = Astro.props as Props;
+const base = import.meta.env.BASE_URL;
+const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
+const items = [
+  { key: 'home', href: link(''), label: 'Beranda' },
+  { key: 'rekrutmen', href: link('rekrutmen/'), label: 'Rekrutmen' },
+  { key: 'cek-hasil', href: link('cek-hasil/'), label: 'Cek Hasil' },
+  { key: 'kontak', href: '#kontak', label: 'Kontak' },
+];
+const isActive = (key: string) => current === key;
+---
+<header class="px-topbar">
+  <div class="px-topbar-inner">
+    <div class="px-mobile-rail" aria-hidden="true">
+      <span class="px-mobile-mark">
+        <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="6" y="2" width="4" height="12" fill="#C92F3A"></rect>
+          <rect x="2" y="6" width="12" height="4" fill="#C92F3A"></rect>
+          <rect x="7" y="7" width="2" height="2" fill="#F8F5EF"></rect>
+        </svg>
+      </span>
+    </div>
+    <a href={link('')} class="px-brand" aria-label="PMR Wira Skansa Beranda">
+      <span class="px-brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 12 12" shape-rendering="crispEdges">
+          <rect x="4" y="1" width="4" height="10" fill="#FFFFFF"></rect>
+          <rect x="1" y="4" width="10" height="4" fill="#FFFFFF"></rect>
+        </svg>
+      </span>
+      <span class="px-brand-name">PMR WIRA SKANSA</span>
+    </a>
+
+    <nav aria-label="Navigasi Utama" class="px-nav">
+      {items.map((item) => (
+        <a
+          href={item.href}
+          class:list={['px-nav-link', { 'is-active': isActive(item.key) }]}
+          aria-current={isActive(item.key) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

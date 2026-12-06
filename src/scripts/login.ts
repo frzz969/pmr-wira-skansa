@@ -75,10 +75,21 @@ function init(): void {
   setReady(false);
   status('Memuat konfigurasi login…', '');
 
+  const waitForPMR = async (timeoutMs = 3000): Promise<NonNullable<typeof window.PMR> | null> => {
+    const started = Date.now();
+    while (Date.now() - started < timeoutMs) {
+      if (window.PMR?.getConfig) return window.PMR;
+      await new Promise((r) => setTimeout(r, 30));
+    }
+    return window.PMR?.getConfig ? window.PMR : null;
+  };
+
   const loadConfig = async (): Promise<void> => {
     try {
-      if (!window.PMR?.getConfig) throw new Error('PMR belum siap');
-      config = await window.PMR.getConfig();
+      const pmr = await waitForPMR();
+      if (!pmr) throw new Error('PMR belum siap');
+      config = await pmr.getConfig();
+      configReady = true;
       setReady(true);
       status('Masukkan PIN admin lokal.', '');
       input.focus();

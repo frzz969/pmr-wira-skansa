@@ -52,9 +52,9 @@ describe('PIN lokal', () => {
     expect(isValidPin('', '1234')).toBe(false);
   });
 
-  it('checkPin memakai PIN bawaan saat PIN konfigurasi kosong', () => {
-    expect(checkPin(DEFAULT_PIN, '')).toBe(true);
-    expect(checkPin('salah', '')).toBe(false);
+  it('checkPin menolak saat PIN konfigurasi kosong (tanpa fallback hardcoded)', () => {
+    expect(checkPin('apapun', '')).toBe(false);
+    expect(checkPin('', '')).toBe(false);
   });
 });
 

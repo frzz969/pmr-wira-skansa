@@ -5,7 +5,7 @@
  * The PIN lives in public config and never protects private data.
  */
 
-export const DEFAULT_PIN = 'pmrwira2026';
+export const DEFAULT_PIN = '';
 export const SESSION_KEY = 'pmr_admin_session';
 export const SESSION_USER_KEY = 'pmr_admin_session_user';
 export const AUDIT_KEY = 'pmr_admin_audit';
