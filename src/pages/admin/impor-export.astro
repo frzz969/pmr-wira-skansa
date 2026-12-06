@@ -1,0 +1,56 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import AdminShell from '../../components/admin/AdminShell.astro';
+---
+
+<AdminLayout
+  title="Import & Export Admin | PMR Wira SMK Negeri 1 Sukoharjo"
+  description="Import dan export config portal PMR Wira."
+  current="admin"
+>
+  <AdminShell
+    base={import.meta.env.BASE_URL}
+    current="impor-export"
+    mode="multi"
+    title="Import &amp; Export"
+    lead="Kelola file config JSON untuk backup, publikasi, atau pemulihan."
+    breadcrumbCurrent="Import &amp; Export"
+  >
+    <section class="admin-card full" id="admConfig" aria-labelledby="admConfigHeading">
+      <div class="adm-card-kicker"><span>Sistem</span></div>
+      <h2 id="admConfigHeading">Import &amp; Export</h2>
+      <p class="muted">Kelola file config JSON. Export aman untuk backup/publikasi. Import, restore, dan reset mengubah data lokal browser ini.</p>
+
+      <div class="adm-config-groups">
+        <div class="adm-config-group">
+          <p class="adm-config-group-label">Aksi aman</p>
+          <p class="adm-config-group-note">Tidak mengubah data. Gunakan untuk backup atau menyiapkan file publikasi.</p>
+          <div class="admin-actions">
+            <button type="button" class="btn primary-action" id="exportBtn">Export JSON</button>
+          </div>
+          <p class="adm-config-inline-note" id="admNewExportHint">Setelah export, publikasikan file konfigurasi terbaru ke website agar perubahan tampil untuk pengunjung.</p>
+        </div>
+
+        <div class="adm-config-group adm-config-group--danger">
+          <p class="adm-config-group-label">Aksi berisiko</p>
+          <p class="adm-config-group-note">Mengubah config lokal browser ini. Pastikan sudah export backup sebelum melanjutkan.</p>
+          <div class="admin-actions">
+            <label class="btn btn-secondary adm-file-label">
+              Import JSON
+              <input type="file" id="importInput" accept=".json,application/json" class="adm-visually-hidden" />
+            </label>
+            <button type="button" class="btn btn-secondary" id="restoreSnapshotBtn">Pulihkan Snapshot Terakhir</button>
+            <button type="button" class="btn btn-danger" id="resetBtn">Reset ke Default</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="adm-sidebar-note" id="snapshotMeta">Snapshot lokal: belum dicek.</p>
+      <p class="admin-status" id="configStatusMsg" role="status" aria-live="polite"></p>
+    </section>
+  </AdminShell>
+
+  <script>
+    import '../../scripts/admin.ts';
+  </script>
+</AdminLayout>

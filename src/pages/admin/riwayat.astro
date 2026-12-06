@@ -1,0 +1,67 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import AdminShell from '../../components/admin/AdminShell.astro';
+---
+
+<AdminLayout
+  title="Riwayat Aktivitas Admin | PMR Wira SMK Negeri 1 Sukoharjo"
+  description="Riwayat aktivitas admin lokal PMR Wira."
+  current="admin"
+>
+  <AdminShell
+    base={import.meta.env.BASE_URL}
+    current="riwayat"
+    mode="multi"
+    title="Riwayat Aktivitas"
+    lead="Catatan aktivitas admin di browser ini."
+    breadcrumbCurrent="Riwayat Aktivitas"
+  >
+    <section class="admin-card full" id="admAudit" aria-labelledby="admAuditHeading">
+      <div class="adm-card-head">
+        <div>
+          <div class="adm-card-kicker"><span>Sistem</span></div>
+          <h2 id="admAuditHeading">Riwayat Aktivitas</h2>
+          <p class="muted">Catatan aktivitas admin di browser ini saja. Maksimal 200 entri terakhir.</p>
+        </div>
+        <div class="adm-audit-tools">
+          <div class="form-row adm-audit-filter">
+            <label for="admNewAuditFilter">Filter tampilan (opsional)</label>
+            <input type="search" id="admNewAuditFilter" placeholder="Ketik kata kunci (mis. export, peserta)" />
+          </div>
+          <button type="button" class="btn btn-secondary" id="clearAuditBtn">Bersihkan Log Lokal</button>
+        </div>
+      </div>
+      <div class="table-wrap adm-table-wrap">
+        <table class="admin-table">
+          <caption class="adm-visually-hidden">Audit log lokal</caption>
+          <thead><tr><th scope="col">Waktu</th><th scope="col">Aksi</th><th scope="col">Detail</th></tr></thead>
+          <tbody id="auditBody"></tbody>
+        </table>
+      </div>
+      <p class="adm-panel-note" id="admNewAuditNote">Filter ini hanya menyaring tampilan di layar. Data log asli tidak berubah.</p>
+    </section>
+  </AdminShell>
+
+  <script>
+    import '../../scripts/admin.ts';
+  </script>
+  <script>
+    // UI-only: filter tampilan audit (tidak mengubah data log).
+    document.addEventListener('DOMContentLoaded', () => {
+      const auditFilter = document.getElementById('admNewAuditFilter');
+      const auditBody = document.getElementById('auditBody');
+      const applyAuditFilter = () => {
+        if (!auditFilter || !auditBody) return;
+        const q = auditFilter.value.trim().toLowerCase();
+        auditBody.querySelectorAll('tr').forEach((row) => {
+          const text = row.textContent?.toLowerCase() || '';
+          row.hidden = !!q && !text.includes(q);
+        });
+      };
+      auditFilter?.addEventListener('input', applyAuditFilter);
+      if (auditBody && 'MutationObserver' in window) {
+        new MutationObserver(() => applyAuditFilter()).observe(auditBody, { childList: true });
+      }
+    });
+  </script>
+</AdminLayout>

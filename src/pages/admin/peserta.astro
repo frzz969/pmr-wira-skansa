@@ -1,0 +1,115 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import AdminShell from '../../components/admin/AdminShell.astro';
+---
+
+<AdminLayout
+  title="Data Peserta Admin | PMR Wira SMK Negeri 1 Sukoharjo"
+  description="Kelola data peserta seleksi PMR Wira."
+  current="admin"
+>
+  <AdminShell
+    base={import.meta.env.BASE_URL}
+    current="peserta"
+    mode="multi"
+    title="Data Peserta"
+    lead="Tambah, edit, cari, import CSV, atau hapus peserta."
+    breadcrumbCurrent="Data Peserta"
+  >
+    <section class="admin-card full" id="admParticipants" aria-labelledby="admParticipantsHeading">
+      <div class="adm-card-head">
+        <div>
+          <div class="adm-card-kicker"><span>Menu Utama</span></div>
+          <h2 id="admParticipantsHeading">Data Peserta</h2>
+          <p class="muted">Tambah, edit, cari, atau hapus peserta. Kunci pencocokan: <code>Nama|Kelas</code> (harus sama persis saat dicek).</p>
+        </div>
+        <div class="adm-table-filters">
+          <div class="form-row">
+            <label for="pSearch">Cari peserta</label>
+            <input type="search" id="pSearch" placeholder="Cari nama/kelas" />
+          </div>
+          <div class="form-row">
+            <label for="admStatusFilter">Filter status</label>
+            <select id="admStatusFilter">
+              <option value="semua">Semua status</option>
+              <option value="Lolos">Lolos</option>
+              <option value="Tidak Lolos">Tidak Lolos</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="adm-part-layout">
+        <div class="adm-part-form">
+          <div class="adm-panel-head">
+            <h3 class="adm-panel-title">Form peserta</h3>
+            <p class="muted">Isi data lalu simpan. Jika nama dan kelas sama, data lama akan diperbarui.</p>
+          </div>
+          <div class="form-row-inline">
+            <div class="form-row">
+              <label for="pName">Nama lengkap</label>
+              <input type="text" id="pName" placeholder="Nama peserta" />
+            </div>
+            <div class="form-row">
+              <label for="pClass">Kelas</label>
+              <input type="text" id="pClass" placeholder="Contoh: X PM 1" />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="pStatus">Status</label>
+            <select id="pStatus">
+              <option value="Lolos">Lolos</option>
+              <option value="Tidak Lolos">Tidak Lolos</option>
+            </select>
+          </div>
+          <div class="admin-actions">
+            <button type="button" class="btn primary-action" id="saveParticipantBtn">Tambah / Update Peserta</button>
+            <button type="button" class="btn btn-secondary" id="clearParticipantBtn">Bersihkan Form</button>
+            <label class="btn btn-secondary adm-file-label">
+              Import CSV
+              <input type="file" id="csvInput" accept=".csv,text/csv" class="adm-visually-hidden" />
+            </label>
+          </div>
+          <p class="admin-status" id="participantStatusMsg" role="status" aria-live="polite"></p>
+
+          <div class="adm-csv-preview" id="csvPreview" hidden>
+            <h3 class="adm-subheading">Pratinjau Import CSV</h3>
+            <p class="adm-csv-meta" id="csvPreviewMeta"></p>
+            <ul class="adm-csv-errors" id="csvPreviewErrors" aria-label="Error CSV"></ul>
+            <div class="table-wrap adm-table-wrap">
+              <table class="admin-table">
+                <caption class="adm-visually-hidden">Pratinjau baris CSV valid</caption>
+                <thead><tr><th scope="col">Nama</th><th scope="col">Kelas</th><th scope="col">Status</th></tr></thead>
+                <tbody id="csvPreviewBody"></tbody>
+              </table>
+            </div>
+            <div class="admin-actions">
+              <button type="button" class="btn primary-action" id="applyCsvBtn">Terapkan CSV ke Data Lokal</button>
+              <button type="button" class="btn btn-secondary" id="cancelCsvBtn">Batal</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-part-table">
+          <div class="adm-panel-head adm-panel-head--row">
+            <div>
+              <h3 class="adm-panel-title">Daftar peserta</h3>
+              <p class="muted">Gunakan tombol Edit/Hapus pada baris data.</p>
+            </div>
+          </div>
+          <div class="table-wrap adm-table-wrap">
+            <table class="admin-table">
+              <caption class="adm-visually-hidden">Daftar peserta beserta kelas dan status seleksi</caption>
+              <thead><tr><th scope="col">Nama</th><th scope="col">Kelas</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead>
+              <tbody id="participantsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </AdminShell>
+
+  <script>
+    import '../../scripts/admin.ts';
+  </script>
+</AdminLayout>

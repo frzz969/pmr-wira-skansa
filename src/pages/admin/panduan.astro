@@ -1,0 +1,72 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import AdminShell from '../../components/admin/AdminShell.astro';
+---
+
+<AdminLayout
+  title="Panduan Admin | PMR Wira SMK Negeri 1 Sukoharjo"
+  description="Panduan dan pengaturan admin lokal PMR Wira."
+  current="admin"
+>
+  <AdminShell
+    base={import.meta.env.BASE_URL}
+    current="panduan"
+    mode="multi"
+    title="Pengaturan / Panduan"
+    lead="Panduan singkat agar alur kerja admin aman dan konsisten."
+    breadcrumbCurrent="Panduan"
+  >
+    <section class="admin-card full" id="admNewSettings" aria-labelledby="admNewSettingsHeading">
+      <div class="adm-card-kicker"><span>Sistem</span></div>
+      <h2 id="admNewSettingsHeading">Pengaturan / Panduan</h2>
+      <p class="muted">Panduan singkat untuk pengurus agar alur kerja admin aman dan konsisten.</p>
+
+      <div class="adm-settings-grid">
+        <div class="adm-panel">
+          <h3 class="adm-panel-title">Panduan kerja cepat</h3>
+          <ol class="adm-steps">
+            <li>Cek status pengumuman dan jadwal publish.</li>
+            <li>Perbarui data peserta atau jadwal bila ada perubahan.</li>
+            <li>Gunakan Preview Cek Hasil untuk melihat tampilan peserta.</li>
+            <li>Export JSON, lalu commit file config ke repo.</li>
+          </ol>
+        </div>
+
+        <div class="adm-panel">
+          <h3 class="adm-panel-title">Catatan local-first</h3>
+          <ul class="adm-note-list">
+            <li>Data di panel ini tersimpan di <code>localStorage</code> browser ini.</li>
+            <li>PIN admin UI bukan autentikasi server.</li>
+            <li>Perangkat/browser lain tidak otomatis ikut berubah.</li>
+            <li>Website publik membaca file konfigurasi yang dipublikasikan dari repo.</li>
+          </ul>
+        </div>
+
+        <div class="adm-panel">
+          <h3 class="adm-panel-title">Serah terima pengurus</h3>
+          <ul class="adm-note-list">
+            <li>Pastikan PIN UI diketahui pengurus berikutnya (jika dipakai).</li>
+            <li>Export JSON terbaru sebelum serah terima.</li>
+            <li>Simpan catatan perubahan penting (jadwal, link WA, PIC).</li>
+            <li>Jangan bagikan data sensitif di kanal publik.</li>
+          </ul>
+        </div>
+
+        <div class="adm-panel" id="admNewNotificationsPanel">
+          <h3 class="adm-panel-title">Notifikasi admin</h3>
+          <p class="muted">Area ini disiapkan untuk pesan penting pengurus (placeholder UI).</p>
+          <div class="adm-notif-list" id="admNewNotifications">
+            <div class="adm-notif-item">
+              <span class="adm-notif-badge">Info</span>
+              <p>Belum ada notifikasi baru. Gunakan Riwayat Aktivitas untuk melihat aksi terakhir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </AdminShell>
+
+  <script>
+    import '../../scripts/admin.ts';
+  </script>
+</AdminLayout>

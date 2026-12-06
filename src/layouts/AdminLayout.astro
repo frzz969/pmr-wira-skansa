@@ -1,0 +1,26 @@
+﻿---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/admin.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: string;
+}
+
+const {
+  title = 'Admin Portal | PMR Wira SMK Negeri 1 Sukoharjo',
+  description = 'Admin lokal untuk kelola config portal PMR Wira.',
+  current = 'admin',
+} = Astro.props;
+---
+<BaseLayout
+  title={title}
+  description={description}
+  current={current}
+  noindex={true}
+  showPublicChrome={false}
+  mainClass="adm-page-main"
+>
+  <slot />
+</BaseLayout>

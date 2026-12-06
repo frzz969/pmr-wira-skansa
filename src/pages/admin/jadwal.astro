@@ -1,0 +1,77 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import AdminShell from '../../components/admin/AdminShell.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<AdminLayout
+  title="Jadwal & Informasi Admin | PMR Wira SMK Negeri 1 Sukoharjo"
+  description="Kelola jadwal dan informasi portal PMR Wira."
+  current="admin"
+>
+  <AdminShell
+    base={base}
+    current="jadwal"
+    mode="multi"
+    title="Jadwal &amp; Informasi"
+    lead="Info orientasi, narahubung, media sosial, dan catatan koreksi data."
+    breadcrumbCurrent="Jadwal &amp; Informasi"
+  >
+    <section class="admin-card" id="admSchedule" aria-labelledby="admScheduleHeading">
+      <div class="adm-card-kicker"><span>Menu Utama</span></div>
+      <h2 id="admScheduleHeading">Jadwal &amp; Informasi</h2>
+      <p class="muted">Info orientasi, narahubung, media sosial, dan catatan koreksi data untuk peserta.</p>
+
+      <div class="adm-subblock">
+        <h3 class="adm-subheading">Jadwal orientasi</h3>
+        <div class="form-row"><label for="orientDate">Tanggal orientasi</label><input type="text" id="orientDate" /></div>
+        <div class="form-row-inline">
+          <div class="form-row"><label for="orientTime">Waktu orientasi</label><input type="text" id="orientTime" /></div>
+          <div class="form-row"><label for="orientLocation">Lokasi orientasi</label><input type="text" id="orientLocation" /></div>
+        </div>
+      </div>
+
+      <div class="adm-subblock">
+        <h3 class="adm-subheading">Narahubung</h3>
+        <div class="form-row-inline">
+          <div class="form-row"><label for="picName">Nama PIC</label><input type="text" id="picName" /></div>
+          <div class="form-row"><label for="picContact">Kontak PIC</label><input type="text" id="picContact" /></div>
+        </div>
+      </div>
+
+      <div class="adm-subblock">
+        <h3 class="adm-subheading">Media sosial</h3>
+        <div class="form-row-inline">
+          <div class="form-row"><label for="contactInstagram">Instagram</label><input type="text" id="contactInstagram" /></div>
+          <div class="form-row"><label for="contactTiktok">TikTok</label><input type="text" id="contactTiktok" /></div>
+        </div>
+      </div>
+
+      <div class="adm-subblock">
+        <h3 class="adm-subheading">Layanan koreksi data</h3>
+        <div class="form-row">
+          <label for="correctionNote">Catatan koreksi data</label>
+          <textarea id="correctionNote"></textarea>
+          <p class="adm-field-hint">Tulis cara peserta melapor jika ada salah nama/kelas. Cantumkan kontak yang bisa dihubungi.</p>
+        </div>
+        <div class="adm-note-box" id="admNewCorrectionGuide">
+          <p class="adm-note-box-title">Panduan singkat (untuk pengurus)</p>
+          <ul class="adm-note-list">
+            <li>Minta peserta menyebutkan nama, kelas, dan data yang salah.</li>
+            <li>Cek dulu di tabel Data Peserta sebelum mengubah.</li>
+            <li>Setelah perbaikan, export JSON agar perubahan ikut dipublikasikan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="admin-actions">
+        <button type="button" class="btn primary-action" id="saveScheduleBtn">Simpan Jadwal &amp; Informasi</button>
+      </div>
+      <p class="admin-status" id="scheduleStatusMsg" role="status" aria-live="polite"></p>
+    </section>
+  </AdminShell>
+
+  <script>
+    import '../../scripts/admin.ts';
+  </script>
+</AdminLayout>

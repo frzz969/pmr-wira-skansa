@@ -1,0 +1,79 @@
+﻿---
+interface MenuItem {
+  key: string;
+  label: string;
+  route: string;
+  section: string;
+}
+
+interface MenuGroup {
+  label: string;
+  items: MenuItem[];
+}
+
+interface Props {
+  base: string;
+  current?: string;
+  mode?: 'single' | 'multi';
+}
+
+const { base, current = 'dashboard', mode = 'single' } = Astro.props;
+const link = (p: string) => `${base}${p}`;
+
+const groups: MenuGroup[] = [
+  {
+    label: 'Menu Utama',
+    items: [
+      { key: 'dashboard', label: 'Dashboard', route: link('admin/'), section: 'admDashboard' },
+      { key: 'pengumuman', label: 'Pengumuman', route: link('admin/pengumuman/'), section: 'admAnnouncement' },
+      { key: 'jadwal', label: 'Jadwal & Informasi', route: link('admin/jadwal/'), section: 'admSchedule' },
+      { key: 'peserta', label: 'Data Peserta', route: link('admin/peserta/'), section: 'admParticipants' },
+    ],
+  },
+  {
+    label: 'Sistem',
+    items: [
+      { key: 'impor-export', label: 'Import & Export', route: link('admin/impor-export/'), section: 'admConfig' },
+      { key: 'riwayat', label: 'Riwayat Aktivitas', route: link('admin/riwayat/'), section: 'admAudit' },
+      { key: 'panduan', label: 'Pengaturan / Panduan', route: link('admin/panduan/'), section: 'admNewSettings' },
+    ],
+  },
+];
+
+const hrefFor = (item: MenuItem) => (mode === 'multi' ? item.route : `#${item.section}`);
+---
+<aside class="adm-sidebar" aria-label="Navigasi admin">
+  <div class="adm-sidebar-head">
+    <p class="adm-sidebar-brand">PMR Wira</p>
+    <p class="adm-sidebar-title">Portal Pengurus</p>
+  </div>
+
+  <nav class="adm-sidebar-nav" aria-label="Bagian admin">
+    {groups.map((group) => (
+      <>
+        <p class="adm-nav-group">{group.label}</p>
+        {group.items.map((item) => {
+          const active = item.key === current;
+          return (
+            <a
+              href={hrefFor(item)}
+              data-route={item.route}
+              data-section={item.section}
+              class:list={{ 'is-active': active }}
+              aria-current={active ? (mode === 'multi' ? 'page' : 'true') : undefined}
+            >
+              <span class="adm-nav-label">{item.label}</span>
+            </a>
+          );
+        })}
+      </>
+    ))}
+  </nav>
+
+  <div class="adm-sidebar-foot">
+    <a class="adm-public-link" href={link('')} target="_blank" rel="noopener noreferrer">
+      <span>Lihat Website Publik</span>
+    </a>
+    <p class="adm-sidebar-note">Data disimpan di browser ini (localStorage). Untuk mempublikasikan perubahan, export file konfigurasi lalu terbitkan pembaruannya ke website.</p>
+  </div>
+</aside>

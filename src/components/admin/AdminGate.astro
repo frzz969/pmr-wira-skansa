@@ -1,0 +1,17 @@
+﻿---
+interface Props {
+  base: string;
+}
+const { base } = Astro.props;
+const link = (p: string) => `${base}${p}`;
+---
+<div class="adm-gate" id="adminGate" hidden>
+  <p class="section-kicker">Akses Admin</p>
+  <h2 class="adm-gate-title">Sesi admin belum aktif</h2>
+  <p class="adm-gate-lead">
+    Buka halaman masuk dan masukkan PIN UI. Akses ini hanya berlaku di browser ini, bukan keamanan server.
+  </p>
+  <div class="adm-actions">
+    <a class="btn primary-action" href={link('login/')}>Buka Halaman Masuk</a>
+  </div>
+</div>

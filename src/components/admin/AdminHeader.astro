@@ -1,0 +1,57 @@
+﻿---
+interface Props {
+  base: string;
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  breadcrumbCurrent?: string;
+  statusLabel?: string;
+  showActions?: boolean;
+}
+
+const {
+  base,
+  eyebrow = 'Admin Portal',
+  title = 'Dashboard Pengurus PMR Wira',
+  lead = 'Kelola pengumuman, jadwal, dan data peserta dari satu tempat. Panel ini bekerja lokal di browser, bukan sistem server.',
+  breadcrumbCurrent = 'Admin',
+  statusLabel = 'Belum diexport',
+  showActions = true,
+} = Astro.props;
+const link = (p: string) => `${base}${p}`;
+---
+<header class="adm-header">
+  <div class="adm-header-top">
+    <div class="adm-title-wrap">
+      <nav class="adm-breadcrumb" aria-label="Breadcrumb">
+        <a href={link('')}>Beranda</a><span aria-hidden="true">/</span><span aria-current="page">{breadcrumbCurrent}</span>
+      </nav>
+      <p class="section-kicker">{eyebrow}</p>
+      <h1 class="adm-title">{title}</h1>
+      <p class="page-lead adm-lead">{lead}</p>
+    </div>
+    <div class="adm-header-meta" aria-label="Mode kerja">
+      <span class="adm-meta-pill">Mode lokal</span>
+      <span class="adm-meta-pill adm-meta-pill--muted" id="admNewSyncStatus">{statusLabel}</span>
+    </div>
+  </div>
+
+  <div class="adm-userbar">
+    <div class="adm-user">
+      <span class="adm-user-label">Sesi aktif</span>
+      <strong id="admUserName">Pengurus PMR Wira</strong>
+    </div>
+    {showActions && (
+      <div class="adm-toolbar-actions" role="group" aria-label="Aksi cepat">
+        <a class="btn btn-secondary" href={link('cek-hasil/')} target="_blank" rel="noopener noreferrer">Preview Cek Hasil</a>
+        <button type="button" class="btn btn-secondary" id="admToolbarExport">Export JSON</button>
+        <button type="button" class="btn btn-danger" id="admLogoutBtn">Log out</button>
+      </div>
+    )}
+  </div>
+
+  <div class="notice notice-warn adm-notice">
+    <strong>Penting: cara kerja lokal</strong>
+    <p>Perubahan yang Anda simpan hanya tersimpan di browser ini. Agar tampil untuk semua pengunjung, gunakan <strong>Export JSON</strong>, lalu publikasikan file konfigurasi terbaru ke website melalui repo.</p>
+  </div>
+</header>

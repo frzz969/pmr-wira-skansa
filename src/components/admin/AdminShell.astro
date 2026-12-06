@@ -1,0 +1,48 @@
+﻿---
+import AdminGate from './AdminGate.astro';
+import AdminSidebar from './AdminSidebar.astro';
+import AdminHeader from './AdminHeader.astro';
+import AdminConfirmDialog from './AdminConfirmDialog.astro';
+import AdminToast from './AdminToast.astro';
+
+interface Props {
+  base: string;
+  current?: string;
+  mode?: 'single' | 'multi';
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  breadcrumbCurrent?: string;
+}
+
+const {
+  base,
+  current = 'dashboard',
+  mode = 'single',
+  eyebrow = 'Admin Portal',
+  title = 'Dashboard Pengurus PMR Wira',
+  lead = 'Kelola pengumuman, jadwal, dan data peserta dari satu tempat. Panel ini bekerja lokal di browser, bukan sistem server.',
+  breadcrumbCurrent = 'Admin',
+} = Astro.props;
+---
+<div class="adm-shell">
+  <AdminGate base={base} />
+
+  <div id="adminApp" class="adm-layout" hidden>
+    <AdminSidebar base={base} current={current} mode={mode} />
+
+    <div class="adm-main">
+      <AdminHeader
+        base={base}
+        eyebrow={eyebrow}
+        title={title}
+        lead={lead}
+        breadcrumbCurrent={breadcrumbCurrent}
+      />
+      <slot />
+    </div>
+  </div>
+</div>
+
+<AdminConfirmDialog />
+<AdminToast />

@@ -1,0 +1,74 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import AdminShell from '../../components/admin/AdminShell.astro';
+const base = import.meta.env.BASE_URL;
+const link = (p: string) => `${base}${p}`;
+---
+
+<AdminLayout
+  title="Pengumuman Admin | PMR Wira SMK Negeri 1 Sukoharjo"
+  description="Kelola pengumuman portal PMR Wira."
+  current="admin"
+>
+  <AdminShell
+    base={base}
+    current="pengumuman"
+    mode="multi"
+    title="Pengumuman"
+    lead="Atur status publikasi, jadwal publish, countdown, dan link grup."
+    breadcrumbCurrent="Pengumuman"
+  >
+    <section class="admin-card" id="admAnnouncement" aria-labelledby="admAnnouncementHeading">
+      <div class="adm-card-kicker"><span>Menu Utama</span></div>
+      <h2 id="admAnnouncementHeading">Pengumuman</h2>
+      <p class="muted">Atur status publikasi, jadwal publish, countdown, dan link grup. Perubahan berlaku untuk preview lokal, lalu publish lewat export JSON.</p>
+
+      <div class="adm-field-grid">
+        <div class="form-row">
+          <label for="announcementStatus">Status publikasi</label>
+          <select id="announcementStatus">
+            <option value="open">Buka (hasil bisa dicek)</option>
+            <option value="closed">Tutup (belum dipublikasikan)</option>
+          </select>
+          <p class="adm-field-hint">Gunakan "Buka" saat hasil sudah siap dicek peserta.</p>
+        </div>
+        <div class="form-row">
+          <label for="publishAt">Jadwal publish (opsional)</label>
+          <input type="datetime-local" id="publishAt" />
+          <p class="adm-field-hint">Kosongkan jika ingin langsung mengikuti status di atas.</p>
+        </div>
+      </div>
+
+      <div class="form-row-inline">
+        <div class="form-row">
+          <label for="countdownSeconds">Countdown (detik)</label>
+          <input type="number" id="countdownSeconds" min="0" max="10" step="1" />
+        </div>
+        <div class="form-row">
+          <label for="adminPin">PIN admin UI (lokal)</label>
+          <input type="password" id="adminPin" placeholder="PIN" autocomplete="off" />
+          <p class="adm-field-hint">PIN ini hanya pembatas tampilan di browser. Bukan autentikasi server.</p>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="waLink">Link grup WhatsApp (peserta lolos)</label>
+        <input type="url" id="waLink" placeholder="https://chat.whatsapp.com/..." />
+      </div>
+      <div class="form-row">
+        <label for="closedMessage">Pesan saat ditutup / belum publish</label>
+        <textarea id="closedMessage"></textarea>
+      </div>
+
+      <div class="admin-actions">
+        <button type="button" class="btn primary-action" id="saveAnnouncementBtn">Simpan Pengumuman</button>
+        <a class="btn btn-secondary" href={link('cek-hasil/')} target="_blank" rel="noopener noreferrer">Preview</a>
+      </div>
+      <p class="admin-status" id="announcementStatusMsg" role="status" aria-live="polite"></p>
+    </section>
+  </AdminShell>
+
+  <script>
+    import '../../scripts/admin.ts';
+  </script>
+</AdminLayout>

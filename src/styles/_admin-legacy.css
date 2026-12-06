@@ -1,0 +1,646 @@
+﻿/* Admin */
+.admin-shell{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:40px 0 72px}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.admin-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:24px;
+  box-shadow:none;
+}
+.admin-card.full{grid-column:1/-1}
+.admin-card h2{
+  font-family:var(--font-display);
+  font-size:1.45rem;
+  line-height:1.2;
+  margin-bottom:8px;
+}
+.admin-card .muted{color:var(--ink-muted);line-height:1.75;margin-bottom:18px;font-size:0.9375rem}
+.form-row{display:grid;gap:8px;margin-bottom:16px}
+.form-row label{font-size:0.875rem;font-weight:600;color:var(--ink)}
+.form-row input,.form-row select,.form-row textarea{
+  width:100%;
+  min-height:48px;
+  padding:12px 14px;
+  border:1px solid #d8d1ce;
+  border-radius:6px;
+  background:#fff;
+  font:inherit;
+  color:var(--ink);
+}
+.form-row textarea{min-height:120px;resize:vertical;line-height:1.6}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{
+  outline:none;border-color:#cf8a82;box-shadow:var(--focus)
+}
+.form-row-inline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn-secondary{
+  background:#efe9e7;color:var(--ink);border:1px solid #ddd5d2;
+}
+.btn-secondary:hover{background:#e6dfdc}
+.btn-danger{
+  background:#fbefed;color:#a13f36;border:1px solid #efcfcb;
+}
+.btn-danger:hover{background:#f7e5e3}
+.admin-status{
+  margin-top:14px;
+  font-size:var(--type-body);
+  line-height:var(--type-body-line-height);
+  color:var(--ink-muted);
+  min-height:1.7em;
+}
+.admin-status.ok{color:var(--accepted)}
+.admin-status.err{color:var(--rejected)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:6px}
+.admin-table{width:100%;border-collapse:collapse;min-width:620px;background:#fff}
+.admin-table th,.admin-table td{
+  padding:12px 14px;
+  border-bottom:1px solid var(--line-soft);
+  text-align:left;
+  vertical-align:top;
+  font-size:0.9rem;
+}
+.admin-table th{font-size:0.78rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-faint);background:#fcfafa}
+.admin-table tr:last-child td{border-bottom:0}
+.table-actions{display:flex;gap:8px;flex-wrap:wrap}
+.small-btn{
+  min-height:44px;padding:8px 12px;font-size:0.8rem;border-radius:999px;
+}
+.admin-lock{
+  max-width:520px;
+  margin:32px auto 0;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:28px;
+  box-shadow:var(--shadow);
+}
+.hidden{display:none !important}
+
+@media (max-width:980px){
+  .page-hero,.admin-shell{width:min(1180px,calc(100% - 32px))}
+  .section-soft > *{width:min(1180px,calc(100% - 32px))}
+  .content-grid,.admin-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
+  .step-card:nth-child(2){border-right:0}
+  .step-card:nth-child(3),.step-card:nth-child(4){padding-top:20px;border-top:1px solid var(--line-soft)}
+}
+@media (max-width:640px){
+  .page-hero,.admin-shell{width:calc(100% - 2 * var(--gutter));padding-top:36px}
+  .section-soft > *{width:calc(100% - 2 * var(--gutter))}
+  .page-section{padding-top:44px;padding-bottom:44px}
+  .content-card,.admin-card{padding:22px 18px}
+  .steps-grid{grid-template-columns:1fr;gap:0;padding-top:8px}
+  .step-card{padding:20px 0;border-right:0;border-bottom:1px solid var(--line-soft)}
+  .step-card:nth-child(3),.step-card:nth-child(4){padding-top:20px;border-top:0}
+  .step-card:last-child{border-bottom:0;padding-bottom:0}
+  .timeline-item{grid-template-columns:1fr;gap:6px}
+  .form-row-inline{grid-template-columns:1fr}
+  .admin-actions .btn,.admin-actions .main-btn{width:100%}
+}
+
+/* ===== Design system layer: shared components and motion utilities ===== */
+
+/* Caption text keeps identity hue but meets WCAG AA on --bg and --surface. */
+.hero-note,.info-label,.form-card-kicker,.note,.tagline--muted,
+.admin-table th,.card-link-hint,.count-card .mini{color:var(--ink-faint-aa)}
+
+/* Inline links: state is shape plus color, never color alone. */
+.link,.contact-card a,.footer-links a{
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  transition:color var(--t-micro-2) var(--ease-out),text-decoration-color var(--t-micro-2) var(--ease-out);
+}
+.link:hover,.contact-card a:hover,.footer-links a:hover{
+  color:var(--red-dark);
+  text-decoration-thickness:2px;
+}
+.link:focus-visible,.contact-card a:focus-visible,.footer-links a:focus-visible{
+  outline:2px solid var(--red);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+/* Buttons: default / hover / focus / active / disabled / loading. */
+.btn,.primary-btn,.nav-btn,.main-btn,.btn-secondary,.btn-danger,.small-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-family:var(--font-body);
+  font-weight:600;
+  line-height:1.2;
+  text-align:center;
+  text-decoration:none;
+  border:1px solid transparent;
+  transition:
+    background-color var(--t-micro-2) var(--ease-out),
+    border-color var(--t-micro-2) var(--ease-out),
+    color var(--t-micro-2) var(--ease-out),
+    transform var(--t-micro-2) var(--ease-out),
+    box-shadow var(--t-micro-2) var(--ease-out);
+}
+.btn:hover:not(:disabled):not([aria-disabled="true"]),
+.primary-btn:hover:not(:disabled):not([aria-disabled="true"]),
+.nav-btn:hover:not(:disabled):not([aria-disabled="true"]),
+.main-btn:hover:not(:disabled):not([aria-disabled="true"]),
+.btn-secondary:hover:not(:disabled):not([aria-disabled="true"]),
+.btn-danger:hover:not(:disabled):not([aria-disabled="true"]),
+.small-btn:hover:not(:disabled):not([aria-disabled="true"]){
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-hover);
+}
+.btn:active:not(:disabled):not([aria-disabled="true"]),
+.primary-btn:active:not(:disabled):not([aria-disabled="true"]),
+.nav-btn:active:not(:disabled):not([aria-disabled="true"]),
+.main-btn:active:not(:disabled):not([aria-disabled="true"]),
+.btn-secondary:active:not(:disabled):not([aria-disabled="true"]),
+.btn-danger:active:not(:disabled):not([aria-disabled="true"]),
+.small-btn:active:not(:disabled):not([aria-disabled="true"]){
+  transform:translateY(0);
+  box-shadow:none;
+}
+.btn:focus-visible,.primary-btn:focus-visible,.nav-btn:focus-visible,
+.main-btn:focus-visible,.btn-secondary:focus-visible,.btn-danger:focus-visible,
+.small-btn:focus-visible,.mobile-menu:focus-visible,.secondary-btn:focus-visible{
+  outline:2px solid var(--red);
+  outline-offset:3px;
+  box-shadow:var(--focus);
+}
+.btn:disabled,.btn[aria-disabled="true"],
+.primary-btn:disabled,.primary-btn[aria-disabled="true"],
+.nav-btn:disabled,.nav-btn[aria-disabled="true"],
+.main-btn:disabled,.main-btn[aria-disabled="true"],
+.btn-secondary:disabled,.btn-secondary[aria-disabled="true"],
+.btn-danger:disabled,.btn-danger[aria-disabled="true"],
+.small-btn:disabled,.small-btn[aria-disabled="true"]{
+  opacity:.55;
+  transform:none;
+  box-shadow:none;
+  filter:grayscale(.25);
+}
+.btn.is-loading,.primary-btn.is-loading,.main-btn.is-loading{
+  /* Label stays readable while loading; the spinner overlays the centre. */
+  opacity:.75;
+  pointer-events:none;
+  position:relative;
+}
+.btn.is-loading::after,.primary-btn.is-loading::after,.main-btn.is-loading::after{
+  content:"";
+  position:absolute;
+  width:16px;height:16px;
+  border-radius:50%;
+  border:2px solid currentColor;
+  border-top-color:transparent;
+  color:var(--on-red-aa);
+  animation:spin var(--t-ui-1) linear infinite;
+}
+
+/* Inputs: default / hover / focus / error / success. */
+.input-wrap input,.form-row input,.form-row select,.form-row textarea{
+  font-family:var(--font-body);
+  font-size:var(--type-body);
+  transition:
+    border-color var(--t-micro-2) var(--ease-out),
+    box-shadow var(--t-micro-2) var(--ease-out),
+    background-color var(--t-micro-2) var(--ease-out);
+}
+.input-wrap input:hover,.form-row input:hover,.form-row select:hover,.form-row textarea:hover{
+  border-color:#bfb5b2;
+}
+.input-wrap input:focus,.form-row input:focus,.form-row select:focus,.form-row textarea:focus{
+  outline:2px solid var(--red-dark);
+  outline-offset:1px;
+  border-color:var(--red-dark);
+  box-shadow:var(--focus);
+}
+.input-wrap input[aria-invalid="true"],.form-row input[aria-invalid="true"],
+.form-row select[aria-invalid="true"],.form-row textarea[aria-invalid="true"],
+.has-error input,.has-error select,.has-error textarea{
+  border-color:var(--fail);
+  background:var(--rejected-soft);
+}
+.input-wrap input[aria-invalid="true"]:focus,.form-row input[aria-invalid="true"]:focus,
+.has-error input:focus,.has-error select:focus,.has-error textarea:focus{
+  outline-color:var(--fail);
+  box-shadow:0 0 0 3px var(--rejected-soft);
+}
+.is-success input,.is-success select,.is-success textarea,
+input[aria-invalid="false"]:not(:placeholder-shown){
+  border-color:var(--pass);
+  background:var(--accepted-soft);
+}
+.field-error,.field-success{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:6px;
+  font-size:var(--type-microcopy);
+  line-height:var(--type-microcopy-line-height);
+}
+.field-error{color:#8a322a}
+.field-success{color:var(--accepted)}
+.field-error::before{content:"!";font-family:var(--font-body);font-weight:var(--font-weight-strong)}
+.field-success::before{content:"âœ“";font-family:var(--font-body);font-weight:var(--font-weight-strong)}
+
+/* Accordion: native details, state shown by marker and border, not color alone. */
+.faq-item{border-color:var(--line)}
+.faq-item[open]{border-color:var(--red);box-shadow:none}
+.faq-item summary:focus-visible{outline:2px solid var(--red);outline-offset:-3px}
+.faq-item summary::after{transition:transform var(--t-micro-2) var(--ease-out)}
+.faq-item[open] summary::after{transform:rotate(180deg)}
+
+/* Modal / toast: shared primitives. No new palette entries. */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:80;
+  background:rgba(31,29,27,.62);
+  display:grid;place-items:center;
+  padding:var(--gutter);
+  overscroll-behavior:contain;
+}
+.modal{
+  position:relative;
+  width:min(520px,100%);
+  max-width:100%;
+  max-height:calc(100svh - 2 * var(--gutter));
+  overflow:auto;
+  overscroll-behavior:contain;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:clamp(20px,4vw,32px);
+  box-shadow:0 12px 32px rgba(31,29,27,.18);
+  animation:modalIn var(--t-ui-2) var(--ease-out) both;
+}
+.modal h2{font-family:var(--font-display);font-size:var(--type-sub);margin-bottom:12px}
+.modal p{color:var(--ink-muted);line-height:1.7}
+.modal-close{
+  position:absolute;top:12px;right:12px;
+  width:44px;height:44px;
+  display:grid;place-items:center;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--surface);
+  color:var(--ink);
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.toast{
+  position:fixed;
+  left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  z-index:90;
+  transform:translateX(-50%);
+  display:flex;align-items:center;gap:10px;
+  max-width:min(440px,calc(100vw - 2 * var(--gutter)));
+  padding:12px 16px;
+  border-radius:6px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:var(--shadow-hover);
+  font-size:var(--type-microcopy);
+  line-height:var(--type-microcopy-line-height);
+  animation:toastIn var(--t-ui-1) var(--ease-out) both;
+}
+.toast::before{
+  content:"i";
+  flex:0 0 auto;
+  width:20px;height:20px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  font-family:var(--font-body);
+  font-size:11px;
+  font-weight:var(--font-weight-strong);
+  color:var(--surface);
+  background:var(--red);
+}
+.toast[data-variant="success"]::before{content:"âœ“";background:var(--pass)}
+.toast[data-variant="error"]::before{content:"!";background:var(--fail)}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* Table: compact, readable, no color-only status. */
+.table-wrap{scrollbar-color:var(--line) transparent}
+.admin-table tbody tr{transition:background-color var(--t-micro-2) var(--ease-out)}
+.admin-table tbody tr:hover{background:var(--red-soft)}
+.admin-table td{font-variant-numeric:tabular-nums}
+.admin-table .status-pass,.admin-table .status-fail{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--font-body);
+  font-size:var(--type-metadata);
+  font-weight:var(--font-weight-metadata);
+  text-transform:uppercase;
+  letter-spacing:var(--type-metadata-tracking);
+}
+.admin-table .status-pass::before{content:"âœ“";color:var(--pass)}
+.admin-table .status-fail::before{content:"!";color:var(--fail)}
+
+/* Reveal utilities: fade + translate, line mask, image clip, stagger.
+   Pair with data-reveal so the shared observer adds .is-visible. */
+.reveal-ready .reveal-fade,.reveal-ready .reveal-mask,
+.reveal-ready .reveal-image,.reveal-ready .reveal-stagger > *{
+  opacity:0;
+  transition:
+    opacity var(--t-reveal-2) var(--ease-out),
+    transform var(--t-reveal-2) var(--ease-out),
+    clip-path var(--t-large-1) var(--ease-out);
+}
+.reveal-ready .reveal-fade:not(.is-visible),.reveal-ready .reveal-mask:not(.is-visible),
+.reveal-ready .reveal-image:not(.is-visible),.reveal-ready .reveal-stagger > *:not(.is-visible){
+  will-change:opacity,transform;
+}
+.reveal-fade{transform:translateY(18px)}
+.reveal-mask{
+  transform:translateY(110%);
+  clip-path:inset(0 0 100% 0);
+}
+.reveal-image{
+  transform:scale(1.02);
+  clip-path:inset(0 0 100% 0);
+}
+.reveal-stagger > *{transform:translateY(14px)}
+.reveal-fade.is-visible,.reveal-mask.is-visible,
+.reveal-image.is-visible,.reveal-stagger > .is-visible{
+  opacity:1;
+  transform:none;
+  clip-path:inset(0 0 0 0);
+}
+.reveal-stagger > *:nth-child(2){transition-delay:80ms}
+.reveal-stagger > *:nth-child(3){transition-delay:160ms}
+.reveal-stagger > *:nth-child(4){transition-delay:240ms}
+.reveal-stagger > *:nth-child(5){transition-delay:320ms}
+.reveal-stagger > *:nth-child(6){transition-delay:400ms}
+
+/* Image hover: restrained scale only. */
+.hover-zoom{overflow:hidden}
+.hover-zoom img{display:block;width:100%;height:100%;object-fit:cover;transition:transform var(--t-ui-2) var(--ease-out)}
+.hover-zoom:hover img,.hover-zoom:focus-within img{transform:scale(1.03)}
+
+/* Keep reveal content visible without JS motion. */
+.no-js .reveal-fade,.no-js .reveal-mask,.no-js .reveal-image,.no-js .reveal-stagger > *,
+.no-js [data-reveal],
+.no-js .hero-title-word,
+.no-js .hero-emblem,
+.no-js .hero-float,
+.no-js .emblem-heartbeat,
+.no-js .info-mark-line,
+.no-js .info-mark-node,
+.no-js .info-mark-num,
+.no-js .about-mark-cross,
+.no-js .about-mark-frame,
+.no-js .about-mark-line{
+  opacity:1;
+  transform:none;
+  clip-path:none;
+  stroke-dashoffset:0;
+  animation:none;
+  transition:none;
+}
+
+/* ===== Editorial utilities =====
+   Shared by page lanes. Content-driven: no fixed widths, no page-specific hacks. */
+
+/* 12-column editorial grid. Spans collapse in two stages: 12 -> 6 -> 1. */
+.ed-grid{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:clamp(16px,2vw,28px);
+  min-width:0;
+}
+.ed-grid > *{min-width:0}
+.ed-span-3{grid-column:span 3}
+.ed-span-4{grid-column:span 4}
+.ed-span-6{grid-column:span 6}
+.ed-span-8{grid-column:span 8}
+.ed-span-12,.ed-span-full{grid-column:1/-1}
+
+/* Horizontal rule with editorial weight variants. */
+.ed-rule{
+  width:100%;
+  height:1px;
+  border:0;
+  margin:0;
+  background:var(--line);
+}
+.ed-rule--strong{height:2px;background:var(--rule-strong)}
+.ed-rule--red{height:2px;background:var(--field-red)}
+
+/* Oversized index numeral: tabular, tight, never wider than its container. */
+.ed-index{
+  display:block;
+  max-width:100%;
+  font-family:var(--font-accent);
+  font-size:var(--type-index);
+  font-weight:var(--font-weight-display);
+  line-height:.82;
+  letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+  overflow-wrap:break-word;
+}
+
+/* Caption and margin note. Caption is metadata; note is a narrow reading measure. */
+.ed-caption{
+  display:block;
+  font-family:var(--font-body);
+  font-size:var(--type-microcopy);
+  line-height:var(--type-microcopy-line-height);
+  color:var(--caption);
+}
+.ed-note{
+  max-width:var(--measure-note);
+  font-size:var(--type-microcopy);
+  line-height:1.7;
+  color:var(--ink-muted);
+}
+.ed-note p + p{margin-top:.75em}
+
+/* Image plate: warm field, square corners, intrinsic media size. */
+.ed-plate{
+  position:relative;
+  display:block;
+  margin:0;
+  border:1px solid var(--line);
+  border-radius:var(--radius-editorial);
+  background:var(--field-warm);
+  overflow:hidden;
+  min-width:0;
+}
+.ed-plate img,.ed-plate picture img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+/* Stamp: small uppercase ledger mark, bordered, no glow. */
+.ed-stamp{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  max-width:100%;
+  padding:6px 10px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-editorial);
+  background:transparent;
+  font-family:var(--font-body);
+  font-size:var(--type-metadata);
+  font-weight:var(--font-weight-metadata);
+  line-height:var(--type-metadata-line-height);
+  letter-spacing:var(--type-metadata-tracking);
+  text-transform:uppercase;
+  color:var(--ink-muted);
+}
+
+/* Documentary figure: media plus caption, stacked, content-sized. */
+.doc-figure{
+  display:grid;
+  gap:10px;
+  margin:0;
+  min-width:0;
+}
+.doc-figure img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.doc-caption{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 10px;
+  font-size:var(--type-microcopy);
+  line-height:1.6;
+  color:var(--caption);
+}
+.doc-caption .doc-caption-index{
+  font-variant-numeric:tabular-nums;
+  font-weight:var(--font-weight-metadata);
+  color:var(--red);
+}
+
+/* Motion: rule draws, index unmasks, plate rises. Pair with data-reveal/observer:
+   either the utility element itself carries data-reveal (same-element
+   .is-visible below), or a data-reveal ancestor gains .is-visible and
+   releases utility descendants (parent selectors after the plate rules). */
+.reveal-rule,
+.reveal-index,
+.reveal-plate{
+  transition:
+    transform var(--t-reveal-1) var(--ease-out),
+    opacity var(--t-reveal-1) var(--ease-out),
+    clip-path var(--t-reveal-2) var(--ease-out);
+}
+.reveal-rule{transform-origin:left center}
+.reveal-ready .reveal-rule{transform:scaleX(0)}
+.reveal-ready .reveal-rule.is-visible{transform:scaleX(1)}
+.reveal-ready .reveal-index{clip-path:inset(0 100% 0 0)}
+.reveal-ready .reveal-index.is-visible{clip-path:inset(0 0 0 0)}
+.reveal-ready .reveal-plate{opacity:0;transform:translateY(16px)}
+.reveal-ready .reveal-plate.is-visible{opacity:1;transform:none}
+/* Parent pattern: observer adds .is-visible to the [data-reveal] element
+   only, so descendants release when their revealed ancestor does. */
+.reveal-ready [data-reveal].is-visible .reveal-rule{transform:scaleX(1)}
+.reveal-ready [data-reveal].is-visible .reveal-index{clip-path:inset(0 0 0 0)}
+.reveal-ready [data-reveal].is-visible .reveal-plate{opacity:1;transform:none}
+
+/* Keep editorial reveal content visible without JS. */
+.no-js .reveal-rule,
+.no-js .reveal-index,
+.no-js .reveal-plate{
+  opacity:1;
+  transform:none;
+  clip-path:none;
+  transition:none;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .reveal-rule,.reveal-index,.reveal-plate{transition:none}
+  .reveal-ready .reveal-rule{transform:none}
+  .reveal-ready .reveal-index{clip-path:none}
+  .reveal-ready .reveal-plate{opacity:1;transform:none}
+}
+
+@media (max-width:980px){
+  .ed-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ed-span-3,.ed-span-4{grid-column:span 3}
+  .ed-span-6,.ed-span-8,.ed-span-12{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .ed-grid{grid-template-columns:minmax(0,1fr)}
+  .ed-span-3,.ed-span-4,.ed-span-6,.ed-span-8,.ed-span-12,.ed-span-full{grid-column:1/-1}
+  .ed-note{max-width:100%}
+}
+
+/* ===== Playful editorial utilities (shared contract for page lanes) =====
+   Principles, not a uniform template: tokens above fix type roles, palette,
+   spacing rhythm, radius language (plates 2â€“8px, buttons pill), one stroke
+   icon system, and restrained motion. Sections are NOT forced into one
+   centered max-width box, one column count, or one heading alignment.
+   The existing .section/.page-hero container remains the default reading
+   measure; use .full-bleed below when a section should break out to the
+   viewport edge, span asymmetrically (.ed-grid spans), or overshoot
+   decoratively inside an overflow-hidden parent. Keep breakouts inside
+   the viewport at 320px â€” body overflow-x:hidden is a guard, not a layout. */
+
+/* Baloo 2 accent role: hero highlight words, big numbers, sticker labels. */
+.font-accent{
+  font-family:var(--font-accent);
+  font-weight:700;
+}
+.num-display{
+  font-family:var(--font-accent);
+  font-size:clamp(2.75rem,6vw,4.5rem);
+  font-weight:700;
+  line-height:.95;
+  letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Sticker: rotated Baloo label on red-dark with one hard offset shadow.
+   Use sparingly (once per composition); pair with aria-hidden if purely
+   decorative, or real text if it carries meaning. */
+.sticker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  max-width:100%;
+  padding:6px 14px;
+  border-radius:999px;
+  background:var(--red-dark);
+  color:var(--bg);
+  font-family:var(--font-accent);
+  font-size:1rem;
+  font-weight:700;
+  line-height:1.2;
+  transform:rotate(-3deg);
+  box-shadow:3px 3px 0 var(--ink);
+}
+
+/* Wavy divider: wave rendered by mask so the colour follows currentColor.
+   Markup: <div class="wavy-divider" aria-hidden="true"></div> */
+.wavy-divider{
+  display:block;
+  width:100%;
+  height:24px;
+  color:var(--red);
+  background-color:currentColor;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cpath d='M0 12 Q12 2 24 12 T48 12' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cpath d='M0 12 Q12 2 24 12 T48 12' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x;
+  mask-repeat:repeat-x;
+  -webkit-mask-position:center;
+  mask-position:center;
+  -webkit-mask-size:48px 24px;
+  mask-size:48px 24px;
+}
+
+/* Full-bleed breakout: place inside a centered container to stretch a
+   section edge-to-edge (full-width background, oversized type, edge
+   imagery). No-op when the parent is already full width. */
+.full-bleed{
+  width:100vw;
+  max-width:100vw;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+}
+
+
