@@ -38,7 +38,7 @@ const isActive = (key: string) => current === key;
       {items.map((item) => (
         <a
           href={item.href}
-          class:list={['px-nav-link', { 'is-active': isActive(item.key) }]}
+          class:list={['px-nav-link', { 'is-active': isActive(item.key), 'is-accent': item.key === 'kontak' }]}
           aria-current={isActive(item.key) ? 'page' : undefined}
         >
           {item.label}

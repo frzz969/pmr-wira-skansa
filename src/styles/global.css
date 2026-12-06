@@ -108,6 +108,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .px-nav-link.is-active, .px-nav-link[aria-current="page"] {
   background: var(--pmr-red); color: #fff; border-color: var(--pmr-red); box-shadow: none;
 }
+.px-nav-link.is-accent { color: var(--pmr-red); border-color: rgba(201,47,58,0.35); }
+.px-nav-link.is-accent:hover { background: var(--pale-rose); color: var(--deep-burgundy); }
 
 /* mobile rail/topbar behavior */
 .px-mobile-rail { display: flex; align-items: center; gap: 10px; }
