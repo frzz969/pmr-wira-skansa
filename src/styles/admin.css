@@ -125,6 +125,28 @@
     text-decoration: none;
   }
   .adm-public-link:hover { background: var(--warm-ivory); }
+  .adm-sidebar-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    margin-bottom: 4px;
+    border: 1px solid rgba(154, 42, 42, 0.2);
+    border-radius: 8px;
+    background: transparent;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #9a2a2a;
+    cursor: pointer;
+    text-align: left;
+  }
+  .adm-sidebar-logout:hover { background: rgba(154, 42, 42, 0.06); }
+  .adm-sidebar-logout:focus-visible {
+    outline: 2px solid var(--pmr-red);
+    outline-offset: 2px;
+  }
   .adm-sidebar-note {
     margin-top: 10px;
     padding: 0 10px;

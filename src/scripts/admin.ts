@@ -780,12 +780,14 @@ function init(): void {
     document.getElementById('admToolbarExport')?.addEventListener('click', downloadConfig);
     document.getElementById('exportBtn')?.addEventListener('click', downloadConfig);
 
-    document.getElementById('admLogoutBtn')?.addEventListener('click', () => {
+    const handleLogout = (): void => {
       record('logout-ui', 'sesi UI lokal ditutup');
       clearSessionInfo(localStorage);
       toast('Sesi lokal dihapus.', 'ok');
       window.location.replace(loginHref(base));
-    });
+    };
+    document.getElementById('admLogoutBtn')?.addEventListener('click', handleLogout);
+    document.getElementById('admSidebarLogoutBtn')?.addEventListener('click', handleLogout);
 
     document.getElementById('saveAnnouncementBtn')?.addEventListener('click', async () => {
       const statusEl = byId<HTMLSelectElement>('announcementStatus');
