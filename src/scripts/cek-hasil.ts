@@ -265,6 +265,7 @@ function init(): void {
       : found
         ? 'BELUM DAPAT BERGABUNG'
         : 'TIDAK DITEMUKAN';
+    const statusLabel = lolos ? 'STATUS: DITERIMA' : found ? 'STATUS: BELUM DITERIMA' : 'STATUS: TIDAK DITEMUKAN';
     const statusClass = lolos ? 'is-pass' : found ? 'is-fail' : 'is-neutral';
     const school = config?.site?.school || 'SMK Negeri 1 Sukoharjo';
     const regNumber = '—';
@@ -280,25 +281,24 @@ function init(): void {
         : (config?.correctionNote || 'Jika kamu merasa sudah mendaftar, hubungi panitia PMR Wira SKANSA untuk pengecekan data.');
 
     const actions = lolos
-      ? '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">&#8592; KEMBALI</button>\
-            <button type="button" class="ann-btn" id="waButton">' + escapeHTML(translate('cek.actionWa')) + '</button>\
-            <a class="ann-btn" href="' + link('diterima/') + '">INFO DITERIMA</a>\
-            <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>\
-            <p id="waError" class="px-field-error" hidden role="status" aria-live="polite"></p>'
+      ? '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">&#8592; Kembali</button>'
+        + '<button type="button" class="ann-btn" id="waButton">' + escapeHTML(translate('cek.actionWa')) + '</button>'
+        + '<a class="ann-btn" href="' + link('diterima/') + '">Info diterima</a>'
+        + '<a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>'
+        + '<p id="waError" class="px-field-error" hidden role="status" aria-live="polite"></p>'
       : found
-        ? '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">&#8592; KEMBALI</button>\
-            <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>\
-            <a class="ann-btn" href="' + link('') + '">' + escapeHTML(translate('cek.actionHome')) + '</a>'
-        : '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">&#8592; KEMBALI</button>\
-            <a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionReport')) + '</a>\
-            <a class="ann-btn" href="' + link('') + '">' + escapeHTML(translate('cek.actionHome')) + '</a>';
+        ? '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">&#8592; Kembali</button>'
+          + '<a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>'
+          + '<a class="ann-btn" href="' + link('') + '">' + escapeHTML(translate('cek.actionHome')) + '</a>'
+        : '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">&#8592; Kembali</button>'
+          + '<a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionReport')) + '</a>'
+          + '<a class="ann-btn" href="' + link('') + '">' + escapeHTML(translate('cek.actionHome')) + '</a>';
 
     const dataItems = [
-      '<div class="ann-data-item"><dt>NOMOR PENDAFTARAN</dt><dd>' + escapeHTML(regNumber) + '</dd></div>',
-      '<div class="ann-data-item"><dt>NAMA PESERTA</dt><dd>' + namaAman + '</dd></div>',
+      '<div class="ann-data-item"><dt>NAMA</dt><dd>' + namaAman + '</dd></div>',
       '<div class="ann-data-item"><dt>KELAS</dt><dd>' + kelasAman + '</dd></div>',
       '<div class="ann-data-item"><dt>SEKOLAH</dt><dd>' + escapeHTML(school) + '</dd></div>',
-      '<div class="ann-data-item"><dt>STATUS</dt><dd>' + escapeHTML(statusValue) + '</dd></div>',
+      '<div class="ann-data-item"><dt>NO. PENDAFTARAN</dt><dd>' + escapeHTML(regNumber) + '</dd></div>',
     ].join('');
 
     page.innerHTML = '\
@@ -320,22 +320,16 @@ function init(): void {
           <div class="ann-identity">\
             <p class="ann-label">HASIL SELEKSI</p>\
             <h2 class="ann-name">' + escapeHTML(bannerTitle) + '</h2>\
-            <p class="ann-designation">' + (lolos ? 'STATUS: DITERIMA' : found ? 'STATUS: BELUM DITERIMA' : 'STATUS: TIDAK DITEMUKAN') + '</p>\
+            <p class="ann-designation ' + statusClass + '">' + escapeHTML(statusLabel) + '</p>\
             <p class="ann-school">' + escapeHTML(bannerText) + '</p>\
           </div>\
-          <div class="ann-status-hero ' + statusClass + '">\
-            <p class="ann-status-label">' + escapeHTML(translate('cek.labelStatus')) + '</p>\
-            <p class="ann-status-word"><span class="ann-status-dot" aria-hidden="true"></span><span class="ann-status-accent">' + escapeHTML(statusValue) + '</span></p>\
-          </div>\
-          <dl class="ann-data">' + dataItems + '</dl>\
+          <dl class="ann-data ann-data-compact">' + dataItems + '</dl>\
           <div class="ann-notice">\
             <h3>' + escapeHTML(noticeTitle) + '</h3>\
             <p>' + escapeHTML(noticeText) + '</p>\
           </div>\
           <p class="ann-footnote">' + escapeHTML(translate('cek.footnote')) + '</p>\
-          <nav class="ann-actions" aria-label="' + escapeHTML(translate('cek.resultAria')) + '">\
-            ' + actions + '\
-          </nav>\
+          <nav class="ann-actions ann-actions-compact" aria-label="' + escapeHTML(translate('cek.resultAria')) + '">' + actions + '</nav>\
         </div>\
       </div>\
     </div>';

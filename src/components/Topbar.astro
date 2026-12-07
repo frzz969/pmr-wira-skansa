@@ -134,3 +134,22 @@ const isActive = (key: string) => current === key;
     window.addEventListener('scroll', onScroll, { passive: true });
   })();
 </script>
+
+<style>
+  @media (max-width: 899px) {
+    .px-nav {
+      left: auto;
+      right: 12px;
+      width: max-content;
+      min-width: 176px;
+      max-width: min(240px, calc(100vw - 24px));
+    }
+
+    .px-nav-link {
+      width: 100%;
+      min-height: 44px;
+      box-sizing: border-box;
+      white-space: nowrap;
+    }
+  }
+</style>

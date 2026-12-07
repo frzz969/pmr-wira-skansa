@@ -126,7 +126,10 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   :global(.px-result .ann-identity) { padding: 20px 24px; border-bottom: 2px solid rgba(118,43,54,0.2); }
   :global(.px-result .ann-label) { margin:0 0 6px; font-family: var(--font-label); font-size:11px; letter-spacing:0.5px; text-transform:uppercase; color: var(--muted); }
   :global(.px-result .ann-name) { margin:0 0 4px; font-family: var(--font-display); font-size: clamp(24px,4vw,34px); line-height:1.15; font-weight:700; color: var(--deep-burgundy); text-transform:uppercase; overflow-wrap:anywhere; }
-  :global(.px-result .ann-designation) { margin:0; font-size:16px; line-height:24px; color: var(--dark-ink); font-weight:600; }
+  :global(.px-result .ann-designation) { margin:0 0 6px; font-family: var(--font-label); font-size:12px; line-height:18px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
+  :global(.px-result .ann-designation.status-pass) { color: var(--accepted-blue); }
+  :global(.px-result .ann-designation.status-fail) { color: var(--pmr-red); }
+  :global(.px-result .ann-designation.status-neutral) { color: var(--muted); }
   :global(.px-result .ann-school) { margin:2px 0 0; font-size:14px; line-height:22px; color: var(--muted); }
   :global(.px-result .ann-status-hero) { padding: 18px 24px; border-bottom: 2px solid rgba(118,43,54,0.2); }
   :global(.px-result .ann-status-hero.is-pass) { background: var(--accepted-blue-soft); color: var(--accepted-blue-ink); }
@@ -167,10 +170,52 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
   /* countdown bar animation hook (script sets --countdown-duration and resets animation) */
   :global(.count-line span) { animation: pxCountDown var(--countdown-duration, 3s) linear forwards; width: 0%; }
   @keyframes pxCountDown { from { width: 0%; } to { width: 100%; } }
+
+  /* Mobile: maximize result card space, keep identity intact. */
   @media (max-width: 640px) {
-    :global(.px-result .ann-data) { grid-template-columns: 1fr; }
-    :global(.px-result .ann-data-item:nth-child(even)) { padding-left:0; border-left:0; border-top:1px solid rgba(118,43,54,0.2); }
-    :global(.px-result .ann-actions) { flex-direction: column; }
-    :global(.px-result .ann-btn) { width: 100%; }
+    /* Result view: hide main nav chrome, use near-full width. */
+    :global(body.is-result .px-topbar),
+    :global(body.is-result .px-menu-toggle) { display: none !important; }
+    :global(body.is-result .px-page) { padding-top: 0; }
+    :global(.px-result) { padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important; min-height: 100svh !important; align-items: flex-start !important; }
+    :global(.px-result.active) { align-items: flex-start !important; }
+    :global(.px-result-shell) { width: 100%; }
+
+    /* Tighter announcement card. */
+    :global(.px-result .ann) { box-shadow: 4px 4px 0 var(--deep-burgundy); border-radius: 6px; }
+    :global(.px-result .ann-head) { padding: 10px 14px; }
+    :global(.px-result .ann-head-inner) { gap: 8px; }
+    :global(.px-result .ann-kicker) { margin: 0 0 2px; font-size: 9px; line-height: 14px; }
+    :global(.px-result .ann-title) { font-size: 18px; line-height: 1.15; }
+    :global(.px-result .ann-brand) { gap: 6px; font-size: 9px; }
+    :global(.px-result .ann-brand-mark) { width: 26px; height: 26px; font-size: 16px; }
+
+    :global(.px-result .ann-identity) { padding: 12px 14px; }
+    :global(.px-result .ann-label) { margin: 0 0 2px; font-size: 9px; }
+    :global(.px-result .ann-name) { font-size: clamp(20px, 6vw, 28px); line-height: 1.1; margin: 0 0 4px; }
+    :global(.px-result .ann-school) { margin: 0; font-size: 12px; line-height: 18px; }
+
+    :global(.px-result .ann-status-hero) { padding: 10px 14px; }
+    :global(.px-result .ann-status-label) { margin: 0 0 2px; font-size: 9px; }
+    :global(.px-result .ann-status-word) { gap: 8px; font-size: clamp(22px, 6.5vw, 30px); }
+    :global(.px-result .ann-status-dot) { width: 10px; height: 10px; }
+
+    /* Compact 2-col data grid; keep info readable. */
+    :global(.px-result .ann-data) { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 14px; padding: 4px 14px 6px; }
+    :global(.px-result .ann-data-item) { padding: 8px 0; }
+    :global(.px-result .ann-data-item:nth-child(even)) { padding-left: 0; border-left: 0; border-top: 0; }
+    :global(.px-result .ann-data-item dt) { margin: 0 0 2px; font-size: 9px; line-height: 14px; }
+    :global(.px-result .ann-data-item dd) { font-size: 13px; line-height: 18px; }
+
+    :global(.px-result .ann-notice) { margin: 0 14px; padding: 8px 0 0; }
+    :global(.px-result .ann-notice h3) { margin: 0 0 2px; font-size: 9px; }
+    :global(.px-result .ann-notice p) { font-size: 12px; line-height: 18px; }
+    :global(.px-result .ann-footnote) { margin: 0 14px; padding: 6px 0 0; font-size: 10px; line-height: 15px; }
+
+    /* Compact action row: wrap, not stacked full-width. */
+    :global(.px-result .ann-actions) { margin-top: 8px; padding: 10px 14px 12px; gap: 8px; flex-direction: row; flex-wrap: wrap; }
+    :global(.px-result .ann-btn) { width: auto; min-height: 38px; padding: 8px 12px; font-size: 9px; line-height: 14px; box-shadow: 2px 2px 0 var(--deep-burgundy); }
+    :global(.px-result .ann-btn-primary) { box-shadow: 2px 2px 0 var(--deep-burgundy); }
+    :global(.px-result .ann[data-result="accepted"] .ann-btn-primary) { box-shadow: 2px 2px 0 var(--accepted-blue-ink); }
   }
 </style>
