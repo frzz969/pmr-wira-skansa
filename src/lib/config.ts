@@ -100,13 +100,21 @@ function normalizeStringArray(value: unknown): string[] {
   return value.map((v) => asString(v).trim()).filter(Boolean);
 }
 
-function normalizeFaq(value: unknown): Array<{ q: string; a: string }> {
+const FAQ_CATEGORIES = new Set(['rekrutmen', 'hasil', 'keanggotaan', 'data', 'privasi']);
+
+function normalizeFaq(value: unknown): Array<{ q: string; a: string; category?: string }> {
   if (!Array.isArray(value)) return [];
   return value
     .filter((item) => item && typeof item === 'object' && !Array.isArray(item))
     .map((item) => {
       const obj = item as Record<string, unknown>;
-      return { q: asString(obj.q).trim(), a: asString(obj.a).trim() };
+      const entry: { q: string; a: string; category?: string } = {
+        q: asString(obj.q).trim(),
+        a: asString(obj.a).trim(),
+      };
+      const category = asString(obj.category).trim();
+      if (FAQ_CATEGORIES.has(category)) entry.category = category;
+      return entry;
     })
     .filter((item) => item.q || item.a);
 }
@@ -131,6 +139,30 @@ function normalizeStages(value: unknown): Array<{ name: string; desc: string }> 
       return { name: asString(obj.name).trim(), desc: asString(obj.desc).trim() };
     })
     .filter((item) => item.name || item.desc);
+}
+
+function normalizeLayanan(value: unknown): NonNullable<SiteConfig['layanan']> | undefined {
+  if (value === undefined || value === null) return undefined;
+  const obj = asObject(value, 'layanan');
+  const itemsRaw = Array.isArray(obj.items) ? obj.items : [];
+  const items = itemsRaw
+    .map((raw, index) => {
+      const item = asObject(raw, `layanan.items[${index}]`);
+      const entriesRaw = Array.isArray(item.entries) ? item.entries : [];
+      return {
+        id: asString(item.id).trim(),
+        title: asString(item.title).trim(),
+        schedule: asString(item.schedule).trim(),
+        entries: entriesRaw
+          .map((entryRaw, entryIndex) => {
+            const entry = asObject(entryRaw, `layanan.items[${index}].entries[${entryIndex}]`);
+            return { label: asString(entry.label).trim(), value: asString(entry.value).trim() };
+          })
+          .filter((entry) => entry.label || entry.value),
+      };
+    })
+    .filter((item) => item.id || item.title);
+  return { note: asString(obj.note).trim(), items };
 }
 
 export function validateAndNormalizeConfig(input: unknown): ConfigValidation {
@@ -213,6 +245,7 @@ export function validateAndNormalizeConfig(input: unknown): ConfigValidation {
         notes: normalizeStringArray(scheduleRaw.notes),
       },
       participants,
+      layanan: normalizeLayanan(root.layanan),
     };
 
     return { ok: true, config, warnings };

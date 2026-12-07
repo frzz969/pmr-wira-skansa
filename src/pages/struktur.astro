@@ -1,0 +1,1134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
+
+type Peran = { jabatan: string; tugas: string };
+type Bidang = { nama: string; tugas: string; icon: string };
+type Divisi = { nama: string; tugas: string };
+type Rumpun = { nama: string; kelas: string; divisi: Divisi[] };
+
+const pimpinan: Peran[] = [
+  { jabatan: 'Ketua', tugas: 'Memimpin dan mengoordinasikan organisasi.' },
+  { jabatan: 'Wakil Ketua', tugas: 'Membantu ketua dan mengoordinasikan pelaksanaan program.' },
+];
+
+const sekretariat: Peran[] = [
+  { jabatan: 'Sekretaris 1', tugas: 'Mengelola administrasi dan korespondensi.' },
+  { jabatan: 'Sekretaris 2', tugas: 'Mengelola pencatatan dan pengarsipan dokumen.' },
+];
+
+const bendahara: Peran[] = [
+  { jabatan: 'Bendahara 1', tugas: 'Mengelola keuangan dan pencatatan kas.' },
+  { jabatan: 'Bendahara 2', tugas: 'Membantu penyusunan anggaran kegiatan.' },
+  { jabatan: 'Bendahara 3', tugas: 'Mengelola bukti transaksi dan laporan keuangan.' },
+];
+
+const bidang: Bidang[] = [
+  { nama: 'Bidang Giat', tugas: 'Merencanakan, mengoordinasikan, dan mengevaluasi program kegiatan anggota.', icon: 'event' },
+  { nama: 'Bidang Perlengkapan', tugas: 'Mengelola inventaris, menyiapkan perlengkapan, dan memastikan kesiapan logistik.', icon: 'inventory_2' },
+  { nama: 'Bidang PDD', tugas: 'Mengelola publikasi, desain visual, dokumentasi, dan informasi kegiatan.', icon: 'palette' },
+  { nama: 'Bidang Humas', tugas: 'Menjalin komunikasi dan membangun hubungan dengan pihak internal maupun eksternal.', icon: 'campaign' },
+];
+
+const pengurusIntiCount = pimpinan.length + sekretariat.length + bendahara.length;
+
+let nomorDivisi = 0;
+const rumpunDivisi = ([
+  {
+    nama: 'KESEHATAN & KEDARURATAN',
+    kelas: 'is-kesehatan',
+    divisi: [
+      { nama: 'Pertolongan Pertama', tugas: 'Mempelajari penilaian kondisi korban, penanganan cedera, dan evakuasi awal.' },
+      { nama: 'Tandu Darurat', tugas: 'Mempelajari pembuatan tandu sederhana dan teknik pemindahan korban secara aman.' },
+      { nama: 'Perawatan Keluarga', tugas: 'Mengenal prinsip perawatan orang sakit, kebersihan, dan pemantauan kondisi dasar.' },
+      { nama: 'Donor Darah Sukarela', tugas: 'Memahami edukasi donor darah dan pentingnya partisipasi masyarakat.' },
+      { nama: 'Simulasi Bencana', tugas: 'Melatih koordinasi pertolongan pertama dan perawatan korban melalui skenario kebencanaan.' },
+    ],
+  },
+  {
+    nama: 'KREATIVITAS & MEDIA',
+    kelas: 'is-kreativitas',
+    divisi: [
+      { nama: 'Seni', tugas: 'Ekspresi seni dan pertunjukan bertema kemanusiaan.' },
+      { nama: 'Poster', tugas: 'Komunikasi visual melalui desain poster edukatif.' },
+      { nama: 'Video Edukasi', tugas: 'Produksi video untuk menyampaikan pesan kepalangmerahan.' },
+      { nama: 'Drama Kepalangmerahan', tugas: 'Penyampaian pesan kemanusiaan melalui seni peran.' },
+      { nama: 'Jurnalistik Remaja', tugas: 'Peliputan, penulisan berita, dan publikasi kegiatan.' },
+    ],
+  },
+  {
+    nama: 'EDUKASI & PENALARAN',
+    kelas: 'is-edukasi',
+    divisi: [
+      { nama: 'Pendidikan Remaja Sebaya', tugas: 'Edukasi kesehatan dan pengembangan pengetahuan remaja.' },
+      { nama: 'Cerdas Cermat', tugas: 'Menguji pemahaman materi kepalangmerahan.' },
+      { nama: 'Orienteering Challenge', tugas: 'Navigasi menggunakan peta, kompas, dan kemampuan orientasi.' },
+      { nama: 'Tutor Sebaya', tugas: 'Berbagi pengetahuan dan membantu proses belajar anggota.' },
+    ],
+  },
+] as Rumpun[]).map((rumpun) => {
+  const divisi = rumpun.divisi.map((item) => ({ ...item, nomor: String(++nomorDivisi).padStart(2, '0') }));
+  return {
+    ...rumpun,
+    divisi,
+    rentang: `${divisi[0]?.nomor ?? ''}\u2013${divisi[divisi.length - 1]?.nomor ?? ''}`,
+  };
+});
+
+const totalDivisi = nomorDivisi;
+---
+
+<BaseLayout
+  title="Struktur Organisasi | PMR Wira SMK Negeri 1 Sukoharjo"
+  description="Susunan kepengurusan PMR Wira SMK Negeri 1 Sukoharjo periode 2025/2026: pengurus inti, bidang organisasi, dan divisi pengembangan kompetensi."
+  current="struktur"
+  ctaHref={link('rekrutmen/')}
+  ctaLabel="REKRUTMEN"
+>
+  <section class="px-hero-simple" aria-labelledby="strukturTitle">
+    <div class="px-hero-simple-grid">
+      <div class="px-hero-simple-copy">
+        <div class="px-hero-meta">
+          <span class="px-badge px-badge-red">STRUKTUR ORGANISASI</span>
+          <span class="px-badge">Periode 2025/2026</span>
+          <span class="px-badge">Pengurus Inti</span>
+          <span class="px-badge">Bidang &amp; Divisi</span>
+        </div>
+        <h1 class="px-display" id="strukturTitle" style="font-size:clamp(32px,5vw,56px); line-height:1.05;">
+          Mengenal Kepengurusan <span class="accent">PMR Wira</span>
+        </h1>
+        <p class="px-lead">
+          Susunan kepengurusan PMR Wira SKANSA periode 2025/2026, mulai dari pimpinan, pengurus inti,
+          bidang organisasi, hingga divisi lomba.
+        </p>
+        <ul class="struktur-stats" aria-label="Ringkasan struktur organisasi">
+          <li><span class="struktur-stat-num">{String(pengurusIntiCount).padStart(2, '0')}</span><span class="struktur-stat-label">Pengurus Inti</span></li>
+          <li><span class="struktur-stat-num">{String(bidang.length).padStart(2, '0')}</span><span class="struktur-stat-label">Bidang</span></li>
+          <li><span class="struktur-stat-num">{String(totalDivisi).padStart(2, '0')}</span><span class="struktur-stat-label">Divisi</span></li>
+        </ul>
+      </div>
+
+      <div class="px-hero-simple-art" aria-hidden="true">
+        <div class="px-sun-frame" style="max-width:280px;">
+          <svg viewBox="0 0 240 200" width="100%" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <rect width="240" height="200" fill="#F8F5EF" />
+            <g fill="#C92F3A" opacity="0.18">
+              <rect x="14" y="18" width="4" height="4" />
+              <rect x="222" y="34" width="4" height="4" />
+              <rect x="26" y="188" width="4" height="4" />
+              <rect x="210" y="176" width="4" height="4" />
+            </g>
+
+            <!-- simpul puncak -->
+            <rect x="92" y="20" width="56" height="24" fill="#FEFCF9" stroke="#762B36" stroke-width="3" />
+            <rect x="110" y="28" width="20" height="8" fill="#C92F3A" />
+            <rect x="118" y="44" width="4" height="18" fill="#762B36" />
+
+            <!-- garis cabang -->
+            <rect x="44" y="60" width="150" height="4" fill="#762B36" />
+            <rect x="44" y="60" width="4" height="14" fill="#762B36" />
+            <rect x="118" y="60" width="4" height="14" fill="#762B36" />
+            <rect x="192" y="60" width="4" height="14" fill="#762B36" />
+
+            <!-- tiga simpul kedua -->
+            <rect x="20" y="74" width="52" height="26" fill="#FEFCF9" stroke="#762B36" stroke-width="3" />
+            <rect x="94" y="74" width="52" height="26" fill="#FEFCF9" stroke="#762B36" stroke-width="3" />
+            <rect x="168" y="74" width="52" height="26" fill="#FEFCF9" stroke="#762B36" stroke-width="3" />
+            <g fill="#F3DADA">
+              <rect x="26" y="81" width="34" height="4" />
+              <rect x="100" y="81" width="34" height="4" />
+              <rect x="174" y="81" width="34" height="4" />
+            </g>
+            <g fill="#E8A1A5">
+              <rect x="26" y="89" width="20" height="4" />
+              <rect x="100" y="89" width="20" height="4" />
+              <rect x="174" y="89" width="20" height="4" />
+            </g>
+
+            <!-- deret divisi -->
+            <g fill="#E8A1A5">
+              <rect x="30" y="124" width="18" height="10" />
+              <rect x="54" y="124" width="18" height="10" />
+              <rect x="78" y="124" width="18" height="10" />
+              <rect x="102" y="124" width="18" height="10" />
+              <rect x="126" y="124" width="18" height="10" />
+              <rect x="150" y="124" width="18" height="10" />
+              <rect x="174" y="124" width="18" height="10" />
+            </g>
+            <g fill="#F3DADA">
+              <rect x="30" y="140" width="18" height="10" />
+              <rect x="54" y="140" width="18" height="10" />
+              <rect x="78" y="140" width="18" height="10" />
+              <rect x="102" y="140" width="18" height="10" />
+              <rect x="126" y="140" width="18" height="10" />
+              <rect x="150" y="140" width="18" height="10" />
+              <rect x="174" y="140" width="18" height="10" />
+            </g>
+            <rect x="126" y="124" width="18" height="10" fill="#C92F3A" />
+            <rect x="78" y="140" width="18" height="10" fill="#C92F3A" />
+
+            <rect x="30" y="168" width="180" height="4" fill="#762B36" opacity="0.22" />
+            <rect x="30" y="178" width="110" height="4" fill="#762B36" opacity="0.12" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="struktur-subnav" aria-label="Bagian halaman struktur" data-struktur-subnav>
+    <div class="struktur-subnav-inner">
+      <span class="struktur-subnav-label" aria-hidden="true">Langsung ke</span>
+      <ul>
+        <li>
+          <a class="struktur-subnav-link is-active" href="#pengurus-inti" aria-current="true">
+            <span class="struktur-subnav-no" aria-hidden="true">01</span> Pengurus Inti
+          </a>
+        </li>
+        <li>
+          <a class="struktur-subnav-link" href="#bidang-organisasi">
+            <span class="struktur-subnav-no" aria-hidden="true">02</span> Bidang Organisasi
+          </a>
+        </li>
+        <li>
+          <a class="struktur-subnav-link" href="#divisi-lomba">
+            <span class="struktur-subnav-no" aria-hidden="true">03</span> Divisi Lomba
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="px-section struktur-anchor" id="pengurus-inti" aria-labelledby="intiTitle">
+    <div class="px-section-head">
+      <div class="struktur-kicker">
+        <span class="px-badge">PENGURUS INTI</span>
+        <span class="px-note">{pengurusIntiCount} jabatan inti · {bidang.length} bidang</span>
+      </div>
+      <h2 class="px-h2" id="intiTitle" style="margin-top:10px;">Pengurus Inti</h2>
+      <p class="px-lead" style="max-width:70ch;">
+        Pimpinan di atas, lalu sekretariat dan bendahara sejajar, dengan bidang di bawahnya.
+      </p>
+    </div>
+
+    <div class="struktur-org">
+      <div class="struktur-tier">
+        <div class="struktur-tier-head">
+          <h3 class="struktur-tier-title">
+            <span class="material-symbols-rounded" aria-hidden="true">flag</span> PIMPINAN
+          </h3>
+          <span class="struktur-tier-count">{pimpinan.length} jabatan</span>
+        </div>
+        <ol class="struktur-row-list is-lead">
+          {pimpinan.map((peran) => (
+            <li>
+              <article class="struktur-node is-lead">
+                <h4 class="struktur-node-role">{peran.jabatan}</h4>
+                <p class="struktur-node-desc">{peran.tugas}</p>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="struktur-connector" aria-hidden="true"></div>
+
+      <div class="struktur-branches">
+        <div class="struktur-branch">
+          <div class="struktur-tier-head">
+            <h3 class="struktur-tier-title">
+              <span class="material-symbols-rounded" aria-hidden="true">description</span> SEKRETARIAT
+            </h3>
+            <span class="struktur-tier-count">{sekretariat.length} jabatan</span>
+          </div>
+          <ol class="struktur-row-list">
+            {sekretariat.map((peran) => (
+              <li>
+                <article class="struktur-node">
+                  <h4 class="struktur-node-role">{peran.jabatan}</h4>
+                  <p class="struktur-node-desc">{peran.tugas}</p>
+                </article>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="struktur-branch">
+          <div class="struktur-tier-head">
+            <h3 class="struktur-tier-title">
+              <span class="material-symbols-rounded" aria-hidden="true">payments</span> BENDAHARA
+            </h3>
+            <span class="struktur-tier-count">{bendahara.length} jabatan</span>
+          </div>
+          <ol class="struktur-row-list">
+            {bendahara.map((peran) => (
+              <li>
+                <article class="struktur-node">
+                  <h4 class="struktur-node-role">{peran.jabatan}</h4>
+                  <p class="struktur-node-desc">{peran.tugas}</p>
+                </article>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+      </div>
+
+      <div class="struktur-connector" aria-hidden="true"></div>
+
+      <div class="struktur-bidang struktur-anchor" id="bidang-organisasi">
+        <div class="struktur-tier-head">
+          <h3 class="struktur-tier-title">
+            <span class="material-symbols-rounded" aria-hidden="true">diversity_3</span> BIDANG
+          </h3>
+          <span class="struktur-tier-count">{bidang.length} bidang</span>
+        </div>
+        <div class="bidang-fan" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <ol class="bidang-list">
+          {bidang.map((item, i) => (
+            <li>
+              <article class="bidang-card">
+                <div class="bidang-card-head">
+                  <span class="bidang-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="bidang-icon material-symbols-rounded" aria-hidden="true">{item.icon}</span>
+                </div>
+                <h4 class="bidang-name">{item.nama}</h4>
+                <p class="bidang-desc">{item.tugas}</p>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-section struktur-anchor" id="divisi-lomba" aria-labelledby="divisiTitle">
+    <div class="px-section-head">
+      <div class="struktur-kicker">
+        <span class="px-badge">DIVISI LOMBA</span>
+        <span class="px-note">{totalDivisi} divisi · {rumpunDivisi.length} rumpun</span>
+      </div>
+      <h2 class="px-h2" id="divisiTitle" style="margin-top:10px;">DIVISI PENGEMBANGAN KOMPETENSI</h2>
+      <p class="px-lead" style="max-width:70ch;">
+        Empat belas divisi yang mencakup keterampilan kesehatan, kreativitas, edukasi, dan penalaran.
+      </p>
+      <p class="struktur-crossnote">Wadah latihan dan lomba anggota, terpisah dari susunan pengurus inti.</p>
+    </div>
+
+    <div class="divisi-groups">
+      {rumpunDivisi.map((rumpun) => (
+        <section class={`divisi-group ${rumpun.kelas}`} aria-labelledby={`divisi-${rumpun.kelas}`}>
+          <div class="divisi-group-head">
+            <div class="divisi-group-title-wrap">
+              <h3 class="divisi-group-title" id={`divisi-${rumpun.kelas}`}>
+                <span class="divisi-group-mark" aria-hidden="true"></span>
+                {rumpun.nama}
+              </h3>
+              <span class="divisi-group-range" aria-hidden="true">
+                {rumpun.rentang}
+              </span>
+            </div>
+            <span class="divisi-group-count">{rumpun.divisi.length} divisi</span>
+          </div>
+
+          <ol class="divisi-grid">
+            {rumpun.divisi.map((divisi) => (
+              <li class="divisi-item">
+                <span class="divisi-no" aria-hidden="true">{divisi.nomor}</span>
+                <div class="divisi-item-copy">
+                  <h4 class="divisi-name">{divisi.nama}</h4>
+                  <p class="divisi-desc">{divisi.tugas}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="struktur-cta" aria-labelledby="ctaTitle">
+    <svg class="struktur-cta-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <g fill="#F3DADA">
+        <rect x="48" y="0" width="24" height="120" />
+        <rect x="0" y="48" width="120" height="24" />
+      </g>
+    </svg>
+    <div class="struktur-cta-inner">
+      <div class="struktur-cta-copy">
+        <p class="struktur-cta-kicker">Gabung Bersama</p>
+        <h2 class="px-h2 struktur-cta-title" id="ctaTitle">Jadilah bagian dari PMR Wira.</h2>
+        <p class="struktur-cta-desc">
+          Kenali potensimu, kembangkan keterampilan, dan berkontribusi dalam kegiatan kemanusiaan
+          bersama PMR Wira SKANSA.
+        </p>
+      </div>
+      <div class="struktur-cta-actions">
+        <a class="px-btn-secondary struktur-cta-btn" href={link('rekrutmen/')}>
+          Lihat Rekrutmen
+          <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const subnav = document.querySelector('[data-struktur-subnav]');
+    if (subnav) {
+      const links = Array.from(subnav.querySelectorAll('a[href^="#"]'));
+      const targets = links
+        .map((link) => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      const setActive = (id) => {
+        links.forEach((link) => {
+          const active = link.getAttribute('href') === '#' + id;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      };
+
+      if ('IntersectionObserver' in window && targets.length) {
+        const visible = new Map();
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => visible.set(entry.target.id, entry.isIntersecting));
+            let activeId = '';
+            targets.forEach((target) => {
+              if (visible.get(target.id)) activeId = target.id;
+            });
+            if (activeId) setActive(activeId);
+          },
+          { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
+        );
+        targets.forEach((target) => observer.observe(target));
+      }
+    }
+  </script>
+</BaseLayout>
+
+<style>
+  .struktur-anchor {
+    scroll-margin-top: 96px;
+  }
+
+  /* ---------- Hero summary ---------- */
+  .struktur-stats {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+  }
+
+  .struktur-stats li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .struktur-stat-num {
+    font-family: var(--font-accent);
+    font-size: 24px;
+    line-height: 1;
+    color: var(--pmr-red);
+  }
+
+  .struktur-stat-label {
+    font-family: var(--font-label);
+    font-size: 10px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--deep-burgundy);
+  }
+
+  /* ---------- Section navigation ---------- */
+  .struktur-subnav {
+    background: var(--surface-card);
+    border-bottom: 2px solid var(--deep-burgundy);
+  }
+
+  .struktur-subnav-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  @media (min-width: 1024px) {
+    .struktur-subnav-inner { padding: 10px 32px; }
+  }
+
+  .struktur-subnav-label {
+    font-family: var(--font-label);
+    font-size: 9px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .struktur-subnav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .struktur-subnav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 2px solid rgba(118, 43, 54, 0.35);
+    border-radius: 4px;
+    background: var(--warm-ivory);
+    color: var(--deep-burgundy);
+    font-family: var(--font-label);
+    font-size: 10px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+  }
+
+  .struktur-subnav-no {
+    font-size: 9px;
+    color: var(--pmr-red);
+    transition: color var(--transition);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .struktur-subnav-link:hover { background: var(--pale-rose); border-color: var(--deep-burgundy); }
+  }
+
+  .struktur-subnav-link:focus-visible {
+    outline: 2px solid var(--pmr-red);
+    outline-offset: 2px;
+  }
+
+  .struktur-subnav-link.is-active,
+  .struktur-subnav-link[aria-current='true'] {
+    background: var(--pmr-red);
+    border-color: var(--deep-burgundy);
+    color: #fff;
+  }
+
+  .struktur-subnav-link.is-active .struktur-subnav-no,
+  .struktur-subnav-link[aria-current='true'] .struktur-subnav-no {
+    color: var(--pale-rose);
+  }
+
+  /* ---------- Shared section bits ---------- */
+  .struktur-kicker {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .struktur-kicker .px-note { margin: 0; }
+
+  .struktur-crossnote {
+    margin: 4px 0 0;
+    padding-left: 10px;
+    border-left: 3px solid var(--pmr-red);
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--muted);
+  }
+
+  /* ---------- Pengurus inti ---------- */
+  .struktur-org {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .struktur-tier {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .struktur-tier-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .struktur-tier-head::after {
+    content: '';
+    flex: 1;
+    min-width: 20px;
+    height: 2px;
+    background: var(--line);
+  }
+
+  .struktur-tier-title {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-label);
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--deep-burgundy);
+  }
+
+  .struktur-tier-title .material-symbols-rounded {
+    font-size: 18px;
+    color: var(--pmr-red);
+  }
+
+  .struktur-tier-count {
+    padding: 2px 8px;
+    border: 1px solid rgba(118, 43, 54, 0.35);
+    border-radius: 999px;
+    font-family: var(--font-label);
+    font-size: 9px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .struktur-row-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .struktur-row-list.is-lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .struktur-node {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background: var(--surface-card);
+    border: 2px solid var(--deep-burgundy);
+    border-radius: var(--radius);
+    box-shadow: 3px 3px 0 var(--deep-burgundy);
+    min-width: 0;
+  }
+
+  .struktur-node.is-lead {
+    background: var(--deep-burgundy);
+    box-shadow: 3px 3px 0 var(--pmr-red);
+  }
+
+  .struktur-node-role {
+    margin: 0;
+    font-family: var(--font-label);
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--deep-burgundy);
+  }
+
+  .struktur-node-desc {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--muted);
+  }
+
+  .struktur-node.is-lead .struktur-node-role { color: #fff; }
+  .struktur-node.is-lead .struktur-node-desc { color: var(--pale-rose); }
+
+  .struktur-connector {
+    width: 2px;
+    height: 28px;
+    margin: 0 auto;
+    background: var(--line-strong);
+  }
+
+  .struktur-branches {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  @media (max-width: 759px) {
+    .struktur-connector { display: none; }
+  }
+
+  @media (min-width: 760px) {
+    .struktur-branches {
+      position: relative;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      padding-top: 36px;
+    }
+
+    .struktur-branches::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 25%;
+      right: 25%;
+      height: 2px;
+      background: var(--line-strong);
+    }
+
+    .struktur-branch { position: relative; }
+
+    .struktur-branch::before {
+      content: '';
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      width: 2px;
+      height: 36px;
+      background: var(--line-strong);
+      transform: translateX(-1px);
+    }
+  }
+
+  /* ---------- Bidang (di bawah baris administrasi) ---------- */
+  .struktur-bidang {
+    --bidang-gap: 10px;
+  }
+
+  .bidang-fan {
+    position: relative;
+    height: 22px;
+    margin-top: 10px;
+  }
+
+  .bidang-fan::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    background: var(--line-strong);
+    transform: translateX(-1px);
+  }
+
+  .bidang-fan::after,
+  .bidang-fan i { display: none; }
+
+  .bidang-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--bidang-gap);
+  }
+
+  .bidang-list > li { min-width: 0; }
+
+  @media (min-width: 760px) {
+    .struktur-bidang { --bidang-gap: 12px; }
+
+    .bidang-fan {
+      height: 30px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--bidang-gap);
+    }
+
+    .bidang-fan::before { height: 15px; }
+
+    .bidang-fan::after {
+      content: '';
+      display: block;
+      position: absolute;
+      top: 15px;
+      left: calc((100% - var(--bidang-gap)) / 4);
+      right: calc((100% - var(--bidang-gap)) / 4);
+      height: 2px;
+      background: var(--line-strong);
+    }
+
+    .bidang-fan i {
+      display: block;
+      position: relative;
+    }
+
+    .bidang-fan i::before {
+      content: '';
+      position: absolute;
+      top: 15px;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: var(--line-strong);
+      transform: translateX(-1px);
+    }
+
+    .bidang-fan i:nth-child(n + 3) { display: none; }
+
+    .bidang-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 1024px) {
+    .bidang-fan { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .bidang-fan i:nth-child(n + 3) { display: block; }
+    .bidang-fan::after {
+      left: calc((100% - 3 * var(--bidang-gap)) / 8);
+      right: calc((100% - 3 * var(--bidang-gap)) / 8);
+    }
+
+    .bidang-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  .bidang-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: 100%;
+    padding: 14px 14px 14px 18px;
+    background: var(--surface-card);
+    border: 2px solid var(--deep-burgundy);
+    border-radius: var(--radius);
+    box-shadow: 3px 3px 0 var(--deep-burgundy);
+    min-width: 0;
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+
+  .bidang-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--pmr-red);
+  }
+
+  .bidang-list > li:nth-child(2) .bidang-card::before { background: var(--dusty-rose); }
+  .bidang-list > li:nth-child(3) .bidang-card::before { background: var(--deep-burgundy); }
+  .bidang-list > li:nth-child(4) .bidang-card::before { background: var(--pmr-red); }
+
+  .bidang-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .bidang-num {
+    font-family: var(--font-accent);
+    font-size: 20px;
+    line-height: 1;
+    color: var(--pmr-red);
+  }
+
+  .bidang-list > li:nth-child(3) .bidang-num { color: var(--deep-burgundy); }
+
+  .bidang-icon {
+    font-size: 18px;
+    color: var(--deep-burgundy);
+  }
+
+  .bidang-name {
+    margin: 0;
+    font-family: var(--font-label);
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--deep-burgundy);
+  }
+
+  .bidang-desc {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--muted);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .bidang-card:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--deep-burgundy);
+    }
+  }
+
+  /* ---------- Divisi ---------- */
+  .divisi-groups {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .divisi-group {
+    --divisi-accent: var(--pmr-red);
+  }
+
+  .divisi-group.is-kreativitas { --divisi-accent: var(--dusty-rose); }
+  .divisi-group.is-edukasi { --divisi-accent: var(--deep-burgundy); }
+
+  .divisi-group-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--deep-burgundy);
+  }
+
+  .divisi-group-title-wrap {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .divisi-group-title {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-label);
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--deep-burgundy);
+  }
+
+  .divisi-group-mark {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    background: var(--divisi-accent);
+    border: 2px solid var(--deep-burgundy);
+  }
+
+  .divisi-group-range {
+    font-family: var(--font-label);
+    font-size: 10px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+  }
+
+  .divisi-group-count {
+    padding: 3px 10px;
+    border: 2px solid var(--deep-burgundy);
+    border-radius: 999px;
+    background: var(--surface-card);
+    font-family: var(--font-label);
+    font-size: 9px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--deep-burgundy);
+    white-space: nowrap;
+  }
+
+  .divisi-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .divisi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .divisi-group.is-kesehatan .divisi-item:first-child { grid-column: 1 / -1; }
+  }
+
+  .divisi-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    background: var(--surface-card);
+    border: 2px solid var(--deep-burgundy);
+    border-radius: var(--radius);
+    box-shadow: 3px 3px 0 var(--divisi-accent);
+    min-width: 0;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+
+  .divisi-no {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: var(--divisi-accent);
+    border: 2px solid var(--deep-burgundy);
+    color: #fff;
+    font-family: var(--font-label);
+    font-size: 10px;
+    line-height: 1;
+  }
+
+  .divisi-group.is-kreativitas .divisi-no { color: var(--dark-ink); }
+
+  .divisi-item-copy { min-width: 0; }
+
+  .divisi-name {
+    margin: 0 0 2px;
+    font-family: var(--font-label);
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--deep-burgundy);
+  }
+
+  .divisi-desc {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--muted);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .divisi-item:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--divisi-accent);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .divisi-group.is-kesehatan .divisi-item:first-child {
+      align-items: center;
+      padding: 18px;
+    }
+
+    .divisi-group.is-kesehatan .divisi-item:first-child .divisi-no {
+      width: 46px;
+      height: 46px;
+      font-size: 12px;
+    }
+
+    .divisi-group.is-kreativitas .divisi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .divisi-group.is-edukasi .divisi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .divisi-group.is-edukasi .divisi-item {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+
+  /* ---------- CTA ---------- */
+  .struktur-cta {
+    position: relative;
+    overflow: hidden;
+    padding: 48px 24px;
+    background: var(--deep-burgundy);
+    color: var(--warm-ivory);
+  }
+
+  @media (min-width: 1024px) {
+    .struktur-cta { padding: 56px 32px; }
+  }
+
+  .struktur-cta-mark {
+    position: absolute;
+    right: -28px;
+    bottom: -28px;
+    width: 180px;
+    height: 180px;
+    opacity: 0.12;
+  }
+
+  .struktur-cta-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  @media (min-width: 900px) {
+    .struktur-cta-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+  }
+
+  .struktur-cta-copy { min-width: 0; }
+
+  .struktur-cta-kicker {
+    margin: 0 0 8px;
+    font-family: var(--font-label);
+    font-size: 10px;
+    line-height: 16px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--dusty-rose);
+  }
+
+  .struktur-cta-title {
+    margin: 0 0 10px;
+    color: var(--warm-ivory);
+  }
+
+  .struktur-cta-desc {
+    margin: 0;
+    max-width: 60ch;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--pale-rose);
+  }
+
+  .struktur-cta-btn {
+    flex-shrink: 0;
+    background: var(--warm-ivory);
+    color: var(--deep-burgundy);
+    box-shadow: 4px 4px 0 var(--pmr-red);
+  }
+
+  /* ---------- Motion preferences ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .struktur-subnav-link,
+    .struktur-subnav-no,
+    .bidang-card,
+    .divisi-item {
+      transition: none;
+    }
+
+    .bidang-card:hover,
+    .divisi-item:hover {
+      transform: none;
+    }
+  }
+</style>

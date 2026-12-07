@@ -4,140 +4,325 @@ import fs from 'node:fs';
 import path from 'node:path';
 const base = import.meta.env.BASE_URL;
 const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
-let fallbackFaq: Array<{ q?: string; a?: string }> = [];
+type FaqFallbackItem = { q?: string; a?: string; category?: string };
+type AnnouncementFallback = { status?: string; title?: string; publishAt?: string };
+type ContactFallback = { instagram?: string; instagramUrl?: string; tiktok?: string; tiktokUrl?: string };
+let fallbackFaq: FaqFallbackItem[] = [];
+let announcement: AnnouncementFallback = {};
+let contact: ContactFallback = {};
 try {
   const raw = fs.readFileSync(path.resolve(process.cwd(), 'public/data/site-config.json'), 'utf-8');
   const parsed = JSON.parse(raw);
   fallbackFaq = Array.isArray(parsed?.faq) ? parsed.faq : [];
+  announcement = parsed?.announcement && typeof parsed.announcement === 'object' ? parsed.announcement : {};
+  contact = parsed?.contact && typeof parsed.contact === 'object' ? parsed.contact : {};
 } catch {
   fallbackFaq = [];
+  announcement = {};
+  contact = {};
 }
+
+const annStatus = typeof announcement.status === 'string' ? announcement.status.trim().toLowerCase() : '';
+const annTitle = typeof announcement.title === 'string' ? announcement.title.trim() : '';
+const annPublishAt = typeof announcement.publishAt === 'string' ? announcement.publishAt.trim() : '';
+const hasAnnouncement = Boolean(annStatus || annTitle || annPublishAt);
+const annIsOpen = annStatus === 'open';
+const annStatusLabel = annStatus
+  ? annIsOpen ? 'DIBUKA' : annStatus === 'closed' ? 'DITUTUP' : annStatus.toUpperCase()
+  : '';
+const formatAnnouncementDate = (value: string): string => {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+};
+const instagram = contact.instagram?.trim() || '@pmrwira_smkn1skh';
+const instagramUrl = contact.instagramUrl?.trim() || 'https://www.instagram.com/pmrwira_smkn1skh/';
+const tiktok = contact.tiktok?.trim() || '@pmrwiraskansaa';
+const tiktokUrl = contact.tiktokUrl?.trim() || 'https://www.tiktok.com/@pmrwiraskansaa';
 ---
 
 <BaseLayout
-  title="Pusat Informasi | PMR Wira SMK Negeri 1 Sukoharjo"
-  description="FAQ, kontak, dan bantuan informasi PMR Wira SMK Negeri 1 Sukoharjo."
+  title="Informasi & Bantuan | PMR Wira SMK Negeri 1 Sukoharjo"
+  description="Pusat informasi PMR Wira SMK Negeri 1 Sukoharjo: kegiatan, FAQ seputar rekrutmen dan keanggotaan, kontak pengurus, serta bantuan koreksi data."
   current="informasi"
   ctaHref={link('rekrutmen/')}
   ctaLabel="REKRUTMEN"
 >
-  <section class="px-hero-simple" aria-labelledby="infoTitle">
-    <div class="px-hero-simple-grid">
-      <div class="px-hero-simple-copy">
+  <section class="px-hero-simple info-hero" aria-labelledby="infoTitle">
+    <div class="info-hero-inner">
+      <div class="info-hero-copy">
         <div class="px-hero-meta">
           <span class="px-badge">PUSAT INFORMASI</span>
-          <span class="px-badge">PMR WIRA</span>
+          <span class="px-badge">PMR WIRA SKANSA</span>
         </div>
-        <h1 class="px-display" id="infoTitle" style="font-size:clamp(32px,5vw,56px); line-height:1.05;">
-          PERTANYAAN, KONTAK,<br /><span class="accent">DAN BANTUAN.</span>
+        <h1 class="px-display info-hero-title" id="infoTitle">
+          Semua informasi PMR Wira, dalam satu tempat.
         </h1>
-        <p class="px-lead">
-          Temukan jawaban seputar rekrutmen dan pengumuman PMR Wira. Kalau ada kendala data,
-          hubungi pengurus lewat kanal resmi.
+        <p class="px-lead info-hero-lead">
+          Temukan informasi seputar keanggotaan, kegiatan, rekrutmen, dan pengumuman PMR Wira SMK Negeri 1 Sukoharjo. Butuh bantuan? Hubungi pengurus melalui kontak resmi.
         </p>
-      </div>
-      <div class="px-hero-simple-art" aria-hidden="true">
-        <div class="px-sun-frame" style="max-width:280px;">
-          <svg viewBox="0 0 220 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <rect width="220" height="220" fill="#F8F5EF"/>
-            <rect x="44" y="52" width="132" height="96" rx="4" fill="#FEFCF9" stroke="#762B36" stroke-width="3"/>
-            <rect x="44" y="52" width="132" height="24" rx="4" fill="#F3DADA" stroke="#762B36" stroke-width="3"/>
-            <circle cx="60" cy="64" r="4" fill="#C92F3A"/>
-            <circle cx="74" cy="64" r="4" fill="#E8A1A5"/>
-            <circle cx="88" cy="64" r="4" fill="#E8A1A5"/>
-            <text x="110" y="122" text-anchor="middle" font-family="monospace" font-size="44" font-weight="700" fill="#C92F3A">?</text>
-            <rect x="74" y="160" width="72" height="10" fill="#762B36" opacity="0.2"/>
-          </svg>
+        <div class="px-btn-row">
+          <a class="px-btn-primary" href="#informasi">
+            <span class="material-symbols-rounded" aria-hidden="true">arrow_downward</span>
+            Jelajahi Informasi
+          </a>
+          <a class="px-btn-secondary" href="#kontak">
+            <span class="material-symbols-rounded" aria-hidden="true">mail</span>
+            Hubungi Kami
+          </a>
         </div>
+      </div>
+
+      <aside class="info-hero-aside" aria-label="Pengumuman dan akses cepat">
+        {hasAnnouncement && (
+          <div class="info-hero-status">
+            <div class="info-hero-status-head">
+              <div class="info-hero-status-meta">
+                {annStatusLabel && <span class:list={['px-badge', annIsOpen && 'px-badge-red']}>{annStatusLabel}</span>}
+                {annTitle && <p class="info-hero-status-title">{annTitle}</p>}
+              </div>
+              <svg class="info-hero-pixel" viewBox="0 0 32 32" width="56" height="56" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+                <rect x="2" y="2" width="28" height="28" fill="#F3DADA" />
+                <rect x="5" y="9" width="22" height="16" fill="#FEFCF9" />
+                <rect x="13" y="6" width="6" height="4" fill="#FEFCF9" />
+                <rect x="5" y="9" width="22" height="2" fill="#762B36" />
+                <rect x="5" y="23" width="22" height="2" fill="#762B36" />
+                <rect x="5" y="9" width="2" height="16" fill="#762B36" />
+                <rect x="25" y="9" width="2" height="16" fill="#762B36" />
+                <rect x="14" y="12" width="4" height="10" fill="#C92F3A" />
+                <rect x="11" y="15" width="10" height="4" fill="#C92F3A" />
+                <rect x="8" y="26" width="5" height="2" fill="#762B36" opacity="0.3" />
+                <rect x="19" y="26" width="5" height="2" fill="#762B36" opacity="0.3" />
+              </svg>
+            </div>
+            {annPublishAt && <p class="info-hero-status-date">Diumumkan {formatAnnouncementDate(annPublishAt)}</p>}
+            <a class="info-hero-status-link" href={link('cek-hasil/')}>
+              Cek Hasil
+              <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        )}
+
+        <nav class="info-hero-quick" aria-label="Akses cepat">
+          <p class="px-label">Akses Cepat</p>
+          <ul>
+            <li>
+              <a href={link('cek-hasil/')}>
+                <span class="material-symbols-rounded" aria-hidden="true">fact_check</span>
+                <span class="info-hero-quick-label">Cek Hasil</span>
+                <span class="material-symbols-rounded info-hero-quick-arrow" aria-hidden="true">arrow_forward</span>
+              </a>
+            </li>
+            <li>
+              <a href={link('struktur/')}>
+                <span class="material-symbols-rounded" aria-hidden="true">account_tree</span>
+                <span class="info-hero-quick-label">Struktur Organisasi</span>
+                <span class="material-symbols-rounded info-hero-quick-arrow" aria-hidden="true">arrow_forward</span>
+              </a>
+            </li>
+            <li>
+              <a href={link('rekrutmen/')}>
+                <span class="material-symbols-rounded" aria-hidden="true">campaign</span>
+                <span class="info-hero-quick-label">Rekrutmen</span>
+                <span class="material-symbols-rounded info-hero-quick-arrow" aria-hidden="true">arrow_forward</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="info-hero-contact">
+          <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+            <span>{instagram}</span>
+          </a>
+          <a href={tiktokUrl} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.2 1.6 1 3 2.2 4 .9.7 2 1.2 3.3 1.3V11c-1.8 0-3.5-.5-5-1.5v6.2c0 3.8-3.1 6.8-6.8 6.8S3.4 19.5 3.4 15.7s3-6.8 6.8-6.8c.5 0 1 .1 1.5.2v2.9c-.5-.2-1-.3-1.5-.3-2.2 0-4 1.8-4 4s1.8 4 4 4 4.1-1.8 4.1-4V3h2.2z" /></svg>
+            <span>{tiktok}</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="px-section" id="informasi" aria-labelledby="kegiatanTitle">
+    <div class="px-section-head">
+      <div class="px-hero-meta">
+        <span class="px-badge">KEGIATAN</span>
+        <span class="px-note" style="margin:0;">Empat peran utama</span>
+      </div>
+      <h2 class="px-h2" id="kegiatanTitle" style="margin-top:10px;">Mengenal Kegiatan PMR</h2>
+      <p class="px-lead" style="max-width:70ch;">Empat bidang yang biasa dijalani anggota PMR Wira di sekolah, dari layanan kesehatan sampai aksi sosial.</p>
+    </div>
+
+    <div class="px-grid-4">
+      <article class="px-program-card info-activity-card">
+        <div class="px-program-icon" aria-hidden="true"><span class="material-symbols-rounded">local_hospital</span></div>
+        <h3 class="px-h3">Pelayanan Kesehatan</h3>
+        <p>Membantu pelayanan kesehatan dasar di lingkungan sekolah melalui kegiatan UKS dan kesiapsiagaan pertolongan pertama.</p>
+      </article>
+      <article class="px-program-card info-activity-card">
+        <div class="px-program-icon" aria-hidden="true"><span class="material-symbols-rounded">school</span></div>
+        <h3 class="px-h3">Pendidikan dan Pelatihan</h3>
+        <p>Mengembangkan pengetahuan kepalangmerahan, pertolongan pertama, kesehatan remaja, dan keterampilan melalui latihan rutin.</p>
+      </article>
+      <article class="px-program-card info-activity-card">
+        <div class="px-program-icon" aria-hidden="true"><span class="material-symbols-rounded">health_and_safety</span></div>
+        <h3 class="px-h3">Kesiapsiagaan</h3>
+        <p>Mendukung pelayanan kesehatan dan pertolongan pertama saat kegiatan sekolah sesuai arahan pembina.</p>
+      </article>
+      <article class="px-program-card info-activity-card">
+        <div class="px-program-icon" aria-hidden="true"><span class="material-symbols-rounded">volunteer_activism</span></div>
+        <h3 class="px-h3">Bakti Sosial</h3>
+        <p>Berpartisipasi dalam kegiatan kemanusiaan, kepedulian sosial, dan aksi solidaritas masyarakat.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="px-section" aria-labelledby="strukturPreviewTitle">
+    <div class="px-section-head">
+      <div class="px-hero-meta">
+        <span class="px-badge">STRUKTUR</span>
+        <span class="px-note" style="margin:0;">Pengurus &amp; bidang</span>
+      </div>
+      <h2 class="px-h2" id="strukturPreviewTitle" style="margin-top:10px;">Mengenal Pengurus PMR Wira</h2>
+      <p class="px-lead" style="max-width:70ch;">Kenali susunan kepengurusan PMR Wira SMK Negeri 1 Sukoharjo beserta bidang dan tanggung jawab masing-masing.</p>
+      <div class="px-btn-row" style="margin-top:6px;">
+        <a class="px-btn-secondary" href={link('struktur/')}>
+          Lihat Struktur Organisasi
+          <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="px-section" aria-labelledby="faqTitle">
+  <section class="px-section-alt" aria-labelledby="faqTitle">
     <div class="px-section-head">
       <div class="px-hero-meta">
         <span class="px-badge">FAQ</span>
         <span class="px-note" style="margin:0;">Jawaban cepat</span>
       </div>
-      <h2 class="px-h2" id="faqTitle" style="margin-top:10px;">PERTANYAAN UMUM</h2>
-      <p class="px-lead" style="max-width:70ch;">Cari pertanyaan atau pilih kategori yang paling sesuai.</p>
+      <h2 class="px-h2" id="faqTitle" style="margin-top:10px;">Pertanyaan yang Sering Diajukan</h2>
+      <p class="px-lead" style="max-width:70ch;">Temukan jawaban atas pertanyaan seputar pendaftaran, seleksi, keanggotaan, dan penggunaan portal.</p>
     </div>
 
-    <div class="info-layout">
-      <div class="info-controls px-req-card">
-        <label class="px-label" for="faqSearch">Cari jawaban</label>
-        <div class="info-search">
-          <span class="material-symbols-rounded" aria-hidden="true">search</span>
-          <input type="search" id="faqSearch" class="px-input" placeholder="Contoh: nama tidak ditemukan" aria-controls="faqList" aria-describedby="faqCount" autocomplete="off" />
+    <div class="info-faq-shell">
+      <div class="px-req-card info-faq-toolbar">
+        <div class="info-faq-toolbar-top">
+          <div class="info-faq-search">
+            <label class="px-label" for="faqSearch">Cari jawaban</label>
+            <div class="info-search">
+              <span class="material-symbols-rounded" aria-hidden="true">search</span>
+              <input type="search" id="faqSearch" class="px-input" placeholder="Contoh: nama tidak ditemukan" aria-controls="faqList" aria-describedby="faqCount" autocomplete="off" />
+            </div>
+          </div>
+          <p class="px-note info-faq-count" id="faqCount" role="status" aria-live="polite">Menampilkan seluruh pertanyaan.</p>
         </div>
-        <p class="px-label" style="margin-top:16px; margin-bottom:8px;">Kategori</p>
-        <div class="ux-chips" role="group" aria-label="Filter kategori FAQ">
-          <button type="button" class="ux-chip is-active" data-ux-category="semua" aria-pressed="true">Semua</button>
-          <button type="button" class="ux-chip" data-ux-category="hasil" aria-pressed="false">Hasil seleksi</button>
-          <button type="button" class="ux-chip" data-ux-category="data" aria-pressed="false">Data &amp; koreksi</button>
-          <button type="button" class="ux-chip" data-ux-category="lolos" aria-pressed="false">Peserta lolos</button>
-          <button type="button" class="ux-chip" data-ux-category="privasi" aria-pressed="false">Privasi</button>
-        </div>
-        <p class="px-note" id="faqCount" role="status" aria-live="polite" style="margin-top:14px; margin-bottom:0;">Menampilkan seluruh pertanyaan.</p>
-      </div>
-
-      <div class="info-faq-main">
-        <div class="faq-list ux-faq-list" id="faqList" aria-label="Daftar pertanyaan umum">
-          {fallbackFaq.map((item) => (
-            <details class="faq-item">
-              <summary>{item.q}</summary>
-              <div class="faq-answer">{item.a}</div>
-            </details>
-          ))}
-        </div>
-
-        <div class="px-notice info" id="faqEmpty" hidden>
-          <strong>Tidak ada pertanyaan yang cocok.</strong>
-          <p>Coba kata kunci lain atau pilih kategori berbeda. Jika belum ada jawabannya, hubungi pengurus.</p>
-          <div class="px-btn-row" style="margin-top:12px;">
-            <button type="button" class="px-btn-secondary" id="faqReset">HAPUS FILTER</button>
-            <a class="px-btn-primary" href="#kontak">LIHAT KONTAK</a>
+        <div class="info-faq-toolbar-filter">
+          <p class="px-label">Kategori</p>
+          <div class="ux-chips" role="group" aria-label="Filter kategori FAQ">
+            <button type="button" class="ux-chip is-active" data-ux-category="semua" aria-pressed="true">Semua</button>
+            <button type="button" class="ux-chip" data-ux-category="rekrutmen" aria-pressed="false">Rekrutmen</button>
+            <button type="button" class="ux-chip" data-ux-category="hasil" aria-pressed="false">Hasil Seleksi</button>
+            <button type="button" class="ux-chip" data-ux-category="keanggotaan" aria-pressed="false">Keanggotaan</button>
+            <button type="button" class="ux-chip" data-ux-category="data" aria-pressed="false">Data &amp; Koreksi</button>
+            <button type="button" class="ux-chip" data-ux-category="privasi" aria-pressed="false">Privasi</button>
           </div>
         </div>
-
-        <noscript>
-          <p class="notice notice-info ux-faq-noscript">Semua pertanyaan di atas sudah tampil tanpa JavaScript. Pencarian dan filter kategori membutuhkan JavaScript; tanpa itu, buka setiap pertanyaan secara manual.</p>
-        </noscript>
       </div>
+
+      <div class="faq-list ux-faq-list" id="faqList" aria-label="Daftar pertanyaan umum">
+        {fallbackFaq.map((item) => (
+          <details class="faq-item" data-category={item.category}>
+            <summary>{item.q}</summary>
+            <div class="faq-answer">{item.a}</div>
+          </details>
+        ))}
+      </div>
+
+      <div class="px-notice info" id="faqEmpty" hidden>
+        <strong>Tidak ada pertanyaan yang cocok.</strong>
+        <p>Coba kata kunci lain atau pilih kategori berbeda. Jika pertanyaanmu belum ada jawabannya, hubungi pengurus melalui kontak resmi.</p>
+        <div class="px-btn-row" style="margin-top:12px;">
+          <button type="button" class="px-btn-secondary" id="faqReset">HAPUS FILTER</button>
+          <a class="px-btn-primary" href="#kontak">LIHAT KONTAK</a>
+        </div>
+      </div>
+
+      <noscript>
+        <p class="notice notice-info ux-faq-noscript">Semua pertanyaan di atas sudah tampil tanpa JavaScript. Pencarian dan filter kategori membutuhkan JavaScript; tanpa itu, buka setiap pertanyaan secara manual.</p>
+      </noscript>
     </div>
   </section>
 
-  <section class="px-section-alt" id="kontak" aria-labelledby="kontakTitle">
+  <section class="px-section" id="kontak" aria-labelledby="kontakTitle">
     <div class="px-section-head">
       <div class="px-hero-meta">
         <span class="px-badge">KONTAK</span>
         <span class="px-note" style="margin:0;">Saluran resmi</span>
       </div>
-      <h2 class="px-h2" id="kontakTitle" style="margin-top:10px;">BUTUH BANTUAN?</h2>
-      <p class="px-lead" id="correctionNote" style="max-width:70ch;">Jika data tidak ditemukan atau ada kesalahan penulisan, hubungi pengurus PMR Wira dengan membawa bukti pendaftaran.</p>
+      <h2 class="px-h2" id="kontakTitle" style="margin-top:10px;">Hubungi Kami</h2>
+      <p class="px-lead" style="max-width:70ch;">Punya pertanyaan, kendala pendaftaran, atau ingin mengetahui lebih lanjut tentang PMR Wira? Hubungi pengurus melalui kanal komunikasi resmi.</p>
     </div>
-    <div class="px-req-grid">
-      <article class="px-req-card">
-        <h3 class="px-h3">KONTAK RESMI</h3>
-        <div class="info-contact-list">
-          <div class="info-contact-row"><span class="px-label">Sekolah</span><span id="contactSchool" class="info-contact-val">SMK Negeri 1 Sukoharjo</span></div>
-          <div class="info-contact-row"><span class="px-label">Instagram</span><span class="info-contact-val"><a id="contactInstagram" href="https://www.instagram.com/pmrwira_smkn1skh/" target="_blank" rel="noopener noreferrer">@pmrwira_smkn1skh</a></span></div>
-          <div class="info-contact-row"><span class="px-label">TikTok</span><span class="info-contact-val"><a id="contactTiktok" href="https://www.tiktok.com/@pmrwiraskansaa" target="_blank" rel="noopener noreferrer">@pmrwiraskansaa</a></span></div>
-          <div class="info-contact-row"><span class="px-label">Email</span><span class="info-contact-val"><span id="contactEmail" hidden>-</span><span id="contactEmailFallback" class="info-muted">Belum ada alamat email resmi. Hubungi lewat Instagram.</span></span></div>
-          <div class="info-contact-row"><span class="px-label">Alamat</span><span id="contactAddress" class="info-contact-val">SMK Negeri 1 Sukoharjo</span></div>
+
+    <div class="px-req-card info-contact-card">
+      <h3 class="px-h3">Kanal Resmi PMR Wira</h3>
+      <ul class="info-contact-list">
+        <li class="info-contact-row">
+          <span class="info-contact-icon-box" aria-hidden="true"><span class="material-symbols-rounded">location_on</span></span>
+          <span class="info-contact-copy">
+            <span class="px-label">Sekolah</span>
+            <span id="contactSchool" class="info-contact-val">SMK Negeri 1 Sukoharjo</span>
+          </span>
+        </li>
+        <li class="info-contact-row">
+          <span class="info-contact-icon-box" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="info-contact-icon"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="info-contact-copy">
+            <span class="px-label">Instagram</span>
+            <span class="info-contact-val"><a id="contactInstagram" href="https://www.instagram.com/pmrwira_smkn1skh/" target="_blank" rel="noopener noreferrer"><span id="contactInstagramLabel">@pmrwira_smkn1skh</span></a></span>
+          </span>
+        </li>
+        <li class="info-contact-row">
+          <span class="info-contact-icon-box" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="info-contact-icon" aria-hidden="true"><path d="M16.5 3c.2 1.6 1 3 2.2 4 .9.7 2 1.2 3.3 1.3V11c-1.8 0-3.5-.5-5-1.5v6.2c0 3.8-3.1 6.8-6.8 6.8S3.4 19.5 3.4 15.7s3-6.8 6.8-6.8c.5 0 1 .1 1.5.2v2.9c-.5-.2-1-.3-1.5-.3-2.2 0-4 1.8-4 4s1.8 4 4 4 4.1-1.8 4.1-4V3h2.2z"/></svg>
+          </span>
+          <span class="info-contact-copy">
+            <span class="px-label">TikTok</span>
+            <span class="info-contact-val"><a id="contactTiktok" href="https://www.tiktok.com/@pmrwiraskansaa" target="_blank" rel="noopener noreferrer"><span id="contactTiktokLabel">@pmrwiraskansaa</span></a></span>
+          </span>
+        </li>
+        <li class="info-contact-row" id="contactEmailRow" hidden>
+          <span class="info-contact-icon-box" aria-hidden="true"><span class="material-symbols-rounded">mail</span></span>
+          <span class="info-contact-copy">
+            <span class="px-label">Email</span>
+            <span class="info-contact-val"><a id="contactEmail" href="#"></a></span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="px-section-alt" aria-labelledby="kendalaTitle">
+    <div class="px-callout info-kendala">
+      <div class="info-kendala-copy">
+        <div class="px-hero-meta">
+          <span class="px-badge">BANTUAN DATA</span>
         </div>
-      </article>
-      <article class="px-req-card">
-        <h3 class="px-h3">LANGKAH KOREKSI DATA</h3>
-        <ul class="px-checklist">
-          <li><span class="px-check" aria-hidden="true">1.</span><span>Cek kembali ejaan nama dan kelas sesuai data pendaftaran.</span></li>
+        <h2 class="px-h2" id="kendalaTitle" style="margin-top:12px;">Ada Kendala dengan Data?</h2>
+        <p>Jika nama tidak ditemukan atau terdapat kesalahan informasi pada hasil seleksi, silakan hubungi pengurus PMR Wira untuk mendapatkan bantuan.</p>
+        <ol class="px-checklist info-steps">
+          <li><span class="px-check" aria-hidden="true">1.</span><span>Periksa kembali nama dan kelas sesuai data pendaftaran.</span></li>
           <li><span class="px-check" aria-hidden="true">2.</span><span>Siapkan bukti pendaftaran atau identitas yang jelas.</span></li>
           <li><span class="px-check" aria-hidden="true">3.</span><span>Hubungi pengurus PMR Wira melalui kontak resmi.</span></li>
-        </ul>
-        <div class="px-btn-row" style="margin-top:20px;">
-          <a class="px-btn-secondary" href={link('cek-hasil/')}>KEMBALI KE CEK HASIL</a>
-        </div>
-      </article>
+        </ol>
+      </div>
+      <div class="px-btn-row info-kendala-actions">
+        <a class="px-btn-primary" href={link('cek-hasil/')}>
+          <span class="material-symbols-rounded" aria-hidden="true">fact_check</span>
+          Cek Hasil Seleksi
+        </a>
+      </div>
     </div>
   </section>
 
@@ -147,42 +332,142 @@ try {
 </BaseLayout>
 
 <style>
-  .info-layout { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
-  @media (min-width: 980px) { .info-layout { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); } }
+  .info-hero { padding-top: 40px; padding-bottom: 40px; }
+  .info-hero-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+  @media (min-width: 900px) {
+    .info-hero-inner { grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.9fr); gap: 40px; align-items: center; }
+  }
+  .info-hero-copy { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .info-hero-title { max-width: 20ch; }
+  .info-hero-lead { max-width: 70ch; }
+
+  .info-hero-aside { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .info-hero-status {
+    background: var(--surface-card); border: 2px solid var(--deep-burgundy); border-radius: 8px;
+    box-shadow: 4px 4px 0 var(--deep-burgundy); padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .info-hero-status-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .info-hero-status-meta { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .info-hero-status-title { font-family: var(--font-display); font-size: 18px; line-height: 24px; font-weight: 700; color: var(--deep-burgundy); overflow-wrap: anywhere; }
+  .info-hero-status-date { margin: 0; font-family: var(--font-label); font-size: 10px; line-height: 16px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); }
+  .info-hero-pixel { flex-shrink: 0; image-rendering: pixelated; }
+  .info-hero-status-link {
+    display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 32px; padding: 4px 0;
+    font-family: var(--font-label); font-size: 11px; line-height: 16px; letter-spacing: 0.5px;
+    color: var(--pmr-red); border-bottom: 2px solid transparent;
+  }
+  .info-hero-status-link .material-symbols-rounded { font-size: 16px; }
+  .info-hero-status-link:hover { border-bottom-color: var(--pmr-red); }
+  .info-hero-status-link:focus-visible,
+  .info-hero-quick a:focus-visible,
+  .info-hero-contact a:focus-visible { outline: 2px solid var(--pmr-red); outline-offset: 2px; border-radius: 2px; }
+
+  .info-hero-quick { background: var(--warm-ivory); border: 2px solid var(--deep-burgundy); border-radius: 8px; padding: 14px 16px; }
+  .info-hero-quick .px-label { margin-bottom: 6px; }
+  .info-hero-quick ul { display: flex; flex-direction: column; }
+  .info-hero-quick li + li { border-top: 1px dashed rgba(118, 43, 54, 0.25); }
+  .info-hero-quick a {
+    display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 0;
+    font-family: var(--font-body); font-size: 14px; line-height: 22px; font-weight: 600; color: var(--deep-burgundy);
+  }
+  .info-hero-quick a .material-symbols-rounded { font-size: 20px; color: var(--pmr-red); flex-shrink: 0; }
+  .info-hero-quick-label { flex: 1 1 auto; min-width: 0; }
+  .info-hero-quick-arrow { margin-left: auto; color: var(--muted) !important; font-size: 18px !important; transition: transform 120ms ease-out; }
+  @media (hover: hover) and (pointer: fine) {
+    .info-hero-quick a:hover .info-hero-quick-arrow { transform: translateX(3px); }
+  }
+
+  .info-hero-contact { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 2px 2px 0; }
+  .info-hero-contact a {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 32px;
+    font-family: var(--font-label); font-size: 10px; line-height: 16px; letter-spacing: 0.5px;
+    color: var(--deep-burgundy); overflow-wrap: anywhere;
+  }
+  .info-hero-contact a:hover { color: var(--pmr-red); }
+  .info-hero-contact svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .info-hero-quick-arrow { transition: none; }
+    .info-hero-quick a:hover .info-hero-quick-arrow { transform: none; }
+  }
+
+  .info-activity-card { transition: transform 120ms ease-out, box-shadow 120ms ease-out; }
+  @media (hover: hover) and (pointer: fine) {
+    .info-activity-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--deep-burgundy); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .info-activity-card { transition: none; }
+    .info-activity-card:hover { transform: none; box-shadow: 4px 4px 0 var(--deep-burgundy); }
+  }
+
+  .info-faq-shell { max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  .info-faq-toolbar { display: flex; flex-direction: column; gap: 16px; }
+  .info-faq-toolbar-top { display: flex; flex-direction: column; gap: 8px; }
+  @media (min-width: 768px) {
+    .info-faq-toolbar-top { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  }
+  .info-faq-search { flex: 1 1 320px; min-width: 0; }
+  .info-faq-count { margin: 0; }
+  .info-faq-toolbar-filter { display: flex; flex-direction: column; gap: 8px; }
   .info-search { position: relative; margin-top: 6px; }
   .info-search .material-symbols-rounded { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 20px; pointer-events: none; }
   .info-search .px-input { padding-left: 40px; }
-  .ux-chips { display:flex; flex-wrap:wrap; gap: 8px; }
+  .ux-chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .ux-chip {
     min-height: 36px; padding: 6px 12px; border: 2px solid var(--deep-burgundy); border-radius: 4px;
-    background: var(--warm-ivory); color: var(--deep-burgundy); font-family: var(--font-label); font-size: 10px; letter-spacing: 0.5px; font-weight:700; cursor:pointer;
+    background: var(--warm-ivory); color: var(--deep-burgundy); font-family: var(--font-label); font-size: 10px; letter-spacing: 0.5px; font-weight: 700; cursor: pointer;
   }
   .ux-chip:hover { background: var(--pale-rose); }
   .ux-chip.is-active { background: var(--pmr-red); color: #fff; }
   .ux-chip:focus-visible { outline: 2px solid var(--pmr-red); outline-offset: 2px; }
 
-  .ux-faq-list { display:flex; flex-direction:column; gap: 10px; }
+  .ux-faq-list { column-count: 1; column-gap: 16px; }
+  @media (min-width: 980px) { .ux-faq-list { column-count: 2; } }
   :global(.faq-item) {
     background: var(--surface-card); border: 2px solid var(--deep-burgundy); border-radius: 8px;
     box-shadow: 3px 3px 0 var(--deep-burgundy); overflow: hidden;
+    break-inside: avoid; margin: 0 0 12px; display: block;
   }
   :global(.faq-item[hidden]) { display: none !important; }
   :global(.faq-item summary) {
     padding: 14px 18px; cursor: pointer; font-family: var(--font-display); font-size: 18px; line-height: 24px;
-    font-weight: 700; color: var(--deep-burgundy); list-style: none; display:flex; align-items:flex-start; justify-content:space-between; gap: 12px;
+    font-weight: 700; color: var(--deep-burgundy); list-style: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   }
-  :global(.faq-item summary::-webkit-details-marker) { display:none; }
-  :global(.faq-item summary::after) { content: '+'; font-family: var(--font-label); font-size: 18px; color: var(--pmr-red); flex-shrink:0; line-height:1; margin-top:2px; }
+  :global(.faq-item summary::-webkit-details-marker) { display: none; }
+  :global(.faq-item summary::after) { content: '+'; font-family: var(--font-label); font-size: 18px; color: var(--pmr-red); flex-shrink: 0; line-height: 1; margin-top: 2px; }
   :global(.faq-item[open] summary::after) { content: '−'; }
   :global(.faq-item summary:hover) { background: var(--pale-rose); }
   :global(.faq-item summary:focus-visible) { outline: 2px solid var(--pmr-red); outline-offset: -2px; }
   :global(.faq-answer) { padding: 0 18px 16px; font-family: var(--font-body); font-size: 14px; line-height: 22px; color: var(--muted); border-top: 1px dashed rgba(118,43,54,0.25); padding-top: 14px; }
 
-  .info-contact-list { display:flex; flex-direction:column; gap: 0; }
-  .info-contact-row { display:grid; grid-template-columns: 110px minmax(0,1fr); gap: 10px; padding: 12px 0; border-bottom: 1px dashed rgba(118,43,54,0.25); align-items: start; }
+  .info-contact-card { max-width: 860px; margin: 0 auto; }
+  .info-contact-list { display: flex; flex-direction: column; margin-top: 4px; }
+  .info-contact-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-bottom: 1px dashed rgba(118,43,54,0.25); align-items: start; }
+  .info-contact-row:first-child { padding-top: 0; }
   .info-contact-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-contact-row[hidden] { display: none !important; }
+  .info-contact-icon-box {
+    width: 44px; height: 44px; background: var(--pale-rose); border: 2px solid var(--deep-burgundy); border-radius: 6px;
+    display: grid; place-items: center; color: var(--pmr-red); flex-shrink: 0;
+  }
+  .info-contact-icon-box .material-symbols-rounded { font-size: 22px; }
+  .info-contact-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .info-contact-val { font-family: var(--font-body); font-size: 14px; line-height: 22px; color: var(--dark-ink); overflow-wrap: anywhere; }
-  .info-contact-val a { color: var(--pmr-red); text-decoration: underline; text-underline-offset: 3px; }
-  .info-muted { color: var(--muted); }
-  @media (max-width: 520px) { .info-contact-row { grid-template-columns: 1fr; gap: 4px; } }
+  .info-contact-val a { color: var(--pmr-red); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 6px; }
+  .info-contact-val svg, .info-contact-icon { width: 16px; height: 16px; flex-shrink: 0; }
+  @media (max-width: 520px) {
+    .info-contact-row { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
+    .info-contact-icon-box { width: 36px; height: 36px; }
+    .info-contact-icon-box .material-symbols-rounded { font-size: 18px; }
+  }
+
+  .info-kendala { align-items: flex-start; }
+  .info-kendala-copy { display: flex; flex-direction: column; gap: 8px; max-width: 660px; min-width: 0; }
+  .info-kendala-actions { margin-top: 4px; }
+  .info-steps { margin-top: 8px; }
+  @media (max-width: 640px) {
+    .info-kendala { padding: 20px 18px; }
+    .info-kendala-actions { width: 100%; }
+    .info-kendala-actions .px-btn { width: 100%; }
+  }
 </style>

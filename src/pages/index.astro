@@ -264,7 +264,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
                   <p>Mendampingi kegiatan kesehatan harian di lingkungan sekolah.</p>
                 </div>
               </div>
-              <a class="px-service-link" href={link('informasi/')}>Selengkapnya -&gt;</a>
+              <a class="px-service-link" href={link('informasi/#piket-uks')}>Selengkapnya -&gt;</a>
             </article>
             <article class="px-service-card">
               <div class="px-service-card-head">
@@ -274,7 +274,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
                   <p>Belajar materi kepalangmerahan dan keterampilan dasar secara bertahap.</p>
                 </div>
               </div>
-              <a class="px-service-link" href={link('informasi/')}>Selengkapnya -&gt;</a>
+              <a class="px-service-link" href={link('informasi/#latihan-rutin')}>Selengkapnya -&gt;</a>
             </article>
             <article class="px-service-card">
               <div class="px-service-card-head">
@@ -284,7 +284,7 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
                   <p>Mendukung kesiapsiagaan saat kegiatan sekolah sesuai arahan pembina.</p>
                 </div>
               </div>
-              <a class="px-service-link" href={link('informasi/')}>Selengkapnya -&gt;</a>
+              <a class="px-service-link" href={link('informasi/#siaga-kegiatan')}>Selengkapnya -&gt;</a>
             </article>
             <article class="px-service-card">
               <div class="px-service-card-head">
@@ -294,11 +294,22 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
                   <p>Ikut kegiatan sosial dan kemanusiaan yang menumbuhkan empati.</p>
                 </div>
               </div>
-              <a class="px-service-link" href={link('informasi/')}>Selengkapnya -&gt;</a>
+              <a class="px-service-link" href={link('informasi/#aksi-peduli')}>Selengkapnya -&gt;</a>
             </article>
           </div>
         </div>
       </div>
+
+      <a class="px-struktur-band" href={link('struktur/')}>
+        <span class="px-struktur-band-text">
+          <span class="px-struktur-band-label">Struktur Organisasi</span>
+          <span class="px-struktur-band-lead">Pimpinan, sekretariat, bendahara, bidang, dan divisi lomba.</span>
+        </span>
+        <span class="px-struktur-band-go">
+          LIHAT STRUKTUR
+          <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+        </span>
+      </a>
     </div>
 
     <img class="pixel-deco deco-why-heart" src={link('assets/pixel/pixel-heart.svg')} alt="" aria-hidden="true" width="16" height="16" />
@@ -343,4 +354,51 @@ const link = (path = '') => `${base}${path.replace(/^\/+/, '')}`;
 
     <img class="pixel-deco deco-cta-leaf" src={link('assets/pixel/leaf.svg')} alt="" aria-hidden="true" width="16" height="16" />
   </section>
+
+  <style>
+    .px-struktur-band {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 20px;
+      margin-top: 18px;
+      padding: 12px 2px;
+      border-top: 2px solid var(--deep-burgundy);
+      border-bottom: 2px solid var(--deep-burgundy);
+      transition: color 120ms ease-out;
+    }
+    .px-struktur-band:focus-visible { outline: 2px solid var(--pmr-red); outline-offset: 2px; }
+    .px-struktur-band-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .px-struktur-band-label {
+      font-family: var(--font-label);
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--deep-burgundy);
+      transition: color 120ms ease-out;
+    }
+    .px-struktur-band-lead { font-family: var(--font-body); font-size: 14px; line-height: 20px; color: var(--muted); }
+    .px-struktur-band-go {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-label);
+      font-size: 11px;
+      line-height: 16px;
+      letter-spacing: 0.5px;
+      color: var(--pmr-red);
+      white-space: nowrap;
+    }
+    .px-struktur-band-go .material-symbols-rounded { font-size: 16px; transition: transform 120ms ease-out; }
+    .px-struktur-band:hover .px-struktur-band-label { color: var(--pmr-red); }
+    .px-struktur-band:hover .px-struktur-band-go .material-symbols-rounded { transform: translateX(3px); }
+    @media (prefers-reduced-motion: reduce) {
+      .px-struktur-band,
+      .px-struktur-band-label,
+      .px-struktur-band-go .material-symbols-rounded { transition: none; }
+      .px-struktur-band:hover .px-struktur-band-go .material-symbols-rounded { transform: none; }
+    }
+  </style>
 </BaseLayout>

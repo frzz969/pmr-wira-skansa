@@ -147,16 +147,76 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .px-menu-toggle[aria-expanded="true"] .px-menu-toggle-box span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .px-menu-toggle[aria-expanded="true"] .px-menu-toggle-box span:nth-child(2) { opacity: 0; }
 .px-menu-toggle[aria-expanded="true"] .px-menu-toggle-box span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-@media (min-width: 900px) { .px-menu-toggle { display: none; } }
 
-.px-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.px-nav-head { display: none; }
+/* One header at every width: fixed toggle on the right + a right-aligned dropdown. */
+.px-topbar { padding-right: 68px; }
+
+.px-nav {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 12px;
+  left: auto;
+  width: max-content;
+  min-width: 220px;
+  max-width: min(300px, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface-card);
+  border: 2px solid var(--deep-burgundy);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--deep-burgundy);
+  z-index: 45;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition:
+    opacity 160ms ease-out,
+    transform 160ms ease-out,
+    visibility 160ms;
+}
+.px-nav.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .px-nav { transition: none; }
+}
+.px-nav-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 2px 8px;
+  border-bottom: 1px dashed rgba(118,43,54,0.25);
+  margin-bottom: 2px;
+}
+.px-nav-head-title {
+  font-family: var(--font-label);
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+}
 .px-nav-link {
-  padding: 6px 12px; background: transparent; color: var(--deep-burgundy);
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: transparent; color: var(--deep-burgundy);
   border: 1px solid rgba(118,43,54,0.2); border-radius: 6px;
   font-family: var(--font-label); font-size: 11px; line-height: 16px; letter-spacing: 0.5px;
   transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
-  white-space: nowrap;
+  white-space: normal;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
@@ -168,49 +228,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   background: var(--pmr-red); color: #fff; border-color: var(--pmr-red); box-shadow: none;
 }
 .px-nav-link.is-accent { color: var(--pmr-red); border-color: rgba(201,47,58,0.35); }
-
-@media (max-width: 899px) {
-  .px-topbar { padding-right: 68px; }
-  .px-nav {
-    display: none;
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 12px;
-    right: 12px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-    padding: 12px;
-    background: var(--surface-card);
-    border: 2px solid var(--deep-burgundy);
-    border-radius: 8px;
-    box-shadow: 4px 4px 0 var(--deep-burgundy);
-    z-index: 45;
-  }
-  .px-nav.is-open { display: flex; }
-  .px-nav-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 2px 2px 8px;
-    border-bottom: 1px dashed rgba(118,43,54,0.25);
-    margin-bottom: 2px;
-  }
-  .px-nav-head-title {
-    font-family: var(--font-label);
-    font-size: 10px;
-    line-height: 1.2;
-    letter-spacing: 0.6px;
-    color: var(--muted);
-    font-weight: 700;
-    text-transform: uppercase;
-  }
-  .px-nav-link { display: flex; width: 100%; min-height: 44px; align-items: center; padding: 10px 12px; font-size: 11px; white-space: normal; }
-}
-@media (min-width: 900px) {
-  .px-nav { display: flex !important; position: static; padding: 0; border: 0; box-shadow: none; }
-}
 
 .px-page { flex: 1; }
 .px-container { max-width: 1140px; margin: 0 auto; }

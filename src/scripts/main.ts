@@ -22,7 +22,7 @@ export type SiteConfig = {
     timeline?: Array<{ item: string; date: string }>;
     notes?: string[];
   };
-  faq?: Array<{ q: string; a: string }>;
+  faq?: Array<{ q: string; a: string; category?: string }>;
   schedule?: {
     welcomeTitle?: string;
     welcomeLead?: string;
@@ -33,6 +33,15 @@ export type SiteConfig = {
     notes?: string[];
   };
   participants?: Record<string, string>;
+  layanan?: {
+    note?: string;
+    items?: Array<{
+      id?: string;
+      title?: string;
+      schedule?: string;
+      entries?: Array<{ label: string; value: string }>;
+    }>;
+  };
 };
 
 export type ConfigLoadSource = 'local' | 'default' | 'fallback-default';

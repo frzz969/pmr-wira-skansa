@@ -14,7 +14,7 @@
     "instagramUrl": "https://www.instagram.com/pmrwira_smkn1skh/",
     "tiktok": "@pmrwiraskansaa",
     "tiktokUrl": "https://www.tiktok.com/@pmrwiraskansaa",
-    "email": "pmrwiraskansa@example.com",
+    "email": "",
     "address": "SMK Negeri 1 Sukoharjo, Sukoharjo, Jawa Tengah"
   },
   "announcement": {
@@ -79,28 +79,54 @@
   },
   "faq": [
     {
-      "q": "Bagaimana cara cek hasil seleksi?",
-      "a": "Buka halaman Cek Hasil, masukkan nama lengkap dan kelas sesuai data pendaftaran, lalu tekan tombol lihat hasil."
+      "q": "Bagaimana cara mendaftar menjadi anggota PMR?",
+      "a": "Ikuti periode rekrutmen yang diumumkan pengurus, lalu isi formulir pendaftaran. Portal ini hanya menampilkan hasil seleksi, bukan pendaftaran online.",
+      "category": "rekrutmen"
     },
     {
-      "q": "Nama saya tidak ditemukan, apa yang harus dilakukan?",
-      "a": "Periksa kembali ejaan nama, spasi, dan penulisan kelas. Jika masih belum ditemukan, hubungi pengurus PMR Wira untuk koreksi data."
+      "q": "Apa saja persyaratan pendaftaran?",
+      "a": "Siswa aktif SMK Negeri 1 Sukoharjo, berminat pada kegiatan kepalangmerahan, bersedia mengikuti seleksi dan pembinaan, mengisi data dengan benar, serta siap bekerja sama dalam tim.",
+      "category": "rekrutmen"
     },
     {
-      "q": "Apakah penulisan nama dan kelas harus persis?",
-      "a": "Ya. Sistem mencocokkan data berdasarkan nama dan kelas yang didaftarkan."
+      "q": "Bagaimana tahapan seleksi anggota?",
+      "a": "Pendaftaran, seleksi oleh panitia, pengumuman hasil di portal, lalu orientasi bagi peserta yang lolos.",
+      "category": "rekrutmen"
     },
     {
-      "q": "Saya lolos seleksi. Apa langkah selanjutnya?",
-      "a": "Pantau informasi dari pengurus PMR Wira dan buka halaman Informasi Peserta Lolos untuk jadwal orientasi, perlengkapan, dan catatan."
+      "q": "Bagaimana cara melihat hasil seleksi?",
+      "a": "Buka halaman Cek Hasil, masukkan nama lengkap dan kelas sesuai data pendaftaran.",
+      "category": "hasil"
     },
     {
-      "q": "Apakah portal ini menyimpan data rahasia?",
-      "a": "Portal ini adalah halaman statis untuk pengumuman. Data yang ditampilkan terbatas pada kebutuhan pengumuman seleksi."
+      "q": "Mengapa nama saya tidak ditemukan?",
+      "a": "Periksa ejaan nama, spasi, dan penulisan kelas. Jika masih tidak ditemukan, hubungi pengurus dengan membawa bukti pendaftaran.",
+      "category": "hasil"
     },
     {
-      "q": "Di mana saya bisa melaporkan kesalahan data?",
-      "a": "Hubungi kontak pengurus yang tercantum di halaman Informasi, sertakan nama lengkap, kelas, dan bukti pendaftaran."
+      "q": "Apa yang harus dilakukan setelah dinyatakan lolos?",
+      "a": "Pantau informasi dari pengurus dan buka halaman Informasi Peserta Lolos untuk jadwal orientasi serta hal yang perlu dibawa.",
+      "category": "keanggotaan"
+    },
+    {
+      "q": "Apa saja kegiatan anggota PMR?",
+      "a": "Piket UKS, latihan rutin, siaga kegiatan sekolah, dan aksi peduli seperti donor darah serta pembagian sembako.",
+      "category": "keanggotaan"
+    },
+    {
+      "q": "Kapan latihan rutin dilaksanakan?",
+      "a": "Sabtu, 08.00-11.00. Jadwal dapat berubah sesuai kondisi sekolah.",
+      "category": "keanggotaan"
+    },
+    {
+      "q": "Bagaimana memperbaiki kesalahan data?",
+      "a": "Hubungi pengurus PMR Wira lewat Instagram resmi atau kontak yang diumumkan untuk koreksi data. Sertakan nama lengkap, kelas, dan bukti pendaftaran.",
+      "category": "data"
+    },
+    {
+      "q": "Apakah data pendaftaran saya aman?",
+      "a": "Data peserta di portal ini bersifat publik, jadi nama, kelas, dan status seleksi bisa dilihat siapa saja. Portal statis ini tidak memakai server atau login peserta. Untuk pertanyaan data, hubungi pengurus.",
+      "category": "privasi"
     }
   ],
   "schedule": {
@@ -132,6 +158,56 @@
       "Jadwal dapat berubah sesuai kondisi sekolah.",
       "Informasi terbaru akan disampaikan melalui kanal resmi PMR Wira.",
       "Jika berhalangan hadir, konfirmasi ke pengurus lebih awal."
+    ]
+  },
+  "layanan": {
+    "note": "Data simulasi: jadwal dan nama anggota contoh, diperbarui tiap rekrutmen.",
+    "items": [
+      {
+        "id": "piket-uks",
+        "title": "PIKET UKS",
+        "schedule": "Senin-Jumat · jam sekolah",
+        "entries": [
+          { "label": "Senin", "value": "Upacara: Raka di lapangan, Nayla jaga UKS." },
+          { "label": "Selasa", "value": "Daffa & Zahra · istirahat 1 dan 2" },
+          { "label": "Rabu", "value": "Bima & Kirana · istirahat 1 dan 2" },
+          { "label": "Kamis", "value": "Raka & Zahra · istirahat 1 dan 2" },
+          { "label": "Jumat", "value": "Nayla & Daffa · istirahat 1 dan 2" }
+        ]
+      },
+      {
+        "id": "latihan-rutin",
+        "title": "LATIHAN RUTIN",
+        "schedule": "Sabtu · 08.00-11.00",
+        "entries": [
+          { "label": "08.00", "value": "Pembukaan dan materi organisasi" },
+          { "label": "08.30", "value": "Praktik pertolongan pertama" },
+          { "label": "10.00", "value": "Simulasi dan evaluasi" },
+          { "label": "10.45", "value": "Penutupan dan pembagian piket" }
+        ]
+      },
+      {
+        "id": "siaga-kegiatan",
+        "title": "SIAGA KEGIATAN",
+        "schedule": "Mengikuti kegiatan sekolah · pos kesehatan",
+        "entries": [
+          { "label": "Senin", "value": "Upacara · satu anggota di lapangan, satu di UKS" },
+          { "label": "Hari sekolah", "value": "Pos kesehatan saat acara sekolah" },
+          { "label": "Sabtu", "value": "Praktik pertolongan pertama · 08.00-11.00" },
+          { "label": "Peralatan", "value": "P3K, tandu lipat, air minum" }
+        ]
+      },
+      {
+        "id": "aksi-peduli",
+        "title": "AKSI PEDULI",
+        "schedule": "Sabtu · 08.00-11.00",
+        "entries": [
+          { "label": "Donor darah", "value": "Sabtu · 08.00-11.00" },
+          { "label": "Sembako", "value": "Sabtu · 08.00-11.00 · paket bulanan" },
+          { "label": "Ramadhan", "value": "Bagi makanan · Sabtu 08.00-11.00" },
+          { "label": "Pengurus", "value": "Bima koordinator, Kirana data" }
+        ]
+      }
     ]
   },
   "participants": {

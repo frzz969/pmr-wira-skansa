@@ -86,6 +86,87 @@ describe('validateAndNormalizeConfig', () => {
     if (res.ok) expect(res.config.announcement?.countdownSeconds).toBe(10);
   });
 
+  it('preserves a valid layanan object through normalization', () => {
+    const res = validateAndNormalizeConfig({
+      ...baseConfig,
+      layanan: {
+        note: '  Layanan sekolah  ',
+        items: [
+          {
+            id: ' konsultasi ',
+            title: ' Konsultasi PMR ',
+            schedule: ' Senin 07.00 ',
+            entries: [{ label: ' Lokasi ', value: ' Ruang PMR ' }],
+          },
+        ],
+      },
+    });
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    expect(res.config.layanan).toEqual({
+      note: 'Layanan sekolah',
+      items: [
+        {
+          id: 'konsultasi',
+          title: 'Konsultasi PMR',
+          schedule: 'Senin 07.00',
+          entries: [{ label: 'Lokasi', value: 'Ruang PMR' }],
+        },
+      ],
+    });
+  });
+
+  it('leaves layanan undefined when the key is missing', () => {
+    const res = validateAndNormalizeConfig(baseConfig);
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    expect(res.config.layanan).toBeUndefined();
+  });
+
+  it('drops a layanan entry that contains only empty strings', () => {
+    const res = validateAndNormalizeConfig({
+      ...baseConfig,
+      layanan: {
+        note: '',
+        items: [
+          {
+            id: 'konsultasi',
+            title: 'Konsultasi',
+            schedule: '',
+            entries: [
+              { label: '', value: '' },
+              { label: ' Lokasi ', value: ' Ruang PMR ' },
+            ],
+          },
+        ],
+      },
+    });
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    expect(res.config.layanan?.items[0].entries).toEqual([{ label: 'Lokasi', value: 'Ruang PMR' }]);
+  });
+
+  it('preserves a valid FAQ category through normalization', () => {
+    const res = validateAndNormalizeConfig({
+      ...baseConfig,
+      faq: [{ q: ' Cara daftar? ', a: ' Isi formulir. ', category: ' rekrutmen ' }],
+    });
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    expect(res.config.faq).toEqual([{ q: 'Cara daftar?', a: 'Isi formulir.', category: 'rekrutmen' }]);
+  });
+
+  it('drops an unknown FAQ category', () => {
+    const res = validateAndNormalizeConfig({
+      ...baseConfig,
+      faq: [{ q: 'Q', a: 'A', category: 'lainnya' }],
+    });
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    expect(res.config.faq?.[0]).toEqual({ q: 'Q', a: 'A' });
+    expect(res.config.faq?.[0].category).toBeUndefined();
+  });
+
   it('dedupes semantic participant keys and keeps valid status', () => {
     const res = validateAndNormalizeConfig({
       announcement: { status: 'open' },

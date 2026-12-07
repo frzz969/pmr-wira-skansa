@@ -9,9 +9,13 @@ const items = [
   { key: 'home', href: link(''), label: 'Beranda' },
   { key: 'rekrutmen', href: link('rekrutmen/'), label: 'Rekrutmen' },
   { key: 'cek-hasil', href: link('cek-hasil/'), label: 'Cek Hasil' },
+  { key: 'informasi', href: link('informasi/'), label: 'Informasi' },
+  { key: 'struktur', href: link('struktur/'), label: 'Struktur' },
   { key: 'kontak', href: '#kontak', label: 'Kontak' },
 ];
 const isActive = (key: string) => current === key;
+const waMessage = encodeURIComponent('Halo kak, saya ingin bertanya mengenai website PMR Wira Skansa atau pembaruannya. Terima kasih.');
+const waHref = `https://wa.me/6288238349814?text=${waMessage}`;
 ---
 <button
   type="button"
@@ -45,12 +49,53 @@ const isActive = (key: string) => current === key;
       {items.map((item) => (
         <a
           href={item.href}
-          class:list={['px-nav-link', { 'is-active': isActive(item.key), 'is-accent': item.key === 'kontak' }]}
+          class:list={[
+            'px-nav-link',
+            {
+              'is-active': isActive(item.key),
+              'is-accent': item.key === 'kontak',
+            },
+          ]}
           aria-current={isActive(item.key) ? 'page' : undefined}
         >
           {item.label}
         </a>
       ))}
+      <div class="px-nav-footer">
+        <span class="px-nav-footer-title">Kontak web</span>
+        <div class="px-nav-social">
+          <a
+            class="px-nav-social-link"
+            href="https://www.instagram.com/pmrwira_smkn1skh/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram PMR Wira Skansa"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            Instagram
+          </a>
+          <a
+            class="px-nav-social-link"
+            href="https://www.tiktok.com/@pmrwiraskansaa"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok PMR Wira Skansa"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.2 1.6 1 3 2.2 4 .9.7 2 1.2 3.3 1.3V11c-1.8 0-3.5-.5-5-1.5v6.2c0 3.8-3.1 6.8-6.8 6.8S3.4 19.5 3.4 15.7s3-6.8 6.8-6.8c.5 0 1 .1 1.5.2v2.9c-.5-.2-1-.3-1.5-.3-2.2 0-4 1.8-4 4s1.8 4 4 4 4.1-1.8 4.1-4V3h2.2z"/></svg>
+            TikTok
+          </a>
+          <a
+            class="px-nav-social-link px-nav-wa"
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat WhatsApp owner site PMR Wira Skansa"
+          >
+            <span class="material-symbols-rounded" aria-hidden="true">chat</span>
+            Owner Site
+          </a>
+        </div>
+      </div>
     </nav>
   </div>
 </header>
@@ -62,7 +107,7 @@ const isActive = (key: string) => current === key;
     const nav = document.getElementById('pxMobileNav');
     if (!topbar || !btn || !nav) return;
 
-    const mqMobile = window.matchMedia('(max-width: 899px)');
+    const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
     const setOpen = (open) => {
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.setAttribute('aria-label', open ? 'Tutup navigasi' : 'Buka navigasi');
@@ -72,40 +117,31 @@ const isActive = (key: string) => current === key;
     };
 
     btn.addEventListener('click', () => {
-      const open = btn.getAttribute('aria-expanded') === 'true';
-      setOpen(!open);
+      setOpen(!isOpen());
     });
 
+    // Choosing a link closes the menu; navigation itself is untouched.
     nav.addEventListener('click', (e) => {
       const a = e.target instanceof Element ? e.target.closest('a') : null;
-      if (a && mqMobile.matches) setOpen(false);
+      if (a) setOpen(false);
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+      if (e.key === 'Escape' && isOpen()) {
         setOpen(false);
         btn.focus();
       }
     });
 
     document.addEventListener('click', (e) => {
-      if (!mqMobile.matches) return;
-      if (btn.getAttribute('aria-expanded') !== 'true') return;
+      if (!isOpen()) return;
       const t = e.target;
       if (!(t instanceof Node)) return;
       if (topbar.contains(t) || btn.contains(t)) return;
       setOpen(false);
     });
 
-    const syncMq = () => {
-      if (!mqMobile.matches) {
-        setOpen(false);
-        topbar.classList.remove('is-hidden');
-      }
-    };
-    mqMobile.addEventListener?.('change', syncMq);
-    syncMq();
-
+    // Hide the bar while scrolling down; the fixed toggle stays reachable.
     let lastY = window.scrollY || 0;
     let ticking = false;
     const onScroll = () => {
@@ -113,15 +149,9 @@ const isActive = (key: string) => current === key;
       ticking = true;
       window.requestAnimationFrame(() => {
         ticking = false;
-        if (!mqMobile.matches) {
-          topbar.classList.remove('is-hidden');
-          lastY = window.scrollY || 0;
-          return;
-        }
         const y = window.scrollY || 0;
         const delta = y - lastY;
-        const menuOpen = btn.getAttribute('aria-expanded') === 'true';
-        if (menuOpen || y < 40) {
+        if (isOpen() || y < 40) {
           topbar.classList.remove('is-hidden');
         } else if (delta > 8 && y > 80) {
           topbar.classList.add('is-hidden');
@@ -136,20 +166,75 @@ const isActive = (key: string) => current === key;
 </script>
 
 <style>
-  @media (max-width: 899px) {
-    .px-nav {
-      left: auto;
-      right: 12px;
-      width: max-content;
-      min-width: 176px;
-      max-width: min(240px, calc(100vw - 24px));
-    }
+  .px-nav-footer {
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(118, 43, 54, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
 
-    .px-nav-link {
-      width: 100%;
-      min-height: 44px;
-      box-sizing: border-box;
-      white-space: nowrap;
+  .px-nav-footer-title {
+    font-family: var(--font-label);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .px-nav-social {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .px-nav-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 8px;
+    border: 1px solid rgba(118, 43, 54, 0.25);
+    border-radius: 6px;
+    font-family: var(--font-label);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--deep-burgundy);
+    text-decoration: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .px-nav-social-link:hover {
+      background: var(--pale-rose);
     }
+  }
+
+  .px-nav-social-link:focus-visible {
+    outline: 2px solid var(--pmr-red);
+    outline-offset: 2px;
+  }
+
+  .px-nav-wa {
+    grid-column: 1 / -1;
+    min-height: 40px;
+    background: var(--pmr-red);
+    border-color: var(--deep-burgundy);
+    box-shadow: 2px 2px 0 var(--deep-burgundy);
+    color: #fff;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .px-nav-wa:hover {
+      background: #b32832;
+      color: #fff;
+    }
+  }
+
+  .px-nav-wa .material-symbols-rounded {
+    font-size: 16px;
   }
 </style>

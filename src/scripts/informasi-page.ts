@@ -2,17 +2,21 @@ import type { SiteConfig } from './main';
 import { syncReveal } from './main';
 import { translate } from './i18n';
 
-export type FaqItem = { q: string; a: string };
-export type FaqCategory = 'semua' | 'hasil' | 'data' | 'lolos' | 'privasi';
+export type FaqItem = { q: string; a: string; category?: string };
+export type FaqCategory = 'semua' | 'rekrutmen' | 'hasil' | 'keanggotaan' | 'data' | 'privasi';
 
-export const FAQ_CATEGORIES: FaqCategory[] = ['semua', 'hasil', 'data', 'lolos', 'privasi'];
+export const FAQ_CATEGORIES: FaqCategory[] = ['semua', 'rekrutmen', 'hasil', 'keanggotaan', 'data', 'privasi'];
 
 const CATEGORY_PATTERNS: Record<Exclude<FaqCategory, 'semua'>, RegExp> = {
-  hasil: /cek hasil|hasil seleksi|status|pengumuman|lolos/i,
-  data: /nama|kelas|data|koreksi|pendaftaran|spasi|ejaan/i,
-  lolos: /lolos|orientasi|pertemuan|anggotanya|selamat/i,
-  privasi: /rahasia|privasi|statis|data tersimpan|kebutuhan pengumuman/i,
+  rekrutmen: /rekrutmen|mendaftar|pendaftaran|syarat|calon anggota|daftar/i,
+  hasil: /cek hasil|hasil seleksi|status|pengumuman|lolos|seleksi/i,
+  keanggotaan: /orientasi|anggota|latihan|kegiatan|jadwal|organisasi/i,
+  data: /nama|kelas|data|koreksi|spasi|ejaan|salah/i,
+  privasi: /rahasia|privasi|statis|tersimpan|pribadi/i,
 };
+
+/* Legacy category keys kept as aliases so old shared links keep working. */
+const LEGACY_CATEGORY: Record<string, FaqCategory> = { lolos: 'keanggotaan' };
 
 export function normalizeFaqQuery(value: string): string {
   return value.toLocaleLowerCase('id-ID').trim().replace(/\s+/g, ' ');
@@ -27,9 +31,18 @@ export function categorizeFaq(item: FaqItem): FaqCategory[] {
   return out;
 }
 
+function explicitCategory(item: FaqItem): FaqCategory | null {
+  if (typeof item.category !== 'string') return null;
+  const key = item.category.trim().toLocaleLowerCase('id-ID');
+  return FAQ_CATEGORIES.includes(key as FaqCategory) ? (key as FaqCategory) : null;
+}
+
 export function matchesFaqCategory(item: FaqItem, category: FaqCategory): boolean {
-  if (category === 'semua') return true;
-  return categorizeFaq(item).includes(category);
+  const requested = LEGACY_CATEGORY[category as string] ?? category;
+  if (requested === 'semua') return true;
+  const explicit = explicitCategory(item);
+  if (explicit) return explicit === requested;
+  return categorizeFaq(item).includes(requested);
 }
 
 export function filterFaqItems(
@@ -86,7 +99,8 @@ function readFallbackFaq(list: HTMLElement): FaqItem[] {
   return Array.from(list.querySelectorAll<HTMLElement>('.faq-item')).map((item) => {
     const q = item.querySelector('summary')?.textContent?.trim() || '';
     const a = item.querySelector('.faq-answer')?.textContent?.trim() || '';
-    return { q, a };
+    const category = item.dataset.category?.trim() || undefined;
+    return { q, a, category };
   }).filter((item) => item.q || item.a);
 }
 
@@ -98,11 +112,21 @@ function syncAccordion(list: HTMLElement): void {
 
 function renderList(list: HTMLElement, items: FaqItem[]): void {
   list.innerHTML = items.map((item) => (
-    '<details class="faq-item" data-reveal>'
+    '<details class="faq-item" data-reveal'
+    + (item.category ? ` data-category="${escapeHtml(item.category)}"` : '')
+    + '>'
     + '<summary>' + escapeHtml(item.q) + '</summary>'
     + '<div class="faq-answer">' + escapeHtml(item.a) + '</div>'
     + '</details>'
   )).join('');
+}
+
+function isRealEmail(value: string | undefined): value is string {
+  if (!value) return false;
+  const email = value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return false;
+  if (/@example\.(com|org|net)$/i.test(email)) return false;
+  return !/placeholder|contoh|email-anda/i.test(email);
 }
 
 async function init(): Promise<void> {
@@ -146,7 +170,8 @@ async function init(): Promise<void> {
       items.forEach((el) => {
         const q = el.querySelector('summary')?.textContent || '';
         const a = el.querySelector('.faq-answer')?.textContent || '';
-        const show = filterFaqItems([{ q, a }], state.category, state.query).length > 0;
+        const category = el.dataset.category;
+        const show = filterFaqItems([{ q, a, category }], state.category, state.query).length > 0;
         el.hidden = !show;
         if (show) visible += 1;
       });
@@ -229,41 +254,47 @@ async function init(): Promise<void> {
       rerender(true);
     }
 
-    const note = document.getElementById('correctionNote');
-    if (config.correctionNote && note) note.textContent = config.correctionNote;
     const c = config.contact || {};
     const school = document.getElementById('contactSchool');
     if ((c.school || (config.site && config.site.school)) && school) school.textContent = c.school || config.site?.school || '';
+
     if (c.instagram) {
       const ig = document.getElementById('contactInstagram') as HTMLAnchorElement | null;
+      const label = document.getElementById('contactInstagramLabel');
       if (ig) {
-        const label = document.createElement('span');
-        label.textContent = c.instagram;
-        ig.replaceChildren(label);
+        const text = label ?? document.createElement('span');
+        text.textContent = c.instagram;
+        if (!label) ig.replaceChildren(text);
         ig.href = c.instagramUrl || ('https://instagram.com/' + c.instagram.replace('@', ''));
       }
     }
+
     if (c.tiktok) {
       const tk = document.getElementById('contactTiktok') as HTMLAnchorElement | null;
+      const label = document.getElementById('contactTiktokLabel');
       if (tk) {
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('viewBox', '0 0 24 24');
-        svg.setAttribute('fill', 'currentColor');
-        svg.setAttribute('aria-hidden', 'true');
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', 'M16.7 2c-.2 2.5-1.6 4-4 4.1v2.6c1.5.1 2.9-.4 4-1.2v5.6c0 4.3-3.1 7.3-7.3 7.3-3.7 0-6.6-2.8-6.6-6.4 0-3.7 3-6.4 6.7-6.4.4 0 .8 0 1.2.1v2.8c-.4-.1-.8-.2-1.2-.2-2.1 0-3.7 1.6-3.7 3.7s1.6 3.7 3.7 3.7c2.2 0 3.8-1.7 3.8-4V2h3.4z');
-        svg.appendChild(path);
-        const label = document.createElement('span');
-        label.textContent = c.tiktok;
-        tk.replaceChildren(svg, label);
+        // Keep the icon at 16x16: never let the glyph grow with the row.
+        const icon = tk.closest('.info-contact-row')?.querySelector('svg.info-contact-icon');
+        if (icon) {
+          icon.setAttribute('width', '16');
+          icon.setAttribute('height', '16');
+        }
+        const text = label ?? document.createElement('span');
+        text.textContent = c.tiktok;
+        if (!label) tk.replaceChildren(text);
         tk.href = c.tiktokUrl || ('https://www.tiktok.com/' + c.tiktok.replace('@', ''));
       }
     }
-    const email = document.getElementById('contactEmail');
-    const emailFallback = document.getElementById('contactEmailFallback');
-    if (c.email && email) { email.textContent = c.email; email.hidden = false; if (emailFallback) emailFallback.hidden = true; }
-    const addr = document.getElementById('contactAddress');
-    if (c.address && addr) addr.textContent = c.address;
+
+    const emailRow = document.getElementById('contactEmailRow');
+    const email = document.getElementById('contactEmail') as HTMLAnchorElement | null;
+    if (isRealEmail(c.email) && emailRow && email) {
+      email.textContent = c.email;
+      email.href = 'mailto:' + c.email.trim();
+      emailRow.hidden = false;
+    } else if (emailRow) {
+      emailRow.hidden = true;
+    }
   } catch (e) {
     console.warn('Konten informasi memakai data bawaan.', e);
   }
