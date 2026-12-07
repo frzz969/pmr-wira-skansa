@@ -251,9 +251,9 @@ function init(): void {
     const headerTitle = 'PENGUMUMAN RESMI HASIL SELEKSI';
     const headerBadge = lolos ? 'DITERIMA' : found ? 'BELUM DITERIMA' : 'DATA TIDAK DITEMUKAN';
     const bannerTitle = lolos
-      ? 'SELAMAT! KAMU DINYATAKAN DITERIMA'
+      ? 'SELAMAT! KAMU DINYATAKAN LOLOS SELEKSI PMR WIRA'
       : found
-        ? 'TERIMA KASIH SUDAH MENDAFTAR'
+        ? 'MOHON MAAF! KAMU DINYATAKAN TIDAK LOLOS SELEKSI'
         : 'DATA TIDAK DITEMUKAN';
     const bannerText = lolos
       ? 'Selamat bergabung bersama keluarga besar PMR Wira Skansa.'
@@ -280,19 +280,73 @@ function init(): void {
         ? 'Jangan berkecil hati. Terima kasih sudah menunjukkan semangat dan kepedulian untuk menjadi bagian dari PMR. Tetap semangat berkontribusi di kegiatan positif lainnya.'
         : (config?.correctionNote || 'Jika kamu merasa sudah mendaftar, hubungi panitia PMR Wira SKANSA untuk pengecekan data.');
 
-    const actions = lolos
-      ? '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">&#8592; Kembali</button>'
-        + '<button type="button" class="ann-btn" id="waButton">' + escapeHTML(translate('cek.actionWa')) + '</button>'
-        + '<a class="ann-btn" href="' + link('diterima/') + '">Info diterima</a>'
-        + '<a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>'
-        + '<p id="waError" class="px-field-error" hidden role="status" aria-live="polite"></p>'
-      : found
-        ? '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">&#8592; Kembali</button>'
-          + '<a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>'
-          + '<a class="ann-btn" href="' + link('') + '">' + escapeHTML(translate('cek.actionHome')) + '</a>'
-        : '<button type="button" class="ann-btn ann-btn-primary" id="checkAgainBtn">&#8592; Kembali</button>'
-          + '<a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionReport')) + '</a>'
-          + '<a class="ann-btn" href="' + link('') + '">' + escapeHTML(translate('cek.actionHome')) + '</a>';
+    const acceptedMascotSvg = '<svg width="52" height="52" viewBox="0 0 15 15" fill="none" aria-hidden="true">'
+      + '<rect x="4" y="1" width="7" height="1" fill="var(--accepted-blue)" /><rect x="3" y="2" width="1" height="3" fill="var(--accepted-blue)" />'
+      + '<rect x="11" y="2" width="1" height="3" fill="var(--accepted-blue)" /><rect x="4" y="2" width="7" height="3" fill="var(--surface-card)" />'
+      + '<rect x="7" y="2" width="1" height="3" fill="var(--pmr-red)" /><rect x="6" y="3" width="3" height="1" fill="var(--pmr-red)" />'
+      + '<rect x="3" y="5" width="9" height="1" fill="var(--accepted-blue)" /><rect x="3" y="6" width="1" height="3" fill="var(--accepted-blue)" />'
+      + '<rect x="11" y="6" width="1" height="3" fill="var(--accepted-blue)" /><rect x="4" y="6" width="7" height="3" fill="var(--dusty-rose)" />'
+      + '<rect x="5" y="7" width="1" height="1" fill="var(--accepted-blue)" /><rect x="9" y="7" width="1" height="1" fill="var(--accepted-blue)" />'
+      + '<rect x="4" y="8" width="1" height="1" fill="var(--pale-rose)" /><rect x="10" y="8" width="1" height="1" fill="var(--pale-rose)" />'
+      + '<rect x="4" y="9" width="7" height="1" fill="var(--accepted-blue)" /><rect x="3" y="10" width="1" height="2" fill="var(--accepted-blue)" />'
+      + '<rect x="11" y="10" width="1" height="2" fill="var(--accepted-blue)" /><rect x="4" y="10" width="7" height="2" fill="var(--surface-card)" />'
+      + '<rect x="2" y="11" width="1" height="1" fill="var(--accepted-blue)" /><rect x="3" y="11" width="1" height="1" fill="var(--dusty-rose)" />'
+      + '<rect x="11" y="11" width="1" height="1" fill="var(--dusty-rose)" /><rect x="12" y="11" width="1" height="1" fill="var(--accepted-blue)" />'
+      + '<rect x="3" y="12" width="9" height="1" fill="var(--accepted-blue)" /><rect x="4" y="13" width="2" height="1" fill="var(--accepted-blue)" />'
+      + '<rect x="9" y="13" width="2" height="1" fill="var(--accepted-blue)" /></svg>';
+    const rejectedMascotSvg = '<svg width="52" height="52" viewBox="0 0 15 15" fill="none" aria-hidden="true">'
+      + '<rect x="4" y="1" width="7" height="1" fill="var(--accepted-blue)" /><rect x="3" y="2" width="1" height="3" fill="var(--accepted-blue)" />'
+      + '<rect x="11" y="2" width="1" height="3" fill="var(--accepted-blue)" /><rect x="4" y="2" width="7" height="3" fill="var(--surface-card)" />'
+      + '<rect x="7" y="2" width="1" height="3" fill="var(--pmr-red)" /><rect x="6" y="3" width="3" height="1" fill="var(--pmr-red)" />'
+      + '<rect x="3" y="5" width="9" height="1" fill="var(--accepted-blue)" /><rect x="3" y="6" width="1" height="3" fill="var(--accepted-blue)" />'
+      + '<rect x="11" y="6" width="1" height="3" fill="var(--accepted-blue)" /><rect x="4" y="6" width="7" height="3" fill="var(--dusty-rose)" />'
+      + '<rect x="4" y="7" width="2" height="1" fill="var(--accepted-blue)" /><rect x="9" y="7" width="2" height="1" fill="var(--accepted-blue)" />'
+      + '<rect x="7" y="8" width="1" height="1" fill="var(--accepted-blue)" /><rect x="4" y="9" width="7" height="1" fill="var(--accepted-blue)" />'
+      + '<rect x="3" y="10" width="1" height="2" fill="var(--accepted-blue)" /><rect x="11" y="10" width="1" height="2" fill="var(--accepted-blue)" />'
+      + '<rect x="4" y="10" width="7" height="2" fill="var(--accepted-blue-soft)" /><rect x="3" y="12" width="9" height="1" fill="var(--accepted-blue)" />'
+      + '<rect x="4" y="13" width="2" height="1" fill="var(--accepted-blue)" /><rect x="9" y="13" width="2" height="1" fill="var(--accepted-blue)" />'
+      + '<rect x="12" y="6" width="1" height="1" fill="var(--pmr-red)" /><rect x="14" y="6" width="1" height="1" fill="var(--pmr-red)" />'
+      + '<rect x="12" y="7" width="3" height="1" fill="var(--pmr-red)" /><rect x="13" y="8" width="1" height="1" fill="var(--pmr-red)" /></svg>';
+    const mascotBubble = lolos
+      ? 'Selamat bergabung! Cek FAQ di bawah ↓'
+      : 'Tetap semangat! Cek info & FAQ di bawah ↓';
+    const mascotMarkup = found
+      ? '<div class="mascot-guide"><span class="mascot-svg">' + (lolos ? acceptedMascotSvg : rejectedMascotSvg) + '</span>'
+        + '<span class="mascot-bubble">' + escapeHTML(mascotBubble) + '</span></div>'
+      : '';
+    const faqItems = (config?.faq || [])
+      .filter((item) => item.q && item.a)
+      .map((item) => '<details class="result-faq-item"><summary>' + escapeHTML(item.q) + '</summary><p>' + escapeHTML(item.a) + '</p></details>')
+      .join('');
+    const faqMarkup = found && faqItems
+      ? '<section class="result-faq" aria-labelledby="resultFaqTitle"><h2 id="resultFaqTitle">PERTANYAAN UMUM</h2><div class="result-faq-list">' + faqItems + '</div></section>'
+      : '';
+
+    const backButton = '<button type="button" class="ann-btn ann-btn-primary ann-btn-back" id="checkAgainBtn">&#8592; Kembali</button>';
+    const chatIcon = '<svg class="wa-chat-icon" width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true">'
+      + '<rect x="2" y="2" width="8" height="6" fill="currentColor" />'
+      + '<rect x="3" y="8" width="2" height="2" fill="currentColor" />'
+      + '<rect x="4" y="4" width="1" height="1" fill="var(--accepted-blue)" />'
+      + '<rect x="6" y="4" width="1" height="1" fill="var(--accepted-blue)" />'
+      + '<rect x="8" y="4" width="1" height="1" fill="var(--accepted-blue)" />'
+      + '</svg>';
+
+    let actions = '';
+    if (lolos) {
+      actions = backButton
+        + '<button type="button" class="ann-btn ann-btn-primary" id="waButton">' + chatIcon + escapeHTML(translate('cek.actionWa')) + '</button>'
+        + '<a class="ann-btn ann-info-diterima" href="' + link('diterima/') + '">Info diterima</a>'
+        + '<a class="ann-btn ann-info" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>'
+        + '<p id="waError" class="px-field-error" hidden role="status" aria-live="polite"></p>';
+    } else if (found) {
+      actions = backButton
+        + '<a class="ann-btn ann-info" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionInfo')) + '</a>'
+        + '<a class="ann-btn ann-home" href="' + link('') + '">' + escapeHTML(translate('cek.actionHome')) + '</a>';
+    } else {
+      actions = backButton
+        + '<a class="ann-btn" href="' + link('informasi/') + '">' + escapeHTML(translate('cek.actionReport')) + '</a>'
+        + '<a class="ann-btn" href="' + link('') + '">' + escapeHTML(translate('cek.actionHome')) + '</a>';
+    }
 
     const dataItems = [
       '<div class="ann-data-item"><dt>NAMA</dt><dd>' + namaAman + '</dd></div>',
@@ -302,7 +356,7 @@ function init(): void {
     ].join('');
 
     page.innerHTML = '\
-    <div class="ann" data-result="' + variant + '">\
+    <section class="hero-screen"><div class="ann" data-result="' + variant + '">\
       <header class="ann-head ' + heroClass + '">\
         <div class="ann-head-inner">\
           <div class="ann-head-copy">\
@@ -332,7 +386,7 @@ function init(): void {
           <nav class="ann-actions ann-actions-compact" aria-label="' + escapeHTML(translate('cek.resultAria')) + '">' + actions + '</nav>\
         </div>\
       </div>\
-    </div>';
+    </div>' + mascotMarkup + '</section>' + faqMarkup;
 
     const live = document.getElementById('resultLive');
     if (live) {
