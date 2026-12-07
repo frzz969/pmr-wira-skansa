@@ -214,14 +214,18 @@ const link = (p: string) => `${base}${p.replace(/^\/+/, '')}`;
       max-width: 440px;
     }
     :global(.px-result .mascot-svg) { display: inline-flex; flex-shrink: 0; }
-    :global(.px-result .mascot-bubble) {
+        :global(.px-result .mascot-bubble) {
       background: var(--surface-card);
       border: 2.5px solid var(--deep-burgundy);
       box-shadow: 3px 3px 0 var(--deep-burgundy);
       border-radius: 10px;
       padding: 8px 12px;
+      font-family: var(--font-display);
       font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.2;
       color: var(--deep-burgundy);
+      text-align: center;
     }
 
     /* Tighter announcement card. */

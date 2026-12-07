@@ -308,11 +308,24 @@ function init(): void {
       + '<rect x="12" y="6" width="1" height="1" fill="var(--pmr-red)" /><rect x="14" y="6" width="1" height="1" fill="var(--pmr-red)" />'
       + '<rect x="12" y="7" width="3" height="1" fill="var(--pmr-red)" /><rect x="13" y="8" width="1" height="1" fill="var(--pmr-red)" /></svg>';
     const mascotBubble = lolos
-      ? 'Selamat bergabung! Cek FAQ di bawah ↓'
-      : 'Tetap semangat! Cek info & FAQ di bawah ↓';
+      ? 'Welcome to PMR SKANSA!'
+      : 'Tetap semangat, PMR SKANSA!';
+    const maleMascotSvg = lolos ? acceptedMascotSvg : rejectedMascotSvg;
+    const femaleMascotSvg = maleMascotSvg.replace(
+      'fill="none" aria-hidden="true">',
+      'fill="none" aria-hidden="true">'
+        + '<rect x="12" y="6" width="1" height="3" fill="var(--accepted-blue)" />'
+        + '<rect x="13" y="4" width="1" height="1" fill="var(--accepted-blue)" />'
+        + '<rect x="14" y="5" width="1" height="2" fill="var(--accepted-blue)" />'
+        + '<rect x="13" y="7" width="1" height="2" fill="var(--accepted-blue)" />'
+        + '<rect x="12" y="9" width="1" height="1" fill="var(--accepted-blue)" />'
+    );
     const mascotMarkup = found
-      ? '<div class="mascot-guide"><span class="mascot-svg">' + (lolos ? acceptedMascotSvg : rejectedMascotSvg) + '</span>'
-        + '<span class="mascot-bubble">' + escapeHTML(mascotBubble) + '</span></div>'
+      ? '<div class="mascot-guide">'
+        + '<span class="mascot-svg mascot-left mascot-male">' + maleMascotSvg + '</span>'
+        + '<span class="mascot-bubble">' + escapeHTML(mascotBubble) + '</span>'
+        + '<span class="mascot-svg mascot-right mascot-female">' + femaleMascotSvg + '</span>'
+        + '</div>'
       : '';
     const faqItems = (config?.faq || [])
       .filter((item) => item.q && item.a)
