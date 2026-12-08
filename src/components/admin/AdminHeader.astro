@@ -11,16 +11,16 @@ interface Props {
 
 const {
   base,
-  eyebrow = 'Admin Portal',
-  title = 'Dashboard Pengurus PMR Wira',
-  lead = 'Kelola pengumuman, jadwal, dan data peserta dari satu tempat. Panel ini bekerja lokal di browser, bukan sistem server.',
+  eyebrow = 'Pengurus PMR Wira',
+  title = 'Dashboard Pengurus',
+  lead = 'Pantau pengumuman dan peserta. Pilih langkah penting, lalu siapkan pembaruan untuk diterbitkan.',
   breadcrumbCurrent = 'Admin',
-  statusLabel = 'Belum diexport',
+  statusLabel = 'Belum diunduh',
   showActions = true,
 } = Astro.props;
 const link = (p: string) => `${base}${p}`;
 ---
-<header class="adm-header">
+<header class="adm-header adm-header--workspace">
   <div class="adm-header-top">
     <div class="adm-title-wrap">
       <nav class="adm-breadcrumb" aria-label="Breadcrumb">
@@ -30,28 +30,28 @@ const link = (p: string) => `${base}${p}`;
       <h1 class="adm-title">{title}</h1>
       <p class="page-lead adm-lead">{lead}</p>
     </div>
-    <div class="adm-header-meta" aria-label="Mode kerja">
-      <span class="adm-meta-pill">Mode lokal</span>
+    <div class="adm-header-meta adm-header-status" aria-label="Status perubahan">
+      <span class="adm-meta-pill">Data di browser ini</span>
       <span class="adm-meta-pill adm-meta-pill--muted" id="admNewSyncStatus">{statusLabel}</span>
     </div>
   </div>
 
-  <div class="adm-userbar">
+  <div class="adm-userbar adm-header-actions">
     <div class="adm-user">
-      <span class="adm-user-label">Sesi aktif</span>
+      <span class="adm-user-label">Sesi pengurus</span>
       <strong id="admUserName">Pengurus PMR Wira</strong>
     </div>
     {showActions && (
-      <div class="adm-toolbar-actions" role="group" aria-label="Aksi cepat">
-        <a class="btn btn-secondary" href={link('cek-hasil/')} target="_blank" rel="noopener noreferrer">Preview Cek Hasil</a>
-        <button type="button" class="btn btn-secondary" id="admToolbarExport">Export JSON</button>
+      <div class="adm-toolbar-actions" role="group" aria-label="Aksi halaman">
+        <a class="btn btn-secondary" href={link('cek-hasil/')} target="_blank" rel="noopener noreferrer">Buka Cek Hasil</a>
+        <button type="button" class="btn btn-secondary" id="admToolbarExport">Unduh pembaruan</button>
         <button type="button" class="btn btn-danger" id="admLogoutBtn">Keluar</button>
       </div>
     )}
   </div>
 
-  <div class="notice notice-warn adm-notice">
-    <strong>Penting: cara kerja lokal</strong>
-    <p>Perubahan yang Anda simpan hanya tersimpan di browser ini. Agar tampil untuk semua pengunjung, gunakan <strong>Export JSON</strong>, lalu publikasikan file konfigurasi terbaru ke website melalui repo.</p>
-  </div>
+  <aside class="notice notice-warn adm-notice adm-notice--honesty" aria-label="Cara perubahan diterbitkan">
+    <strong>Perubahan belum otomatis diterbitkan</strong>
+    <p>Perubahan hanya tersimpan di browser ini. Unduh pembaruan, lalu serahkan kepada pengelola website untuk diterbitkan.</p>
+  </aside>
 </header>

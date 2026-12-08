@@ -7,96 +7,96 @@ const link = (p: string) => `${base}${p}`;
 
 <AdminLayout
   title="Dashboard Admin | PMR Wira SMK Negeri 1 Sukoharjo"
-  description="Dashboard admin lokal PMR Wira."
+  description="Ringkasan pengumuman dan peserta PMR Wira."
   current="admin"
 >
   <AdminShell
     base={base}
     current="dashboard"
     mode="multi"
-    title="Dashboard Pengurus PMR Wira"
-    lead="Ringkasan kondisi data lokal. Kelola detail di menu masing-masing."
+    eyebrow="Pengurus PMR Wira"
+    title="Dashboard Pengurus"
+    lead="Pantau pengumuman dan peserta. Pilih langkah penting, lalu siapkan pembaruan untuk diterbitkan."
     breadcrumbCurrent="Dashboard"
   >
-    <section class="admin-card adm-section" id="admDashboard" aria-labelledby="admDashboardHeading">
-      <div class="adm-card-head">
-        <div>
-          <div class="adm-card-kicker"><span>Menu Utama</span></div>
-          <h2 id="admDashboardHeading">Dashboard</h2>
-          <p class="muted">Ringkasan kondisi data lokal saat ini. Angka di bawah mengikuti data yang tersimpan di browser ini.</p>
+    <section class="admin-card adm-section adm-dashboard" id="admDashboard" aria-labelledby="admDashboardHeading" aria-describedby="admDashboardIntro">
+      <div class="adm-card-head adm-dashboard-head">
+        <div class="adm-dashboard-intro">
+          <h2 id="admDashboardHeading">Ringkasan pengumuman &amp; peserta</h2>
+          <p id="admDashboardIntro" class="muted adm-dashboard-lead">Data di bawah mengikuti perubahan di browser ini.</p>
         </div>
-        <div class="adm-head-badge" aria-label="Status sinkronisasi">
+        <div class="adm-head-badge adm-dashboard-status" aria-label="Status perubahan">
           <span class="adm-dot" aria-hidden="true"></span>
-          <span id="admNewSyncBadge">Belum diexport</span>
+          <span id="admNewSyncBadge">Belum diunduh</span>
         </div>
       </div>
 
-      <div class="adm-summary">
-        <div class="adm-summary-item">
+      <div class="adm-summary adm-summary--dashboard" aria-label="Ringkasan dashboard">
+        <div class="adm-summary-item adm-summary-item--participants">
           <span class="adm-summary-label">Total peserta</span>
           <strong id="admSummaryParticipants">0</strong>
           <span class="adm-summary-detail" id="admSummaryStatus">0 Lolos / 0 Tidak Lolos</span>
         </div>
-        <div class="adm-summary-item">
+        <div class="adm-summary-item adm-summary-item--announcement">
           <span class="adm-summary-label">Status pengumuman</span>
-          <strong id="admSummaryPublish">-</strong>
-          <span class="adm-summary-detail" id="admSummaryPublishAt">Tanpa jadwal publish</span>
+          <strong id="admSummaryPublish">Belum diperiksa</strong>
+          <span class="adm-summary-detail" id="admSummaryPublishAt">Belum ada jadwal</span>
         </div>
-        <div class="adm-summary-item">
-          <span class="adm-summary-label">Aktivitas lokal</span>
+        <div class="adm-summary-item adm-summary-item--activity">
+          <span class="adm-summary-label">Aktivitas</span>
           <strong id="admSummaryAudit">0</strong>
-          <span class="adm-summary-detail">catatan di browser ini</span>
+          <span class="adm-summary-detail">Perubahan tercatat di browser ini</span>
         </div>
-        <div class="adm-summary-item adm-summary-item--soft" id="admNewPeriodCard">
+        <div class="adm-summary-item adm-summary-item--soft adm-summary-item--period" id="admNewPeriodCard">
           <span class="adm-summary-label">Periode rekrutmen</span>
           <strong id="admNewPeriodTitle">Periode aktif</strong>
-          <span class="adm-summary-detail" id="admNewPeriodDetail">Atur jadwal dan status publikasi di bagian Pengumuman.</span>
+          <span class="adm-summary-detail" id="admNewPeriodDetail">Atur jadwal dan status pengumuman di bagian Pengumuman.</span>
         </div>
       </div>
 
-      <div class="adm-dashboard-grid">
-        <div class="adm-panel">
+      <div class="adm-dashboard-grid adm-dashboard-grid--primary">
+        <div class="adm-panel adm-panel--actions adm-panel--next-step">
           <div class="adm-panel-head">
-            <h3 class="adm-panel-title">Aksi cepat</h3>
-            <p class="muted">Langkah yang paling sering dipakai pengurus.</p>
+            <h3 class="adm-panel-title">Langkah berikutnya</h3>
+            <p class="muted">Pilih pekerjaan yang paling perlu diselesaikan.</p>
           </div>
-          <div class="adm-quick-actions">
-            <a class="adm-quick-action" href={link('admin/pengumuman/')}>
+          <div class="adm-quick-actions adm-quick-actions--dashboard">
+            <a class="adm-quick-action adm-quick-action--primary" href={link('admin/pengumuman/')}>
               <span class="adm-quick-action-title">Atur pengumuman</span>
-              <span class="adm-quick-action-desc">Ubah status buka/tutup, jadwal, dan pesan.</span>
+              <span class="adm-quick-action-desc">Periksa status, jadwal, dan pesan untuk pengunjung.</span>
             </a>
             <a class="adm-quick-action" href={link('admin/peserta/')}>
               <span class="adm-quick-action-title">Kelola peserta</span>
-              <span class="adm-quick-action-desc">Tambah, cari, edit, atau import data peserta.</span>
+              <span class="adm-quick-action-desc">Periksa nama, kelas, dan status. Tambah atau perbarui data.</span>
             </a>
-            <button type="button" class="adm-quick-action adm-quick-action--button" id="admNewQuickExport">
-              <span class="adm-quick-action-title">Export JSON</span>
-              <span class="adm-quick-action-desc">Siapkan file untuk dipublikasikan ke website.</span>
+            <button type="button" class="adm-quick-action adm-quick-action--button adm-quick-action--download" id="admNewQuickExport">
+              <span class="adm-quick-action-title">Unduh pembaruan</span>
+              <span class="adm-quick-action-desc">Unduh perubahan untuk diterbitkan ke website.</span>
             </button>
             <a class="adm-quick-action" href={link('cek-hasil/')} target="_blank" rel="noopener noreferrer">
-              <span class="adm-quick-action-title">Preview halaman cek hasil</span>
-              <span class="adm-quick-action-desc">Buka tampilan peserta di tab baru.</span>
+              <span class="adm-quick-action-title">Buka halaman Cek Hasil</span>
+              <span class="adm-quick-action-desc">Lihat hasil yang sudah diterbitkan di tab baru.</span>
             </a>
           </div>
         </div>
 
-        <div class="adm-panel" id="admNewReadinessPanel">
+        <div class="adm-panel adm-panel--readiness" id="admNewReadinessPanel">
           <div class="adm-panel-head">
             <h3 class="adm-panel-title">Kesiapan publikasi</h3>
-            <p class="muted">Cek cepat sebelum data dipublikasikan. Ini panduan tampilan, bukan validasi server.</p>
+            <p class="muted">Periksa kelengkapan sebelum pembaruan diterbitkan.</p>
           </div>
           <ul class="adm-checklist" aria-label="Daftar kesiapan publikasi">
             <li class="adm-check-item">
               <span class="adm-check-dot" aria-hidden="true"></span>
-              <span><strong>Status pengumuman</strong> sudah dipilih (buka/tutup).</span>
+              <span><strong>Status pengumuman</strong> sudah dipilih: buka atau tutup.</span>
             </li>
             <li class="adm-check-item">
               <span class="adm-check-dot" aria-hidden="true"></span>
-              <span><strong>Jadwal publish</strong> sudah benar (jika dipakai).</span>
+              <span><strong>Jadwal pengumuman</strong> sudah benar, jika dipakai.</span>
             </li>
             <li class="adm-check-item">
               <span class="adm-check-dot" aria-hidden="true"></span>
-              <span><strong>Data peserta</strong> sudah dicek nama dan kelasnya.</span>
+              <span><strong>Data peserta</strong> nama dan kelasnya sudah dicek.</span>
             </li>
             <li class="adm-check-item">
               <span class="adm-check-dot" aria-hidden="true"></span>
@@ -104,49 +104,49 @@ const link = (p: string) => `${base}${p}`;
             </li>
             <li class="adm-check-item">
               <span class="adm-check-dot" aria-hidden="true"></span>
-              <span><strong>Export JSON</strong> sudah dilakukan sebelum commit.</span>
+              <span><strong>Pembaruan</strong> sudah diunduh.</span>
             </li>
           </ul>
-          <p class="adm-panel-note" id="admNewReadinessNote">Tips: setelah export, simpan file konfigurasi hasil export lalu publikasikan perubahannya ke website.</p>
+          <p class="adm-panel-note" id="admNewReadinessNote">Setelah daftar siap, unduh pembaruan lalu serahkan kepada pengelola website.</p>
         </div>
       </div>
 
-      <div class="adm-dashboard-grid adm-dashboard-grid--secondary">
-        <div class="adm-panel">
+      <div class="adm-dashboard-grid adm-dashboard-grid--secondary adm-dashboard-grid--insights">
+        <div class="adm-panel adm-panel--activity">
           <div class="adm-panel-head adm-panel-head--row">
             <div>
               <h3 class="adm-panel-title">Aktivitas terbaru</h3>
-              <p class="muted">Cuplikan dari riwayat aktivitas lokal.</p>
+              <p class="muted">Perubahan terakhir di browser ini.</p>
             </div>
             <a class="adm-inline-link" href={link('admin/riwayat/')}>Lihat semua</a>
           </div>
           <div class="adm-recent-activity" id="admNewRecentActivity" aria-live="polite">
-            <p class="adm-empty-hint">Belum ada ringkasan aktivitas. Riwayat lengkap ada di bagian Riwayat Aktivitas.</p>
+            <p class="adm-empty-hint">Belum ada aktivitas. Mulai ubah pengumuman atau data peserta.</p>
           </div>
         </div>
 
-        <div class="adm-panel" id="admNewPreviewPanel">
+        <div class="adm-panel adm-panel--preview" id="admNewPreviewPanel">
           <div class="adm-panel-head">
-            <h3 class="adm-panel-title">Preview sebagai peserta</h3>
-            <p class="muted">Simulasi tampilan (placeholder UI). Untuk preview asli, buka halaman Cek Hasil.</p>
+            <h3 class="adm-panel-title">Tampilan untuk peserta</h3>
+            <p class="muted">Pratinjau singkat dari data di browser ini.</p>
           </div>
-          <div class="adm-preview-controls" role="group" aria-label="Mode preview">
-            <button type="button" class="adm-seg-btn is-active" id="admNewPreviewDesktop" aria-pressed="true">Desktop</button>
-            <button type="button" class="adm-seg-btn" id="admNewPreviewMobile" aria-pressed="false">Mobile</button>
+          <div class="adm-preview-controls" role="group" aria-label="Ukuran tampilan pratinjau">
+            <button type="button" class="adm-seg-btn is-active" id="admNewPreviewDesktop" aria-pressed="true">Komputer</button>
+            <button type="button" class="adm-seg-btn" id="admNewPreviewMobile" aria-pressed="false">Ponsel</button>
           </div>
-          <div class="adm-preview-frame" id="admNewPreviewFrame" data-mode="desktop">
-            <div class="adm-preview-mock">
+          <div class="adm-preview-frame" id="admNewPreviewFrame" data-mode="desktop" aria-label="Pratinjau halaman Cek Hasil">
+            <div class="adm-preview-mock adm-preview-mock--participant">
               <div class="adm-preview-mock-bar">
                 <span></span><span></span><span></span>
               </div>
               <p class="adm-preview-mock-kicker">Halaman Cek Hasil</p>
-              <p class="adm-preview-mock-title">Status Kelulusan PMR Wira</p>
-              <p class="adm-preview-mock-line">Nama: (contoh peserta)</p>
-              <p class="adm-preview-mock-line">Kelas: (contoh kelas)</p>
-              <div class="adm-preview-mock-pill">Status tampil di sini</div>
+              <p class="adm-preview-mock-title">Cek hasil seleksi</p>
+              <p class="adm-preview-mock-line"><strong>Nama lengkap</strong> sesuai formulir pendaftaran</p>
+              <p class="adm-preview-mock-line"><strong>Kelas</strong> saat ini</p>
+              <div class="adm-preview-mock-pill">Status hasil seleksi</div>
             </div>
           </div>
-          <p class="adm-panel-note">Mode ini hanya pratinjau visual. Data asli tetap mengikuti config yang dipublikasikan.</p>
+          <p class="adm-panel-note">Tampilan di sini singkat. Halaman Cek Hasil publik menampilkan data yang sudah diterbitkan.</p>
         </div>
       </div>
     </section>
