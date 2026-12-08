@@ -35,9 +35,6 @@ function init(): void {
   const app = document.getElementById('adminApp');
   if (!gate || !app) return;
 
-  const confirmTextEl = document.getElementById('admConfirmText');
-  if (confirmTextEl) confirmTextEl.textContent = 'Perubahan disimpan di browser ini; website perlu diperbarui terpisah.';
-
   const base = document.body.dataset.base || '/';
   if (!readSession(localStorage)) {
     gate.hidden = false;
@@ -104,9 +101,9 @@ function init(): void {
     const statusEl = document.getElementById('admNewSyncStatus');
     const badgeEl = document.getElementById('admNewSyncBadge');
     const label = dirty
-      ? 'Perubahan hanya di browser ini; belum diekspor. Website perlu diperbarui terpisah.'
-      : 'Perubahan di browser ini tidak ada yang baru; website perlu diperbarui terpisah.';
-    const badge = dirty ? 'Belum diekspor' : 'Website perlu diperbarui terpisah';
+      ? 'Status file: belum diexport'
+      : 'Status file: sudah diexport (belum tentu dipublikasi)';
+    const badge = dirty ? 'Belum diexport' : 'Sudah diexport (belum tentu dipublikasi)';
     if (statusEl) statusEl.textContent = label;
     if (badgeEl) badgeEl.textContent = badge;
   }
@@ -158,27 +155,27 @@ function init(): void {
     });
     checks.push({
       ok: invalidKeys === 0 && duplicateKeys === 0 && invalidStatus === 0,
-      label: 'Nama, kelas, dan status',
+      label: 'Validasi kunci/status',
       detail: (invalidKeys === 0 && duplicateKeys === 0 && invalidStatus === 0)
-        ? 'Nama, kelas, dan status semua peserta valid.'
-        : `Masalah: ${invalidKeys} nama atau kelas belum lengkap, ${duplicateKeys} peserta duplikat, ${invalidStatus} status tidak valid.`,
+        ? 'Format Nama|Kelas dan status peserta valid.'
+        : `Masalah: ${invalidKeys} key tidak valid, ${duplicateKeys} duplikat, ${invalidStatus} status tidak valid.`,
     });
     checks.push({
       ok: publishOk,
       label: 'Status pengumuman',
-      detail: `Status sekarang: ${state === 'published' ? 'Terbit' : state === 'scheduled' ? 'Terjadwal' : 'Tertutup'}. Pengaturan: ${a.status === 'open' ? 'Pengumuman dibuka' : a.status === 'closed' ? 'Pengumuman ditutup' : 'Belum diatur'}.`,
+      detail: `Status: ${state === 'published' ? 'Terbit' : state === 'scheduled' ? 'Terjadwal' : 'Tertutup'} (${a.status || 'belum diatur'}).`,
     });
     checks.push({
       ok: !publishAtInvalid && !(a.status === 'open' && !publishAt && state !== 'published'),
-      label: 'Jadwal tayang',
+      label: 'Jadwal publish',
       detail: publishAtInvalid
-        ? 'Waktu tayang tidak valid. Periksa tanggal dan waktunya.'
-        : (publishAt ? `Jadwal tayang: ${fmtDate(publishAt)}.` : (a.status === 'open' ? 'Tanpa jadwal khusus; langsung ikut pengumuman yang dibuka.' : 'Tanpa jadwal khusus; pengumuman tertutup.')),
+        ? 'publishAt tidak valid.'
+        : (publishAt ? `Jadwal: ${fmtDate(publishAt)}.` : (a.status === 'open' ? 'Tanpa jadwal (langsung ikut status buka).' : 'Tanpa jadwal (pengumuman tertutup).')),
     });
     checks.push({
       ok: !waBad && !!wa,
       label: 'Link grup WhatsApp',
-      detail: waBad ? 'Link grup WhatsApp tidak valid. Periksa alamat webnya.' : (wa ? 'Link grup WhatsApp sudah diisi.' : 'Link grup WhatsApp kosong; peserta lolos tidak mendapat tautan grup.'),
+      detail: waBad ? 'Format link WA tidak valid (harus http/https).' : (wa ? 'Link WA terisi.' : 'Link WA kosong (peserta lolos tidak dapat tautan grup).'),
     });
     const jadwalOk = !!(o.date && o.time && o.location);
     checks.push({
@@ -189,8 +186,8 @@ function init(): void {
     const contactOk = !!((pic.name || pic.contact) && (c.instagram || c.tiktok || c.email));
     checks.push({
       ok: contactOk,
-      label: 'Kontak pengurus',
-      detail: contactOk ? 'Nama atau kontak pengurus, dan Instagram, TikTok, atau email, sudah diisi.' : 'Lengkapi nama atau kontak pengurus, serta Instagram, TikTok, atau email.',
+      label: 'Kontak / PIC',
+      detail: contactOk ? 'PIC/kontak tersedia.' : 'PIC atau kontak media sosial masih kosong.',
     });
     checks.push({
       ok: !!(config.correctionNote || '').trim(),
@@ -211,7 +208,7 @@ function init(): void {
         '<li class="adm-check-item">' +
           '<span class="adm-check-dot" aria-hidden="true"></span>' +
           '<span><strong>' + esc(item.label) + ':</strong> ' + esc(item.detail) +
-          ' <span class="adm-check-state">' + (item.ok ? 'Siap' : 'Perlu dicek') + '</span></span>' +
+          ' <span class="adm-check-state">' + (item.ok ? '[OK]' : '[Perlu cek]') + '</span></span>' +
         '</li>'
       )).join('');
     }
@@ -219,10 +216,10 @@ function init(): void {
       const notOk = checks.filter((c) => !c.ok).length;
       const dirty = readDirty();
       const parts: string[] = [];
-      parts.push(notOk === 0 ? 'Semua cek dasar siap.' : `${notOk} item perlu dicek sebelum perubahan diterapkan ke website.`);
+      parts.push(notOk === 0 ? 'Semua cek dasar siap.' : `${notOk} item perlu dicek sebelum publikasi.`);
       parts.push(dirty
-        ? 'Ada perubahan di browser ini yang belum diekspor; website perlu diperbarui terpisah.'
-        : 'Tidak ada perubahan baru di browser ini; website perlu diperbarui terpisah.');
+        ? 'Ada perubahan lokal yang belum diexport.'
+        : 'Perubahan lokal terakhir sudah diexport (belum tentu dipublikasi).');
       note.textContent = parts.join(' ');
     }
   }
@@ -238,142 +235,26 @@ function init(): void {
     const state = getPublishState(a, Date.now());
     const notes: Array<{ level: 'warn' | 'info' | 'ok'; text: string }> = [];
 
-    if (dirty) notes.push({ level: 'warn', text: 'Ada perubahan di browser ini yang belum diekspor. Ekspor JSON, lalu perbarui website secara terpisah.' });
+    if (dirty) notes.push({ level: 'warn', text: 'Ada perubahan lokal yang belum diexport. Export JSON lalu publikasikan file konfigurasi ke website.' });
     if (counts.total === 0) notes.push({ level: 'warn', text: 'Data peserta masih kosong.' });
     if (!a.whatsappGroupUrl) notes.push({ level: 'info', text: 'Link grup WhatsApp belum diisi (peserta lolos tidak mendapat tautan).' });
-    if (!o.date || !o.time || !o.location) notes.push({ level: 'info', text: 'Jadwal orientasi belum lengkap (tanggal, waktu, atau lokasi).' });
-    if (state === 'scheduled' && !a.publishAt) notes.push({ level: 'warn', text: 'Status terjadwal, tetapi waktu tayang belum diisi.' });
-    if (state === 'published') notes.push({ level: 'ok', text: 'Pengumuman di browser ini berstatus terbit; website perlu diperbarui terpisah.' });
-    if (!(c.instagram || c.tiktok || c.email)) notes.push({ level: 'info', text: 'Instagram, TikTok, atau email belum diisi.' });
+    if (!o.date || !o.time || !o.location) notes.push({ level: 'info', text: 'Jadwal orientasi belum lengkap (tanggal/waktu/lokasi).' });
+    if (state === 'scheduled' && !a.publishAt) notes.push({ level: 'warn', text: 'Status terjadwal tetapi publishAt kosong.' });
+    if (state === 'published') notes.push({ level: 'ok', text: 'Pengumuman saat ini berstatus terbit/terbuka (sesuai config lokal).' });
+    if (!(c.instagram || c.tiktok || c.email)) notes.push({ level: 'info', text: 'Kontak/media sosial belum diisi.' });
     if (!(config.correctionNote || '').trim()) notes.push({ level: 'info', text: 'Catatan koreksi data belum diisi.' });
 
     if (!notes.length) {
       notes.push({ level: 'ok', text: 'Tidak ada notifikasi penting. Cek riwayat aktivitas untuk detail aksi terakhir.' });
     }
 
-    const badgeLabel = (level: 'warn' | 'info' | 'ok') => level === 'warn' ? 'Perlu' : level === 'ok' ? 'Siap' : 'Info';
+    const badgeLabel = (level: 'warn' | 'info' | 'ok') => level === 'warn' ? 'Perlu' : level === 'ok' ? 'OK' : 'Info';
     wrap.innerHTML = notes.slice(0, 6).map((n) => (
       '<div class="adm-notif-item">' +
         '<span class="adm-notif-badge">' + esc(badgeLabel(n.level)) + '</span>' +
         '<p>' + esc(n.text) + '</p>' +
       '</div>'
     )).join('');
-  }
-
-  function formatParticipantKey(key: string): string {
-    const value = String(key || '');
-    const idx = value.lastIndexOf('|');
-    if (idx < 0) return value;
-    const nama = value.slice(0, idx).trim();
-    const kelas = value.slice(idx + 1).trim();
-    return kelas ? `${nama} (${kelas})` : nama;
-  }
-
-  function humanizeAuditAction(action: string): string {
-    const labels: Record<string, string> = {
-      'hapus-peserta': 'Hapus peserta',
-      'simpan-pengumuman': 'Simpan pengumuman',
-      'simpan-jadwal': 'Simpan jadwal dan kontak',
-      'simpan-peserta': 'Simpan peserta',
-      'import-csv': 'Impor CSV',
-      'export-json': 'Ekspor JSON',
-      'import-json': 'Impor JSON',
-      'restore-snapshot': 'Pulihkan cadangan lokal',
-      reset: 'Reset data lokal',
-      'login-ui': 'Masuk admin',
-      'logout-ui': 'Keluar admin',
-    };
-    return labels[String(action || '')] || 'Aktivitas tercatat';
-  }
-
-  function humanizeSnapshotReason(reason: string): string {
-    const labels: Record<string, string> = {
-      'before-delete-participant': 'Sebelum hapus peserta',
-      'before-save-schedule': 'Sebelum simpan jadwal dan kontak',
-      'before-save-participant': 'Sebelum simpan peserta',
-      'before-overwrite-participant': 'Sebelum menimpa peserta',
-      'before-import-csv': 'Sebelum impor CSV',
-      'before-import-json': 'Sebelum impor JSON',
-      'before-reset': 'Sebelum reset data lokal',
-      'before-clear-audit': 'Sebelum bersihkan riwayat',
-    };
-    return labels[String(reason || '')] || 'Cadangan tercatat';
-  }
-
-  function scrubRenderedCopy(text: string): string {
-    return String(text || '')
-      .replace(/Format Nama\|Kelas/gi, 'nama, kelas, dan status')
-      .replace(/\bNama\|Kelas\b/g, 'nama / kelas')
-      .replace(/\blocalStorage\b/gi, 'penyimpanan di browser ini')
-      .replace(/\bstorage\b/gi, 'penyimpanan di browser ini')
-      .replace(/\bpublishAt\b/g, 'waktu tayang')
-      .replace(/\bsnapshot lokal\b/gi, 'cadangan lokal')
-      .replace(/\bsnapshot\b/gi, 'cadangan lokal')
-      .replace(/\bconfig lokal\b/gi, 'pengaturan di browser ini')
-      .replace(/\bconfig\b/gi, 'pengaturan')
-      .replace(/\bkonfigurasi\b/gi, 'pengaturan')
-      .replace(/\brepo\b/gi, 'website')
-      .replace(/\[OK\]/g, 'Siap')
-      .replace(/\[Perlu cek\]/g, 'Perlu dicek')
-      .replace(/—/g, ',');
-  }
-
-  function humanizeAuditDetail(action: string, detail: string): string {
-    const raw = String(detail || '');
-    if (action === 'hapus-peserta') return scrubRenderedCopy(formatParticipantKey(raw));
-    if (action === 'simpan-pengumuman') {
-      const splitAt = raw.indexOf(' @ ');
-      const setting = splitAt >= 0 ? raw.slice(0, splitAt) : raw;
-      const scheduledAt = splitAt >= 0 ? raw.slice(splitAt + 3) : '';
-      const settingLabel = setting === 'open' ? 'Pengumuman dibuka' : setting === 'closed' ? 'Pengumuman ditutup' : scrubRenderedCopy(setting || 'Pengaturan disimpan');
-      return settingLabel + (scheduledAt ? `; jadwal tayang ${fmtDate(scheduledAt)}` : '; tanpa jadwal khusus');
-    }
-    if (action === 'simpan-peserta') {
-      const overwritten = raw.includes('(overwrite)');
-      const withoutFlag = raw.replace('(overwrite)', '').trim();
-      const splitAt = withoutFlag.lastIndexOf(' -> ');
-      if (splitAt < 0) return scrubRenderedCopy(withoutFlag);
-      const key = formatParticipantKey(withoutFlag.slice(0, splitAt));
-      const status = withoutFlag.slice(splitAt + 4).trim();
-      return `${key}: ${status}${overwritten ? '; data lama ditimpa' : ''}`;
-    }
-    if (action === 'simpan-jadwal') return 'Jadwal, kontak pengurus, dan kontak sosial';
-    if (action === 'import-csv') {
-      return raw
-        .replace(/(\d+) unik/g, '$1 baris unik')
-        .replace(/(\d+) ditolak/g, '$1 baris ditolak')
-        .replace(/(\d+) duplikat file/g, '$1 baris duplikat di file')
-        .replace(/(\d+) overwrite/g, '$1 baris menimpa data yang sudah ada');
-    }
-    if (action === 'export-json') return 'File JSON pengaturan';
-    if (action === 'reset') return 'Kembali ke pengaturan bawaan website';
-    if (action === 'restore-snapshot') {
-      const splitAt = raw.lastIndexOf(' @ ');
-      const reason = splitAt >= 0 ? raw.slice(0, splitAt) : raw;
-      const at = splitAt >= 0 ? raw.slice(splitAt + 3) : '';
-      return [humanizeSnapshotReason(reason), at ? fmtDate(at) : ''].filter(Boolean).join('; ');
-    }
-    if (action === 'login-ui' || action === 'logout-ui') return 'Sesi admin di browser ini';
-    return scrubRenderedCopy(raw);
-  }
-
-  function fmtRecentDate(iso?: string): string {
-    if (!iso) return '';
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return iso;
-    const diffMs = Date.now() - d.getTime();
-    if (diffMs < -60000) return fmtDate(iso);
-    if (diffMs < 45000) return 'baru saja';
-    const minutes = Math.floor(diffMs / 60000);
-    if (minutes < 2) return '1 menit lalu';
-    if (minutes < 60) return `${minutes} menit lalu`;
-    const hours = Math.floor(minutes / 60);
-    if (hours === 1) return '1 jam lalu';
-    if (hours < 24) return `${hours} jam lalu`;
-    const days = Math.floor(hours / 24);
-    if (days === 1) return 'kemarin';
-    if (days < 7) return `${days} hari lalu`;
-    return fmtDate(iso);
   }
 
   function renderRecentActivity(): void {
@@ -384,13 +265,12 @@ function init(): void {
       wrap.innerHTML = '<p class="adm-empty-hint">Belum ada aktivitas lokal. Aksi admin akan muncul di sini.</p>';
       return;
     }
-    wrap.innerHTML = '<ul class="adm-recent-list">' + items.map((it) => {
-      const detail = humanizeAuditDetail(it.action, it.detail);
-      return '<li class="adm-recent-item">' +
-        '<span class="adm-recent-time">' + esc(fmtRecentDate(it.at)) + '</span>' +
-        '<span class="adm-recent-action"><strong>' + esc(humanizeAuditAction(it.action)) + '</strong>' + (detail ? ': ' + esc(detail) : '') + '</span>' +
-      '</li>';
-    }).join('') + '</ul>';
+    wrap.innerHTML = '<ul class="adm-recent-list">' + items.map((it) => (
+      '<li class="adm-recent-item">' +
+        '<span class="adm-recent-time">' + esc(fmtDate(it.at)) + '</span>' +
+        '<span class="adm-recent-action"><strong>' + esc(it.action) + '</strong> — ' + esc(it.detail) + '</span>' +
+      '</li>'
+    )).join('') + '</ul>';
   }
 
   function renderPeriodCard(): void {
@@ -402,8 +282,8 @@ function init(): void {
     const year = (config.site && config.site.year) ? String(config.site.year) : 'Tahun berjalan';
     const label = state === 'published' ? 'Periode aktif (terbit)' : state === 'scheduled' ? 'Periode terjadwal' : 'Periode tertutup';
     const detailText = a.publishAt
-      ? `T.A. ${year}. Jadwal tayang: ${fmtDate(a.publishAt)}.`
-      : `T.A. ${year}. Belum ada jadwal khusus; ${a.status === 'open' ? 'pengumuman mengikuti pengaturan Buka.' : 'pengumuman tertutup.'}`;
+      ? `T.A. ${year}. Jadwal publish: ${fmtDate(a.publishAt)}.`
+      : `T.A. ${year}. Belum ada jadwal publish; mengikuti status ${a.status || 'tertutup'}.`;
     if (title) title.textContent = label;
     if (detail) detail.textContent = detailText;
   }
@@ -418,25 +298,21 @@ function init(): void {
     const msg = state === 'closed'
       ? (a.closedMessage || 'Hasil seleksi belum dipublikasikan.')
       : (a.note || 'Peserta dapat mengecek hasil dengan nama dan kelas.');
-    const orientationDetails = [o.date, o.time, o.location].filter(Boolean).join(' • ');
-    const orient = orientationDetails || 'Jadwal orientasi belum diatur.';
-    const school = ((config.site && config.site.school) || '').trim();
-    const title = (a.title || 'Cek Hasil Seleksi PMR Wira').trim();
+    const orient = (o.date || o.time || o.location)
+      ? [o.date, o.time, o.location].filter(Boolean).join(' • ')
+      : 'Jadwal orientasi belum diatur.';
     // preserve frame mode (desktop/mobile) controlled by inline script
     const mode = frame.getAttribute('data-mode') || 'desktop';
     frame.dataset.mode = mode;
     frame.innerHTML =
       '<div class="adm-preview-mock">' +
         '<div class="adm-preview-mock-bar"><span></span><span></span><span></span></div>' +
-        '<p class="adm-preview-mock-kicker">Pratinjau halaman cek hasil; bukan hasil peserta</p>' +
-        '<p class="adm-preview-mock-title">' + esc(title) + '</p>' +
-        '<p class="adm-preview-mock-line"><strong>Status pengumuman:</strong> ' + esc(statusLabel) + '</p>' +
+        '<p class="adm-preview-mock-kicker">Preview cek hasil (simulasi lokal)</p>' +
+        '<p class="adm-preview-mock-title">Status Kelulusan PMR Wira</p>' +
+        '<p class="adm-preview-mock-line"><strong>Status:</strong> ' + esc(statusLabel) + '</p>' +
         '<p class="adm-preview-mock-line"><strong>Pesan:</strong> ' + esc(msg) + '</p>' +
-        '<p class="adm-preview-mock-line"><strong>Jadwal orientasi:</strong> ' + esc(orient) + '</p>' +
-        (school ? '<p class="adm-preview-mock-line"><strong>Sekolah:</strong> ' + esc(school) + '</p>' : '') +
-        '<p class="adm-preview-mock-line"><strong>Isian peserta:</strong> Nama lengkap dan kelas diisi peserta; hasil individual tidak disertakan.</p>' +
-        '<div class="adm-preview-mock-pill">' + (state === 'published' ? 'Form peserta bisa mengecek hasil' : 'Form peserta belum bisa mengecek hasil') + '</div>' +
-        '<p class="adm-preview-mock-line">Pratinjau ini memakai pengaturan di browser ini. Website perlu diperbarui terpisah.</p>' +
+        '<p class="adm-preview-mock-line"><strong>Orientasi:</strong> ' + esc(orient) + '</p>' +
+        '<div class="adm-preview-mock-pill">' + (state === 'published' ? 'Form cek hasil aktif' : 'Form cek hasil ditutup/terjadwal') + '</div>' +
       '</div>';
   }
 
@@ -470,8 +346,8 @@ function init(): void {
   function snapshot(reason: string): boolean {
     const res = pushSnapshot(localStorage, config, reason, Date.now(), readAuditList().reverse());
     if (!res.ok) {
-      setMsg('configStatusMsg', `Gagal membuat cadangan lokal: ${scrubRenderedCopy(res.error)}`, 'err');
-      toast('Cadangan lokal gagal. Aksi dibatalkan.', 'error');
+      setMsg('configStatusMsg', `Gagal membuat snapshot: ${res.error}`, 'err');
+      toast('Snapshot gagal. Aksi dibatalkan.', 'error');
       return false;
     }
     return true;
@@ -480,8 +356,8 @@ function init(): void {
   function persistConfigOrFail(okMsg: string, statusId = 'configStatusMsg'): boolean {
     const saved = safeSaveConfig(localStorage, config);
     if (!saved.ok) {
-      setMsg(statusId, `Gagal menyimpan perubahan di browser ini: ${scrubRenderedCopy(saved.error)}`, 'err');
-      toast('Gagal menyimpan perubahan di browser ini.', 'error');
+      setMsg(statusId, `Gagal menyimpan config lokal: ${saved.error}`, 'err');
+      toast('Gagal menyimpan config lokal.', 'error');
       return false;
     }
     renderAudit();
@@ -525,7 +401,7 @@ function init(): void {
 
   function validateConfig(value: unknown): SiteConfig {
     const result = validateAndNormalizeConfig(value);
-    if (!result.ok) throw new Error(result.errors[0] || 'Pengaturan tidak valid.');
+    if (!result.ok) throw new Error(result.errors[0] || 'Config tidak valid.');
     if (result.warnings.length) {
       console.warn('[pmr-admin] config warnings:', result.warnings);
     }
@@ -582,11 +458,11 @@ function init(): void {
     if (!el) return;
     try {
       const snaps = readSnapshots(localStorage);
-      if (!snaps.length) { el.textContent = 'Cadangan lokal di browser ini: belum ada.'; return; }
+      if (!snaps.length) { el.textContent = 'Snapshot lokal: belum ada.'; return; }
       const last = snaps[snaps.length - 1];
-      el.textContent = `Cadangan lokal di browser ini: ${snaps.length} tersimpan. Terakhir: ${fmtDate(last.at)} (${humanizeSnapshotReason(last.reason)}).`;
+      el.textContent = `Snapshot lokal: ${snaps.length} tersimpan. Terakhir: ${fmtDate(last.at)} (${last.reason}).`;
     } catch {
-      el.textContent = 'Cadangan lokal di browser ini: tidak bisa dibaca.';
+      el.textContent = 'Snapshot lokal: tidak bisa dibaca.';
     }
   }
 
@@ -603,7 +479,7 @@ function init(): void {
     const label = publishState === 'published' ? 'Terbit' : publishState === 'scheduled' ? 'Terjadwal' : 'Tertutup';
     if (pub) pub.textContent = label;
     const at = config.announcement?.publishAt;
-    if (pubAt) pubAt.textContent = at ? ('Jadwal tayang: ' + fmtDate(at)) : 'Tanpa jadwal khusus';
+    if (pubAt) pubAt.textContent = at ? ('Jadwal: ' + fmtDate(at)) : 'Tanpa jadwal publish';
     if (audit) audit.textContent = String(countAudit(localStorage));
     renderSnapshotMeta();
     renderLocalPanels();
@@ -619,7 +495,7 @@ function init(): void {
       return;
     }
     body.innerHTML = items.map((it) => (
-      `<tr><td>${esc(fmtDate(it.at))}</td><td>${esc(humanizeAuditAction(it.action))}</td><td>${esc(humanizeAuditDetail(it.action, it.detail))}</td></tr>`
+      `<tr><td>${esc(fmtDate(it.at))}</td><td>${esc(it.action)}</td><td>${esc(it.detail)}</td></tr>`
     )).join('');
     renderRecentActivity();
   }
@@ -663,7 +539,7 @@ function init(): void {
     body.querySelectorAll<HTMLButtonElement>('[data-del]').forEach((btnEl) => {
       btnEl.addEventListener('click', async () => {
         const key = btnEl.getAttribute('data-del') || '';
-        const ok = await askConfirm('Hapus peserta?', `Hapus "${formatParticipantKey(key)}" dari data di browser ini? Cadangan lokal dibuat dulu.`, 'Ya, hapus', true);
+        const ok = await askConfirm('Hapus peserta?', `Hapus "${key.replace('|', ' / ')}" dari data lokal browser ini? Snapshot lokal dibuat dulu.`, 'Ya, hapus', true);
         if (!ok) return;
         if (!snapshot('before-delete-participant')) return;
         const before = clone(config);
@@ -676,7 +552,7 @@ function init(): void {
         renderParticipants();
         renderAudit();
         updateSummary();
-        setMsg('participantStatusMsg', 'Peserta dihapus di browser ini. Website perlu diperbarui terpisah.', 'ok');
+        setMsg('participantStatusMsg', 'Peserta dihapus dari config lokal.', 'ok');
         toast('Peserta dihapus.', 'ok');
       });
     });
@@ -797,8 +673,8 @@ function init(): void {
   function persistConfig(statusId = 'configStatusMsg'): boolean {
     const saved = safeSaveConfig(localStorage, config);
     if (!saved.ok) {
-      setMsg(statusId, `Gagal menyimpan perubahan di browser ini: ${scrubRenderedCopy(saved.error)}`, 'err');
-      toast('Gagal menyimpan perubahan di browser ini.', 'error');
+      setMsg(statusId, `Gagal menyimpan config lokal: ${saved.error}`, 'err');
+      toast('Gagal menyimpan config lokal.', 'error');
       return false;
     }
     renderAudit();
@@ -821,11 +697,11 @@ function init(): void {
       markSynced();
       renderAudit();
       updateSummary();
-      setMsg('configStatusMsg', 'File JSON berhasil diekspor dari browser ini. Website perlu diperbarui terpisah; belum ada perubahan website yang terkonfirmasi.', 'ok');
-      toast('JSON diekspor.', 'ok');
+      setMsg('configStatusMsg', 'Config JSON berhasil diexport. Status lokal ditandai sudah diexport (belum tentu dipublikasi).', 'ok');
+      toast('JSON diexport.', 'ok');
     } catch (err) {
-      setMsg('configStatusMsg', 'Gagal mengekspor JSON.', 'err');
-      toast('Ekspor JSON gagal.', 'error');
+      setMsg('configStatusMsg', 'Gagal export JSON.', 'err');
+      toast('Export JSON gagal.', 'error');
     }
   }
 
@@ -844,11 +720,11 @@ function init(): void {
     }
     const analysis = analyzeCsvImport(pendingCsv.rows, config.participants);
     wrap.hidden = false;
-    meta.textContent = `${pendingCsv.rows.length} baris valid, ${pendingCsv.errors.length} baris ditolak, ${analysis.duplicatesInFile.length} baris duplikat di file, ${analysis.overwriteKeys.length} baris akan menimpa data yang sudah ada. Tidak ada perubahan tersimpan sebelum Anda klik Terapkan.`;
+    meta.textContent = `${pendingCsv.rows.length} baris valid, ${pendingCsv.errors.length} baris ditolak, ${analysis.duplicatesInFile.length} duplikat di file, ${analysis.overwriteKeys.length} akan menimpa data existing. Tidak ada yang disimpan sebelum Anda klik Terapkan.`;
     const notes: string[] = [];
-    pendingCsv.errors.slice(0, 20).forEach((e) => notes.push(`Baris tidak bisa dipakai: ${e}`));
-    analysis.duplicatesInFile.slice(0, 20).forEach((k) => notes.push(`Baris duplikat di file; baris terakhir dipakai: ${formatParticipantKey(k)}`));
-    analysis.overwriteKeys.slice(0, 20).forEach((k) => notes.push(`Akan menimpa data yang sudah ada: ${formatParticipantKey(k)}`));
+    pendingCsv.errors.slice(0, 20).forEach((e) => notes.push(`Error: ${e}`));
+    analysis.duplicatesInFile.slice(0, 20).forEach((k) => notes.push(`Duplikat di file (baris terakhir dipakai): ${k}`));
+    analysis.overwriteKeys.slice(0, 20).forEach((k) => notes.push(`Akan menimpa data existing: ${k}`));
     errorsEl.innerHTML = notes.map((e) => `<li>${esc(e)}</li>`).join('');
     const previewRows = pendingCsv.rows.slice(0, 20);
     body.innerHTML = previewRows.length
@@ -907,7 +783,7 @@ function init(): void {
     const handleLogout = (): void => {
       record('logout-ui', 'sesi UI lokal ditutup');
       clearSessionInfo(localStorage);
-      toast('Sesi di browser ini dihapus.', 'ok');
+      toast('Sesi lokal dihapus.', 'ok');
       window.location.replace(loginHref(base));
     };
     document.getElementById('admLogoutBtn')?.addEventListener('click', handleLogout);
@@ -931,13 +807,13 @@ function init(): void {
       const waRaw = waLinkEl.value.trim();
       const wa = sanitizeHttpUrl(waRaw);
       if (waRaw && !wa) {
-        setMsg('announcementStatusMsg', 'Link grup WhatsApp tidak valid. Gunakan alamat web yang diawali http:// atau https://.', 'err');
-        toast('Link grup WhatsApp tidak valid.', 'error');
+        setMsg('announcementStatusMsg', 'Link grup WA tidak valid. Gunakan URL http/https.', 'err');
+        toast('Link WA tidak valid.', 'error');
         return;
       }
       const ok = await askConfirm(
         'Simpan pengumuman?',
-        `Pengumuman: ${status === 'closed' ? 'Tutup' : 'Buka'}. Jadwal tayang: ${publishAt ? fmtDate(publishAt) : 'tanpa jadwal khusus'}. Hitung mundur: ${seconds} detik. Link grup WhatsApp: ${wa || 'Belum diisi'}. Perubahan disimpan hanya di browser ini; website perlu diperbarui terpisah.`,
+        `Status: ${status}. Publish: ${publishAt ? fmtDate(publishAt) : 'segera'}. Countdown: ${seconds} detik. Link WA: ${wa || '(kosong)'}. Perubahan disimpan hanya di browser ini.`,
         'Simpan',
         false
       );
@@ -958,7 +834,7 @@ function init(): void {
       markDirty();
       renderAudit();
       updateSummary();
-      setMsg('announcementStatusMsg', 'Pengumuman tersimpan hanya di browser ini. Website perlu diperbarui terpisah.', 'ok');
+      setMsg('announcementStatusMsg', 'Pengumuman tersimpan di localStorage browser ini.', 'ok');
       toast('Pengumuman disimpan.', 'ok');
     });
 
@@ -979,7 +855,7 @@ function init(): void {
 
       const ok = await askConfirm(
         'Simpan jadwal/kontak?',
-        'Perubahan jadwal, kontak pengurus, Instagram, TikTok, dan catatan koreksi akan disimpan hanya di browser ini. Cadangan lokal dibuat dulu agar bisa dikembalikan. Website perlu diperbarui terpisah.',
+        'Perubahan jadwal, kontak PIC, Instagram, TikTok, dan catatan koreksi akan disimpan ke config lokal browser ini. Snapshot lokal dibuat dulu agar bisa di-undo.',
         'Simpan',
         false
       );
@@ -1004,7 +880,7 @@ function init(): void {
       markDirty();
       renderAudit();
       updateSummary();
-      setMsg('scheduleStatusMsg', 'Jadwal dan kontak tersimpan hanya di browser ini. Website perlu diperbarui terpisah.', 'ok');
+      setMsg('scheduleStatusMsg', 'Jadwal/kontak tersimpan di localStorage browser ini.', 'ok');
       toast('Jadwal/kontak disimpan.', 'ok');
     });
 
@@ -1036,7 +912,7 @@ function init(): void {
         const prev = normalizeStatus((config.participants || {})[key]) || String((config.participants || {})[key] || '');
         const ok = await askConfirm(
           'Timpa data peserta?',
-          `Peserta "${nama} (${kelas})" sudah ada dengan status "${prev}". Data lama akan ditimpa dengan status "${status}". Cadangan lokal dibuat dulu agar bisa dikembalikan.`,
+          `Peserta "${nama} (${kelas})" sudah ada dengan status "${prev}". Data lama akan ditimpa dengan status "${status}". Snapshot lokal dibuat dulu agar bisa di-undo.`,
           'Ya, timpa',
           true
         );
@@ -1082,13 +958,13 @@ function init(): void {
         const analysis = analyzeCsvImport(pendingCsv.rows, config.participants);
         setMsg(
           'participantStatusMsg',
-          `Pratinjau CSV siap: ${pendingCsv.rows.length} valid, ${pendingCsv.errors.length} ditolak, ${analysis.duplicatesInFile.length} duplikat di file, ${analysis.overwriteKeys.length} menimpa data yang sudah ada.`,
+          `Pratinjau CSV siap: ${pendingCsv.rows.length} valid, ${pendingCsv.errors.length} ditolak, ${analysis.duplicatesInFile.length} duplikat file, ${analysis.overwriteKeys.length} overwrite existing.`,
           pendingCsv.errors.length ? '' : 'ok'
         );
       } catch (err) {
         pendingCsv = null;
         renderCsvPreview();
-        setMsg('participantStatusMsg', 'Gagal membaca CSV: ' + scrubRenderedCopy((err as Error).message || 'alasan tidak diketahui'), 'err');
+        setMsg('participantStatusMsg', 'Gagal baca CSV: ' + ((err as Error).message || 'unknown'), 'err');
       }
       input.value = '';
     });
@@ -1096,13 +972,13 @@ function init(): void {
     document.getElementById('applyCsvBtn')?.addEventListener('click', async () => {
       if (!pendingCsv) return;
       if (!pendingCsv.rows.length) {
-        setMsg('participantStatusMsg', 'Tidak ada baris valid untuk diimpor.', 'err');
+        setMsg('participantStatusMsg', 'Tidak ada baris valid untuk diimport.', 'err');
         return;
       }
       const analysis = analyzeCsvImport(pendingCsv.rows, config.participants);
       const ok = await askConfirm(
-        'Terapkan impor CSV?',
-        `${analysis.uniqueRows.length} baris unik akan digabung. ${pendingCsv.errors.length} baris ditolak. ${analysis.duplicatesInFile.length} baris duplikat di file (pakai baris terakhir). ${analysis.overwriteKeys.length} baris akan menimpa data yang sudah ada. Cadangan lokal dibuat dulu. Lanjutkan?`,
+        'Terapkan import CSV?',
+        `${analysis.uniqueRows.length} baris unik akan digabung. ${pendingCsv.errors.length} baris ditolak. ${analysis.duplicatesInFile.length} duplikat di file (pakai baris terakhir). ${analysis.overwriteKeys.length} key akan menimpa data existing. Snapshot lokal dibuat dulu. Lanjutkan?`,
         'Terapkan CSV',
         false
       );
@@ -1120,8 +996,8 @@ function init(): void {
       renderParticipants();
       renderAudit();
       updateSummary();
-      setMsg('participantStatusMsg', `Impor CSV selesai: ${analysis.uniqueRows.length} baris diterapkan, ${pendingCsv.errors.length} ditolak, ${analysis.duplicatesInFile.length} duplikat di file, ${analysis.overwriteKeys.length} menimpa data yang sudah ada.`, pendingCsv.errors.length ? '' : 'ok');
-      toast('CSV diterapkan di browser ini. Website perlu diperbarui terpisah.', 'ok');
+      setMsg('participantStatusMsg', `Import CSV selesai: ${analysis.uniqueRows.length} baris diterapkan, ${pendingCsv.errors.length} ditolak, ${analysis.duplicatesInFile.length} duplikat file, ${analysis.overwriteKeys.length} overwrite existing.`, pendingCsv.errors.length ? '' : 'ok');
+      toast('CSV diterapkan ke data lokal.', 'ok');
       pendingCsv = null;
       renderCsvPreview();
     });
@@ -1141,11 +1017,10 @@ function init(): void {
         const parsed = validateConfig(JSON.parse(await file.text()) as unknown);
         const count = Object.keys(parsed.participants || {}).length;
         const status = parsed.announcement?.status || '(kosong)';
-        const statusLabel = status === 'open' ? 'Buka' : status === 'closed' ? 'Tutup' : 'Belum diatur';
         const ok = await askConfirm(
-          'Impor file JSON?',
-          `Pratinjau: ${count} peserta, status pengumuman: ${statusLabel}. Ini menimpa pengaturan di browser ini. File JSON tidak dipublikasikan otomatis; website perlu diperbarui terpisah. Cadangan lokal dibuat dulu.`,
-          'Impor JSON',
+          'Import config JSON?',
+          `Pratinjau: ${count} peserta, status pengumuman: ${status}. Ini menimpa config lokal di browser ini. File tidak dipublikasikan otomatis. Snapshot lokal dibuat dulu.`,
+          'Import JSON',
           true
         );
         if (!ok) return;
@@ -1153,20 +1028,20 @@ function init(): void {
         const saved = safeSaveConfig(localStorage, parsed);
         if (!saved.ok) {
           config = before;
-          setMsg('configStatusMsg', `Gagal menyimpan data impor di browser ini: ${scrubRenderedCopy(saved.error)}. Pengaturan lama tetap dipakai.`, 'err');
-          toast('Impor JSON gagal disimpan.', 'error');
+          setMsg('configStatusMsg', `Gagal menyimpan config import: ${saved.error}. Config lama tetap dipakai.`, 'err');
+          toast('Import JSON gagal disimpan.', 'error');
           return;
         }
         config = clone(parsed);
         record('import-json', count + ' peserta');
         markDirty();
         fillForm();
-        setMsg('configStatusMsg', 'File JSON diimpor ke browser ini. Belum diekspor; website perlu diperbarui terpisah.', 'ok');
-        toast('JSON diimpor.', 'ok');
+        setMsg('configStatusMsg', 'Config JSON diimport ke localStorage. Status: belum diexport.', 'ok');
+        toast('JSON diimport.', 'ok');
       } catch (err) {
         config = before;
-        setMsg('configStatusMsg', 'Gagal mengimpor JSON: ' + scrubRenderedCopy((err as Error).message || 'alasan tidak diketahui') + '. Pengaturan lama tetap dipakai.', 'err');
-        toast('Impor JSON gagal.', 'error');
+        setMsg('configStatusMsg', 'Gagal import JSON: ' + ((err as Error).message || 'unknown') + '. Config lama tetap dipakai.', 'err');
+        toast('Import JSON gagal.', 'error');
       }
       input.value = '';
     });
@@ -1175,14 +1050,14 @@ function init(): void {
       const snaps = readSnapshots(localStorage);
       const last = snaps[snaps.length - 1];
       if (!last) {
-        setMsg('configStatusMsg', 'Belum ada cadangan lokal di browser ini untuk dipulihkan.', 'err');
-        toast('Belum ada cadangan lokal.', 'error');
+        setMsg('configStatusMsg', 'Belum ada snapshot lokal untuk dipulihkan.', 'err');
+        toast('Belum ada snapshot.', 'error');
         return;
       }
       const ok = await askConfirm(
-        'Pulihkan cadangan lokal terakhir?',
-        `Cadangan lokal terakhir: ${fmtDate(last.at)} (${humanizeSnapshotReason(last.reason)}). Pengaturan aktif di browser ini akan diganti oleh cadangan ini setelah lolos validasi. Cadangan lama tidak dihapus.`,
-        'Pulihkan cadangan',
+        'Pulihkan snapshot terakhir?',
+        `Snapshot terakhir: ${fmtDate(last.at)} (${last.reason}). Config aktif akan diganti oleh snapshot ini setelah lolos validasi. Snapshot tidak dihapus.`,
+        'Pulihkan snapshot',
         true
       );
       if (!ok) return;
@@ -1190,22 +1065,22 @@ function init(): void {
       const restored = restoreLatestSnapshot(localStorage);
       if (!restored.ok) {
         config = before;
-        setMsg('configStatusMsg', scrubRenderedCopy(restored.error), 'err');
-        toast('Pemulihan cadangan gagal.', 'error');
+        setMsg('configStatusMsg', restored.error, 'err');
+        toast('Restore gagal.', 'error');
         return;
       }
       config = clone(restored.config);
       record('restore-snapshot', `${restored.snapshot.reason} @ ${restored.snapshot.at}`);
       markDirty();
       fillForm();
-      setMsg('configStatusMsg', `Cadangan lokal dipulihkan: ${humanizeSnapshotReason(restored.snapshot.reason)}. Belum diekspor; website perlu diperbarui terpisah.`, 'ok');
-      toast('Cadangan lokal dipulihkan.', 'ok');
+      setMsg('configStatusMsg', `Snapshot dipulihkan: ${restored.snapshot.reason}. Status: belum diexport.`, 'ok');
+      toast('Snapshot dipulihkan.', 'ok');
     });
 
     document.getElementById('resetBtn')?.addEventListener('click', async () => {
       const ok = await askConfirm(
         'Reset data lokal?',
-        'Perubahan yang disimpan di browser ini akan dihapus dan data kembali ke pengaturan bawaan website. Cadangan lokal dibuat dulu. Perubahan website utama tidak berubah.',
+        'Override lokal di browser ini akan dihapus dan data kembali ke konfigurasi bawaan website. Snapshot lokal dibuat dulu.',
         'Ya, reset lokal',
         true
       );
@@ -1214,7 +1089,7 @@ function init(): void {
       const before = clone(config);
       const removed = safeResetConfig(localStorage);
       if (!removed.ok) {
-        setMsg('configStatusMsg', `Gagal reset pengaturan di browser ini: ${scrubRenderedCopy(removed.error)}`, 'err');
+        setMsg('configStatusMsg', `Gagal reset config lokal: ${removed.error}`, 'err');
         toast('Reset gagal.', 'error');
         return;
       }
@@ -1224,22 +1099,22 @@ function init(): void {
         config = before;
         // coba kembalikan override lama agar tidak kosong
         safeSaveConfig(localStorage, before);
-        setMsg('configStatusMsg', 'Reset gagal memuat pengaturan bawaan. Pengaturan lama di browser ini dipulihkan.', 'err');
+        setMsg('configStatusMsg', 'Reset gagal memuat config default. Config lama dipulihkan.', 'err');
         toast('Reset gagal.', 'error');
         return;
       }
       record('reset', 'kembali ke config default');
       markDirty();
       fillForm();
-      setMsg('configStatusMsg', 'Perubahan di browser ini dihapus. Kembali ke pengaturan bawaan website. Belum diekspor; website perlu diperbarui terpisah.', 'ok');
+      setMsg('configStatusMsg', 'Override lokal dihapus. Kembali ke config default. Status: belum diexport.', 'ok');
       toast('Data lokal direset.', 'ok');
     });
 
     document.getElementById('clearAuditBtn')?.addEventListener('click', async () => {
       const ok = await askConfirm(
-        'Bersihkan riwayat aktivitas lokal?',
-        'Semua catatan aktivitas di browser ini akan dihapus. Data peserta dan pengaturan tidak berubah. Cadangan lokal dibuat dulu.',
-        'Bersihkan riwayat',
+        'Bersihkan audit log lokal?',
+        'Semua catatan aktivitas lokal di browser ini akan dihapus. Ini tidak mengubah data peserta/config. Snapshot lokal dibuat dulu.',
+        'Bersihkan log',
         true
       );
       if (!ok) return;
@@ -1247,14 +1122,14 @@ function init(): void {
       try {
         localStorage.removeItem(AUDIT_KEY);
       } catch (err) {
-        setMsg('configStatusMsg', 'Gagal membersihkan riwayat aktivitas lokal.', 'err');
-        toast('Gagal membersihkan riwayat aktivitas.', 'error');
+        setMsg('configStatusMsg', 'Gagal membersihkan audit log lokal.', 'err');
+        toast('Gagal membersihkan audit log.', 'error');
         return;
       }
       markDirty();
       renderAudit();
       updateSummary();
-      toast('Riwayat aktivitas lokal dibersihkan.', 'ok');
+      toast('Audit log lokal dibersihkan.', 'ok');
     });
   }
 
@@ -1265,7 +1140,7 @@ function init(): void {
       const validated = validateAndNormalizeConfig(loaded);
       config = validated.ok ? validated.config : await window.PMR.getDefaultConfig();
       if (!validated.ok) {
-        toast('Pengaturan di browser ini tidak valid. Memakai pengaturan bawaan.', 'error');
+        toast('Config lokal tidak valid. Memakai config default.', 'error');
       }
     } catch {
       try {
