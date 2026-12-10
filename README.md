@@ -1,47 +1,37 @@
-<p align="center">
-  <strong>PMR Wira SKANSA</strong><br>
-  Portal hasil seleksi PMR Wira, SMK Negeri 1 Sukoharjo.
-</p>
+# PMR Wira SKANSA
 
-<p align="center">
-  <a href="https://github.com/frzz969/pmr-wira-skansa/actions/workflows/deploy.yml"><img src="https://github.com/frzz969/pmr-wira-skansa/actions/workflows/deploy.yml/badge.svg" alt="Deploy to GitHub Pages"></a>
-  <img src="https://img.shields.io/badge/Astro-static-7C3AED?logo=astro&logoColor=white" alt="Astro static">
-  <img src="https://img.shields.io/badge/backend-none-3F3F46" alt="No backend">
-</p>
+Portal statis hasil seleksi PMR Wira SMK Negeri 1 Sukoharjo.
 
-<p align="center">
-  <a href="https://frzz969.github.io/pmr-wira-skansa/">Situs live</a>
-  · <a href="https://frzz969.github.io/pmr-wira-skansa/cek-hasil/">Cek hasil</a>
-  · <a href="https://frzz969.github.io/pmr-wira-skansa/informasi/">Informasi</a>
-  · <a href="https://frzz969.github.io/pmr-wira-skansa/rekrutmen/">Rekrutmen</a>
-</p>
+[![Deploy to GitHub Pages](https://github.com/frzz969/pmr-wira-skansa/actions/workflows/deploy.yml/badge.svg)](https://github.com/frzz969/pmr-wira-skansa/actions/workflows/deploy.yml)
+![Astro static](https://img.shields.io/badge/Astro-static-7C3AED?logo=astro&logoColor=white)
+![Backend](https://img.shields.io/badge/backend-none-3F3F46)
 
----
+[Situs live](https://frzz969.github.io/pmr-wira-skansa/) · [Cek hasil](https://frzz969.github.io/pmr-wira-skansa/cek-hasil/) · [Informasi](https://frzz969.github.io/pmr-wira-skansa/informasi/) · [Rekrutmen](https://frzz969.github.io/pmr-wira-skansa/rekrutmen/)
 
-## Ringkasan
+## Overview
 
-Portal statis PMR Wira SMK Negeri 1 Sukoharjo. Astro, output statis, **tanpa backend**. Motto: *Siamo Tutti Fratelli*. Tahun: 2025/2026.
+Portal statis PMR Wira SMK Negeri 1 Sukoharjo. Dibangun dengan Astro (output statis), **tanpa backend**. Motto: *Siamo Tutti Fratelli*. Tahun: 2025/2026.
 
 | Area | Detail |
-|------|--------|
-| **Teknologi** | Astro (static), TypeScript, CSS native |
-| **Data** | JSON di `public/data/site-config.json`, field `participants` |
-| **Backend** | Tidak ada. Tanpa React, Next.js, Supabase, server |
-| **Auth** | Hanya penghalang UI lokal per perangkat, **bukan autentikasi server** |
-| **Deploy** | GitHub Pages, konfigurasi proyek: `output: 'static'`, `site`, `base` |
+| --- | --- |
+| Teknologi | Astro (static), TypeScript, CSS native |
+| Data | JSON di `public/data/site-config.json`, field `participants` |
+| Backend | Tidak ada. Tanpa React, Next.js, Supabase, server |
+| Auth | Hanya penghalang UI lokal per perangkat, **bukan autentikasi server** |
+| Deploy | GitHub Pages, konfigurasi proyek: `output: 'static'`, `site`, `base` |
 
-## Stack
+## Features
 
-- Astro (static)
-- TypeScript (logic)
-- CSS native
-- Data JSON: `public/data/site-config.json`
-- Tanpa React/Next.js/Supabase/server
+- **Cek hasil seleksi**: pencocokan nama dan kelas bersifat **persis** (termasuk huruf besar dan spasi).
+- **Gate publish**: hasil tampil hanya setelah `status: "open"` dan waktu `publishAt` terlampaui. `status: "closed"` menahan hasil walau jadwal publish sudah lewat.
+- **Status netral**: status `closed`, `scheduled`, dan hasil tidak ditemukan memakai tampilan netral.
+- **Admin lokal (client-side)**: atur pengumuman, jadwal, kontak, catatan koreksi, link WhatsApp; CRUD peserta lokal; import CSV (validasi/pratinjau/laporan baris ditolak); export/import JSON config; snapshot lokal + pulihkan + reset; audit log lokal (`localStorage`, kunci `pmr_admin_audit`, maks. 200 entri); preview publik `/cek-hasil/`.
+- **Checklist `/diterima/`**: centang hanya tersimpan di browser setempat.
 
-## Halaman
+### Halaman
 
 | Route | Fungsi |
-|-------|--------|
+| --- | --- |
 | `/` | Beranda |
 | `/rekrutmen/` | Rekrutmen |
 | `/cek-hasil/` | Cek hasil seleksi |
@@ -50,20 +40,54 @@ Portal statis PMR Wira SMK Negeri 1 Sukoharjo. Astro, output statis, **tanpa bac
 | `/login/` | Halaman masuk admin lokal |
 | `/admin/` | Admin lokal (client-side) |
 
-## Data peserta
+## Tech Stack
+
+- Astro (static)
+- TypeScript (logic)
+- CSS native
+- Data JSON: `public/data/site-config.json`
+
+## Project Structure
+
+```text
+.github/workflows/   deploy GitHub Pages (deploy.yml)
+public/data/         site-config.json (config + participants)
+src/pages/           route Astro (index, rekrutmen, cek-hasil, informasi, diterima, login, admin, struktur)
+src/                 komponen, layout, style, util
+tests/               test Vitest
+astro.config.mjs     output static, site, base
+```
+
+## Requirements
+
+- Node.js + npm
+
+## Installation
+
+```bash
+npm install
+```
+
+## Usage
+
+### Dev, build, test
+
+```bash
+npm run dev
+npm run test
+npm run build
+npm run preview
+```
+
+Build output: `dist/` (statis).
+
+### Data peserta
 
 - 47 entri ada di `public/data/site-config.json` pada field `participants`.
 - Kunci lookup tetap `Nama|Kelas`. Nilai status: `Lolos` atau `Tidak Lolos`.
 - Data peserta tidak diubah dari versi sebelumnya.
 
-## Cek hasil
-
-- Pencocokan nama dan kelas bersifat **persis**, termasuk huruf besar dan spasi.
-- Hasil hanya tampil setelah `status: "open"` dan waktu `publishAt` terlampaui.
-- `status: "closed"` menahan hasil walau jadwal publish sudah lewat.
-- Status `closed`, `scheduled`, dan hasil tidak ditemukan memakai tampilan netral.
-
-## Login dan admin (client-side)
+### Login dan admin (client-side)
 
 Route login: `/login/`.
 
@@ -76,24 +100,21 @@ Alur lokal:
 
 `/admin/` menyimpan perubahan ke `localStorage` browser, bukan ke server. PIN bawaan hanya penghalang UI lokal, **bukan autentikasi server**. Siapa pun yang membuka halaman ini dapat melihat dan mengubah kode serta data lokalnya sendiri. Status admin dan status masuk hanya berlaku di perangkat dan browser yang dipakai. Keduanya tidak memberi hak akses nyata, tidak terverifikasi server, dan tidak berlaku di perangkat lain.
 
-### Fitur admin lokal
-
-- Atur pengumuman, jadwal, kontak, catatan koreksi, dan link WhatsApp.
-- CRUD peserta lokal; kunci `Nama|Kelas`; filter nama/kelas + status; snapshot sebelum perubahan.
-- Import CSV: validasi baris, pratinjau, laporan baris ditolak.
-- Export/import JSON config.
-- Snapshot lokal, pulihkan snapshot terakhir, reset ke default.
-- Audit log lokal di `localStorage` (kunci `pmr_admin_audit`, maksimal 200 entri).
-- Konfirmasi tindakan destruktif; toast + status form.
-- Preview publik `/cek-hasil/`.
-- Centang checklist di `/diterima/` hanya tersimpan di browser setempat.
-
 ### Publish ke semua pengunjung
 
 1. Ubah data di admin.
 2. Export JSON.
 3. Ganti `public/data/site-config.json`.
 4. Commit dan deploy.
+
+### Deploy GitHub Pages
+
+Sumber **GitHub Actions**: `.github/workflows/deploy.yml`. Workflow menjalankan `npm ci`, `npm test`, `npm run build`, upload `./dist`, lalu `actions/deploy-pages`.
+
+- `astro.config.mjs`: `output: 'static'`, `site`, dan `base` untuk project page.
+- Deploy isi `dist/` ke GitHub Pages (Actions atau branch `gh-pages`).
+- Jika nama repo berubah, update `site` dan `base` di `astro.config.mjs`.
+- Situs: `https://frzz969.github.io/pmr-wira-skansa/`.
 
 ## Keterbatasan
 
@@ -102,29 +123,11 @@ Alur lokal:
 - Status admin tidak dikirim ke server dan tidak melindungi data apa pun.
 - Data lokal tiap browser berbeda dan tidak tersinkron.
 - Audit log lokal bisa dihapus atau dipalsukan oleh pemakai perangkat.
-- Jangan simpan data sensitif di config karena file JSON ikut ter-publicasi.
+- Jangan simpan data sensitif di config karena file JSON ikut ter-publish.
 
-## Dev, build, test
+## Author
 
-```bash
-npm install
-npm run dev
-npm run test
-npm run build
-npm run preview
-```
+**Faras Fadhil Firdaus**
 
-Build output: `dist/` (statis).
-
-## Deploy GitHub Pages
-
-Sumber **GitHub Actions**: `.github/workflows/deploy.yml`. Workflow `npm ci`, `npm test`, `npm run build`, upload `./dist`, `actions/deploy-pages`.
-
-- `astro.config.mjs`: `output: 'static'`, `site`, dan `base` untuk project page.
-- Deploy isi `dist/` ke GitHub Pages (Actions atau branch `gh-pages`).
-- Jika nama repo berubah, update `site` dan `base` di `astro.config.mjs`.
-- Situs: `https://frzz969.github.io/pmr-wira-skansa/`.
-
-## Lainnya
-
-Baca [`AGENTS.md`](AGENTS.md) untuk kontrak agen, aturan hard, dan arah desain. Task redesign lengkap: [`todo.md`](todo.md); backup mentah: [`todo.original.md`](todo.original.md).
+- GitHub: [@frzz969](https://github.com/frzz969)
+- Portfolio: <https://frzz969.github.io/portofolio-faraz/>
