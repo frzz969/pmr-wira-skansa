@@ -42,10 +42,14 @@ Portal statis PMR Wira SMK Negeri 1 Sukoharjo. Dibangun dengan Astro (output sta
 
 ## Tech Stack
 
-- Astro (static)
-- TypeScript (logic)
-- CSS native
-- Data JSON: `public/data/site-config.json`
+| Layer | Technology |
+| --- | --- |
+| Framework | Astro (static output) |
+| Language | TypeScript |
+| Styling | CSS native |
+| Data | JSON (`public/data/site-config.json`) |
+| Testing | Vitest |
+| Deploy | GitHub Pages (GitHub Actions) |
 
 ## Project Structure
 
